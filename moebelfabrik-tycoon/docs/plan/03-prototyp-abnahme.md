@@ -15,6 +15,23 @@
 
 [P10-Prüfbelege](../evidence/P10.md)
 
+## MA · Map- und Asset-Ausbau (vorgezogen am 2. Dezember 2026)
+
+**Auftrag** Jonas, 2.12.: nach P10-05 einen Sprung machen und die Map mit guten Assets bauen. Die Assets kommen aus Blender und sind alle sauber. Die Stadt bekommt realistische Höhenunterschiede statt einer Ebene. Blender startet der Bearbeiter selbst. Der Block zieht Teile von P03 und P11 vor. P10-06, P09-09 und die Art-Freigabe P03-07 bleiben offen.
+
+**Grundregeln** Spielgeometrie (Straßen, Kreuzungen, Höfe, Grundstücke, Gebäudekörper, Zonen in `Workspace.CityGreybox`) ändert sich nur über einen eigenen, protokollierten Builder-Schritt mit anschließender Vollregression (`ToolRun.P1005Loop` über die ganze Route). Gestaltung liegt als Sichtschicht ohne Kollision, Abfrage und Berührung darüber oder ändert nur Material und Farbe. Das Plateau der Start-Tischlerei mit `P02Line` bleibt auf Höhe 0. **Sauber** heißt für jedes Blender-Asset: Maße nach Vertrag, gefaste Kanten mit gewichteten Normalen, keine Lücken, Durchdringungen oder doppelten Flächen, geschlossene Meshes, gleichmäßige Texeldichte, ein Mesh je Material, Rückimport ohne Abweichung über 1 mm und Prüfung aus der Spielkamera.
+
+- [ ] **MA-01** Stadtbild-Grundlage in Roblox: Licht, Boden, Straßen mit Markierung und Bordstein, Gehwege, Bäume und Platzhalter-Fassaden auf allen Häusern. Zwischenstand 2.12. mit bestandener Vollregression, [Beleg](../evidence/MA.md#ma-01--stadtbild-grundlage-zwischenstand). Nach MA-02 und MA-03 auf das Gelände und die Blender-Meshes nachgeführt.
+- [ ] **MA-02** Gelände mit Höhen: Hanglage mit Hügeln ringsum, Straßen mit höchstens 8 % Steigung, ebene Höfe als Terrassen mit Stützmauern, Häuser auf Sockeln, Bach im Tal, Boden als Roblox-Terrain. Abgenommen, wenn Fahrprobe, Zonen und P10-05-Lauf auf dem neuen Gelände bestehen.
+- [ ] **MA-03** Blender-Serie 2 Architektur: Baukasten aus Fenstern, Türen, Ladenfronten, Toren, Dachkanten, Kaminen und Sockeln ersetzt die Teile-Details der Häuser und senkt die Teilezahl.
+- [ ] **MA-04** Start-Tischlerei als Werkhalle (Blender, P03-03) sowie die HQ-Serie 1 als Sichtschicht auf der Linie (Stationen und Waren). Warenwege, Auflagen und Proben bleiben unverändert.
+- [ ] **MA-05** Betriebe und Zielorte: Holzlieferant, Möbelhandel, Privatkunden und die drei anderen Tischlereien erhalten eine eigene, erkennbare Gestalt und zweisprachige Schilder.
+- [ ] **MA-06** Straßenraum und Grün aus Blender: Laternen, Zäune, Hecken, Bänke, Bäume, Zebrastreifen und Ausstattung der Höfe, ohne Fahr- und Ladeflächen zu berühren.
+- [ ] **MA-07** Fahrzeug: Quad und Anhänger als Blender-Modell mit sichtbaren Ladeplätzen, Maße nach P03-04.
+- [ ] **MA-08** Leistung und Abnahme: Teile, Dreiecke und Bildrate im Zielprofil, Vollregression, Bildbeleg und Art-Freigabe durch Jonas (P03-07).
+
+[MA-Prüfbelege](../evidence/MA.md)
+
 ## P11 · Art-Integration und Prototypabnahme
 
 **Abhängigkeiten** P03 und P10 sind abgenommen. Der in P03 bewertete Musterausschnitt ist das Qualitätsgate für den Ausbau der Assetserie.
