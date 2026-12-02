@@ -3,6 +3,7 @@
 -- current bottleneck), a confirmation toast for purchase, recipe choice and sale, and a touch bar with a recipe button
 -- that asks for confirmation before it switches. The server builds the gui, a small LocalScript handles taps and timing.
 -- Layout target: 800 x 360 logical pixels (the weaker Android profile in landscape); every button is at least 44 px high.
+local Compare = require(script.Parent.Compare)
 local Equipment = require(script.Parent.Equipment)
 local Overview = require(script.Parent.Overview)
 local Recipes = require(script.Parent.Recipes)
@@ -231,37 +232,41 @@ function Hud.create(player: Player, playerGui: Instance, handlers: Handlers): Hu
 	sellButton.LayoutOrder = 3
 	sellButton.Visible = false -- only while a sale is open
 
-	local card = frame(gui, "Card", UDim2.new(0, 330, 0, 172), PANEL)
-	-- Below the status banner (it ends at about y = 95 on a 360 px high screen), above the bottom touch controls.
+	-- Both cards: below the status banner (it ends at about y = 95 on a 360 px high screen) and inside the gui area of the
+	-- target phone. On the Galaxy A06 profile (705 x 338, top inset 58) that area is 280 px high, so a card starting at
+	-- y = 100 may be at most 180 px high (P10-05: 206 px pushed the buttons 26 px below the screen edge).
+	local CARD_SIZE = UDim2.new(0, 330, 0, 176)
+	local card = frame(gui, "Card", CARD_SIZE, PANEL)
 	card.AnchorPoint = Vector2.new(0.5, 0)
 	card.Position = UDim2.new(0.5, 0, 0, 100)
 	card.Visible = false
 	padded(card, 10)
-	label(card, "Title", UDim2.new(1, 0, 0, 24), 18, true)
-	local detail = label(card, "Detail", UDim2.new(1, 0, 0, 62), 14)
-	detail.Position = UDim2.fromOffset(0, 28)
-	local confirm = button(card, "Confirm", UDim2.new(0.5, -6, 0, 48), "Wechseln", 16)
+	label(card, "Title", UDim2.new(1, 0, 0, 20), 18, true)
+	local detail = label(card, "Detail", UDim2.new(1, 0, 0, 86), 13) -- four lines with the P10-05 switch line
+	detail.Position = UDim2.fromOffset(0, 22)
+	local confirm = button(card, "Confirm", UDim2.new(0.5, -6, 0, 44), "Wechseln", 16)
 	confirm.AnchorPoint = Vector2.new(0, 1)
 	confirm.Position = UDim2.fromScale(0, 1)
-	local cancel = button(card, "Cancel", UDim2.new(0.5, -6, 0, 48), "Abbrechen", 16)
+	local cancel = button(card, "Cancel", UDim2.new(0.5, -6, 0, 44), "Abbrechen", 16)
 	cancel.AnchorPoint = Vector2.new(1, 1)
 	cancel.Position = UDim2.fromScale(1, 1)
 	cancel.BackgroundColor3 = Color3.fromRGB(96, 78, 66)
 
 	-- Right of the panel column (8..258 px) and left of the recipe button (starts at 527 px on 705 px width).
 	-- Equipment card: price, benefit for every recipe, the pace before and after and what is left for wood.
-	local equipCard = frame(gui, "EquipCard", UDim2.new(0, 330, 0, 206), PANEL)
+	local equipCard = frame(gui, "EquipCard", CARD_SIZE, PANEL)
 	equipCard.AnchorPoint = Vector2.new(0.5, 0)
 	equipCard.Position = UDim2.new(0.5, 0, 0, 100)
 	equipCard.Visible = false
 	padded(equipCard, 10)
-	label(equipCard, "Title", UDim2.new(1, 0, 0, 24), 18, true)
-	local equipDetail = label(equipCard, "Detail", UDim2.new(1, 0, 0, 100), 13)
-	equipDetail.Position = UDim2.fromOffset(0, 28)
-	local equipConfirm = button(equipCard, "Confirm", UDim2.new(0.5, -6, 0, 48), "Kaufen", 16)
+	label(equipCard, "Title", UDim2.new(1, 0, 0, 20), 18, true)
+	-- Up to seven lines (benefit, pace, price, the warning about wood) at 12 px.
+	local equipDetail = label(equipCard, "Detail", UDim2.new(1, 0, 0, 86), 12)
+	equipDetail.Position = UDim2.fromOffset(0, 22)
+	local equipConfirm = button(equipCard, "Confirm", UDim2.new(0.5, -6, 0, 44), "Kaufen", 16)
 	equipConfirm.AnchorPoint = Vector2.new(0, 1)
 	equipConfirm.Position = UDim2.fromScale(0, 1)
-	local equipCancel = button(equipCard, "Cancel", UDim2.new(0.5, -6, 0, 48), "Abbrechen", 16)
+	local equipCancel = button(equipCard, "Cancel", UDim2.new(0.5, -6, 0, 44), "Abbrechen", 16)
 	equipCancel.AnchorPoint = Vector2.new(1, 1)
 	equipCancel.Position = UDim2.fromScale(1, 1)
 	equipCancel.BackgroundColor3 = Color3.fromRGB(96, 78, 66)
@@ -397,11 +402,13 @@ function Hud.update(hud: Hud, overview: Overview.Overview, offer: Equipment.Offe
 		hud.followingId = nextRecipe.id
 		gui:SetAttribute("FollowingId", nextRecipe.id)
 		recipeButton.Text = "Rezept: " .. current.name .. "  ⇄  " .. nextRecipe.name
-		local timing = Recipes.timing(nextRecipe.id, "Montage")
+		-- P10-05: the decision as numbers; the assembly time already counts owned equipment.
+		local target = Compare.get(overview.compare, nextRecipe.id)
 		local title, detail = card.Title :: TextLabel, card.Detail :: TextLabel
 		title.Text = "Zu " .. nextRecipe.name .. " wechseln?"
-		detail.Text = string.format("Einkauf %d · Händler %d · Montage %s s.\nVorhandenes Holz und Ware behalten ihr Rezept.",
-			nextRecipe.price, nextRecipe.dealer, if timing then tostring(timing.durationSeconds) else "?")
+		detail.Text = string.format("Einkauf %d · Händler %d · Montage %s s.\n%s\nVorhandenes Holz und Ware behalten ihr Rezept.",
+			nextRecipe.price, nextRecipe.dealer, if target then tostring(target.assemblySeconds) else "?",
+			Compare.switchLine(overview.compare, current.id, nextRecipe.id) or "")
 	else
 		hud.followingId = nil
 		gui:SetAttribute("FollowingId", nil)

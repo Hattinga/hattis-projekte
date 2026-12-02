@@ -38,8 +38,10 @@ Bilanz einer Charge: 1 Tischholzpaket → 1 Bausatz → 1 Rohtisch → 1 fertige
 | Gewinn je Montage-Sekunde | **5,00** | 4,29 |
 | Gewinn je Anhänger- oder Lagerplatz | 40 | **60** |
 | Gewinn je eingesetztem Spielgeld | 0,67 | **0,75** |
+| Montagezeit mit Montagevorrichtung (P10-04) | 6 s | 10 s |
+| Gewinn je Montage-Sekunde mit Vorrichtung | **6,67** | 6,00 |
 
-Es gibt einen echten Zielkonflikt. Wer die Montage auslastet, verdient mit dem Hocker mehr je Sekunde. Wer durch Fahrten und Lagerplätze begrenzt ist, verdient mit dem Tisch mehr je Platz. Der Tisch verlangt außerdem 20 Spielgeld mehr Einsatz je Charge. Die Ausrüstung aus P10-04 (größere Montagekapazität) verschiebt diese Abwägung. Die Werte sind Prüfwerte. Beim Balancing bleibt die Bedingung, dass kein Rezept in allen Kennzahlen vorn liegt.
+Es gibt einen echten Zielkonflikt. Wer die Montage auslastet, verdient mit dem Hocker mehr je Sekunde. Wer durch Fahrten und Lagerplätze begrenzt ist, verdient mit dem Tisch mehr je Platz. Der Tisch verlangt außerdem 20 Spielgeld mehr Einsatz je Charge. Die Montagevorrichtung verkleinert den Abstand je Sekunde (5,00 zu 4,29 wird 6,67 zu 6,00), dreht ihn aber nicht. Die Werte sind Prüfwerte. Beim Balancing bleibt die Bedingung, dass kein Rezept in allen Kennzahlen vorn liegt. Das Spiel zeigt diese Zahlen in der Übersicht und auf der Rezeptkarte ([Regeln](PRODUCTION.md#rezeptvergleich-p10-05)).
 
 ## Werkstück
 
@@ -92,5 +94,5 @@ Das gilt für P10-02 und später. P10-01 ändert weder Code noch Studio.
 ## Offen
 
 - Es gibt kein Blender-Modell und keine Art-Freigabe. Greybox-Teile genügen für P10-02 bis P10-05.
-- Die Spielprüfung der Maße (Auflage, Lager, Anhänger, Tragen) steht aus und gehört in P10-05.
+- Die Maße sind im Spiel bestätigt (P10-05, [Beleg](../evidence/P10.md#p10-05--rezeptvergleich-über-die-fahrzeugroute)): Auflagen und Lager wie in der Tabelle oben (Tischkarton 1,44 m, Rand 0,06 m, Tischholzpaket mit 0,05 m Rand), Anhänger 0,70 m (Paket) und 1,09 m (Karton) Oberkante. **Abweichung beim Tragen:** Die Greybox-Demo hängt die Ware 0,45 m unter die Körpermitte, ihre Unterseite liegt bei etwa 0,31 m statt 0,70 m, der Tischkarton endet bei 0,87 m. Die Ware bleibt in der Avatarhülle. Die Tragehaltung gehört zur späteren Animation.
 - Preise, Zeiten und Privatspanne sind Balancing-Prüfwerte.

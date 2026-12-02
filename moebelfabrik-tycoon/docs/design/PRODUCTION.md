@@ -163,3 +163,15 @@ Ausrüstung ist eine mit Spielgeld erwerbbare, dauerhafte Verbesserung einer Sta
 5. **Sichtbar.** Die Vorrichtung steht als Greybox-Portal hinter der Montageauflage (zwei Pfosten, Querholm, Arm, orange Pressplatte) mit dem Schild „ASSEMBLY JIG“ beziehungsweise „MONTAGEVORRICHTUNG“, ohne Kollision. Die Übersicht zeigt sie in der Zeile „Ausrüstung“, und der Takt in der Übersicht folgt den neuen Zeiten (Hocker: Säge, Montage und Finish teilen sich 6 s, die Säge steht in der Reihenfolge vorn).
 
 Prüfung am Test-Place: [Beleg P10-04](../evidence/P10.md#p10-04--erwerbbare-ausrüstung-montagevorrichtung).
+
+## Rezeptvergleich (P10-05)
+
+Die Entscheidung zwischen Hocker und Tisch steht als Zahlen im Spiel. [Compare](../../src/server/Compare.luau) rechnet sie rein lesend aus [Recipes](../../src/server/Recipes.luau) und [Equipment](../../src/server/Equipment.luau), damit Übersicht, Karte, Tests und [TABLE](TABLE.md#vergleich-mit-dem-hocker) dieselbe Quelle haben.
+
+1. **Kennzahlen je Rezept.** Einkauf, Händlererlös, Privatspanne, Gewinn je Charge am Händler, Montagezeit mit der vorhandenen Ausrüstung, Gewinn je Montage-Sekunde, je Lager- oder Anhängerplatz und je eingesetztem Spielgeld. Eine Charge belegt in jedem Lager und auf dem Anhänger genau einen Platz, deshalb ist der Gewinn je Platz gleich dem Gewinn je Charge.
+2. **Anzeige.** Die Übersicht hat je Rezept eine Zeile („Einkauf 60, Händler 100, Gewinn 40 · Montage 8 s = 5,00 je s“) und die Zeile „Vorn“, die für jede Kennzahl das führende Rezept nennt (bei Gleichstand „gleich“). Die Rezeptkarte ergänzt vor dem Wechsel, was sich je Charge, Platz und Montage-Sekunde ändert. Zahlen mit Dezimalkomma und zwei Stellen.
+3. **Ausrüstung zählt mit.** Nach dem Kauf der Montagevorrichtung zeigen Zeilen und Karte 6 und 10 s und je Montage-Sekunde 6,67 und 6,00. Der Hocker bleibt je Sekunde vorn, der Tisch je Platz und je Spielgeld.
+4. **Kein Rezept führt überall.** Beim Balancing muss jedes Rezept mindestens eine Kennzahl anführen, mit und ohne Ausrüstung. Die lokale Suite prüft das (`Compare.dominated`).
+5. **Platz auf dem Bildschirm.** Beide Karten (Rezept und Ausrüstung) sind 330 × 176 px groß und beginnen bei y = 100. Im Zielprofil Galaxy A06 (705 × 338, oberer Rand 58 px) bleiben darunter 280 px, die Karten enden bei 276. Der Ausrüstungstext steht in 12 px, damit sieben Zeilen passen.
+
+Prüfung am Test-Place: [Beleg P10-05](../evidence/P10.md#p10-05--rezeptvergleich-über-die-fahrzeugroute).

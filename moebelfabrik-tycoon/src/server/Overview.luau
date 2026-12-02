@@ -2,6 +2,7 @@
 -- P10-03: the operating overview. Read-only: it derives raw stock, finished goods, vehicle load, free places and the
 -- current bottlenecks from one confirmed profile and never changes stock, money or reservations.
 -- Places are counted by location kind, so it works for any workshop that binds its stores, stations and vehicle slots.
+local Compare = require(script.Parent.Compare)
 local Equipment = require(script.Parent.Equipment)
 local Line = require(script.Parent.Line)
 local Recipes = require(script.Parent.Recipes)
@@ -20,6 +21,7 @@ export type Overview = {
 	cartons: {total: number, where: Where},
 	inProgress: number,
 	equipment: {string}, -- names of the owned equipment (P10-04)
+	compare: {Compare.Row}, -- the recipes side by side, with owned equipment applied (P10-05)
 	stock: {StockEntry},
 	places: {raw: Places?, store: Places?, vehicle: Places?},
 	saleOpen: boolean,
@@ -207,6 +209,7 @@ function Overview.compute(state: State.Profile, selectedRecipeId: string?, now: 
 		cartons = {total = cartonTotal, where = cartons},
 		inProgress = inProgress,
 		equipment = owned,
+		compare = Compare.rows(progress),
 		stock = stock,
 		places = places,
 		saleOpen = state.pendingSale ~= nil,
@@ -242,6 +245,7 @@ function Overview.rows(overview: Overview): {Row}
 	if vehicle then
 		table.insert(rows, {label = "Anhänger", value = vehicle.used .. "/" .. vehicle.capacity .. " belegt · " .. vehicle.free .. " frei"})
 	end
+	for _, line in Compare.lines(overview.compare) do table.insert(rows, line) end
 	local primary = Overview.primary(overview)
 	table.insert(rows, {label = "Engpass", value = if primary then primary.message else "keiner"})
 	return rows
