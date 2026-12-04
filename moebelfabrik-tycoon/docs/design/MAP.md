@@ -28,6 +28,16 @@ Jeder Betrieb besitzt eine eigene erreichbare Zufahrt und Ladefläche. Die vier 
 
 Die Start-Tischlerei ist als betretbare Hallenprobe gebaut. Andere Gebäude sind äußere Platzhalter. Der Spawn liegt auf dem Fußbereich der Start-Tischlerei, außerhalb des Straßenverkehrs. Der technische Prüfträger liegt in `ServerStorage.P02CarryProbe` und gehört nicht zum automatischen Spielstart.
 
+## Höhen (MA-02)
+
+Stand 4. Dezember 2026. Die Stadt liegt an einem Südhang zum Mühlbach. Quelle sind der [Höhenplan](../../tools/studio/ma-02-plan.luau) (reines Luau, läuft auch lokal) und der [Builder](../../tools/studio/build-ma-02-terrain.luau). [Beleg](../evidence/MA.md#ma-02--gelände-mit-höhen)
+
+- **Straßen zuerst.** Jedes Segment wird an Terrassenkanten und Kreuzungsbereichen geteilt. Stücke in einer Terrasse oder Kreuzung sind eben, die übrigen tragen die Steigung. Die Lieferroute (West → Holz → West → Handel → Privat → West) steigt höchstens 6 %, alle anderen Straßen höchstens 8 %. Die Start-Terrasse West mit Halle, `P02Line`, Spawn und Gespann bleibt auf 0.
+- **Terrassen** sind die Werkstattgrundstücke, die Reserven der Betriebe und der Markt samt Ladenzeile. Höfe, Zonen, Annahmen, Bergungsplätze und Zielmarken liegen auf Terrassenhöhe. Ein Werkstattgrundstück reicht nur so weit, wie der Boden auf Terrassenhöhe liegt.
+- **Gelände.** Unter dem Asphalt liegt der Boden 0,25 m unter der Oberfläche, unter dem Gehweg auf Straßenhöhe, daneben ein 1 m breites Bankett und eine Böschung mit höchstens 60 %. Außerhalb davon folgt das Gelände einem geglätteten Hang mit Hügeln ringsum. Ab 0,35 m Versatz hält eine Stützmauer die Terrassenkante. Läuft eine Straße auf anderer Höhe in eine Terrasse, steht die Mauer an ihrer Kante. Häuser stehen auf einem Podest knapp über dem Boden vor ihrer Front, schneiden höchstens 0,80 m in den Hang und haben einen Sockel bis unter den tiefsten Boden. Der Bach liegt bei z ≈ 116 m.
+- **Terrain zeichnen.** Roblox zeichnet die Oberfläche des obersten gefüllten Voxels bei Unterkante + halbem Voxel + Belegung × Voxel. Die Belegung wird deshalb um einen halben Voxel verschoben. Eine senkrechte Stufe verschmiert über etwa einen Voxel (1,1 m), deshalb liegt der Boden unter einer Mauer und 0,3 m dahinter auf Mauerfuß.
+- **Spielgeometrie.** `A`/`B` der Straßenstücke bleiben zweidimensional (y = 0), dazu kommen `HeightA`/`HeightB`. Jedes bewegte Teil merkt sich seinen Ausgangszustand in `MA02Original`, neue Teile tragen `MA02Added`. `run("revert")` stellt den flachen Stand wieder her, `apply` revertiert vorher selbst. MA-01 (`Workspace.CityArt`) wird vorher zurückgestellt und danach neu gebaut.
+
 ## Prüfung und verbleibende Arbeit
 
 [Lesender Check](../../tools/studio/check-p02-03r-city.luau) und [Prüfbeleg](../evidence/P02-03R.md) dokumentieren Straßenzusammenhang, sieben angeschlossene Ziele, Gehwegfreiheit und Einstieg. Drei Sockel-/Gehwegkonflikte wurden anhand einer unabhängigen Gegenprüfung korrigiert. Die 47 Gebäude wurden anschließend gegen alle Gehwegstreifen geprüft.

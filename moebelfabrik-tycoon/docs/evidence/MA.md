@@ -17,3 +17,40 @@ Map- und Asset-Ausbau, vorgezogen am 2. Dezember 2026. Plan: [MA](../plan/03-pro
 - Nutzerwünsche vom 2.12.: Die Assets kommen aus Blender und sollen alle sauber sein. Die Stadt soll realistische Höhenunterschiede haben. Die Teile-Fassaden sind deshalb eine Grundlage, die der Blender-Baukasten ersetzt (MA-03). Das Gelände (MA-02) kommt zuerst, weil es Lage und Höhe der Häuser verändert.
 - Die Greybox-Schilder (zum Beispiel über dem Möbelhandel schwebend) und der dunkle Kreuzungsdeckel im Werkstatthof stammen aus der Greybox und gehören zu MA-05.
 - Spielkamera und Zielprofil-Ansicht stehen aus. Die Teilezahl (6.799) prüft MA-08 auf dem Zielprofil.
+
+## MA-02 · Gelände mit Höhen
+
+4. Dezember 2026. Privater Test-Place `79033653140107`, Wiederherstellungspunkt Version 125 (Stand vor MA-02 mit eingespieltem Höhenplan und geänderter Fahrzeugbergung), Ergebnis als private TeamCreate-Version **134** gespeichert. Höhenplan [ma-02-plan.luau](../../tools/studio/ma-02-plan.luau) als `ServerStorage.ToolRun.MA02Plan`, Builder [build-ma-02-terrain.luau](../../tools/studio/build-ma-02-terrain.luau) als `ToolRun.MA02Terrain`, beide per Prüfsumme (`h*31+byte`) gleich dem Repo. Die 39 Factory-Module sind inhaltlich gleich dem Repo, fünf tragen in Studio ein doppeltes Schluss-Zeilenende. Ablauf im Edit-Datamodel: MA-01 zurückgestellt (`MA01Mode = "revert"`), MA-02 angewendet, MA-01 neu gebaut (6.830 Sichtteile, 986 umgestaltete Greybox-Teile). Regeln: [MAP](../design/MAP.md#höhen-ma-02).
+
+**Ergebnis.** Die 87 Straßensegmente sind in 161 Stücke geteilt (74 neue Teile), die Lieferroute steigt höchstens 6,0 %, die übrigen Straßen 8,0 %. Straßen liegen zwischen −4,49 m (Süd) und +7,74 m (Nord). Terrassen: West 0, Nord 7,74, Markt 2,72, Ost −0,42, Handel −2,35, Privat −3,37, Holz −3,92, Süd −4,49. 46 Häuser stehen auf Sockeln (höchster 2,34 m an der Tischlerei Nord, Hanganschnitt höchstens 0,80 m), 41 Bäume und alle Schilder folgen dem Boden. 94 Mauern an Terrassenkanten (348 m, höchste 3,66 m) und 20 Mauern entlang von Straßen, die auf anderer Höhe in eine Terrasse laufen (65 m, höchste 3,80 m). Roblox-Terrain mit 429 × 429 Säulen in 196 Blöcken, Bach im Süden mit Wasser (−8,6 bis −7,6 m), Hügel ringsum. Drei Werkstattgrundstücke sind auf ihren ebenen Teil zugeschnitten (West bis x −62,25 und ab z −30,25, Ost ab x 96,25, Nord bis x −3 und z −77). `FableWorkshop` und `P02Greybox` liegen in `ServerStorage.MapPrototypes` (per Revert zurückholbar). Laufzeit des Builders 8 bis 10 s.
+
+**Vorprüfung.** Lokal mit der Prüfumgebung (Luau 0.747): Steigungen, Gelände unter jeder Straße, Gelände im Bankett neben Straße und Gehweg, keine frei stehenden Mauern, Terrassen nie über Terrassenhöhe, Zuschnitt von Grundstücken und Höfen (kein Hof wird beschnitten). Vor dem ersten echten Lauf lief der Builder als Trockenlauf in Studio gegen eine Kopie der Stadt in einem ServerStorage-Sandkasten, mit echtem Roblox-API und einer Prüfattrappe statt Terrain: 196 gültige `WriteVoxels`-Blöcke, und `revert` stellte alle 951 Teile exakt wieder her.
+
+**Gefunden und behoben.**
+
+1. Roblox zeichnet die Terrain-Oberfläche einen halben Voxel (2 Studs, 0,56 m) über der einfachen Füllformel, gemessen bei zwölf Füllgraden von 0 bis 1,75. Das Gelände lag dadurch bis 0,25 m über dem Asphalt, und die Höfe verschwanden im Gras. Die Belegung ist jetzt um einen halben Voxel verschoben, auch beim Wasser.
+2. Die Terrassen (die alten Grundstücksrechtecke) überlappten Straßen auf anderer Höhe: Nord (Nordstraße und Hintergasse, −1,2 m), West (Nordstraße, +2 m), Ost (Südstraße, +1,8 m) und Markt (Nordstraße, +3,8 m). Das Grundstück Nord schwebte über der Kreuzung, Gehwege lagen bis 1,8 m unter Gelände. Jetzt bekommt eine solche Straße eine Stützmauer entlang ihrer Kante, eine fast ebene Straße behält ihr Bankett, ein Grundstück schrumpft auf seinen ebenen Teil, und die Überblendung am Terrassenrand darf keinen Gehweg mehr verschütten.
+3. Eine Aufnahme mit nur kurz versetzter Kamera zeigt das Terrain in grober LOD (scheinbare Nähte über dem Asphalt am Holzweg). Für die Bildprüfung stand die Edit-Kamera deshalb vorher einige Sekunden am Standort. Mit dieser Kamera sind die Ränder gerade und ohne Naht.
+
+**Messung** (Raycasts auf das gezeichnete Terrain, Werte relativ zur Oberkante): Fahrbahnmitte −0,29 bis −0,32 m, Fahrbahnränder höchstens −0,14 m, Lieferhöfe −0,22 m, Marktpflaster −0,20 bis −0,24 m, Grundstücke höchstens +0,06 m an einer Ecke. Gehwege bis auf zwei Kreuzungsecken mindestens 0,02 m unter der Oberkante (Ausreißer +0,15 m Werkstattgasse an der Hauptstraße, +0,14 m Nordstraße am Markt). Keine Straßenkante ohne Gehweg liegt frei; an einer Gehwegecke der Hauptstraße fällt das Gelände in vier Proben 0,81 bis 0,85 m ab.
+
+**Bildprüfung** (Edit-Kamera, Rohbilder lokal): Übersicht, Hauptstraße, Markt mit Mauer zur Nordstraße, Holzweg an der Terrassenkante des Holzlieferanten, Möbelhandel mit Bach, Nordhang mit der Tischlerei Nord, Start-Terrasse West, Tischlerei Ost. Keine schwebenden oder versunkenen Teile, geschlossener Asphalt, Wasser im Bachbett.
+
+**Regression** (je ein frischer Play-Server, Server-Datamodel):
+
+| Lauf | Ergebnis |
+| --- | --- |
+| `ToolRun.P1005Loop`, `plain`, mit `ToolRun.Drive` | Bestanden in 213 s. Fünf Etappen, 807,0 m, je Zone 12 von 12 Hüllenecken, keine Kontakte, kein Rad neben dem Belag, zehn Soll-Ist-Punkte. Montage 8 und 14 s, Hocker an den Händler für 100, Tisch an den Privatkunden für 112, Ende **172** (Revision 90) wie auf der flachen Karte. |
+| `P1005Loop`, `jig` (Start 400) | Bestanden in 207 s mit denselben Fahrwerten. Montage 6 und 10 s, Tisch an den Händler für 140, Hocker privat für 100, Ende **290** (Revision 92). |
+| `ToolRun.P1005Rejoin`, Phasen A und B | 14 + 15 Prüfungen bestanden (neuer Scope `P0607_53e84930…`): Vorrichtung, Tischwahl, Guthaben 170, Revision 3 und Tischholz kommen aus dem Speicher, der nächste Kauf ist wieder Tischholz (Guthaben 90). Die Bergung stellt das Gespann an der Start-Werkstatt ab, Pivot 1,02 m über dem Boden. |
+| `ToolRun.P0607Rejoin`, Phasen A und B | Bestanden (Scope `P0607_70f07685…`). A belädt das Gespann auf dem Lieferantenhof (−3,85 m) mit zwei Paketen und fährt 7,0 m aus dem Hof. Nach dem Serverwechsel setzt die geänderte [Fahrzeugbergung](../../src/server/VehicleRecovery.luau) es wieder auf diesen Hof: Räder 0 bis 5 mm über der Hofoberkante, Pivot 0,952 m, aufrecht. Beide Anhängerplätze, der Lieferbestand und die Reservierungen sind exakt wiederhergestellt. |
+
+Die gemeldete größte Bahnabweichung (5,5 bis 8,6 m) liegt im Bereich der flachen Karte (P06-02: 5,8 bis 8,7 m) und entsteht beim Start in der Hofmitte. Die Probe [test-p06-07-rejoin.luau](../../tools/studio/test-p06-07-rejoin.luau) stellt Gespann und Avatar jetzt auf die Höhe des Lieferantenhofs statt auf eine feste Höhe, auf flachem Boden ergibt das dieselben Werte.
+
+**Offen.**
+
+- Kreuzungsecken, an denen sich die Böschungen zweier Straßen auf verschiedener Höhe widersprechen (siehe Messung), und Ecken ohne Gehweg mit sichtbarer Erde gehören zu MA-06.
+- Hohe Sockel brauchen Treppen (MA-03). Die Mauern sind Teile-Platzhalter aus Kopfsteinpflaster.
+- P06-07 Phase C (Ersatzgespann mit Bergungsauflagen) wurde nicht wiederholt.
+- `ServerStorage.P02Overview` und alte P02-Prüfskripte beziehen sich auf die flache Karte beziehungsweise auf die archivierten Modelle.
+- Teilezahl und Terrain-Leistung prüft MA-08 auf dem Zielprofil. Die Greybox-Schilder schweben weiterhin (MA-05).

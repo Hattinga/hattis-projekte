@@ -100,8 +100,15 @@ function VehicleRecovery.restore(
 		if endpoints[id] then active[id] = endpoints[id] end
 	end
 
-	local position = Vector3.new(yard.Position.X, rig.model:GetPivot().Position.Y, yard.Position.Z)
-	rig.model:PivotTo(CFrame.lookAt(position, position + yard.CFrame:VectorToWorldSpace(entry)))
+	-- MA-02: yards lie at different heights. Stand the rig upright on this yard's surface with its own ground clearance
+	-- (pivot above the lowest point of its upright bounding box) instead of keeping its previous height.
+	local facing = yard.CFrame:VectorToWorldSpace(entry)
+	local here = rig.model:GetPivot().Position
+	rig.model:PivotTo(CFrame.lookAt(here, here + facing))
+	local box, size = rig.model:GetBoundingBox()
+	local clearance = here.Y - (box.Position.Y - size.Y / 2)
+	local position = Vector3.new(yard.Position.X, yard.Position.Y + yard.Size.Y / 2 + clearance, yard.Position.Z)
+	rig.model:PivotTo(CFrame.lookAt(position, position + facing))
 	Vehicles.useServerPhysics(rig.model)
 	if not Vehicles.zone(rig.slots, {Start = volume}) then return nil, "UNSAFE_RESTART" end
 	return active, yard.Name

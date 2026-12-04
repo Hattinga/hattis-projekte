@@ -30,7 +30,8 @@ return function(phase: string, previous: any?): any
 		local mount = point.Parent :: BasePart
 		local foot = if stand then stand.Position + ((stand.Position - target) * flat).Unit * 0.35
 			else target + mount.CFrame.RightVector * 3.5
-		local position = Vector3.new(foot.X, if stand then stand.Position.Y + 3 else 3.25, foot.Z)
+		-- Next to the trailer the avatar stands on the supplier yard (MA-02: yards lie at different heights).
+		local position = Vector3.new(foot.X, if stand then stand.Position.Y + 3 else supplier.Position.Y + supplier.Size.Y / 2 + 3, foot.Z)
 		root.CFrame = CFrame.lookAt(position, Vector3.new(target.X, position.Y, target.Z))
 	end
 	local function act(id: string, direction: "Take" | "Put", expected: string?, alternate: boolean?): any
@@ -77,7 +78,10 @@ return function(phase: string, previous: any?): any
 			if phase == "A" then
 				assert(next(read:Invoke().batches) == nil, "Use a fresh test scope")
 				local entry = supplier.LoadZone:GetAttribute("EntryLocal") :: Vector3
-				local position = Vector3.new(supplier.Position.X, vehicle:GetPivot().Position.Y, supplier.Position.Z)
+				-- Keep the rig's ground clearance, but on the supplier yard surface (MA-02: the yard is not at height 0).
+				local box, size = vehicle:GetBoundingBox()
+				local clearance = vehicle:GetPivot().Position.Y - (box.Position.Y - size.Y / 2)
+				local position = Vector3.new(supplier.Position.X, supplier.Position.Y + supplier.Size.Y / 2 + clearance, supplier.Position.Z)
 				vehicle:PivotTo(CFrame.lookAt(position, position + supplier.CFrame:VectorToWorldSpace(entry)))
 				Vehicles.useServerPhysics(vehicle)
 				a = purchase()
