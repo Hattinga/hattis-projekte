@@ -76,4 +76,10 @@ Der Builder ist [build-ma-02b-streets.luau](../../tools/studio/build-ma-02b-stre
 
 ## Upload
 
-Ausstehend. Die Freigabe des Ordners `assets/streets/exports` unter *Assistant Settings → MCP Permissions* fehlt noch. Danach wird `Strassenraum01.glb` einmal als Model hochgeladen und in `import-log.json` protokolliert, mit Operation, Asset-ID und Moderation. Anschließend wird das Modell nach `ServerStorage.MA02bImport` eingefügt.
+9.12.2026: `Strassenraum01.glb` wurde einmal hochgeladen. Es ist Asset `92769351920643`, die Moderation ist „Approved“. Das Protokoll steht in [import-log.json](import-log.json). Nicht erneut hochladen. Das Modell liegt als Paket in `ServerStorage.MA02bImport` und kam wie bei HQ an:
+
+- 1 m = 1 Stud.
+- Pivot am Blender-Ursprung, um 180° gedreht.
+- Alle 27 Texturen sind vorhanden.
+
+Der Builder setzt eine Kopie in den Workspace. Alle 35 Hüllen liegen dort höchstens 0,75 mm von ihrem Manifest-Platz entfernt. Gespeichert ist das als Place-Version 140.

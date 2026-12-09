@@ -113,11 +113,29 @@ Die Probe [test-p10-05-loop.luau](../../tools/studio/test-p10-05-loop.luau) nimm
 - Gehweg an der Zufahrt West (−114, 4), wo vorher Gras durch den Gehweg wuchs: Die Platten sind frei. Halme des Grünstreifens daneben hängen nur seitlich über die Kante.
 - Westrand des Werkstatthofs West (−90, −15): Die Hofplatte ist frei von Gras.
 
+**Upload und Platzierung.**
+
+- Jonas hat den Ordner `assets/streets/exports` freigegeben.
+- `Strassenraum01.glb` (7,05 MB) wurde einmal hochgeladen: Operation `eb27ff95-…`, Asset `92769351920643`, Moderation „Approved“ ([import-log.json](../../assets/streets/import-log.json)).
+- Per `insert_asset` kam es als Paket nach `ServerStorage.MA02bImport`: 35 MeshParts, 27 Oberflächen mit Textur. Die 8 Markierungs-Meshes sind ohne Textur, wie vorgesehen.
+- `apply` mit dem Modell lief in 10,7 s. Danach sind 188 Straßenteile unsichtbar mit `HiddenGround`, die 158 alten Gehwege ohne Kollision und die 417 MA-01-Straßenteile unsichtbar. Die Terrain-Messung bleibt bei 0 und 9 Punkten.
+- Hüllenprüfung: Alle 35 MeshParts liegen höchstens 0,75 mm von ihrem Manifest-Platz entfernt, bei Maßstab 25/7 und Pivot im Stadtursprung. Keines hat Kollision, Abfrage oder Berührung.
+
+**Bildprüfung mit dem Modell** (Edit-Kamera, 4 s am Standort, Rohbilder lokal unter `.local/evidence/MA-02b-kreuzung-*.jpg`). Die Kreuzungen Mitte (10, −2), West (die nahen Knoten bei −64, 5 und −49, −4) und Ost (62, −24) zeigen:
+
+- runde Bordsteinecken, durchgehende Platten und Bordsteine
+- Zebrastreifen und Mittelstriche
+- glatten Asphalt ohne Streifen oder Lücken
+- kein Gras auf Fahrbahn oder Gehweg
+
+An der spitzen Nase West sieht man eine kleine Naht, wo Gehwegstreifen und Nasenfläche zusammenstoßen.
+
+**Regression mit Modell.** Nicht wiederholt. Das Modell hat weder Kollision noch Abfrage, und die Spielgeometrie ist dieselbe wie im bestandenen `force`-Lauf.
+
+**Ergebnis.** Als private TeamCreate-Version **140** gespeichert. Version 134 ist der Stand davor. `ToolRun.MA02bStreets`, `ToolRun.MA02bData` und `ToolRun.P1005Loop` sind per Prüfsumme gleich dem Repo.
+
 **Offen.**
 
-- Upload von `Strassenraum01.glb`: Der Ordner `assets/streets/exports` ist noch nicht für Uploads freigegeben (MCP-Ordnerschutz). Es gibt keinen Umgehungsversuch. Studio steht deshalb im Modus `apply` ohne Modell: Kollision und Gelände sind neu, Greybox und MA-01-Straßenbild bleiben sichtbar. Der Place wird so nicht gespeichert, weil sichtbare alte Gehwege und neue Kollision an den Ecken nicht genau übereinanderliegen.
-- Nach dem Upload folgen:
-  - Import nach `ServerStorage.MA02bImport`.
-  - `apply` mit dem Modell und Prüfung der Hülle gegen das Manifest.
-  - Bildprüfung der Kreuzungen in Studio.
-  - P10-05 erneut, dann Speicherung.
+- Spielkamera- und Geräteansicht sowie die Dreiecks- und Draw-Call-Bilanz auf dem Zielprofil gehören zu MA-08.
+- Die Naht an der spitzen Nase West.
+- Laternen, Bänke und Grün am Straßenrand gehören zu MA-06.
