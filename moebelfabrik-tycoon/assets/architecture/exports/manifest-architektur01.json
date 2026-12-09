@@ -1,0 +1,1177 @@
+{
+ "generated_by": "assets/architecture/tools/build_architecture.py (kit.py)",
+ "units": "metres; Blender x = city x (east), Blender y = -city z, Blender z = height above CityGreybox origin",
+ "roblox_axes": "Blender (X,Y,Z) -> Roblox (X,Z,-Y) = city (x, h, z); 25/7 studs per metre applied once in Studio",
+ "origin_studs": [
+  430,
+  0,
+  450
+ ],
+ "cellBounds": [
+  -112.01,
+  109.351,
+  -95.01,
+  80.81
+ ],
+ "grids": {
+  "AwningBlue": 1,
+  "AwningOrange": 1,
+  "AwningRed": 1,
+  "Brick": 1,
+  "Door1": 1,
+  "Door2": 1,
+  "Door3": 1,
+  "Door4": 1,
+  "Door5": 1,
+  "Gate": 1,
+  "Glass": 1,
+  "Metal": 1,
+  "Orange": 1,
+  "Plinth": 1,
+  "RoofBrown": 1,
+  "RoofDark": 1,
+  "RoofMetalGreen": 1,
+  "RoofMetalGrey": 1,
+  "RoofMetalRed": 1,
+  "RoofOrange": 1,
+  "RoofRed": 1,
+  "RoofSlate": 1,
+  "Shutter1": 1,
+  "Shutter2": 1,
+  "Shutter3": 1,
+  "Shutter4": 1,
+  "Skylight": 1,
+  "Socle": 1,
+  "Steel": 1,
+  "Stone": 1,
+  "Trim": 3,
+  "WoodDark": 1
+ },
+ "materials": {
+  "RoofRed": {
+   "Textured": true,
+   "Material": "ClayRoofTiles"
+  },
+  "RoofDark": {
+   "Textured": true,
+   "Material": "ClayRoofTiles"
+  },
+  "RoofBrown": {
+   "Textured": true,
+   "Material": "ClayRoofTiles"
+  },
+  "RoofOrange": {
+   "Textured": true,
+   "Material": "ClayRoofTiles"
+  },
+  "RoofSlate": {
+   "Textured": true,
+   "Material": "Slate"
+  },
+  "RoofMetalGrey": {
+   "Textured": true,
+   "Material": "Metal"
+  },
+  "RoofMetalRed": {
+   "Textured": true,
+   "Material": "Metal"
+  },
+  "RoofMetalGreen": {
+   "Textured": true,
+   "Material": "Metal"
+  },
+  "Brick": {
+   "Textured": true,
+   "Material": "Brick"
+  },
+  "Plinth": {
+   "Textured": true,
+   "Material": "Cobblestone"
+  },
+  "Stone": {
+   "Textured": true,
+   "Material": "Limestone"
+  },
+  "Socle": {
+   "Textured": true,
+   "Material": "Concrete"
+  },
+  "Trim": {
+   "Color": "#F4F1EA",
+   "Material": "SmoothPlastic"
+  },
+  "Glass": {
+   "Color": "#3A4A58",
+   "Material": "SmoothPlastic",
+   "Reflectance": 0.18
+  },
+  "Skylight": {
+   "Color": "#6F8896",
+   "Material": "SmoothPlastic",
+   "Reflectance": 0.2
+  },
+  "Steel": {
+   "Color": "#34383C",
+   "Material": "Metal"
+  },
+  "Metal": {
+   "Color": "#6C7074",
+   "Material": "Metal"
+  },
+  "Gate": {
+   "Color": "#C4C6C4",
+   "Material": "Metal"
+  },
+  "Orange": {
+   "Color": "#D88B3D",
+   "Material": "SmoothPlastic"
+  },
+  "WoodDark": {
+   "Color": "#78583C",
+   "Material": "SmoothPlastic"
+  },
+  "Shutter1": {
+   "Color": "#788678",
+   "Material": "SmoothPlastic"
+  },
+  "Shutter2": {
+   "Color": "#8B6848",
+   "Material": "SmoothPlastic"
+  },
+  "Shutter3": {
+   "Color": "#5C6E80",
+   "Material": "SmoothPlastic"
+  },
+  "Shutter4": {
+   "Color": "#92483C",
+   "Material": "SmoothPlastic"
+  },
+  "Door1": {
+   "Color": "#6E4C32",
+   "Material": "SmoothPlastic"
+  },
+  "Door2": {
+   "Color": "#54685B",
+   "Material": "SmoothPlastic"
+  },
+  "Door3": {
+   "Color": "#80362E",
+   "Material": "SmoothPlastic"
+  },
+  "Door4": {
+   "Color": "#3A4658",
+   "Material": "SmoothPlastic"
+  },
+  "Door5": {
+   "Color": "#96704A",
+   "Material": "SmoothPlastic"
+  },
+  "AwningOrange": {
+   "Color": "#D88B3D",
+   "Material": "Fabric"
+  },
+  "AwningGreen": {
+   "Color": "#788678",
+   "Material": "Fabric"
+  },
+  "AwningRed": {
+   "Color": "#963E3E",
+   "Material": "Fabric"
+  },
+  "AwningBlue": {
+   "Color": "#466078",
+   "Material": "Fabric"
+  }
+ },
+ "textureTile_m": 1.0,
+ "meshCheck": {},
+ "objects": {
+  "Architektur01__G100__AwningBlue": {
+   "material": "AwningBlue",
+   "triangles": 14,
+   "vertices": 12,
+   "min": [
+    15.625,
+    52.4,
+    5.169
+   ],
+   "max": [
+    22.375,
+    53.5,
+    5.869
+   ]
+  },
+  "Architektur01__G100__AwningOrange": {
+   "material": "AwningOrange",
+   "triangles": 28,
+   "vertices": 24,
+   "min": [
+    -2.375,
+    53.4,
+    5.169
+   ],
+   "max": [
+    13.375,
+    54.5,
+    5.869
+   ]
+  },
+  "Architektur01__G100__AwningRed": {
+   "material": "AwningRed",
+   "triangles": 14,
+   "vertices": 12,
+   "min": [
+    -11.375,
+    53.4,
+    5.169
+   ],
+   "max": [
+    -4.625,
+    54.5,
+    5.869
+   ]
+  },
+  "Architektur01__G100__Brick": {
+   "material": "Brick",
+   "triangles": 518,
+   "vertices": 424,
+   "min": [
+    -124.03,
+    -95.281,
+    -4.386
+   ],
+   "max": [
+    109.321,
+    86.555,
+    14.275
+   ]
+  },
+  "Architektur01__G100__Door1": {
+   "material": "Door1",
+   "triangles": 110,
+   "vertices": 100,
+   "min": [
+    -0.791,
+    -91.586,
+    -3.93
+   ],
+   "max": [
+    39.042,
+    54.48,
+    4.939
+   ]
+  },
+  "Architektur01__G100__Door2": {
+   "material": "Door2",
+   "triangles": 220,
+   "vertices": 200,
+   "min": [
+    -122.525,
+    -75.98,
+    -4.386
+   ],
+   "max": [
+    106.548,
+    86.423,
+    9.957
+   ]
+  },
+  "Architektur01__G100__Door3": {
+   "material": "Door3",
+   "triangles": 220,
+   "vertices": 200,
+   "min": [
+    -54.601,
+    -38.305,
+    -1.72
+   ],
+   "max": [
+    108.542,
+    76.166,
+    8.22
+   ]
+  },
+  "Architektur01__G100__Door4": {
+   "material": "Door4",
+   "triangles": 22,
+   "vertices": 20,
+   "min": [
+    -11.175,
+    54.465,
+    2.819
+   ],
+   "max": [
+    -10.125,
+    54.48,
+    4.939
+   ]
+  },
+  "Architektur01__G100__Door5": {
+   "material": "Door5",
+   "triangles": 418,
+   "vertices": 380,
+   "min": [
+    -108.492,
+    -67.059,
+    -2.81
+   ],
+   "max": [
+    81.491,
+    16.115,
+    3.87
+   ]
+  },
+  "Architektur01__G100__Gate": {
+   "material": "Gate",
+   "triangles": 144,
+   "vertices": 192,
+   "min": [
+    -114.0,
+    -75.99,
+    -4.374
+   ],
+   "max": [
+    102.051,
+    85.999,
+    11.425
+   ]
+  },
+  "Architektur01__G100__Glass": {
+   "material": "Glass",
+   "triangles": 2012,
+   "vertices": 4024,
+   "min": [
+    -124.012,
+    -99.98,
+    -3.03
+   ],
+   "max": [
+    113.602,
+    86.461,
+    12.685
+   ]
+  },
+  "Architektur01__G100__Metal": {
+   "material": "Metal",
+   "triangles": 4968,
+   "vertices": 3312,
+   "min": [
+    -124.35,
+    -101.007,
+    -4.336
+   ],
+   "max": [
+    114.597,
+    87.14,
+    13.095
+   ]
+  },
+  "Architektur01__G100__Orange": {
+   "material": "Orange",
+   "triangles": 34,
+   "vertices": 40,
+   "min": [
+    -114.0,
+    -83.0,
+    -1.158
+   ],
+   "max": [
+    102.047,
+    86.011,
+    11.209
+   ]
+  },
+  "Architektur01__G100__Plinth": {
+   "material": "Plinth",
+   "triangles": 736,
+   "vertices": 920,
+   "min": [
+    -124.105,
+    -100.464,
+    -4.936
+   ],
+   "max": [
+    114.216,
+    86.636,
+    7.841
+   ]
+  },
+  "Architektur01__G100__RoofBrown": {
+   "material": "RoofBrown",
+   "triangles": 52,
+   "vertices": 56,
+   "min": [
+    -3.17,
+    -16.521,
+    3.39
+   ],
+   "max": [
+    47.736,
+    61.95,
+    10.405
+   ]
+  },
+  "Architektur01__G100__RoofDark": {
+   "material": "RoofDark",
+   "triangles": 124,
+   "vertices": 140,
+   "min": [
+    -43.403,
+    -47.939,
+    0.75
+   ],
+   "max": [
+    32.873,
+    61.95,
+    12.182
+   ]
+  },
+  "Architektur01__G100__RoofMetalGreen": {
+   "material": "RoofMetalGreen",
+   "triangles": 24,
+   "vertices": 24,
+   "min": [
+    -124.42,
+    -90.45,
+    2.728
+   ],
+   "max": [
+    -2.181,
+    87.004,
+    15.34
+   ]
+  },
+  "Architektur01__G100__RoofMetalGrey": {
+   "material": "RoofMetalGrey",
+   "triangles": 12,
+   "vertices": 12,
+   "min": [
+    91.667,
+    -25.302,
+    5.129
+   ],
+   "max": [
+    109.733,
+    -10.698,
+    7.541
+   ]
+  },
+  "Architektur01__G100__RoofMetalRed": {
+   "material": "RoofMetalRed",
+   "triangles": 12,
+   "vertices": 12,
+   "min": [
+    -61.811,
+    -88.134,
+    1.065
+   ],
+   "max": [
+    -40.189,
+    -73.866,
+    3.477
+   ]
+  },
+  "Architektur01__G100__RoofOrange": {
+   "material": "RoofOrange",
+   "triangles": 124,
+   "vertices": 140,
+   "min": [
+    -73.397,
+    -77.005,
+    -0.8
+   ],
+   "max": [
+    78.734,
+    61.95,
+    12.52
+   ]
+  },
+  "Architektur01__G100__RoofRed": {
+   "material": "RoofRed",
+   "triangles": 210,
+   "vertices": 240,
+   "min": [
+    -115.013,
+    -48.269,
+    0.96
+   ],
+   "max": [
+    114.602,
+    85.925,
+    13.615
+   ]
+  },
+  "Architektur01__G100__RoofSlate": {
+   "material": "RoofSlate",
+   "triangles": 68,
+   "vertices": 76,
+   "min": [
+    -10.062,
+    -100.902,
+    -1.46
+   ],
+   "max": [
+    87.42,
+    -75.23,
+    7.216
+   ]
+  },
+  "Architektur01__G100__Shutter1": {
+   "material": "Shutter1",
+   "triangles": 4680,
+   "vertices": 3744,
+   "min": [
+    -108.07,
+    -41.072,
+    -1.94
+   ],
+   "max": [
+    -3.091,
+    21.947,
+    5.98
+   ]
+  },
+  "Architektur01__G100__Shutter2": {
+   "material": "Shutter2",
+   "triangles": 4680,
+   "vertices": 3744,
+   "min": [
+    -19.297,
+    -54.59,
+    -1.19
+   ],
+   "max": [
+    70.173,
+    0.169,
+    9.33
+   ]
+  },
+  "Architektur01__G100__Shutter3": {
+   "material": "Shutter3",
+   "triangles": 4440,
+   "vertices": 3552,
+   "min": [
+    -62.73,
+    28.383,
+    3.99
+   ],
+   "max": [
+    81.148,
+    59.999,
+    11.337
+   ]
+  },
+  "Architektur01__G100__Shutter4": {
+   "material": "Shutter4",
+   "triangles": 1140,
+   "vertices": 912,
+   "min": [
+    29.532,
+    -94.41,
+    -2.71
+   ],
+   "max": [
+    40.468,
+    -83.59,
+    0.55
+   ]
+  },
+  "Architektur01__G100__Skylight": {
+   "material": "Skylight",
+   "triangles": 32,
+   "vertices": 64,
+   "min": [
+    -120.16,
+    -88.608,
+    1.702
+   ],
+   "max": [
+    106.622,
+    85.397,
+    14.816
+   ]
+  },
+  "Architektur01__G100__Socle": {
+   "material": "Socle",
+   "triangles": 1672,
+   "vertices": 1348,
+   "min": [
+    -114.549,
+    -100.351,
+    -3.93
+   ],
+   "max": [
+    114.109,
+    85.391,
+    6.6
+   ]
+  },
+  "Architektur01__G100__Steel": {
+   "material": "Steel",
+   "triangles": 4500,
+   "vertices": 3708,
+   "min": [
+    -124.06,
+    -95.45,
+    -4.441
+   ],
+   "max": [
+    109.733,
+    87.004,
+    15.25
+   ]
+  },
+  "Architektur01__G100__Stone": {
+   "material": "Stone",
+   "triangles": 10030,
+   "vertices": 8084,
+   "min": [
+    -124.14,
+    -100.151,
+    -4.437
+   ],
+   "max": [
+    113.763,
+    86.599,
+    14.355
+   ]
+  },
+  "Architektur01__G300__Trim": {
+   "material": "Trim",
+   "triangles": 1096,
+   "vertices": 1140,
+   "min": [
+    -73.397,
+    -50.902,
+    -3.325
+   ],
+   "max": [
+    -60.517,
+    -37.552,
+    3.188
+   ]
+  },
+  "Architektur01__G301__Trim": {
+   "material": "Trim",
+   "triangles": 4892,
+   "vertices": 5084,
+   "min": [
+    -115.013,
+    -41.829,
+    -2.865
+   ],
+   "max": [
+    -33.845,
+    22.508,
+    10.084
+   ]
+  },
+  "Architektur01__G302__Trim": {
+   "material": "Trim",
+   "triangles": 928,
+   "vertices": 964,
+   "min": [
+    -63.466,
+    48.273,
+    3.065
+   ],
+   "max": [
+    -50.978,
+    60.747,
+    9.329
+   ]
+  },
+  "Architektur01__G310__Trim": {
+   "material": "Trim",
+   "triangles": 7550,
+   "vertices": 7844,
+   "min": [
+    -32.396,
+    -100.902,
+    -3.985
+   ],
+   "max": [
+    41.187,
+    -33.847,
+    4.528
+   ]
+  },
+  "Architektur01__G311__Trim": {
+   "material": "Trim",
+   "triangles": 7126,
+   "vertices": 7408,
+   "min": [
+    -41.062,
+    -30.979,
+    -1.035
+   ],
+   "max": [
+    32.873,
+    23.94,
+    11.3
+   ]
+  },
+  "Architektur01__G312__Trim": {
+   "material": "Trim",
+   "triangles": 4104,
+   "vertices": 4260,
+   "min": [
+    -12.15,
+    53.05,
+    2.764
+   ],
+   "max": [
+    27.963,
+    85.925,
+    12.238
+   ]
+  },
+  "Architektur01__G320__Trim": {
+   "material": "Trim",
+   "triangles": 1856,
+   "vertices": 1928,
+   "min": [
+    38.145,
+    -84.77,
+    -3.235
+   ],
+   "max": [
+    56.0,
+    -41.387,
+    4.823
+   ]
+  },
+  "Architektur01__G321__Trim": {
+   "material": "Trim",
+   "triangles": 6874,
+   "vertices": 7144,
+   "min": [
+    32.791,
+    -31.102,
+    -0.025
+   ],
+   "max": [
+    82.698,
+    14.909,
+    11.687
+   ]
+  },
+  "Architektur01__G322__Trim": {
+   "material": "Trim",
+   "triangles": 5396,
+   "vertices": 5612,
+   "min": [
+    34.909,
+    19.877,
+    2.945
+   ],
+   "max": [
+    114.602,
+    63.062,
+    13.525
+   ]
+  },
+  "Architektur01__G100__WoodDark": {
+   "material": "WoodDark",
+   "triangles": 16,
+   "vertices": 12,
+   "min": [
+    -124.4,
+    -90.45,
+    2.515
+   ],
+   "max": [
+    -99.6,
+    -75.55,
+    5.41
+   ]
+  }
+ },
+ "report": {
+  "skipped": [],
+  "stairs": [
+   [
+    "Baeckerei",
+    1,
+    0.14,
+    0.271,
+    0.9
+   ],
+   [
+    "Cafe",
+    1,
+    0.14,
+    0.271,
+    0.9
+   ],
+   [
+    "Ladenhaus",
+    1,
+    0.131,
+    0.251,
+    0.9
+   ],
+   [
+    "Strassenhaus_1",
+    0,
+    0.156,
+    0.146,
+    0.6
+   ],
+   [
+    "Strassenhaus_10",
+    1,
+    0.103,
+    0.196,
+    0.9
+   ],
+   [
+    "Strassenhaus_11",
+    1,
+    0.162,
+    0.314,
+    0.9
+   ],
+   [
+    "Strassenhaus_12",
+    0,
+    0.149,
+    0.139,
+    0.6
+   ],
+   [
+    "Strassenhaus_13",
+    1,
+    0.116,
+    0.222,
+    0.9
+   ],
+   [
+    "Strassenhaus_14",
+    1,
+    0.149,
+    0.287,
+    0.9
+   ],
+   [
+    "Strassenhaus_15",
+    1,
+    0.129,
+    0.248,
+    0.9
+   ],
+   [
+    "Strassenhaus_16",
+    0,
+    0.087,
+    0.077,
+    0.6
+   ],
+   [
+    "Strassenhaus_17",
+    0,
+    0.162,
+    0.152,
+    0.6
+   ],
+   [
+    "Strassenhaus_18",
+    0,
+    0.131,
+    0.121,
+    0.6
+   ],
+   [
+    "Strassenhaus_19",
+    1,
+    0.058,
+    0.105,
+    0.9
+   ],
+   [
+    "Strassenhaus_2",
+    0,
+    0.141,
+    0.131,
+    0.6
+   ],
+   [
+    "Strassenhaus_20",
+    1,
+    0.083,
+    0.155,
+    0.9
+   ],
+   [
+    "Strassenhaus_21",
+    2,
+    0.174,
+    0.511,
+    1.2
+   ],
+   [
+    "Strassenhaus_22",
+    0,
+    0.17,
+    0.16,
+    0.6
+   ],
+   [
+    "Strassenhaus_23",
+    1,
+    0.123,
+    0.236,
+    0.9
+   ],
+   [
+    "Strassenhaus_24",
+    0,
+    0.163,
+    0.153,
+    0.6
+   ],
+   [
+    "Strassenhaus_25",
+    0,
+    0.162,
+    0.152,
+    0.6
+   ],
+   [
+    "Strassenhaus_26",
+    1,
+    0.091,
+    0.172,
+    0.9
+   ],
+   [
+    "Strassenhaus_27",
+    1,
+    0.161,
+    0.312,
+    0.9
+   ],
+   [
+    "Strassenhaus_28",
+    1,
+    0.152,
+    0.294,
+    0.9
+   ],
+   [
+    "Strassenhaus_29",
+    0,
+    0.144,
+    0.134,
+    0.6
+   ],
+   [
+    "Strassenhaus_3",
+    2,
+    0.045,
+    0.126,
+    1.2
+   ],
+   [
+    "Strassenhaus_30",
+    0,
+    0.164,
+    0.154,
+    0.6
+   ],
+   [
+    "Strassenhaus_31",
+    0,
+    0.166,
+    0.156,
+    0.6
+   ],
+   [
+    "Strassenhaus_32",
+    0,
+    0.163,
+    0.153,
+    0.6
+   ],
+   [
+    "Strassenhaus_33",
+    0,
+    0.164,
+    0.154,
+    0.6
+   ],
+   [
+    "Strassenhaus_4",
+    1,
+    0.149,
+    0.287,
+    0.9
+   ],
+   [
+    "Strassenhaus_5",
+    0,
+    0.165,
+    0.155,
+    0.6
+   ],
+   [
+    "Strassenhaus_6",
+    1,
+    0.136,
+    0.262,
+    0.9
+   ],
+   [
+    "Strassenhaus_7",
+    0,
+    0.117,
+    0.107,
+    0.6
+   ],
+   [
+    "Strassenhaus_8",
+    1,
+    0.179,
+    0.348,
+    0.9
+   ],
+   [
+    "Strassenhaus_9",
+    0,
+    0.143,
+    0.133,
+    0.6
+   ],
+   [
+    "Werkzeugladen",
+    1,
+    0.131,
+    0.252,
+    0.9
+   ],
+   [
+    "Wohnhaus_Privat1",
+    0,
+    0.161,
+    0.151,
+    0.6
+   ],
+   [
+    "Wohnhaus_Privat2",
+    0,
+    0.166,
+    0.156,
+    0.6
+   ],
+   [
+    "Wohnhaus_Privat3",
+    0,
+    0.161,
+    0.151,
+    0.6
+   ],
+   [
+    "Wohnhaus_Privat4",
+    0,
+    0.16,
+    0.15,
+    0.6
+   ]
+  ],
+  "counts": {
+   "buildings": 46,
+   "chimneys": 27,
+   "doors": 45,
+   "gates": 4,
+   "shopFronts": 4,
+   "skylights": 16,
+   "stairs": 41,
+   "steps": 22,
+   "windows": 999
+  },
+  "triangles": {
+   "AwningBlue": 14,
+   "AwningOrange": 28,
+   "AwningRed": 14,
+   "Brick": 518,
+   "Door1": 110,
+   "Door2": 220,
+   "Door3": 220,
+   "Door4": 22,
+   "Door5": 418,
+   "Gate": 144,
+   "Glass": 2012,
+   "Metal": 4968,
+   "Orange": 34,
+   "Plinth": 736,
+   "RoofBrown": 52,
+   "RoofDark": 124,
+   "RoofMetalGreen": 24,
+   "RoofMetalGrey": 12,
+   "RoofMetalRed": 12,
+   "RoofOrange": 124,
+   "RoofRed": 210,
+   "RoofSlate": 68,
+   "Shutter1": 4680,
+   "Shutter2": 4680,
+   "Shutter3": 4440,
+   "Shutter4": 1140,
+   "Skylight": 32,
+   "Socle": 1672,
+   "Steel": 4500,
+   "Stone": 10030,
+   "Trim": 39822,
+   "WoodDark": 16
+  },
+  "trianglesPerBuilding": {
+   "Baeckerei": 1194,
+   "Cafe": 1626,
+   "Holzhandel": 1206,
+   "Ladenhaus": 1194,
+   "Moebelhandel": 1524,
+   "Strassenhaus_1": 2566,
+   "Strassenhaus_10": 1650,
+   "Strassenhaus_11": 4398,
+   "Strassenhaus_12": 1232,
+   "Strassenhaus_13": 1272,
+   "Strassenhaus_14": 2574,
+   "Strassenhaus_15": 1402,
+   "Strassenhaus_16": 1426,
+   "Strassenhaus_17": 2680,
+   "Strassenhaus_18": 1664,
+   "Strassenhaus_19": 1704,
+   "Strassenhaus_2": 1664,
+   "Strassenhaus_20": 2574,
+   "Strassenhaus_21": 1410,
+   "Strassenhaus_22": 1480,
+   "Strassenhaus_23": 2574,
+   "Strassenhaus_24": 1232,
+   "Strassenhaus_25": 1426,
+   "Strassenhaus_26": 2232,
+   "Strassenhaus_27": 1402,
+   "Strassenhaus_28": 1434,
+   "Strassenhaus_29": 3136,
+   "Strassenhaus_3": 1658,
+   "Strassenhaus_30": 1394,
+   "Strassenhaus_31": 1966,
+   "Strassenhaus_32": 2566,
+   "Strassenhaus_33": 1610,
+   "Strassenhaus_4": 2232,
+   "Strassenhaus_5": 1394,
+   "Strassenhaus_6": 1434,
+   "Strassenhaus_7": 3136,
+   "Strassenhaus_8": 1672,
+   "Strassenhaus_9": 1426,
+   "Tischlerei_Nord": 918,
+   "Tischlerei_Ost": 882,
+   "Tischlerei_Sued": 990,
+   "Werkzeugladen": 1162,
+   "Wohnhaus_Privat1": 1394,
+   "Wohnhaus_Privat2": 1426,
+   "Wohnhaus_Privat3": 2566,
+   "Wohnhaus_Privat4": 1394
+  }
+ },
+ "triangles": 81096,
+ "meshParts": 40
+}

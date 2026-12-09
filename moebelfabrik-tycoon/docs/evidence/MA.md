@@ -139,3 +139,44 @@ An der spitzen Nase West sieht man eine kleine Naht, wo Gehwegstreifen und Nasen
 - Spielkamera- und Geräteansicht sowie die Dreiecks- und Draw-Call-Bilanz auf dem Zielprofil gehören zu MA-08.
 - Die Naht an der spitzen Nase West.
 - Laternen, Bänke und Grün am Straßenrand gehören zu MA-06.
+
+## MA-03 · Architektur aus Blender (Zwischenstand)
+
+9.12.2026. Paket und Regeln: [assets/architecture](../../assets/architecture/README.md).
+
+**Eingabe.** Aus Studio (Edit) gelesen: 47 Gebäude in `CityGreybox.Buildings`. Davon kommen 46 mit `Body` in den Baukasten, `Tischlerei_West` ohne `Body` gehört zu MA-04. Je Gebäude: Körperrahmen, Maße, Giebelhöhe aus den Giebelkeilen, MA-02-Sockel und 7 Bodenstrahlen vor der Haustür ([buildings-studio.json](../../assets/architecture/buildings-studio.json)).
+
+**Blender.** Baukasten, Texturen und Export laufen per Skript ([kit.py](../../assets/architecture/tools/kit.py), [textures.py](../../assets/architecture/tools/textures.py), [build_architecture.py](../../assets/architecture/tools/build_architecture.py)):
+
+| Messgröße | Wert |
+| --- | --- |
+| MeshParts | 40 (33 Materialien, `Trim` in 9 Zellen) |
+| Dreiecke | 81.096, je Gebäude 802 bis 4.398, größtes Mesh 7.550 |
+| Teile | 999 Fenster, 45 Türen, 4 Ladenfronten, 4 Tore, 27 Kamine, 16 Oberlichter, 41 Podeste mit 22 Stufen |
+| Meshprüfung | keine entarteten Flächen, keine doppelten Flächen, keine losen Punkte |
+| Treppen | keine Stufe über 18 cm; Treppen enden vor Gehweg, Straße oder Hof |
+| GLB | 15,3 MB mit 26 Texturen |
+
+**Bildprüfung in Blender** (Materialansicht und EEVEE mit Sonne, [Marktstraße](../../assets/architecture/renders/marktstrasse.png), [Wohnhäuser](../../assets/architecture/renders/wohnhaeuser.png)):
+
+- Fenster mit Rahmentiefe, Sprossen und Sims.
+- Läden, Vordächer auf Konsolen, Markisen.
+- Dachüberstand mit Rinne und Fallrohr, Kamine, Sockelband und Quader am Sockel.
+
+Zwei Fehler wurden vor dem Export behoben:
+
+- Das Stehfalzblech war zu fein (3 px), die Falze waren aus der Entfernung unsichtbar. Jetzt sind sie 12 mm breit und haben einen Schatten.
+- Die Oberlichter waren hell und ungeteilt. Jetzt sind sie dunkler und haben zwei Sprossen.
+
+**Studio.**
+
+- `ToolRun.MA03Architecture` und `ToolRun.MA03Data` sind per Prüfsumme gleich dem Repo (9.613 Bytes / 518994150 und 5.095 Bytes / 1351879413).
+- `run("apply")` ohne Modell meldet „blockiert“ und ändert nichts.
+- Ausgangswerte: 9.278 Teile im Workspace, davon 6.290 MA-01-Teile in `CityArt.Houses`. Nach dem Setzen werden es etwa 3.030 sein (−6.290 + 40).
+
+**Blockiert.** Der Upload braucht die Freigabe des Ordners `assets/architecture/exports` durch Jonas (Assistant Settings → MCP Permissions). Der Upload-Dienst hat die Datei abgelehnt, die Sperre wird nicht umgangen. Danach folgen:
+
+1. Upload und Einfügen nach `ServerStorage.MA03Import`.
+2. `apply`, Hüllenprüfung und Teilezahl.
+3. Bilder aus der Edit-Kamera.
+4. Speichern.
