@@ -50,6 +50,14 @@ Stand 9. Dezember 2026. Quelle: [Straßenraum-Paket](../../assets/streets/README
   - Asphalt außerhalb der alten Deckel an Eckradien und Knicken (`MA02bFill`, Keilpaare) in `CityGreybox.Junctions`. Der Routenläufer zählt sie dadurch als Belag.
 
   Proben, die sichtbaren Boden verlangen, nehmen auch `HiddenGround` an. `run("revert")` stellt den Stand vor MA-02b samt Terrain wieder her (`ServerStorage.MA02bTerrainBackup`). MA-02b wird vor MA-01 oder MA-02 zurückgestellt.
+- **Änderungen an Straßen oder Höhen.** Sichtmodell und Kollision passen nur zusammen, weil beide aus demselben Netz ([network.json](../../assets/streets/network.json)) erzeugt werden. Wird in Studio eine Straße verschoben oder eine Höhe geändert, bewegt sich das hochgeladene Modell nicht mit. Das Gespann fährt dann neben dem sichtbaren Asphalt, oder der Asphalt schwebt. Bei solchen Änderungen deshalb in dieser Reihenfolge vorgehen:
+  1. MA-02b zurückstellen.
+  2. Das Netz neu exportieren.
+  3. In Blender neu bauen.
+  4. `export_collision_luau.py` ausführen.
+  5. Das Modell neu hochladen, mit neuem Eintrag in `import-log.json`.
+  6. `MA02bStreets` neu laufen lassen.
+  7. P10-05 erneut fahren.
 - **Gelände an harten Flächen.** Unter Straßen, Gehwegen, Höfen, Grundstücken und Markt liegt das Terrain 0,25 m tief und trägt Erde statt Gras. Zellen am Rand einer Fläche liegen 0,30 m unter ihrer niedrigsten Stelle. Der Grund: Smooth Terrain verschmiert die Höhe über etwa einen Voxel, und Gras ist 0,7 Studs (0,196 m) lang.
 
 ## Prüfung und verbleibende Arbeit
