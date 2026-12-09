@@ -89,7 +89,8 @@ def main():
         "\ttris = \"%s\",\n"
         "}\n" % (data["kerb"], walk_tris, "|".join(strips), ";".join(tris))
     )
-    OUT.write_text(body, encoding="utf-8")
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:  # LF, like the Studio copy
+        f.write(body)
     print(OUT, len(body), "bytes,", len(strips), "strips,", sum(len(s) for s in data["walkStrips"]), "rows,",
           len(tris), "triangles")
 

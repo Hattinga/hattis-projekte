@@ -57,7 +57,7 @@ Die gemeldete größte Bahnabweichung (5,5 bis 8,6 m) liegt im Bereich der flach
 
 ## MA-02b · Straßenraum aus Blender
 
-9. Dezember 2026. Privater Test-Place `79033653140107`, Wiederherstellungspunkt Version 134 (MA-02). Auftrag von Jonas: „make sure the grass isnt clipping through the ground, and the junctions and streets still look like shit“, danach „mach mit Blender, nicht mit Roblox“. Paket: [assets/streets](../../assets/streets/README.md). Builder: [build-ma-02b-streets.luau](../../tools/studio/build-ma-02b-streets.luau) als `ServerStorage.ToolRun.MA02bStreets`, Daten [ma-02b-data.luau](../../tools/studio/ma-02b-data.luau) als `ToolRun.MA02bData`. Regeln: [MAP](../design/MAP.md#straßenraum-ma-02b).
+9. Dezember 2026. Privater Test-Place `79033653140107`, Wiederherstellungspunkt Version 134 (MA-02). Auftrag von Jonas: „make sure the grass isnt clipping through the ground, and the junctions and streets still look like shit“, danach „mach mit Blender, nicht mit Roblox“. Paket: [assets/streets](../../assets/streets/README.md). Builder: [build-ma-02b-streets.luau](../../tools/studio/build-ma-02b-streets.luau) als `ServerStorage.ToolRun.MA02bStreets`, Daten [ma-02b-data.luau](../../tools/studio/ma-02b-data.luau) als `ToolRun.MA02bData`. Beide und `ToolRun.P1005Loop` sind per Prüfsumme (`h*31+byte`) gleich dem Repo. Regeln: [MAP](../design/MAP.md#straßenraum-ma-02b).
 
 **Blender-Layout** ([layout.py](../../assets/streets/tools/layout.py), Bericht im Manifest):
 
@@ -100,7 +100,24 @@ Die Terrain-Messung prüft im 1-m-Raster über der ganzen Stadt (61.425 Punkte).
 
 Der erste Lauf setzte die Randzellen auf 0,22 m unter die Fläche. Damit blieben 88 Graspunkte, fast alle an den Kanten der Werkstattgrundstücke, wo Smooth Terrain die Randzelle mit dem offenen Boden daneben mischt. Mit 0,30 m sind es noch 9. Verändert wurden 6.115 Säulen abgesenkt und 33 angehoben, 2.592 Säulen tragen Erde statt Gras.
 
+**Regression.** Frischer Play-Server, Server-Datamodel. Der Builder lief im Modus `force`: alte Straßenbilder unsichtbar, nur die neue Kollision und `HiddenGround`, also der spätere Endstand ohne das Sichtmodell.
+
+| Lauf | Ergebnis |
+| --- | --- |
+| `ToolRun.P1005Loop`, `plain`, mit `ToolRun.Drive` | Bestanden in 212 s. Fünf Etappen, 807 m (106,6 / 106,6 / 220,7 / 114,8 / 258,1 m), je Zone 12 von 12 Hüllenecken, keine Hindernisproben, kein Rad neben dem Belag, zehn Soll-Ist-Punkte. Hocker an den Händler für 100, Tisch an den Privatkunden für 112, Ende **172** (Revision 90), gleich wie bei MA-02. |
+
+Die Probe [test-p10-05-loop.luau](../../tools/studio/test-p10-05-loop.luau) nimmt beim Bodentest unter der Ware jetzt auch unsichtbare Teile mit `HiddenGround` an (Repo und `ToolRun.P1005Loop`). Der Lauf `jig` wurde nicht wiederholt, weil er dieselbe Strecke fährt.
+
+**Bildprüfung** (Edit-Kamera, vorher 4 s am Standort, alte Straßenbilder sichtbar, Rohbilder lokal unter `.local/evidence/MA-02b-*.jpg`):
+
+- Gehweg an der Zufahrt West (−114, 4), wo vorher Gras durch den Gehweg wuchs: Die Platten sind frei. Halme des Grünstreifens daneben hängen nur seitlich über die Kante.
+- Westrand des Werkstatthofs West (−90, −15): Die Hofplatte ist frei von Gras.
+
 **Offen.**
 
-- Upload von `Strassenraum01.glb`: Der Ordner `assets/streets/exports` ist noch nicht für Uploads freigegeben (MCP-Ordnerschutz). Es gibt keinen Umgehungsversuch. Bis dahin bleiben Greybox und MA-01-Straßenbild sichtbar, und der Place wird nicht gespeichert.
-- Bildprüfung in Studio, Regression mit dem platzierten Modell, Speicherung.
+- Upload von `Strassenraum01.glb`: Der Ordner `assets/streets/exports` ist noch nicht für Uploads freigegeben (MCP-Ordnerschutz). Es gibt keinen Umgehungsversuch. Studio steht deshalb im Modus `apply` ohne Modell: Kollision und Gelände sind neu, Greybox und MA-01-Straßenbild bleiben sichtbar. Der Place wird so nicht gespeichert, weil sichtbare alte Gehwege und neue Kollision an den Ecken nicht genau übereinanderliegen.
+- Nach dem Upload folgen:
+  - Import nach `ServerStorage.MA02bImport`.
+  - `apply` mit dem Modell und Prüfung der Hülle gegen das Manifest.
+  - Bildprüfung der Kreuzungen in Studio.
+  - P10-05 erneut, dann Speicherung.
