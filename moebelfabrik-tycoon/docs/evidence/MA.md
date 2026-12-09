@@ -180,3 +180,56 @@ Zwei Fehler wurden vor dem Export behoben:
 2. `apply`, Hüllenprüfung und Teilezahl.
 3. Bilder aus der Edit-Kamera.
 4. Speichern.
+
+## MA-04 · HQ-Serie 1 als Sichtschicht auf der Linie (Zwischenstand)
+
+9.12.2026. Privater Test-Place `79033653140107`, als private TeamCreate-Version **144** gespeichert. Auftrag aus dem MA-Plan: Die HQ-Serie 1 ([assets/hq](../../assets/hq/README.md), seit P10-04 als `ServerStorage.HQ1Import` im Place) legt sich als Sichtschicht auf die Linie. Warenwege, Auflagen und Proben bleiben unverändert. Die Start-Tischlerei als Werkhalle aus Blender (P03-03) ist der zweite Teil von MA-04 und steht noch aus.
+
+**Aufbau.**
+
+- **Stationen.** Der Builder [build-ma-04-line.luau](../../tools/studio/build-ma-04-line.luau) läuft als `ToolRun.MA04Line` mit den Modi `apply`, `revert` und `measure`. Er stellt `Saege01`, `Montagebank01`, `Finishplatz01` und `Packtisch01` in `Workspace.P02LineArt` genau auf die Greybox-Körper von `P02Line`:
+  - Drehpunkt ist die Unterseitenmitte des Körpers. Die X-Achse zeigt in Flussrichtung vom Eingang zum Ausgang. Säge und Montage stehen bei 0°, Finish und Packen bei 180°.
+  - Bei allen vier Stationen liegt die Bedienseite auf der Seite des Stationsschilds.
+  - Die HQ-Auflagen auf 0,90 m treffen die Greybox-Auflagen mit 0 mm Abweichung.
+  - 16 Greybox-Teile (4 Körper, 12 Auflagen) werden unsichtbar und werfen keinen Schatten. Kollision, Abfrage und `Transfer` bleiben, der Ausgangszustand steht in `MA04Original`.
+  - Kein Kunstteil ist fest. Schilder, Bodenmarken, Lager und Wege bleiben, wie sie sind.
+- **Waren.** [WareArt.luau](../../src/server/WareArt.luau) zieht in `WareView.create` jeder Hocker-Ware ihr HQ-Modell als Kindmodell `Art` an:
+  - `Holzpaket` erhält `Holzpaket01`, `Bausatz` erhält `Hocker01_Kit`, `Rohhocker` erhält `Hocker01_Raw`, `Fertig` erhält `Hocker01_Finish` und `Karton` erhält `Hockerkarton01`.
+  - Die Greybox-Ansicht bleibt als unsichtbarer Körper erhalten: Namen, `WoodPiece`, Schilder, Hülle und Schweißungen. Deshalb messen Proben, Statusschilder und Anhängerplätze dasselbe wie vorher.
+  - Der Karton zeigt kein Greybox-Piktogramm mehr, die Chargenschrift bleibt.
+  - Der Beistelltisch hat noch keine HQ-Serie und bleibt Greybox.
+- **Band.** `BeltRoute.spawn` stellt `Band01_030` für die 0,30-m-Lücke zwischen Säge und Montage auf den Boden. Die Greybox des Bands wird unsichtbar, ihre Anschlusspunkte bleiben. Nur die Puffermarke bleibt sichtbar.
+- **Etikettfeld.** `Model:GetBoundingBox` rechnet jedes Teil mindestens 0,05 Studs dick. Das 1,2 mm dünne Etikettfeld an der Vorderkante des HQ-Bausatzes verschob die Box der Ware um 3,2 mm nach vorn, die Mitte also um 0,0115 Studs. Der erste P05-08-Lauf schlug deshalb in Zeile 109 fehl, die Grenze dort ist 0,01 Studs. Seitdem werden dünne Warenteile nach innen auf 0,05 Studs verdickt, die Außenfläche bleibt stehen. Die Probe ist unverändert.
+
+**Proben.** `WareArt`, `WareView`, `BeltRoute`, `ToolRun.MA04Line`, `ToolRun.P1005Loop`, `ToolRun.Drive`, `ToolRun.LineDemo` und `ToolRun.P0901BeltProbe` sind per Prüfsumme (`h*31+byte`) gleich dem Repo.
+
+| Probe | Ergebnis |
+| --- | --- |
+| Boxvergleich, 5 Hocker-Stufen auf allen 12 Stationsauflagen | 60 Ansichten. Die Box mit `Art` weicht in der Mitte höchstens 0,00003 Studs und in der Größe höchstens 0,00016 Studs von der Greybox-Box ab. Kein dünnes Teil bleibt übrig. |
+| [test-p05-08-line.luau](../../tools/studio/test-p05-08-line.luau) | Nach der Etikett-Korrektur bestanden. Vier Gruppen: Ansichten an ihrem Platz, Rückstau, Wiederanlauf, fehlendes Holz. 6 Kartons, Guthaben 17, 17 Schreibvorgänge. |
+| `ToolRun.P0901BeltProbe`, Phase `install` | Bestanden: `BELT_INSTALLED`, Guthaben 60, Revision 1, Pufferabstand 0,328 Studs, `RELEASED`. Das HQ-Band ist 0,30 m lang, seine Seitenführung steht 16 mm über der Auflage. Kein Kunstteil ist fest. |
+| `ToolRun.P1005Loop`, `plain`, mit `ToolRun.Drive`, Endstand | Bestanden in 212 s:<br>• Fahrt: fünf Etappen mit 807 m, je Zone 12 von 12 Hüllenecken, keine Hindernisproben, kein Rad neben dem Belag.<br>• Ware: zehn Soll-Ist-Punkte, 25 Passproben mit Spalt 0 und kleinstem Rand 0,025 m.<br>• Verkauf: Hocker an den Händler für 100, Tisch an den Privatkunden für 112.<br>• Ende **172** bei Revision 90, gleich wie bei MA-02b. |
+| Builder `revert` und erneutes `apply` | `revert` entfernt `P02LineArt` und macht alle 16 Greybox-Teile wieder sichtbar. Danach `apply` erneut: 4 Stationen, 0 mm, 0 feste Kunstteile. |
+
+Die Passproben messen die sichtbaren Teile. Die Hocker-Waren haben jetzt die HQ-Maße. Die Greybox-Maße stehen jeweils in Klammern:
+
+- Paket 0,583 × 0,145 × 0,44 m (0,60 × 0,15 × 0,45 m)
+- Bausatz 0,60 × 0,179 × 0,50 m (0,60 × 0,18 × 0,50 m)
+- Hocker 0,40 × 0,45 × 0,40 m (gleich)
+- Karton 0,459 × 0,509 × 0,459 m (0,46 × 0,51 × 0,46 m)
+
+Nicht einzeln wiederholt wurden P05-04, P05-05, P05-06/07, P06-03 und P06-08. Ihre Prüfungen messen `GetExtentsSize`, den tiefsten Punkt, die `WoodPiece`-Teile und die Schweißungen. Der Boxvergleich zeigt dieselben Boxen. `holdOnCarrier` schweißt alle Nachfahren, also auch `Art`. P10-05 führt jede Stufe über alle vier echten Stationen, die Lager, die Hand und den Anhänger.
+
+**Bildprüfung** (Edit-Kamera, Vorschauwaren nicht gespeichert):
+
+- Die vier HQ-Stationen stehen in der Halle.
+- Holzpaket, Bausätze, Roh- und Finishhocker und Karton liegen auf den Auflagen, dazu die Pakete im Rohstofflager und die Kartons im Fertiglager.
+- Zwischen den beiden Bausätzen läuft das HQ-Band.
+- Die Stufenschilder und Stationsschilder sind unverändert.
+
+**Offen.**
+
+- Der zweite Teil von MA-04, die Start-Tischlerei als Werkhalle aus Blender (P03-03), braucht einen Upload und damit eine Ordnerfreigabe.
+- `P1005Loop` im Modus `jig` wurde nicht wiederholt.
+- Die Spanngurte am Anhänger liegen auf der Greybox-Oberkante (0,15 m). Das HQ-Paket ist 5 mm niedriger. Der Spalt wird mit dem Fahrzeug in MA-07 bewertet.
+- Text auf den Etikettfeldern (`Label_*`), Statuslampe und bewegte Teile (Blatt, Drehteller, Lüfter) kommen mit den Animationen, siehe [HQ-README](../../assets/hq/README.md#nächste-schritte-in-studio).

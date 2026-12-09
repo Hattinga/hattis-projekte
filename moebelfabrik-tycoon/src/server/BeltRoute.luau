@@ -5,6 +5,7 @@ export type Binding = {
 }
 export type Fixture = {model: Model, input: Attachment, output: Attachment, buffer: Attachment}
 
+local WareArt = require(script.Parent.WareArt)
 local BeltRoute = {}
 local SCALE = 25 / 7
 local KIT_LENGTH, KIT_DEPTH = 0.60 * SCALE, 0.50 * SCALE
@@ -99,6 +100,7 @@ function BeltRoute.spawn(binding: Binding, parent: Instance): Fixture
 	local input = attachment("Input", binding.source.WorldCFrame)
 	local output = attachment("Output", binding.target.WorldCFrame)
 	local buffer = attachment("Buffer", binding.buffer)
+	WareArt.dressBelt(model, frame, length) -- MA-04: HQ belt as the visible layer, the greybox keeps the attachments
 	model.Parent = parent
 	return {model = model, input = input, output = output, buffer = buffer}
 end

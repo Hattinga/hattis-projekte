@@ -5,6 +5,7 @@ local KitView = require(script.Parent.KitView)
 local StoolView = require(script.Parent.StoolView)
 local TableView = require(script.Parent.TableView)
 local CartonView = require(script.Parent.CartonView)
+local WareArt = require(script.Parent.WareArt)
 local WareView = {}
 local SCALE = 25 / 7
 local WOOD = Color3.fromRGB(196, 150, 96)
@@ -55,8 +56,7 @@ local function package(parent: Instance, support: CFrame, batchId: string, recip
 	return model
 end
 
--- `recipeId` names the product of the batch; without it the first recipe is shown.
-function WareView.create(parent: Instance, support: CFrame, batchId: string, stage: string, recipeId: string?): Model
+local function greybox(parent: Instance, support: CFrame, batchId: string, stage: string, recipeId: string?): Model
 	local isTable = recipeId == "Beistelltisch01"
 	if stage == "Holzpaket" then return package(parent, support, batchId, recipeId) end
 	if stage == "Bausatz" then return KitView.create(parent, support, batchId, recipeId) end
@@ -64,6 +64,14 @@ function WareView.create(parent: Instance, support: CFrame, batchId: string, sta
 	if stage == "Rohhocker" or stage == "Fertig" then return StoolView.create(parent, support, batchId, stage) end
 	if stage == "Karton" then return CartonView.create(parent, support, batchId, recipeId) end
 	error("Unknown ware stage")
+end
+
+-- `recipeId` names the product of the batch; without it the first recipe is shown.
+-- MA-04: the greybox view is the measured body; WareArt adds the HQ model as its visible layer.
+function WareView.create(parent: Instance, support: CFrame, batchId: string, stage: string, recipeId: string?): Model
+	local view = greybox(parent, support, batchId, stage, recipeId)
+	WareArt.dressWare(view, support, stage, recipeId)
+	return view
 end
 
 return table.freeze(WareView)

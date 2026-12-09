@@ -68,7 +68,8 @@ Alle elf GLB wurden einmal hochgeladen (Open Cloud, Konto 3493645144) und sind f
 
 ## Offen
 
-- Spielkamera-Prüfung der importierten Modelle und Einbau als Sichtschicht über die Slot-Anker. Weitere Uploads nur mit ausdrücklicher Freigabe.
+- Spielkamera-Prüfung der importierten Modelle. Weitere Uploads nur mit ausdrücklicher Freigabe.
+- Erledigt in MA-04 (9.12.2026): Einbau als Sichtschicht. Die Stationen setzt [build-ma-04-line.luau](../../tools/studio/build-ma-04-line.luau). Waren und das erste Band erhalten ihr Modell zur Laufzeit über [WareArt.luau](../../src/server/WareArt.luau). Die Greybox bleibt als unsichtbarer, gemessener Körper. [Beleg](../../docs/evidence/MA.md#ma-04--hq-serie-1-als-sichtschicht-auf-der-linie-zwischenstand)
 - Messung auf dem Zielgerät, um das Budget zu bestätigen.
 - Folgeserien mit demselben Baukasten: Architektur (Wand, Fenster, Ecke, Dach, Traufe/Ortgang, First, Boden, Tor, Leuchte), Fahrzeug (Quad, Anhänger, Ladeplätze) und Route (Gerade, Kurve, Abzweig, Übergabefläche, vier Zielorte).
 - Sichtbarer Sägeschnitt: Das Blatt dreht hinten, das Werkstück wird im Prozess vorbeigeführt. Die Animation legt Studio fest.
