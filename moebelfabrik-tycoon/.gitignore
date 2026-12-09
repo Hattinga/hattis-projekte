@@ -8,3 +8,7 @@
 *.blend2
 *.rbxl.lock
 __pycache__/
+
+# MA-02b: temporary inputs of assets/streets/tools/export_network.luau
+/assets/streets/tools/Plan.luau
+/assets/streets/tools/segments.luau

@@ -208,7 +208,8 @@ local function groundBelow(point: Vector3): number
 		local hit = workspace:Raycast(point, Vector3.new(0, -80, 0), params)
 		assert(hit, "No ground below the ware")
 		local part = hit.Instance
-		if part.CanCollide and part.Transparency < 1 then return hit.Position.Y end
+		-- MA-02b: roads and sidewalks are invisible collision under the Blender street mesh (attribute HiddenGround)
+		if part.CanCollide and (part.Transparency < 1 or part:GetAttribute("HiddenGround")) then return hit.Position.Y end
 		table.insert(skip, part)
 	end
 	error("No solid ground below the ware")

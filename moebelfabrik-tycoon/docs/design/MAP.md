@@ -38,6 +38,20 @@ Stand 4. Dezember 2026. Die Stadt liegt an einem Südhang zum Mühlbach. Quelle 
 - **Terrain zeichnen.** Roblox zeichnet die Oberfläche des obersten gefüllten Voxels bei Unterkante + halbem Voxel + Belegung × Voxel. Die Belegung wird deshalb um einen halben Voxel verschoben. Eine senkrechte Stufe verschmiert über etwa einen Voxel (1,1 m), deshalb liegt der Boden unter einer Mauer und 0,3 m dahinter auf Mauerfuß.
 - **Spielgeometrie.** `A`/`B` der Straßenstücke bleiben zweidimensional (y = 0), dazu kommen `HeightA`/`HeightB`. Jedes bewegte Teil merkt sich seinen Ausgangszustand in `MA02Original`, neue Teile tragen `MA02Added`. `run("revert")` stellt den flachen Stand wieder her, `apply` revertiert vorher selbst. MA-01 (`Workspace.CityArt`) wird vorher zurückgestellt und danach neu gebaut.
 
+## Straßenraum (MA-02b)
+
+Stand 9. Dezember 2026. Quelle: [Straßenraum-Paket](../../assets/streets/README.md), Studio-Builder [build-ma-02b-streets.luau](../../tools/studio/build-ma-02b-streets.luau). [Beleg](../evidence/MA.md#ma-02b--straßenraum-aus-blender)
+
+- **Sichtbar ist nur Blender.** Fahrbahnen, Kreuzungen, Gehwege, Bordsteine und Markierungen bilden ein Blender-Modell (`Strassenraum01`, 35 MeshParts in 3 × 3 Kacheln, je Material ein Mesh). Straßenstücke, Kreuzungsdeckel und Gehwege der Greybox werden unsichtbar, ebenso Bordsteine und Mittelstreifen von MA-01. Neue Straßengestaltung entsteht im Layout ([layout.py](../../assets/streets/tools/layout.py)), nicht in Studio.
+- **Kreuzungen.** Bordsteinradius 5 m, an Hofplatten kleiner (mindestens 0,6 m). Spitze Rückecken werden rund ausgeformt. Die Kreuzungsfläche ist glatt zwischen den Armen gemittelt. Platten auf Straßenhöhe (Höfe, Grundstücke, Markt) haben Vorrang vor dem Straßenraum.
+- **Gehweg.** 1,5 m breit, 0,12 m über der Fahrbahn, Bordstein 0,16 m mit Fase. An Zufahrten und Platten ist der Bordstein abgesenkt. Die Rückkante trägt eine 0,45 m tiefe Schürze, damit der Übergang zum Gelände geschlossen bleibt.
+- **Spielgeometrie.** Kollision und Abfrage bleiben bei Roblox-Teilen. Straßenstücke und Kreuzungsdeckel behalten ihre Maße und tragen `HiddenGround`. Neue Teile ergänzen sie:
+  - Gehwegplatten (`MA02bWalk`) und Gehwegnasen (`MA02bWalkNose`) in `CityGreybox.Sidewalks`.
+  - Asphalt außerhalb der alten Deckel an Eckradien und Knicken (`MA02bFill`, Keilpaare) in `CityGreybox.Junctions`. Der Routenläufer zählt sie dadurch als Belag.
+
+  Proben, die sichtbaren Boden verlangen, nehmen auch `HiddenGround` an. `run("revert")` stellt den Stand vor MA-02b samt Terrain wieder her (`ServerStorage.MA02bTerrainBackup`). MA-02b wird vor MA-01 oder MA-02 zurückgestellt.
+- **Gelände an harten Flächen.** Unter Straßen, Gehwegen, Höfen, Grundstücken und Markt liegt das Terrain 0,25 m tief und trägt Erde statt Gras. Zellen am Rand einer Fläche liegen 0,30 m unter ihrer niedrigsten Stelle. Der Grund: Smooth Terrain verschmiert die Höhe über etwa einen Voxel, und Gras ist 0,7 Studs (0,196 m) lang.
+
 ## Prüfung und verbleibende Arbeit
 
 [Lesender Check](../../tools/studio/check-p02-03r-city.luau) und [Prüfbeleg](../evidence/P02-03R.md) dokumentieren Straßenzusammenhang, sieben angeschlossene Ziele, Gehwegfreiheit und Einstieg. Drei Sockel-/Gehwegkonflikte wurden anhand einer unabhängigen Gegenprüfung korrigiert. Die 47 Gebäude wurden anschließend gegen alle Gehwegstreifen geprüft.

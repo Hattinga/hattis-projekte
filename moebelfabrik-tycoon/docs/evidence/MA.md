@@ -54,3 +54,53 @@ Die gemeldete größte Bahnabweichung (5,5 bis 8,6 m) liegt im Bereich der flach
 - P06-07 Phase C (Ersatzgespann mit Bergungsauflagen) wurde nicht wiederholt.
 - `ServerStorage.P02Overview` und alte P02-Prüfskripte beziehen sich auf die flache Karte beziehungsweise auf die archivierten Modelle.
 - Teilezahl und Terrain-Leistung prüft MA-08 auf dem Zielprofil. Die Greybox-Schilder schweben weiterhin (MA-05).
+
+## MA-02b · Straßenraum aus Blender
+
+9. Dezember 2026. Privater Test-Place `79033653140107`, Wiederherstellungspunkt Version 134 (MA-02). Auftrag von Jonas: „make sure the grass isnt clipping through the ground, and the junctions and streets still look like shit“, danach „mach mit Blender, nicht mit Roblox“. Paket: [assets/streets](../../assets/streets/README.md). Builder: [build-ma-02b-streets.luau](../../tools/studio/build-ma-02b-streets.luau) als `ServerStorage.ToolRun.MA02bStreets`, Daten [ma-02b-data.luau](../../tools/studio/ma-02b-data.luau) als `ToolRun.MA02bData`. Regeln: [MAP](../design/MAP.md#straßenraum-ma-02b).
+
+**Blender-Layout** ([layout.py](../../assets/streets/tools/layout.py), Bericht im Manifest):
+
+- 34 Straßenzüge, 80 Knoten, 18 Kreuzungen.
+- Ecken: 53 mit Bordsteinradius, 6 runde Rückecken.
+- Bordsteinradius 5,0 m. Verkleinert an drei Stellen: Nordstraße/Hintergasse auf 1,5 m, Zufahrt Handel und Lindenweg auf je 4,0 m.
+- 57 Gehwegstreifen und 40 Knickfüllungen.
+- Markierungen: 28 Mittelstrichreihen, 25 Zebrastreifen, 4 Haltelinien.
+
+Prüflisten ohne Befund:
+
+- Kreuzungsdeckel außerhalb der Fläche
+- Asphalt auf Hofplatten
+- Hindernisse im Gehwegband
+- sichtbarer Asphalt ohne Kollision
+- Gehwegüberlappungen
+- fehlerhafte Kreuzungssterne
+
+Das Modell `Strassenraum01` hat 35 MeshParts und 16.386 Dreiecke, mit PBR-Texturen für Asphalt, Platten und Bordstein. Blender-Ansichten: [Übersicht](../../assets/streets/renders/overview.png), [Markt](../../assets/streets/renders/kreuzung-markt.png), [West](../../assets/streets/renders/kreuzung-west.png), [Ost](../../assets/streets/renders/kreuzung-ost.png).
+
+**Gefunden und behoben im Layout:**
+
+1. Lange, spitze Fächerdreiecke an spitzen Kreuzungsnasen gaben streifigen Asphalt. Jetzt kommt die Fläche aus einer eingeschränkten Delaunay-Triangulierung mit 1-m-Raster, die Höhe wird glatt zwischen den Armen gemittelt.
+2. Zwischen den nahen Kreuzungen (−64, 5) und (−49, −4) fehlte ein Gehwegstreifen. Ein übersprungenes Fahrbahnband ließ auch die Gehwege aus.
+3. An Höfen lagen schmale Asphaltreste auf den Platten. Der Straßenraum wird jetzt an allen Platten auf Straßenhöhe ausgeschnitten: 47 Asphalt-, 99 Platten-, 132 Bordstein- und 6 Markierungsflächen.
+
+**Studio, Kollision und Gelände.** Der Lauf im Edit-Datamodel dauerte 10,6 s:
+
+- Neu: 486 Gehwegplatten und 662 Keile (331 Dreiecke).
+- Straßenstücke und Kreuzungsdeckel behalten ihre Kollision und tragen `HiddenGround` (188 Teile).
+- Die 158 alten Gehwege verlieren Kollision und Abfrage.
+
+Die Terrain-Messung prüft im 1-m-Raster über der ganzen Stadt (61.425 Punkte). Sie misst Raycasts auf das gezeichnete Terrain unter jeder harten Fläche, ausgenommen die Aufbauten auf den Höfen:
+
+| | vorher | nachher |
+|---|---:|---:|
+| Punkte über harter Fläche | 13.827 | 14.362 (neue Gehwege und Eckflächen) |
+| Terrain über der Oberkante | 4 (bis +0,14 m) | **0** |
+| Gras näher als 0,21 m unter der Oberkante | 2.943 | **9** (davon 8 bei 0,20 bis 0,21 m, Gras 0,196 m) |
+
+Der erste Lauf setzte die Randzellen auf 0,22 m unter die Fläche. Damit blieben 88 Graspunkte, fast alle an den Kanten der Werkstattgrundstücke, wo Smooth Terrain die Randzelle mit dem offenen Boden daneben mischt. Mit 0,30 m sind es noch 9. Verändert wurden 6.115 Säulen abgesenkt und 33 angehoben, 2.592 Säulen tragen Erde statt Gras.
+
+**Offen.**
+
+- Upload von `Strassenraum01.glb`: Der Ordner `assets/streets/exports` ist noch nicht für Uploads freigegeben (MCP-Ordnerschutz). Es gibt keinen Umgehungsversuch. Bis dahin bleiben Greybox und MA-01-Straßenbild sichtbar, und der Place wird nicht gespeichert.
+- Bildprüfung in Studio, Regression mit dem platzierten Modell, Speicherung.
