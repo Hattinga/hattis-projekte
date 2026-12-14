@@ -47,6 +47,7 @@ nur den Eingang, der nach der Karte benannt ist, und **nie** ein Mikrofon.
 | M | Ton aus/an |
 | + / − oder Pfeil hoch/runter | Lautstärke in 10-%-Schritten |
 | O | Statistik-Overlay an/aus |
+| G | Zwischenbilder an/aus. Standardmäßig aus, weil sie die Verzögerung erhöhen können |
 | D | anderes Capture-Gerät wählen |
 | R | sofort neu verbinden (nach einem Fehler) |
 | F1 | Tasten anzeigen |
@@ -77,6 +78,7 @@ FrameRush.exe --audio-output "PRO X"    # andere Tonausgabe (Namensteil), "defau
 FrameRush.exe --no-audio                # ohne Ton
 FrameRush.exe --fullscreen --overlay
 FrameRush.exe --synthetic               # Testbild ohne Gerät
+FrameRush.exe --synthetic-pairs --overlay --frame-gen motion   # 30 Bilder in einem 60-fps-Signal
 FrameRush.exe --device 25854 --probe    # Video-Diagnose ohne Fenster (5 s)
 FrameRush.exe --device 25854 --probe-audio   # Ton-Diagnose (5 s)
 ```
@@ -84,6 +86,20 @@ FrameRush.exe --device 25854 --probe-audio   # Ton-Diagnose (5 s)
 Ohne `--mode` nimmt FrameRush den besten NV12-Modus der Karte: die höchste
 Bildrate bis 60 fps, dann das größte Bild. Bei der UGREEN-Karte ist das
 1920×1080 @ 60.
+
+### Hat das Spiel 30 oder 60 fps?
+
+Bei 60 fps von der Karte **O** drücken und die Kamera im Spiel gleichmäßig
+schwenken. `LIKELY 30 IN 60` bedeutet, dass FrameRush regelmäßig Bildpaare
+erkennt. Dann kann **G** die Bewegung mit berechneten Zwischenbildern glätten.
+Bei `LIKELY 60 IN 60` ändern sich die Bilder bereits in jedem Zeitschritt.
+Für die geringste Verzögerung die Funktion ausgeschaltet lassen.
+Standbilder, Bildrauschen oder ein separat animiertes HUD können die Schätzung
+verfälschen. Das Spiel selbst läuft unverändert.
+
+Die [Anleitung zu den Videoeffekten](docs/VIDEO_EFFECTS.md) erklärt den
+eingebauten Modus und die experimentelle NVIDIA-Variante mit Optical Flow FRUC
+für 1080p bei 60 Hz.
 
 ## Voraussetzungen
 
@@ -112,7 +128,8 @@ Bildrate bis 60 fps, dann das größte Bild. Bei der UGREEN-Karte ist das
 | Zeile | Bedeutung |
 |---|---|
 | `IN … FPS` | Frames pro Sekunde, die die Quelle liefert |
-| `SHOWN … FPS` | neue Frames pro Sekunde, die tatsächlich präsentiert wurden |
+| `SHOWN … FPS` | Präsentationen pro Sekunde einschließlich Wiederholungen und Zwischenbildern |
+| `FG … GENERATED …` | Modus und Zahl der präsentierten Zwischenbilder seit Programmstart |
 | `DROPS MAILBOX` | Frames, die ein neuerer Frame ersetzt hat, bevor der Renderer sie abholte. Gewollt, so entsteht kein Rückstau |
 | `DROPS SOURCE` | Lücken in den Zeitstempeln bzw. Sequenznummern der Quelle |
 | `NOT SHOWN` | abgeholt, aber nicht präsentiert (Fenster minimiert, kein Swapchain-Bild) |
@@ -127,6 +144,30 @@ HDMI-zu-Photon-Latenz lässt sich nur mit Hochgeschwindigkeitskamera oder
 Fotodiode messen.
 
 ## Messwerte
+
+**CPU-Tests ohne Gerät (14.12.2026)** auf einem Ryzen 7 7730U mit Windows
+x64 und Rust 1.98.1. Die Tabelle zeigt den Median aus je fünf Läufen im
+Release-Profil. Der Vergleich nutzt denselben Testaufbau vor und nach der
+Pufferoptimierung.
+
+| Arbeitsschritt | Vorher (Commit `1b4a9ed`) | Nachher |
+|---|---:|---:|
+| NV12 1920×1080 dicht kopieren | 844 µs | 134 µs |
+| NV12 mit 1088 reservierten Y-Zeilen kopieren | 979 µs | 136 µs |
+| NV12 mit 1088 Y-Zeilen und 2048 Byte Zeilenabstand kopieren | 1020 µs | 162 µs |
+| 10 ms Stereo bei 96 kHz einreihen und mit Lautstärke ausgeben | 7,29 µs | 0,52 µs |
+
+Pro Lauf wurden 500 Bilder je Layout aus dem RAM kopiert und 20 000
+Audiopakete bei stabilem Füllstand verarbeitet. Die Zeiten umfassen
+ausschließlich die CPU-Arbeit in diesen Funktionen. Die Latenz der
+Capture-Karte, der Tonausgabe und der Anzeige lässt sich daraus nicht ableiten.
+
+**Viewer mit Testbild auf demselben Rechner** (1920×1080 NV12, 60 fps,
+Fenster 1280×720, DX12, FIFO, ohne Ton und Statistik). In je drei Läufen
+sank der Median der Prozess-CPU-Zeit von 198 auf 120 ms pro Sekunde.
+Gemessen wurden jeweils sechs Sekunden nach zwei Sekunden Aufwärmzeit.
+Beide Builds zeigten danach im Mittel rund 60 fps. Beim Start ersetzte die
+Mailbox in beiden Builds noch einzelne Frames.
 
 **Mit der Karte (24.11.2026):** UGREEN 25854, NV12 1920×1080 @ 60, PS5 mit
 HDCP aus. Debug-Build, Fenster 1280×720, FIFO, Frame-Latenz 1. PS Remote Play
@@ -204,7 +245,8 @@ Prüfungen wie in CLAUDE.md:
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-cargo test -- --ignored   # Media-Foundation-Test, öffnet kurz alle Kameras
+cargo test --release --locked bench_cpu_ -- --ignored --nocapture --test-threads=1
+cargo test enumeration_runs -- --ignored   # öffnet kurz alle Kameras
 ```
 
 Mehr Log: `$env:RUST_LOG="debug"`. `$env:FRAMERUSH_MF_LOW_LATENCY="1"` setzt

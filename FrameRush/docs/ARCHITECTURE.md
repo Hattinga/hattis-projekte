@@ -1,10 +1,11 @@
 # FrameRush: Architektur
 
-Stand: Version 1.0 (2026-11-24).
+Stand 14.12.2026 auf Basis von Version 1.0.
 - Live-Vorschau von der UGREEN-Karte (NV12 1080p60) über Media Foundation
 - Ton über WASAPI
 - Geräteauswahl, Wiederverbinden und gemerkte Einstellungen
 - Release-Paket
+- Optionale Zwischenbilder für 60 Hz, auf der CPU (Motion) oder experimentell mit NVIDIA Optical Flow FRUC
 
 Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
 (M3) ist bewusst nicht gemessen.
@@ -29,7 +30,7 @@ Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
                                      5. metrics.record_shown()
 ```
 
-Für das Video gibt es zwei Threads und eine Übergabestelle. Der
+Im Standardbetrieb gibt es für das Video zwei Threads und eine Übergabestelle. Der
 Capture-Thread wartet nie auf den Renderer. Der Renderer bekommt immer den
 neuesten Frame, ältere werden verworfen statt gepuffert. Der Ton läuft auf
 einem dritten, eigenen Thread (siehe „Ton“).
@@ -51,6 +52,10 @@ einem dritten, eigenen Thread (siehe „Ton“).
 | `src/capture/synthetic.rs` | synthetische Quelle mit Testbild und Takt, mit Tests |
 | `src/capture/media_foundation.rs` | MF-Geräte, gemeldete Medientypen und alle Attribute auflisten, COM/MF-Sitzung |
 | `src/capture/media_foundation/source.rs` | `MediaFoundationSource`: asynchroner Source Reader, NV12-Kopie, Farbraum, mit Tests |
+| `src/effects/mod.rs` | Vergleich der Eingangsbilder, Zeitplanung, Verwerfen überholter Ergebnisse |
+| `src/effects/motion.rs` | CPU-Bewegungsschätzung in NV12 und BGRA |
+| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Fortsetzung des FRUC-Zustands und Laden der optionalen DLL |
+| `native/fruc/adapter.cpp` | C-Schnittstelle zu NVIDIA Optical Flow FRUC (`NvOFFRUC.dll`) |
 | `src/render/mod.rs` | wgpu/DX12: Surface, Pipelines, Upload, Present, Letterbox |
 | `src/render/*.wgsl` | Fullscreen-Dreieck, BGRA- und NV12-Shader, Overlay |
 | `src/metrics.rs` | FPS, Drops, Software-Zeiten |
@@ -79,12 +84,72 @@ Weckkanal der Kapazität 1: 50 000 Frames, Reihenfolge streng steigend, und
 Resize, Expose und Overlay-Umschalten präsentieren deshalb die **vorhandene**
 Textur neu und nehmen nichts aus der Mailbox.
 
+### Wiederverwendung der Bildpuffer
+
+Jede Quelle hält bis zu drei Bildpuffer (`FrameBuffers`). So kann die Quelle
+ein Bild schreiben, während eines in der Mailbox liegt und der Renderer
+noch eines hochlädt. Die Mailbox hat weiterhin nur einen Platz. Bei 1080p
+NV12 belegen drei gefüllte Puffer zusammen rund 9,3 MB.
+
+`Arc::get_mut` gibt den Speicher erst zum Überschreiben frei, wenn niemand
+mehr das Bild liest. Hält etwa eine Diagnose alle drei Bilder fest, bekommt
+das nächste Bild einen separaten Puffer. Nach `upload_frame` gibt der
+Renderer seine Referenz noch vor dem Present frei. Bei einem Formatwechsel
+legt die Quelle die Puffer neu an.
+
+## Optionale Videoeffekte
+
+Der normale Ablauf oben bleibt bei ausgeschalteten Effekten erhalten. Mit
+**O** oder aktiver Interpolation hält FrameRush eine Referenz auf das letzte
+Eingangsbild. Ein Vergleich jedes 127. Pixels erkennt nahezu identische
+Bilder und starke Schnitte. Die letzten 16 Vergleiche dienen der Anzeige.
+Bei 60 Hz müssen zwei aufeinanderfolgende Paare erkennbar sein, bevor ein
+Zwischenbild die erste Lieferung eines neuen Paars ersetzen darf. Die zweite
+Lieferung zeigt das echte Bild. Bei 30 Hz gibt es stattdessen einen Termin
+auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang,
+solange der Termin noch kein Swapchain-Bild hat (siehe Present-Pfad).
+Die zweite Präsentation erhöht `SHOWN`, ohne eine weitere Abholung zu zählen.
+Die aktuelle Rate kommt aus jedem Frame, auch nach einer Neuverhandlung.
+
+Zur Vorbereitung kann der Viewer vor `acquire` mit `mailbox.peek()` eine
+Referenz auf das aktuelle Bild holen. Dabei bleibt der Slot belegt, sodass
+die Quelle weiter Bilder ersetzen kann, ohne zusätzliche Weckrufe auszulösen.
+Erst nach `acquire` folgt wie üblich genau ein `take`. Bei abweichender
+Sequenz oder Zeit verwirft der Viewer das vorbereitete Ergebnis und den
+zugehörigen Timer. Ein zweiter Rechendurchgang entfällt.
+
+Motion sucht pro 24×24-Block eine Verschiebung in beide Richtungen. Bei
+unsicherer Zuordnung bleiben die Pixel des neueren Bildes erhalten. Das
+Zeitbudget bis zum Abbruch beträgt 13 ms ab Eingang. NVIDIA nutzt einen
+eigenen Worker mit höchstens einem offenen Auftrag. Während des Ladens oder
+nach Ablauf von 14 ms ab Beginn des Anzeigeschritts bleibt das Original bzw.
+ein bereits fertiges Motion-Bild verfügbar. Verspätete Antworten werden
+verworfen. Bei Wechsel zwischen BGRA und NV12 behält der Renderer beide
+Textursätze gleicher Größe. Zwischenbilder werden nie wieder Eingaben für
+die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
+
+FRUC erhält NV12 oder BGRA unverändert und merkt sich das zuletzt übergebene
+Bild. Ein Paar setzt daran an, wenn sein linkes Bild dasselbe Bild ist: bei
+nativen 30 fps das vorige rechte Bild, bei HDMI-Doppelbildern die direkt
+folgende Wiederholung, bytegleich oder innerhalb der Toleranz des
+Kadenzvergleichs für Aufnahmerauschen. Sonst, etwa nach einer Lücke, einer
+Zeitüberschreitung oder einem geänderten Bild, übergibt der Worker das linke
+Bild vorher mit `bSkipWarp`. Das kostet einen zweiten FRUC-Aufruf.
+Jede Sitzung hat einen eigenen CUDA-Kontext und lädt `NvOFFRUC.dll` selbst,
+weil ein Formatwechsel im selben Kontext FRUC dauerhaft lahmlegt. Verwirft
+FRUC ein Zwischenbild, zeigt der Viewer das Original und zählt `FALLBACK`.
+
 ## Present-Pfad
 
 1. **Erst `acquire`, dann `take`.** `Surface::get_current_texture` blockiert
    je nach Present-Modus und `desired_maximum_frame_latency`, bei FIFO bis
    zum nächsten VBlank. Wer vorher den Frame nimmt, zeigt einen Frame, der
-   während des Wartens veraltet ist.
+   während des Wartens veraltet ist. **Jedes erhaltene Bild wird präsentiert.**
+   Unter DX12 wartet `acquire` auf das Frame-Latency-Waitable von DXGI. Ein
+   verworfenes Bild gibt es nicht wieder frei, und das nächste `acquire`
+   hängt bis zum Timeout von wgpu (1 s). Deshalb zeigt der 30-Hz-Termin nach
+   `acquire` das Original auch dann, wenn inzwischen ein neues Bild wartet.
+   Das neue Bild folgt eine Bildschirmperiode später.
 2. **Frame-Latenz 1** (Standard, `--frame-latency 1..3`): DX12
    `SetMaximumFrameLatency(1)`, also höchstens ein Bild in der Warteschlange.
    Die GPU-Last ist winzig, deshalb kostet das keinen Durchsatz.
@@ -97,14 +162,19 @@ Textur neu und nehmen nichts aus der Mailbox.
 4. **Upload:** `Queue::write_texture`, eine Textur pro Plane: NV12 als
    `R8Unorm` (Y) plus `Rg8Unorm` (CbCr in halber Auflösung), BGRA als
    `Bgra8Unorm`. Die Farbumrechnung passiert im Fragment-Shader. Pro Frame
-   gehen 3,1 MB (NV12) über PCIe. Zero-Copy, D3D11-Interop und
-   Puffer-Recycling kommen erst nach dem Profiling mit echter Hardware (M3).
+   lädt der Renderer 3,1 MB (NV12, 1080p) hoch. Die Kopie aus dem
+   Media-Foundation-Sample und der Upload bleiben auch mit den
+   wiederverwendeten CPU-Puffern erhalten.
 5. **Farbe:** NV12 wird als BT.709, Limited Range interpretiert. Die
    Swapchain ist bevorzugt `Bgra8Unorm` ohne sRGB, sodass die gamma-kodierten
    Videowerte unverändert durchgehen. Bei einer sRGB-Swapchain linearisiert
    der Shader vorher.
 6. **Letterbox** über den Viewport, auf ganze Pixel gerundet. 1080p auf einem
    1080p-Vollbild wird also 1:1 abgebildet.
+7. **Minimiertes Fenster:** Erst nach erfolgreichem `acquire` lädt der
+   Renderer Bild und Overlay hoch. Bis dahin hält er nur die neueste
+   Overlay-Maske im Arbeitsspeicher. So muss er beim Überspringen eines
+   Frames keine leeren Befehle an die GPU schicken.
 
 ### Backend: nur DX12
 
@@ -158,8 +228,10 @@ Stand 2026-11-24: Live-Vorschau mit der UGREEN 25854 in NV12 1080p60 geprüft
   `ReadSample` unterwegs. `next_frame` wartet höchstens 200 ms und gibt
   sonst `Ok(None)` zurück, damit ein Stopp auch ohne Signal ankommt.
 - Puffer: `IMF2DBuffer2::Lock2DSize` → Pitch und Länge; die CbCr-Ebene liegt
-  hinter den *allokierten* Y-Zeilen (z. B. 1088 statt 1080), zeilenweise in
-  das dichte `Frame`-Layout kopiert. Ohne 2D-Schnittstelle:
+  hinter den *allokierten* Y-Zeilen (z. B. 1088 statt 1080). Ein dichtes
+  Bild wird am Stück kopiert, bei einer Lücke zwischen den Ebenen jede
+  Ebene einzeln. Nur bei zusätzlichem Platz am Zeilenende wird zeilenweise
+  kopiert. Ohne 2D-Schnittstelle:
   `MF_MT_DEFAULT_STRIDE`.
 - Farbe: `MF_MT_YUV_MATRIX` und `MF_MT_VIDEO_NOMINAL_RANGE` →
   `Frame::color` → Uniform im NV12-Shader (BT.601/BT.709, Limited/Full).
@@ -231,6 +303,10 @@ dekodiert) gegen MJPG mit eigener Dekodierung (M3).
   der Ausgabe (auf dem Entwicklungs-PC 96 kHz), mit `AUTOCONVERTPCM`. Windows
   rechnet also um, FrameRush braucht keinen eigenen Resampler.
 - **`PlayoutBuffer`:**
+  - Die Eingabewerte gelangen direkt in den Ringpuffer. Bei normalem
+    Füllstand und genügend Samples berechnet FrameRush die Lautstärke für
+    das ganze Paket und entnimmt es in einem Schritt. Der Ausgabepuffer
+    wird einmal beim Start des Streams angelegt.
   - Ziel 30 ms
   - Wiedergabe beginnt erst, wenn das Ziel erreicht ist; Unterlauf ergibt
     Stille und ein neues Vorpuffern

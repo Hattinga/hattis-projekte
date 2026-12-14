@@ -3,6 +3,7 @@
 use std::time::Duration;
 
 use crate::capture::{DeviceSelector, FrameRate, ModeSelector, PixelFormat, VideoMode};
+use crate::effects::Options;
 
 pub const USAGE: &str = "\
 FrameRush - low-latency capture viewer
@@ -29,6 +30,7 @@ SOURCE:
     --fps <N | N/D>          Frame rate (device: mode to match)
     --format <nv12|bgra>     Pixel format (device: nv12 only)
     --synthetic              Show a test pattern instead of a device
+    --synthetic-pairs        Repeat each test image twice (30 in 60 by default)
                              [default: 1920x1080 nv12 @ 60]
     --probe                  With --device: capture for --exit-after seconds
                              (default 5) without a window and print the
@@ -43,6 +45,7 @@ AUDIO:
                              --list-devices); \"default\" follows Windows
 
 DISPLAY:
+    --frame-gen <MODE>       off | motion | nvidia (30 to 60, also doubled HDMI)
     --present-mode <MODE>    fifo | mailbox | immediate      [default: fifo]
     --frame-latency <1-3>    Max. frames queued for display  [default: 1]
     --fullscreen             Start in borderless fullscreen
@@ -59,6 +62,7 @@ KEYS:
     M                        Mute / unmute
     + / -  (also Up / Down)  Volume
     O                        Statistics overlay
+    G                        Toggle frame generation (adds latency)
     D                        Choose another capture device
     R                        Reconnect now
     F1                       Show the keys
@@ -94,7 +98,7 @@ pub enum SourceChoice {
     /// The remembered device, or the in-window chooser if there is none.
     Auto { mode: ModeSelector },
     /// The synthetic test pattern in `ViewerConfig::mode`.
-    Synthetic,
+    Synthetic { pairs: bool },
     /// A Media Foundation capture device.
     Device {
         device: DeviceSelector,
@@ -106,6 +110,7 @@ pub enum SourceChoice {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ViewerConfig {
     pub source: SourceChoice,
+    pub effects: Options,
     /// Mode of the synthetic source.
     pub mode: VideoMode,
     pub present_mode: PresentModeChoice,
@@ -124,6 +129,7 @@ impl Default for ViewerConfig {
             source: SourceChoice::Auto {
                 mode: ModeSelector::Best,
             },
+            effects: Options::default(),
             mode: VideoMode {
                 width: 1920,
                 height: 1080,
@@ -178,6 +184,7 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Command, String> 
     let mut probe = false;
     let mut probe_audio = false;
     let mut synthetic = false;
+    let mut pairs = false;
     let mut device = None;
     let mut mode_index = None;
     let mut mode_options = false;
@@ -190,6 +197,18 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Command, String> 
             "--probe" => probe = true,
             "--probe-audio" => probe_audio = true,
             "--synthetic" => synthetic = true,
+            "--synthetic-pairs" => {
+                synthetic = true;
+                pairs = true;
+            }
+            "--frame-gen" => config.effects.generation = value("--frame-gen")?.parse()?,
+            "--rtx-deblur" => {
+                return Err(
+                    "--rtx-deblur was removed: the NVIDIA VFX SDK is not publicly \
+                            available. --frame-gen nvidia now uses Optical Flow FRUC."
+                        .into(),
+                );
+            }
             "--fullscreen" => config.fullscreen = Some(true),
             "--overlay" => config.overlay = Some(true),
             "--no-overlay" => config.overlay = Some(false),
@@ -289,6 +308,9 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Command, String> 
             config.mode.format.name()
         ));
     }
+    if (list_devices || probe || probe_audio) && config.effects != Options::default() {
+        return Err("video effects require the viewer".into());
+    }
     if list_devices {
         return Ok(Command::ListDevices);
     }
@@ -299,7 +321,7 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Command, String> 
         if device.is_some() || mode_index.is_some() || probe || probe_audio {
             return Err("--synthetic cannot be combined with --device, --mode or a probe".into());
         }
-        config.source = SourceChoice::Synthetic;
+        config.source = SourceChoice::Synthetic { pairs };
         return Ok(Command::Run(config));
     }
     let mode = match (mode_index, mode_options) {
@@ -398,7 +420,7 @@ mod tests {
             "--exit-after",
             "2.5",
         ]);
-        assert_eq!(config.source, SourceChoice::Synthetic);
+        assert_eq!(config.source, SourceChoice::Synthetic { pairs: false });
         assert_eq!((config.mode.width, config.mode.height), (1280, 720));
         assert_eq!(config.mode.frame_rate, FrameRate::new(60000, 1001).unwrap());
         assert_eq!(config.mode.format, PixelFormat::Bgra8);
@@ -407,6 +429,25 @@ mod tests {
         assert_eq!(config.fullscreen, Some(true));
         assert_eq!(config.overlay, Some(true));
         assert_eq!(config.exit_after, Some(Duration::from_millis(2500)));
+    }
+
+    #[test]
+    fn effects_are_explicit_and_viewer_only() {
+        use crate::effects::Generation;
+        assert_eq!(run(&[]).effects.generation, Generation::Off);
+        assert_eq!(
+            run(&["--synthetic-pairs"]).source,
+            SourceChoice::Synthetic { pairs: true }
+        );
+        assert_eq!(
+            run(&["--frame-gen", "motion"]).effects.generation,
+            Generation::Motion
+        );
+        let c = run(&["--synthetic", "--frame-gen", "nvidia"]);
+        assert_eq!(c.effects.generation, Generation::Nvidia);
+        assert!(parse_args(&["--frame-gen", "dlss"]).is_err());
+        assert!(parse_args(&["--synthetic", "--rtx-deblur"]).is_err());
+        assert!(parse_args(&["--device", "1", "--probe", "--frame-gen", "motion"]).is_err());
     }
 
     #[test]

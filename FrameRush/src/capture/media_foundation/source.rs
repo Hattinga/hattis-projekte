@@ -26,6 +26,7 @@
 //! likely produced by Windows decoding the card's MJPEG stream (see
 //! docs/hardware-probe-2026-11-24.md); that decode is part of the path.
 
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, TrySendError, sync_channel};
 use std::time::{Duration, Instant};
 
@@ -54,8 +55,8 @@ use super::{
     subtype_name,
 };
 use crate::capture::{
-    ColorSpace, DeviceSelector, Frame, FrameRate, ModeSelector, PixelFormat, SourceError,
-    SourceInfo, VideoMode, VideoSource, YuvMatrix, YuvRange,
+    ColorSpace, DeviceSelector, Frame, FrameBuffers, FrameRate, ModeSelector, PixelFormat,
+    SourceError, SourceInfo, VideoMode, VideoSource, YuvMatrix, YuvRange,
 };
 use crate::metrics::DurationStats;
 
@@ -137,7 +138,8 @@ pub struct MediaFoundationSource {
     clock: SequenceClock,
     last_timestamp: Option<i64>,
     stats: CaptureStats,
-    layout_logged: bool,
+    buffers: FrameBuffers,
+    last_layout: Option<BufferLayout>,
     /// Held for its Drop: shuts the media source down after the reader is gone.
     _device: ActiveDevice,
     /// Declared last so it is dropped last: MFShutdown and CoUninitialize
@@ -238,7 +240,8 @@ impl MediaFoundationSource {
             read_pending: false,
             last_timestamp: None,
             stats: CaptureStats::default(),
-            layout_logged: false,
+            buffers: FrameBuffers::default(),
+            last_layout: None,
             _device: device,
             _session: session,
         };
@@ -306,7 +309,8 @@ impl MediaFoundationSource {
         self.stream = StreamFormat::from_media_type(&current, self.options.allow_any_format)?;
         self.clock = SequenceClock::new(self.stream.frame_rate);
         self.last_timestamp = None;
-        self.layout_logged = false;
+        self.buffers = FrameBuffers::default();
+        self.last_layout = None;
         tracing::warn!(
             width = self.stream.width,
             height = self.stream.height,
@@ -390,7 +394,7 @@ impl MediaFoundationSource {
         }
 
         let copy_start = Instant::now();
-        let (data, layout) = match copy_nv12_sample(&sample, &self.stream) {
+        let (data, layout) = match copy_nv12_sample(&sample, &self.stream, &mut self.buffers) {
             Ok(result) => result,
             Err(err) => {
                 self.stats.bad_samples += 1;
@@ -402,14 +406,19 @@ impl MediaFoundationSource {
         };
         self.stats.copy_time.record(copy_start.elapsed());
         self.stats.frames += 1;
-        if !self.layout_logged {
-            self.layout_logged = true;
-            tracing::info!(layout = %layout, "first sample");
+        if self.last_layout != Some(layout) {
+            let BufferLayout { kind, planes, len } = layout;
+            let description = format!("{kind}, {planes}, {len} bytes");
+            if self.last_layout.is_none() {
+                tracing::info!(layout = %description, "first sample");
+            }
+            self.stats.layout = Some(description);
+            self.last_layout = Some(layout);
         }
-        self.stats.layout = Some(layout);
 
         Ok(Some(Frame {
             sequence: self.clock.next(read.timestamp),
+            frame_rate: self.stream.frame_rate,
             width: self.stream.width,
             height: self.stream.height,
             format: PixelFormat::Nv12,
@@ -935,12 +944,20 @@ fn color_space(matrix: Option<u32>, range: Option<u32>, height: u32) -> (ColorSp
     (color, reported_matrix.is_some() && reported_range.is_some())
 }
 
-/// Copies an NV12 sample into the dense `Frame` layout. Returns the data and
-/// a description of the buffer layout.
+/// Compare the raw fields so an unchanged layout needs no formatting.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct BufferLayout {
+    kind: &'static str,
+    planes: Nv12Layout,
+    len: usize,
+}
+
+/// Copies an NV12 sample into the dense `Frame` layout.
 fn copy_nv12_sample(
     sample: &IMFSample,
     format: &StreamFormat,
-) -> Result<(Vec<u8>, String), String> {
+    buffers: &mut FrameBuffers,
+) -> Result<(Arc<Vec<u8>>, BufferLayout), String> {
     let err = |what: &str, e: windows::core::Error| format!("{what}: {e}");
     // SAFETY: plain queries on a live sample.
     let buffer: IMFMediaBuffer = unsafe {
@@ -951,23 +968,21 @@ fn copy_nv12_sample(
     }
     .map_err(|e| err("cannot get the sample buffer", e))?;
 
+    let mut copy = |kind, pitch, bytes: &[u8]| {
+        let len = bytes.len();
+        let planes = Nv12Layout::new(format.width, format.height, pitch, len)?;
+        Ok((
+            planes.copy(bytes, buffers),
+            BufferLayout { kind, planes, len },
+        ))
+    };
     if let Ok(buffer_2d) = buffer.cast::<IMF2DBuffer2>() {
         let lock = Locked2D::lock(&buffer_2d).map_err(|e| err("Lock2DSize failed", e))?;
-        let layout = Nv12Layout::new(format.width, format.height, lock.pitch, lock.available)?;
-        let data = layout.copy(lock.bytes());
-        Ok((
-            data,
-            format!("IMF2DBuffer2, {layout}, {} bytes", lock.available),
-        ))
+        copy("IMF2DBuffer2", lock.pitch, lock.bytes())
     } else {
         let lock = Locked1D::lock(&buffer).map_err(|e| err("IMFMediaBuffer::Lock failed", e))?;
         let pitch = format.default_stride.unwrap_or(format.width as i32);
-        let layout = Nv12Layout::new(format.width, format.height, pitch, lock.len)?;
-        let data = layout.copy(lock.bytes());
-        Ok((
-            data,
-            format!("contiguous buffer, {layout}, {} bytes", lock.len),
-        ))
+        copy("contiguous buffer", pitch, lock.bytes())
     }
 }
 
@@ -1015,7 +1030,7 @@ impl<'a> Locked2D<'a> {
     }
 
     fn bytes(&self) -> &[u8] {
-        if self.available == 0 {
+        if self.available == 0 || self.scanline0.is_null() {
             return &[];
         }
         // SAFETY: while locked, [scanline0, scanline0 + available) lies
@@ -1133,21 +1148,27 @@ impl Nv12Layout {
 
     /// Copies the visible image out of `src` into dense planes. `src` must be
     /// at least the `available` bytes the layout was built for.
-    fn copy(&self, src: &[u8]) -> Vec<u8> {
+    fn copy(&self, src: &[u8], buffers: &mut FrameBuffers) -> Arc<Vec<u8>> {
         let (w, h, pitch) = (self.width, self.height, self.pitch);
-        if pitch == w && self.chroma_offset == w * h {
-            return src[..w * h * 3 / 2].to_vec();
-        }
-        let mut out = Vec::with_capacity(w * h * 3 / 2);
-        for row in 0..h {
-            let start = row * pitch;
-            out.extend_from_slice(&src[start..start + w]);
-        }
-        for row in 0..h / 2 {
-            let start = self.chroma_offset + row * pitch;
-            out.extend_from_slice(&src[start..start + w]);
-        }
-        out
+        let len = w * h * 3 / 2;
+        buffers.fill(|out| {
+            out.reserve(len);
+            if pitch == w && self.chroma_offset == w * h {
+                out.extend_from_slice(&src[..len]);
+                return;
+            }
+            for (offset, rows) in [(0, h), (self.chroma_offset, h / 2)] {
+                let plane = &src[offset..];
+                if pitch == w {
+                    // Only the gap between planes is padded (e.g. 1088 rows).
+                    out.extend_from_slice(&plane[..rows * w]);
+                } else {
+                    for row in plane.chunks(pitch).take(rows) {
+                        out.extend_from_slice(&row[..w]);
+                    }
+                }
+            }
+        })
     }
 }
 
@@ -1243,6 +1264,27 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "manual CPU benchmark, run in release mode"]
+    fn bench_cpu_nv12_copy() {
+        use std::hint::black_box;
+
+        for (pitch, rows) in [(1920, 1080), (1920, 1088), (2048, 1088)] {
+            let src = vec![0x80; pitch * rows * 3 / 2];
+            let layout = nv12(1920, 1080, pitch as i32, src.len()).unwrap();
+            // Hold one frame while producing the next, as in the viewer.
+            let mut buffers = FrameBuffers::default();
+            let mut frame = layout.copy(&src, &mut buffers);
+            let start = Instant::now();
+            for _ in 0..500 {
+                black_box(&frame);
+                frame = layout.copy(black_box(&src), &mut buffers);
+            }
+            black_box(frame);
+            println!("NV12 {pitch}x{rows}: {:?}/frame", start.elapsed() / 500);
+        }
+    }
+
+    #[test]
     fn tight_layout() {
         let layout = nv12(1920, 1080, 1920, 1920 * 1080 * 3 / 2).unwrap();
         assert_eq!(layout.chroma_offset, 1920 * 1080);
@@ -1270,6 +1312,20 @@ mod tests {
     }
 
     #[test]
+    fn copy_handles_plane_gaps_and_short_final_rows_on_reuse() {
+        let mut buffers = FrameBuffers::default();
+        let expected = [1, 2, 3, 4, 5, 6];
+        for (pitch, src) in [
+            (2, &expected[..]),
+            (2, &[1, 2, 3, 4, 99, 99, 99, 99, 5, 6, 99, 99]),
+            (3, &[1, 2, 99, 3, 4, 99, 5, 6]),
+        ] {
+            let layout = nv12(2, 2, pitch, src.len()).unwrap();
+            assert_eq!(layout.copy(src, &mut buffers).as_slice(), expected);
+        }
+    }
+
+    #[test]
     fn copy_removes_pitch_and_padding() {
         // 4x2 image, pitch 6, Y plane allocated with 4 rows (2 padding rows).
         let (w, h, pitch, rows) = (4usize, 2usize, 6usize, 4usize);
@@ -1285,7 +1341,7 @@ mod tests {
         let layout = nv12(w as u32, h as u32, pitch as i32, src.len()).unwrap();
         assert_eq!(layout.chroma_offset, rows * pitch);
         assert_eq!(
-            layout.copy(&src),
+            layout.copy(&src, &mut FrameBuffers::default()).as_slice(),
             vec![0, 1, 2, 3, 10, 11, 12, 13, 100, 101, 102, 103]
         );
     }

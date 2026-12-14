@@ -2,9 +2,8 @@
 #   assets\framerush.ico   16-64 px as 32-bit bitmaps, 256 px as PNG
 #   assets\framerush.png   256 x 256 preview
 #
-# Each size is drawn on its own (not scaled down from 256), so the small
-# ones stay sharp: below 48 px the glow and the live dot are left out, at
-# 16 px the frame corners too.
+# Draw each size from the same two strokes. Snap horizontal edges on the
+# smallest grid so the gap stays open at 16 px.
 #
 # Usage (from the FrameRush folder):
 #   powershell -ExecutionPolicy Bypass -File scripts\make-icon.ps1
@@ -55,86 +54,27 @@ function New-IconBitmap([int]$size) {
     $g.Clear([System.Drawing.Color]::Transparent)
     $g.ScaleTransform($s, $s)
 
-    # Tile: deep indigo to night blue, with a violet glow in the middle.
-    $margin = [Math]::Max(8, 0.5 * $px)
-    $tile = New-RoundedRect $margin $margin (256 - 2 * $margin) (256 - 2 * $margin) 54
-    $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        (New-Object System.Drawing.PointF(0, 0)), (New-Object System.Drawing.PointF(256, 256)),
-        (New-Argb 255 '#33206E'), (New-Argb 255 '#070C24'))
-    $g.FillPath($bg, $tile)
-    $g.SetClip($tile)
-    $glowPath = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $glowPath.AddEllipse(8, 18, 240, 220)
-    $glow = New-Object System.Drawing.Drawing2D.PathGradientBrush($glowPath)
-    $glow.CenterColor = New-Argb 120 '#7C3AED'
-    $glow.SurroundColors = @((New-Argb 0 '#7C3AED'))
-    $g.FillPath($glow, $glowPath)
-    # Soft sheen on the upper half.
-    $sheen = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        (New-Object System.Drawing.PointF(0, -2)), (New-Object System.Drawing.PointF(0, 136)),
-        (New-Argb 34 '#FFFFFF'), (New-Argb 0 '#FFFFFF'))
-    $g.FillRectangle($sheen, 0, 0, 256, 130)
-    $g.ResetClip()
-    $rim = New-Object System.Drawing.Pen((New-Argb 60 '#A5B4FC'), [Math]::Max(3, $px))
-    $g.DrawPath($rim, $tile)
-
-    # Capture frame: four viewfinder corners, cyan to violet.
-    if ($size -gt 16) {
-        $l = 34; $t = 74; $r = 222; $b = 182
-        $arm = 36
-        $width = [Math]::Max(15, 2 * $px)
-        $frameBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-            (New-Object System.Drawing.PointF(($l - 12), ($t - 12))), (New-Object System.Drawing.PointF(($r + 12), ($b + 12))),
-            (New-Argb 255 '#2EE6FF'), (New-Argb 255 '#A78BFA'))
-        $pen = New-Object System.Drawing.Pen($frameBrush, $width)
-        $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
-        $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-        $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
-        foreach ($corner in @(
-                @($l, ($t + $arm), $l, $t, ($l + $arm), $t),
-                @(($r - $arm), $t, $r, $t, $r, ($t + $arm)),
-                @($r, ($b - $arm), $r, $b, ($r - $arm), $b),
-                @(($l + $arm), $b, $l, $b, $l, ($b - $arm)))) {
-            $g.DrawLines($pen, (New-Points $corner))
+    # A forward-leaning F cut from two offset frames. The same mark is
+    # embedded in the viewer from the exported PNG.
+    $tile = New-RoundedRect 6 6 244 244 55
+    $ground = New-Object System.Drawing.SolidBrush((New-Argb 255 '#C6F24E'))
+    $ink = New-Object System.Drawing.SolidBrush((New-Argb 255 '#10120E'))
+    $g.FillPath($ground, $tile)
+    foreach ($stroke in @(
+        @(84, 54, 224, 54, 186, 96, 70, 96),
+        @(64, 114, 168, 114, 132, 154, 96, 154, 79, 205, 34, 205)
+    )) {
+        $points = New-Points $stroke
+        if ($size -le 32) {
+            for ($i = 0; $i -lt $points.Length; $i++) {
+                $points[$i].Y = [Math]::Round($points[$i].Y * $s) * $px
+            }
         }
-
-        # Live dot, top left inside the frame.
-        if ($size -ge 48) {
-            $dotGlow = New-Object System.Drawing.SolidBrush((New-Argb 70 '#FF3D71'))
-            $g.FillEllipse($dotGlow, 50, 90, 26, 26)
-            $dot = New-Object System.Drawing.SolidBrush((New-Argb 255 '#FF3D71'))
-            $g.FillEllipse($dot, 55, 95, 16, 16)
-        }
+        $g.FillPolygon($ink, $points)
     }
-
-    # Lightning bolt breaking out of the frame: yellow to orange to pink.
-    $bolt = New-Object System.Drawing.Drawing2D.GraphicsPath
-    if ($size -le 16) {
-        # Bigger and simpler, fills the tile.
-        $bolt.AddPolygon((New-Points @(138, 26, 196, 26, 156, 104, 204, 104, 92, 232, 120, 140, 64, 140)))
-    } else {
-        $bolt.AddPolygon((New-Points @(134, 38, 182, 38, 150, 106, 190, 106, 102, 220, 124, 138, 76, 138)))
-    }
-    if ($size -ge 48) {
-        foreach ($halo in @(@(34, 22), @(22, 40), @(12, 70))) {
-            $haloPen = New-Object System.Drawing.Pen((New-Argb $halo[1] '#FF8A3D'), $halo[0])
-            $haloPen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
-            $g.DrawPath($haloPen, $bolt)
-        }
-    }
-    $boltBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        (New-Object System.Drawing.PointF(0, 18)), (New-Object System.Drawing.PointF(0, 242)),
-        (New-Argb 255 '#FFE45C'), (New-Argb 255 '#FF4D6D'))
-    $blend = New-Object System.Drawing.Drawing2D.ColorBlend(3)
-    $blend.Colors = @((New-Argb 255 '#FFF27A'), (New-Argb 255 '#FF9A3C'), (New-Argb 255 '#FF4D6D'))
-    $blend.Positions = @(0.0, 0.55, 1.0)
-    $boltBrush.InterpolationColors = $blend
-    $g.FillPath($boltBrush, $bolt)
-    # Thin light edge so the bolt reads on the dark tile at small sizes.
-    $edge = New-Object System.Drawing.Pen((New-Argb 150 '#FFF7C2'), [Math]::Max(3, 0.6 * $px))
-    $edge.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
-    $g.DrawPath($edge, $bolt)
-
+    $ink.Dispose()
+    $ground.Dispose()
+    $tile.Dispose()
     $g.Dispose()
     $bmp
 }

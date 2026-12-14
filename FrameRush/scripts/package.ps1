@@ -4,6 +4,7 @@
 #
 # Usage (from the FrameRush folder):
 #   powershell -ExecutionPolicy Bypass -File scripts\package.ps1
+#   Add -Preview for a separate effects preview package.
 # then, to get the Start menu entry and desktop shortcut:
 #   powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 #
@@ -21,6 +22,7 @@
 # keep their dev settings, so Cargo reuses the existing (allowed) ones in
 # target\debug instead of creating new executables. Afterwards the next
 # normal `cargo build` recompiles the debug build.
+param([switch] $Preview)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -70,6 +72,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $name = "FrameRush-$version"
+if ($Preview) { $name += '-effects-preview' }
 $dist = Join-Path $root 'dist'
 $dir = Join-Path $dist $name
 if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
@@ -79,6 +82,12 @@ Copy-Item $exe (Join-Path $dir 'FrameRush.exe')
 Copy-Item scripts\install.ps1 $dir
 Copy-Item README.md $dir
 Copy-Item (Join-Path (Split-Path -Parent $root) 'LICENSE') $dir
+# Optional FRUC adapter source only. Never copy SDK binaries or local build output.
+foreach ($file in 'docs\VIDEO_EFFECTS.md', 'scripts\build-fruc.ps1', 'scripts\check-effects.ps1', 'native\fruc\adapter.cpp') {
+    $target = Join-Path $dir $file
+    New-Item -ItemType Directory -Force (Split-Path -Parent $target) | Out-Null
+    Copy-Item -LiteralPath $file -Destination $target
+}
 
 $zip = Join-Path $dist "$name-windows-x64.zip"
 if (Test-Path $zip) { Remove-Item -Force $zip }

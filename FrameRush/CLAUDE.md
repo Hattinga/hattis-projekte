@@ -1,5 +1,9 @@
 # FrameRush — Claude Development Instructions
 
+**Current work (2026-12-14)** · Read [docs/HANDOFF.md](docs/HANDOFF.md)
+first for the performance branch, video effects, checks and open hardware tests.
+The original MVP plan below is historical.
+
 ## Mission
 Build **FrameRush**, a lightweight, Windows-only, open-source HDMI capture viewer in **Rust**. Primary use case: display a PlayStation 5 through an inexpensive UGREEN USB capture dongle at **1920×1080, ideally 60 fps**, listen to its audio through the PC headset while Discord runs, and share the viewer window on Discord.
 

@@ -17,10 +17,13 @@
 //! falls behind, missed slots are skipped (visible as sequence gaps) rather
 //! than delivered in a burst.
 
+use std::sync::Arc;
 use std::thread;
 use std::time::Instant;
 
-use super::{ColorSpace, Frame, PixelFormat, SourceError, SourceInfo, VideoMode, VideoSource};
+use super::{
+    ColorSpace, Frame, FrameBuffers, PixelFormat, SourceError, SourceInfo, VideoMode, VideoSource,
+};
 use crate::font;
 
 /// 75 % colour bars (white, yellow, cyan, green, magenta, red, blue, black).
@@ -43,8 +46,10 @@ pub struct SyntheticSource {
     layout: Layout,
     /// Static part of the pattern, rendered once.
     base: Vec<u8>,
+    buffers: FrameBuffers,
     start: Option<Instant>,
     next_index: u64,
+    pairs: bool,
 }
 
 impl SyntheticSource {
@@ -65,23 +70,39 @@ impl SyntheticSource {
             },
             layout,
             base: Vec::new(),
+            buffers: FrameBuffers::default(),
             start: None,
             next_index: 0,
+            pairs: false,
         };
         source.base = source.render_base();
         Ok(source)
     }
 
-    /// Renders frame `index` immediately, without any pacing.
-    pub fn render(&self, index: u64) -> Vec<u8> {
+    /// Simulate a console repeating each image in two consecutive HDMI slots.
+    pub fn with_pairs(mut self, pairs: bool) -> Self {
+        self.pairs = pairs;
+        self
+    }
+
+    /// Render a capture slot immediately, without any pacing.
+    pub(crate) fn render(&mut self, index: u64) -> Arc<Vec<u8>> {
+        let index = if self.pairs { index & !1 } else { index };
         let mode = self.info.mode;
         let l = &self.layout;
-        let mut data = self.base.clone();
-        let mut canvas = Canvas::new(mode, &mut data);
+        self.buffers.fill(|data| {
+            data.extend_from_slice(&self.base);
+            Self::draw_pattern(mode, l, index, self.pairs, data);
+        })
+    }
+
+    fn draw_pattern(mode: VideoMode, l: &Layout, index: u64, pairs: bool, data: &mut [u8]) {
+        let mut canvas = Canvas::new(mode, data);
 
         let step = (l.width / SWEEP_FRAMES).max(1);
         let travel = l.width.saturating_sub(l.bar_width).max(1);
-        let x = (index as usize).wrapping_mul(step) % travel;
+        let image = if pairs { index / 2 } else { index };
+        let x = (image as usize).wrapping_mul(step) % travel;
         canvas.fill_rect(x & !1, 0, l.bar_width, l.clock_top, [255, 255, 255]);
 
         let lit = index as usize % CLOCK_CELLS;
@@ -115,7 +136,6 @@ impl SyntheticSource {
             &line2,
             255,
         );
-        data
     }
 
     fn render_base(&self) -> Vec<u8> {
@@ -185,6 +205,7 @@ impl VideoSource for SyntheticSource {
 
         Ok(Some(Frame {
             sequence: index,
+            frame_rate: rate,
             width: self.info.mode.width,
             height: self.info.mode.height,
             format: self.info.mode.format,
@@ -367,7 +388,7 @@ mod tests {
     #[test]
     fn frames_have_the_exact_plane_size() {
         for format in [PixelFormat::Nv12, PixelFormat::Bgra8] {
-            let source = SyntheticSource::new(mode(format, 60)).unwrap();
+            let mut source = SyntheticSource::new(mode(format, 60)).unwrap();
             assert_eq!(
                 source.render(0).len(),
                 format.frame_len(1920, 1080).unwrap()
@@ -377,7 +398,7 @@ mod tests {
 
     #[test]
     fn content_changes_every_frame() {
-        let source = SyntheticSource::new(mode(PixelFormat::Nv12, 60)).unwrap();
+        let mut source = SyntheticSource::new(mode(PixelFormat::Nv12, 60)).unwrap();
         let a = source.render(41);
         let b = source.render(42);
         assert_ne!(a, b);
@@ -386,7 +407,7 @@ mod tests {
 
     #[test]
     fn counter_text_is_drawn_white_on_black() {
-        let source = SyntheticSource::new(mode(PixelFormat::Nv12, 60)).unwrap();
+        let mut source = SyntheticSource::new(mode(PixelFormat::Nv12, 60)).unwrap();
         let frame = source.render(0);
         // First text line at 1080p: right-aligned box at x 1070, text from
         // x 1090, rows 60..130 (scale 10).

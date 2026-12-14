@@ -127,6 +127,7 @@ fn session(shared: &Shared, options: &AudioOptions) -> Result<(), SessionError> 
     let capture_client: IAudioCaptureClient = unsafe { capture.GetService() }?;
 
     let mut buffer = PlayoutBuffer::new(usize::from(CHANNELS), sample_rate, TARGET_MS);
+    let mut scratch = vec![0.0; render_frames as usize * usize::from(CHANNELS)];
     let _render_running = Running::start(&render)?;
     let _capture_running = Running::start(&capture)?;
     tracing::info!(input = %input_name, output = %output_name, sample_rate, render_frames, "audio started");
@@ -138,7 +139,6 @@ fn session(shared: &Shared, options: &AudioOptions) -> Result<(), SessionError> 
         };
     });
 
-    let mut scratch = Vec::new();
     let mut timeouts = 0u32;
     let mut next_status = Instant::now();
     let handles = [capture_event.0, render_event.0];
@@ -237,13 +237,13 @@ fn drain_capture(
             // SAFETY: the buffer holds `samples` f32 values (4 bytes each)
             // until ReleaseBuffer; read as bytes, so alignment is irrelevant.
             let bytes = unsafe { std::slice::from_raw_parts(data, samples * 4) };
-            let values: Vec<f32> = bytes
-                .as_chunks::<4>()
-                .0
-                .iter()
-                .map(|b| f32::from_le_bytes(*b))
-                .collect();
-            buffer.push(&values);
+            buffer.push(
+                bytes
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .map(|b| f32::from_le_bytes(*b)),
+            );
         }
         if flags & AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY.0 as u32 != 0 {
             tracing::debug!("audio capture discontinuity");
@@ -260,7 +260,7 @@ fn fill_render(
     render_frames: u32,
     buffer: &mut PlayoutBuffer,
     gain: f32,
-    scratch: &mut Vec<f32>,
+    scratch: &mut [f32],
 ) -> windows::core::Result<()> {
     // SAFETY: plain query on a started client.
     let padding = unsafe { render.GetCurrentPadding() }?;
@@ -269,17 +269,18 @@ fn fill_render(
         return Ok(());
     }
     let samples = free as usize * usize::from(CHANNELS);
-    scratch.clear();
-    scratch.resize(samples, 0.0);
+    let scratch = &mut scratch[..samples];
     buffer.pull(scratch, gain);
-    // SAFETY: requests `free` frames, which fit (buffer size − padding); the
-    // pointer is valid for `samples` f32 values until ReleaseBuffer.
+    // SAFETY: GetBuffer returns space for `free` frames, disjoint from our
+    // scratch slice and writable until ReleaseBuffer. Both use Windows'
+    // native little-endian f32 format. Copy bytes to avoid alignment assumptions.
     unsafe {
         let data = render_client.GetBuffer(free)?;
-        let bytes = std::slice::from_raw_parts_mut(data, samples * 4);
-        for (dst, value) in bytes.as_chunks_mut::<4>().0.iter_mut().zip(scratch.iter()) {
-            *dst = value.to_le_bytes();
-        }
+        std::ptr::copy_nonoverlapping(
+            scratch.as_ptr().cast::<u8>(),
+            data,
+            std::mem::size_of_val(scratch),
+        );
         render_client.ReleaseBuffer(free, 0)
     }
 }
