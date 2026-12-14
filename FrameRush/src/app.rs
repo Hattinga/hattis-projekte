@@ -460,7 +460,7 @@ impl App {
     /// That preference ends at `acquire`: every acquired image is presented.
     /// On DX12 a dropped image leaves the frame-latency waitable unsignalled,
     /// so the next acquire blocks for wgpu's one-second timeout.
-    fn show_original(&mut self, at: Instant, frame: Frame) {
+    fn show_original(&mut self, frame: Frame) {
         if self.mailbox.stats().pending {
             return;
         }
@@ -471,13 +471,7 @@ impl App {
             self.effects.reset();
             return;
         };
-        // A capture that arrived during the wait follows on the next refresh.
-        // Skip the optional deblur so it is not delayed further.
-        let output = if self.mailbox.stats().pending {
-            Output::original(frame)
-        } else {
-            self.effects.finish_original(at, frame)
-        };
+        let output = Output::original(frame);
         renderer.upload_frame(&output.frame);
         renderer.draw_and_present(target, true);
         let presented = Instant::now();
@@ -839,7 +833,6 @@ impl App {
             dropped_source = s.dropped_source,
             not_shown = s.not_shown,
             generated = self.effects.generated,
-            enhanced = self.effects.enhanced,
             effects = %self.effects.status(),
             "final statistics"
         );
@@ -953,8 +946,8 @@ impl ApplicationHandler<AppEvent> for App {
         {
             self.connect();
         }
-        if let Some((at, frame)) = self.effects.take_due(now) {
-            self.show_original(at, frame);
+        if let Some((_, frame)) = self.effects.take_due(now) {
+            self.show_original(frame);
         }
         if now >= self.next_tick {
             self.tick(now);
