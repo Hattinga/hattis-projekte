@@ -217,12 +217,12 @@ pub struct SourceInfo {
 /// One buffer each for the renderer, the mailbox and the source. These are
 /// backing allocations, not a queue: only the mailbox can hold a pending frame.
 #[derive(Default)]
-struct FrameBuffers([Arc<Vec<u8>>; 3]);
+pub(crate) struct FrameBuffers([Arc<Vec<u8>>; 3]);
 
 impl FrameBuffers {
     /// Reuse storage only after the last reader has released it. The source
     /// never waits for a reader, even if a diagnostic keeps extra frames.
-    fn fill(&mut self, write: impl FnOnce(&mut Vec<u8>)) -> Arc<Vec<u8>> {
+    pub(crate) fn fill(&mut self, write: impl FnOnce(&mut Vec<u8>)) -> Arc<Vec<u8>> {
         for buffer in &mut self.0 {
             if let Some(bytes) = Arc::get_mut(buffer) {
                 bytes.clear();
@@ -237,6 +237,7 @@ impl FrameBuffers {
 }
 
 /// One video frame owned by the pipeline.
+#[derive(Clone)]
 pub struct Frame {
     /// Monotonic per-source counter. Gaps mean the source itself skipped
     /// frames (as opposed to the mailbox dropping them).

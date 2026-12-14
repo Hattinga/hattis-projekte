@@ -97,6 +97,9 @@ pub struct Renderer {
     /// Colour space currently in `yuv_buffer`.
     yuv_color: Option<ColorSpace>,
     video: Option<VideoTextures>,
+    // Alternating NV12 originals and NVIDIA BGRA midpoints must not
+    // recreate the textures on every present.
+    alternate_video: Option<VideoTextures>,
     overlay: Option<OverlayTexture>,
     info: RendererInfo,
 }
@@ -258,6 +261,7 @@ impl Renderer {
             yuv_buffer,
             yuv_color: None,
             video: None,
+            alternate_video: None,
             overlay: None,
             info,
         })
@@ -335,11 +339,19 @@ impl Renderer {
             );
             return;
         }
-        let up_to_date = self.video.as_ref().is_some_and(|v| {
+        let matches = |v: &VideoTextures| {
             v.format == frame.format && v.width == frame.width && v.height == frame.height
-        });
-        if !up_to_date {
-            self.video = Some(self.create_video_textures(frame.format, frame.width, frame.height));
+        };
+        if !self.video.as_ref().is_some_and(matches) {
+            if self.alternate_video.as_ref().is_some_and(matches) {
+                std::mem::swap(&mut self.video, &mut self.alternate_video);
+            } else {
+                self.alternate_video = self.video.take().filter(|v| {
+                    v.width == frame.width && v.height == frame.height && v.format != frame.format
+                });
+                self.video =
+                    Some(self.create_video_textures(frame.format, frame.width, frame.height));
+            }
         }
         if frame.format == PixelFormat::Nv12 && self.yuv_color != Some(frame.color) {
             let bytes: Vec<u8> = yuv_params(frame.color)

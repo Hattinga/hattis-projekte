@@ -49,6 +49,7 @@ pub struct SyntheticSource {
     buffers: FrameBuffers,
     start: Option<Instant>,
     next_index: u64,
+    pairs: bool,
 }
 
 impl SyntheticSource {
@@ -72,27 +73,36 @@ impl SyntheticSource {
             buffers: FrameBuffers::default(),
             start: None,
             next_index: 0,
+            pairs: false,
         };
         source.base = source.render_base();
         Ok(source)
     }
 
-    /// Renders frame `index` immediately, without any pacing.
-    fn render(&mut self, index: u64) -> Arc<Vec<u8>> {
+    /// Simulate a console repeating each image in two consecutive HDMI slots.
+    pub fn with_pairs(mut self, pairs: bool) -> Self {
+        self.pairs = pairs;
+        self
+    }
+
+    /// Render a capture slot immediately, without any pacing.
+    pub(crate) fn render(&mut self, index: u64) -> Arc<Vec<u8>> {
+        let index = if self.pairs { index & !1 } else { index };
         let mode = self.info.mode;
         let l = &self.layout;
         self.buffers.fill(|data| {
             data.extend_from_slice(&self.base);
-            Self::draw_pattern(mode, l, index, data);
+            Self::draw_pattern(mode, l, index, self.pairs, data);
         })
     }
 
-    fn draw_pattern(mode: VideoMode, l: &Layout, index: u64, data: &mut [u8]) {
+    fn draw_pattern(mode: VideoMode, l: &Layout, index: u64, pairs: bool, data: &mut [u8]) {
         let mut canvas = Canvas::new(mode, data);
 
         let step = (l.width / SWEEP_FRAMES).max(1);
         let travel = l.width.saturating_sub(l.bar_width).max(1);
-        let x = (index as usize).wrapping_mul(step) % travel;
+        let image = if pairs { index / 2 } else { index };
+        let x = (image as usize).wrapping_mul(step) % travel;
         canvas.fill_rect(x & !1, 0, l.bar_width, l.clock_top, [255, 255, 255]);
 
         let lit = index as usize % CLOCK_CELLS;

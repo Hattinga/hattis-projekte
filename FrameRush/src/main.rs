@@ -12,6 +12,7 @@ mod app;
 mod audio;
 mod capture;
 mod cli;
+mod effects;
 mod error;
 mod font;
 mod metrics;

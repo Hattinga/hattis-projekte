@@ -12,7 +12,7 @@ Work in `FrameRush/` on `codex/framerush-performance` in the Hattinga/hattis-pro
 ## Checkpoints
 
 1. Optional bridge in `native/vfx/adapter.cpp` and `scripts/build-vfx.ps1`. The bridge exports versioned C functions for create/run/destroy. Inputs and output are tightly packed BGRA8. Bit 0 selects 2× Video Frame Generation and bit 1 selects Video Super Resolution Deblur Medium at 1:1. One session on one thread. All calls are synchronous inside the worker. Compare against [NVIDIA VFX samples](https://github.com/NVIDIA-Maxine/VFX-SDK-Samples/tree/52011f8) if SDK headers change.
-2. Viewer integration in progress in `src/effects`, `src/app.rs`, `src/cli.rs`, `src/capture` and `src/render`. Early DX12 synthetic tests showed 30 fps input with 60 presents/s after warm-up, detected paired input and zero interpolation on live-rate synthetic 60. First 1080p CPU mock with both effects missed deadlines. Recheck after tuning, including 640×360 to isolate scheduling from compute.
+2. Viewer integration in `src/effects`, `src/app.rs`, `src/cli.rs`, `src/capture` and `src/render`. Debug tests passed (86, 3 ignored), Clippy clean. Early DX12 synthetic tests showed 30 fps input with 60 presents/s after warm-up, detected paired input and zero interpolation on live-rate synthetic 60. The CPU mock with both effects produced 141 midpoints at 640×360 in 5 s. One 1080p mock run missed every deadline with 15.9 ms ready-to-present even on passthrough. Investigate waiting on FIFO before starting effects.
 3. Before packaging, check mid-stream format changes, late timers, metrics, fmt, Clippy, debug/release tests and synthetic smoke runs. Write end-user setup in `docs/VIDEO_EFFECTS.md` and package via `./scripts/package.ps1 -Preview`.
 
 ## Safety and verification

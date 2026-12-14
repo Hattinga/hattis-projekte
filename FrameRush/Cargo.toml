@@ -18,6 +18,8 @@ wgpu = { version = "30.0.2", default-features = false, features = ["std", "parki
 winit = "0.30.13"
 
 [target.'cfg(windows)'.dependencies]
+# Optional, separately built Video Effects SDK adapter.
+libloading = "0.8.9"
 windows = { version = "0.62.2", features = [
     "Win32_Foundation",
     "Win32_Media_MediaFoundation",

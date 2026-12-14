@@ -28,6 +28,7 @@ use crate::capture::{
     SourceFactory, SourceInfo, VideoMode, VideoSource, spawn_capture,
 };
 use crate::cli::{SourceChoice, ViewerConfig};
+use crate::effects::Effects;
 use crate::error::AppError;
 use crate::metrics::{DurationStats, Snapshot, ViewerMetrics};
 use crate::platform;
@@ -89,7 +90,10 @@ pub struct AppEvent {
 /// What the viewer tries to show.
 #[derive(Debug, Clone)]
 enum Target {
-    Synthetic(VideoMode),
+    Synthetic {
+        mode: VideoMode,
+        pairs: bool,
+    },
     Device {
         selector: DeviceSelector,
         mode: ModeSelector,
@@ -156,6 +160,7 @@ struct App {
     alt_down: bool,
 
     metrics: ViewerMetrics,
+    effects: Effects,
     last_snapshot: Option<Snapshot>,
     stats_windows: u32,
     started: Instant,
@@ -168,6 +173,7 @@ impl App {
     fn new(config: ViewerConfig, settings: Settings, proxy: EventLoopProxy<AppEvent>) -> Self {
         let now = Instant::now();
         Self {
+            effects: Effects::new(config.effects),
             config,
             windowed: settings.window,
             settings,
@@ -239,7 +245,10 @@ impl App {
         platform::keep_display_awake(true);
 
         self.target = match &self.config.source {
-            SourceChoice::Synthetic => Some(Target::Synthetic(self.config.mode)),
+            SourceChoice::Synthetic { pairs } => Some(Target::Synthetic {
+                mode: self.config.mode,
+                pairs: *pairs,
+            }),
             SourceChoice::Device { device, mode } => Some(Target::Device {
                 selector: device.clone(),
                 mode: mode.clone(),
@@ -294,6 +303,7 @@ impl App {
     }
 
     fn retire_capture(&mut self) {
+        self.effects.reset();
         if let Some(handle) = self.capture.take() {
             handle.request_stop();
             self.retiring.push(handle);
@@ -342,6 +352,7 @@ impl App {
     }
 
     fn on_source_opened(&mut self, info: SourceInfo) {
+        self.effects.reset();
         tracing::info!(name = %info.name, mode = %info.mode, "source opened");
         self.link = Link::Live {
             since: Instant::now(),
@@ -407,6 +418,12 @@ impl App {
         // uploading it; nothing would show it.
         match target {
             Some(target) => {
+                let frame = if let Some(info) = &self.source {
+                    self.effects
+                        .process(frame, info.mode.frame_rate, self.settings.overlay)
+                } else {
+                    frame
+                };
                 renderer.upload_frame(&frame);
                 // wgpu has staged its own copy. Let capture reuse these bytes
                 // even if presentation blocks on the display.
@@ -417,8 +434,34 @@ impl App {
                     .record_shown(frame.sequence, frame.ready_at, taken_at, presented_at);
                 self.last_present = Some(presented_at);
             }
-            None => self.metrics.record_not_shown(frame.sequence),
+            None => {
+                self.effects.reset();
+                self.metrics.record_not_shown(frame.sequence);
+            }
         }
+    }
+
+    /// Only native 30 fps needs a second presentation. Never consume a
+    /// mailbox wake here, and prefer new capture over a late timer.
+    fn show_original(&mut self, at: Instant, frame: Frame) {
+        if self.mailbox.stats().pending {
+            return;
+        }
+        let Some(renderer) = self.renderer.as_mut() else {
+            return;
+        };
+        let Some(target) = renderer.acquire() else {
+            self.effects.reset();
+            return;
+        };
+        let taken = Instant::now();
+        let frame = self.effects.finish_original(at, frame);
+        renderer.upload_frame(&frame);
+        renderer.draw_and_present(target, true);
+        let presented = Instant::now();
+        self.metrics
+            .record_shown(frame.sequence, frame.ready_at, taken, presented);
+        self.last_present = Some(presented);
     }
 
     /// Re-presents the current texture (resize, expose, overlay change).
@@ -467,6 +510,9 @@ impl App {
             self.toast = None;
         }
         self.watch_audio();
+        if let Some(err) = self.effects.take_error() {
+            self.show_toast(vec!["RTX EFFECTS UNAVAILABLE".into(), err]);
+        }
         if self.cursor_hidden != self.should_hide_cursor(now) {
             self.cursor_hidden = !self.cursor_hidden;
             if let Some(window) = &self.window {
@@ -535,6 +581,7 @@ impl App {
                     matches!(self.target, Some(Target::Device { .. })),
                 ),
             ));
+            lines.push(self.effects.status());
         }
         lines
             .into_iter()
@@ -616,7 +663,7 @@ impl App {
         self.chooser = None;
         let mode = match &self.config.source {
             SourceChoice::Auto { mode } | SourceChoice::Device { mode, .. } => mode.clone(),
-            SourceChoice::Synthetic => ModeSelector::Best,
+            SourceChoice::Synthetic { .. } => ModeSelector::Best,
         };
         self.target = Some(Target::Device {
             selector: DeviceSelector::Name(name.clone()),
@@ -711,6 +758,10 @@ impl App {
             }
             Key::Named(NamedKey::F1) => self.show_toast(help_lines()),
             _ if character("m") => self.toggle_mute(),
+            _ if character("g") => {
+                let status = self.effects.toggle();
+                self.show_toast(vec![status]);
+            }
             _ if character("o") => {
                 self.settings.overlay = !self.settings.overlay;
                 self.overlay_changed();
@@ -764,6 +815,9 @@ impl App {
             dropped_mailbox = s.dropped_mailbox,
             dropped_source = s.dropped_source,
             not_shown = s.not_shown,
+            generated = self.effects.generated,
+            enhanced = self.effects.enhanced,
+            effects = %self.effects.status(),
             "final statistics"
         );
     }
@@ -771,6 +825,9 @@ impl App {
     /// When the event loop must wake up next.
     fn next_wake(&self) -> Instant {
         let mut wake = self.next_tick;
+        if let Some(at) = self.effects.deadline() {
+            wake = wake.min(at);
+        }
         if let Link::Retrying { at, .. } = self.link {
             wake = wake.min(at);
         }
@@ -873,6 +930,9 @@ impl ApplicationHandler<AppEvent> for App {
         {
             self.connect();
         }
+        if let Some((at, frame)) = self.effects.take_due(now) {
+            self.show_original(at, frame);
+        }
         if now >= self.next_tick {
             self.tick(now);
             self.next_tick = now + STATS_INTERVAL;
@@ -892,9 +952,11 @@ impl ApplicationHandler<AppEvent> for App {
 /// Creates the target's source on the capture thread.
 fn source_factory(target: &Target) -> SourceFactory {
     match target {
-        Target::Synthetic(mode) => {
-            let mode = *mode;
-            Box::new(move || Ok(Box::new(SyntheticSource::new(mode)?) as Box<dyn VideoSource>))
+        Target::Synthetic { mode, pairs } => {
+            let (mode, pairs) = (*mode, *pairs);
+            Box::new(move || {
+                Ok(Box::new(SyntheticSource::new(mode)?.with_pairs(pairs)) as Box<dyn VideoSource>)
+            })
         }
         #[cfg(windows)]
         Target::Device { selector, mode } => {
@@ -917,7 +979,7 @@ fn source_factory(target: &Target) -> SourceFactory {
 
 fn target_label(target: &Target) -> String {
     match target {
-        Target::Synthetic(_) => "TEST PATTERN".into(),
+        Target::Synthetic { .. } => "TEST PATTERN".into(),
         Target::Device {
             selector: DeviceSelector::Name(name),
             ..
@@ -976,6 +1038,7 @@ fn help_lines() -> Vec<String> {
         "F11 / ALT+ENTER  FULLSCREEN (ESC LEAVES)".into(),
         "M  MUTE     + / -  VOLUME".into(),
         "O  STATISTICS OVERLAY".into(),
+        "G  FRAME GENERATION (ADDS LATENCY)".into(),
         "D  CHOOSE DEVICE     R  RECONNECT NOW".into(),
     ]
 }
