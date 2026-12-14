@@ -28,7 +28,7 @@ use crate::capture::{
     SourceFactory, SourceInfo, VideoMode, VideoSource, spawn_capture,
 };
 use crate::cli::{SourceChoice, ViewerConfig};
-use crate::effects::Effects;
+use crate::effects::{Effects, Output};
 use crate::error::AppError;
 use crate::metrics::{DurationStats, Snapshot, ViewerMetrics};
 use crate::platform;
@@ -419,6 +419,10 @@ impl App {
         let taken_at = Instant::now();
         let Some(frame) = self.mailbox.take() else {
             tracing::warn!("wake-up without a frame (mailbox contract violated)");
+            // Present the current image: see `show_original` on dropped images.
+            if let Some(target) = target {
+                renderer.draw_and_present(target, true);
+            }
             return;
         };
         self.last_frame_at = Some(taken_at);
@@ -452,6 +456,10 @@ impl App {
 
     /// Only native 30 fps needs a second presentation. Never consume a
     /// mailbox wake here, and prefer new capture over a late timer.
+    ///
+    /// That preference ends at `acquire`: every acquired image is presented.
+    /// On DX12 a dropped image leaves the frame-latency waitable unsignalled,
+    /// so the next acquire blocks for wgpu's one-second timeout.
     fn show_original(&mut self, at: Instant, frame: Frame) {
         if self.mailbox.stats().pending {
             return;
@@ -463,13 +471,13 @@ impl App {
             self.effects.reset();
             return;
         };
-        if self.mailbox.stats().pending {
-            return;
-        }
-        let output = self.effects.finish_original(at, frame);
-        if self.mailbox.stats().pending {
-            return;
-        }
+        // A capture that arrived during the wait follows on the next refresh.
+        // Skip the optional deblur so it is not delayed further.
+        let output = if self.mailbox.stats().pending {
+            Output::original(frame)
+        } else {
+            self.effects.finish_original(at, frame)
+        };
         renderer.upload_frame(&output.frame);
         renderer.draw_and_present(target, true);
         let presented = Instant::now();

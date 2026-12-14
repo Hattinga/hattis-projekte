@@ -51,13 +51,20 @@ try {
             throw "Missing final statistics in $log"
         }
         $shown, $generated, $enhanced, $status = [int]$Matches[1], [int]$Matches[2], [int]$Matches[3], $Matches[4]
+        # Longest gap between presents in the per-second debug lines. Startup
+        # stays below about 60 ms. A gap near 1000 ms means a blocked acquire.
+        $gap = (Get-Content -LiteralPath $log | ForEach-Object {
+            if ($_ -match 'present interval min \S+ max ([\d.]+) ms') { [double]$Matches[1] }
+        } | Measure-Object -Maximum).Maximum
+        if ($gap -gt 250) { Write-Warning "Presentation stalled for $gap ms in $($case.Name)." }
         $ok = ($shown -gt 0) -and (($generated -gt 0) -eq [bool]$case.Generate) -and
-              (($enhanced -gt 0) -eq [bool]$case.Deblur) -and ($status -notmatch 'UNAVAILABLE')
+              (($enhanced -gt 0) -eq [bool]$case.Deblur) -and ($status -notmatch 'UNAVAILABLE') -and
+              ($gap -le 250)
         if ($case.Expected -and -not ($status.Contains($case.Expected))) {
             Write-Warning "Unstable cadence at shutdown in $($case.Name), check the log for drops."
         }
         if (-not $ok) { $failed++ }
-        [PSCustomObject]@{ Case=$case.Name; Pass=$ok; Shown=$shown; Generated=$generated; Enhanced=$enhanced; Status=$status }
+        [PSCustomObject]@{ Case=$case.Name; Pass=$ok; Shown=$shown; Generated=$generated; Enhanced=$enhanced; MaxGapMs=$gap; Status=$status }
     }
 } finally {
     $env:APPDATA, $env:LOCALAPPDATA, $env:RUST_LOG = $roaming, $local, $rustLog

@@ -106,7 +106,8 @@ Bilder und starke Schnitte. Die letzten 16 Vergleiche dienen der Anzeige.
 Bei 60 Hz müssen zwei aufeinanderfolgende Paare erkennbar sein, bevor ein
 Zwischenbild die erste Lieferung eines neuen Paars ersetzen darf. Die zweite
 Lieferung zeigt das echte Bild. Bei 30 Hz gibt es stattdessen einen Termin
-auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang.
+auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang,
+solange der Termin noch kein Swapchain-Bild hat (siehe Present-Pfad).
 Die zweite Präsentation erhöht `SHOWN`, ohne eine weitere Abholung zu zählen.
 Die aktuelle Rate kommt aus jedem Frame, auch nach einer Neuverhandlung.
 
@@ -133,7 +134,12 @@ für die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
 1. **Erst `acquire`, dann `take`.** `Surface::get_current_texture` blockiert
    je nach Present-Modus und `desired_maximum_frame_latency`, bei FIFO bis
    zum nächsten VBlank. Wer vorher den Frame nimmt, zeigt einen Frame, der
-   während des Wartens veraltet ist.
+   während des Wartens veraltet ist. **Jedes erhaltene Bild wird präsentiert.**
+   Unter DX12 wartet `acquire` auf das Frame-Latency-Waitable von DXGI. Ein
+   verworfenes Bild gibt es nicht wieder frei, und das nächste `acquire`
+   hängt bis zum Timeout von wgpu (1 s). Deshalb zeigt der 30-Hz-Termin nach
+   `acquire` das Original auch dann, wenn inzwischen ein neues Bild wartet.
+   Das neue Bild folgt eine Bildschirmperiode später.
 2. **Frame-Latenz 1** (Standard, `--frame-latency 1..3`): DX12
    `SetMaximumFrameLatency(1)`, also höchstens ein Bild in der Warteschlange.
    Die GPU-Last ist winzig, deshalb kostet das keinen Durchsatz.

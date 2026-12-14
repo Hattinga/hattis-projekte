@@ -157,7 +157,7 @@ pub struct Output {
 }
 
 impl Output {
-    fn original(frame: Frame) -> Self {
+    pub fn original(frame: Frame) -> Self {
         Self {
             frame,
             generated: false,
