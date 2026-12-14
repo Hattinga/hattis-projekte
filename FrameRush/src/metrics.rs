@@ -121,6 +121,11 @@ impl ViewerMetrics {
         self.track_sequence(sequence);
         self.ready_to_take
             .record(taken_at.saturating_duration_since(ready_at));
+        self.record_present(ready_at, presented_at);
+    }
+
+    /// A timer can present an original after its midpoint without a new take.
+    pub fn record_present(&mut self, ready_at: Instant, presented_at: Instant) {
         self.ready_to_present
             .record(presented_at.saturating_duration_since(ready_at));
         if let Some(last) = self.last_present {
@@ -192,6 +197,27 @@ mod tests {
         assert_eq!(s.mean(), Some(ms(4)));
         assert_eq!(s.min(), Some(ms(2)));
         assert_eq!(s.max(), Some(ms(6)));
+    }
+
+    #[test]
+    fn extra_present_does_not_count_as_a_mailbox_take() {
+        let start = Instant::now();
+        let mut metrics = ViewerMetrics::new(start);
+        metrics.record_shown(0, start, start + ms(1), start + ms(4));
+        metrics.record_present(start, start + ms(20));
+        let view = metrics.snapshot(
+            start + ms(1000),
+            MailboxStats {
+                published: 1,
+                taken: 1,
+                replaced: 0,
+                pending: false,
+            },
+        );
+        assert_eq!(view.ready_to_take.mean(), Some(ms(1)));
+        assert_eq!(view.ready_to_present.mean(), Some(ms(12)));
+        assert_eq!(view.present_interval.mean(), Some(ms(16)));
+        assert_eq!((view.total_published, view.total_shown), (1, 2));
     }
 
     #[test]

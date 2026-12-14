@@ -170,6 +170,7 @@ mod tests {
     fn frame(format: PixelFormat, width: u32, height: u32, data: Vec<u8>) -> Frame {
         Frame {
             sequence: 1,
+            frame_rate: crate::capture::FrameRate::new(30, 1).unwrap(),
             width,
             height,
             format,

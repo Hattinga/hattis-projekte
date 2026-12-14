@@ -6,7 +6,7 @@ mod nvidia;
 use std::str::FromStr;
 use std::time::{Duration, Instant};
 
-use crate::capture::{Frame, FrameBuffers, FrameRate, PixelFormat};
+use crate::capture::{Frame, FrameBuffers, PixelFormat};
 
 #[derive(Debug, Default, PartialEq, Eq, Clone, Copy)]
 pub enum Generation {
@@ -67,7 +67,8 @@ impl Cadence {
         }
     }
 
-    fn observe(&mut self, frame: &Frame, rate: FrameRate) -> (Action, Option<Frame>) {
+    fn observe(&mut self, frame: &Frame) -> (Action, Option<Frame>) {
+        let rate = frame.frame_rate;
         let old = self.previous.replace(frame.clone());
         let Some(prev) = old.as_ref() else {
             return (Action::Original, None);
@@ -76,6 +77,7 @@ impl Cadence {
         let native = (29.0..=30.5).contains(&fps);
         let dt = frame.ready_at.saturating_duration_since(prev.ready_at);
         if frame.sequence != prev.sequence.wrapping_add(1)
+            || prev.frame_rate != rate
             || (prev.width, prev.height, prev.format, prev.color)
                 != (frame.width, frame.height, frame.format, frame.color)
             || !(native || (58.0..=61.0).contains(&fps))
@@ -148,6 +150,22 @@ pub struct Effects {
     pub enhanced: u64,
 }
 
+pub struct Output {
+    pub frame: Frame,
+    generated: bool,
+    enhanced: bool,
+}
+
+impl Output {
+    fn original(frame: Frame) -> Self {
+        Self {
+            frame,
+            generated: false,
+            enhanced: false,
+        }
+    }
+}
+
 impl Effects {
     pub fn new(options: Options) -> Self {
         Self {
@@ -165,6 +183,24 @@ impl Effects {
     pub fn reset(&mut self) {
         self.cadence = Cadence::default();
         self.pending = None;
+    }
+
+    /// Do useful processing before the potentially blocking FIFO acquire
+    /// only when an effect can apply. Otherwise retain latest-frame delivery.
+    pub fn prepare_early(&self) -> bool {
+        self.options.deblur
+            || (self.enabled
+                && (self.cadence.pairs > 0
+                    || self
+                        .cadence
+                        .previous
+                        .as_ref()
+                        .is_some_and(|f| (29.0..=30.5).contains(&f.frame_rate.as_f64()))))
+    }
+
+    pub fn record_present(&mut self, output: &Output) {
+        self.generated += u64::from(output.generated);
+        self.enhanced += u64::from(output.enhanced);
     }
 
     pub fn toggle(&mut self) -> String {
@@ -212,7 +248,7 @@ impl Effects {
 
     // A real 30 Hz source has a second slot. Apply the same optional
     // sharpening as on the midpoint, with the budget for this slot.
-    pub fn finish_original(&mut self, at: Instant, frame: Frame) -> Frame {
+    pub fn finish_original(&mut self, at: Instant, frame: Frame) -> Output {
         if self.options.deblur
             && let Some(image) = self.nvidia.run(
                 &frame,
@@ -222,17 +258,38 @@ impl Effects {
                 at,
             )
         {
-            self.enhanced += 1;
-            return image;
+            return Output {
+                frame: image,
+                generated: false,
+                enhanced: true,
+            };
         }
-        frame
+        Output::original(frame)
     }
 
-    pub fn process(&mut self, frame: Frame, rate: FrameRate, overlay: bool) -> Frame {
+    /// Only present speculative work if it still belongs to the newest
+    /// capture. Never spend a second processing budget in the same slot.
+    pub fn resolve(&mut self, preview: Option<Output>, newest: Frame, overlay: bool) -> Output {
+        match preview {
+            None => self.process(newest, overlay),
+            Some(p)
+                if p.frame.sequence == newest.sequence && p.frame.ready_at == newest.ready_at =>
+            {
+                p
+            }
+            Some(_) => {
+                self.reset();
+                Output::original(newest)
+            }
+        }
+    }
+
+    pub fn process(&mut self, frame: Frame, overlay: bool) -> Output {
+        let rate = frame.frame_rate;
         // Never drain an obsolete original after another capture has arrived.
         self.pending = None;
         let (action, previous) = if self.enabled || overlay {
-            self.cadence.observe(&frame, rate)
+            self.cadence.observe(&frame)
         } else {
             if self.cadence.previous.is_some() {
                 self.cadence = Cadence::default();
@@ -264,7 +321,9 @@ impl Effects {
                 output = Some(result);
             }
         }
-        let Some(image) = output else { return frame };
+        let Some(image) = output else {
+            return Output::original(frame);
+        };
         if generated {
             let slot = if let Action::Midpoint(Some(half)) = action {
                 half
@@ -273,24 +332,24 @@ impl Effects {
             };
             let at = frame.ready_at + slot;
             if Instant::now() >= at {
-                return frame;
+                return Output::original(frame);
             }
             if matches!(action, Action::Midpoint(Some(_))) {
                 self.pending = Some((at, frame));
             }
-            self.generated += 1;
         }
-        if enhanced {
-            self.enhanced += 1;
+        Output {
+            frame: image,
+            generated,
+            enhanced,
         }
-        image
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::capture::ColorSpace;
+    use crate::capture::{ColorSpace, FrameRate};
 
     fn rate(fps: u32) -> FrameRate {
         FrameRate::new(fps, 1).unwrap()
@@ -299,6 +358,7 @@ mod tests {
     fn sample(seq: u64, value: u8) -> Frame {
         Frame {
             sequence: seq,
+            frame_rate: rate(60),
             width: 96,
             height: 72,
             format: PixelFormat::Nv12,
@@ -308,8 +368,9 @@ mod tests {
         }
     }
 
-    fn bar(seq: u64, x: usize, at: Instant) -> Frame {
+    fn bar(seq: u64, x: usize, at: Instant, rate: FrameRate) -> Frame {
         let mut frame = sample(seq, 16);
+        frame.frame_rate = rate;
         for row in std::sync::Arc::make_mut(&mut frame.data)[..96 * 72]
             .as_chunks_mut::<96>()
             .0
@@ -328,15 +389,21 @@ mod tests {
             let start = Instant::now();
             for i in 0..24 {
                 let image = if pairs { i / 2 } else { i };
-                let f = bar(i, 24 + 8 * (image % 3) as usize, start + r.time_of_frame(i));
+                let f = bar(
+                    i,
+                    24 + 8 * (image % 3) as usize,
+                    start + r.time_of_frame(i),
+                    r,
+                );
                 let expected = f.data.clone();
-                let result = effects.process(f, r, true);
-                assert!(std::sync::Arc::ptr_eq(&result.data, &expected));
+                let result = effects.process(f, true);
+                effects.record_present(&result);
+                assert!(std::sync::Arc::ptr_eq(&result.frame.data, &expected));
             }
             assert!(effects.status().contains(expected));
             assert_eq!(effects.generated, 0);
             assert!(effects.deadline().is_none());
-            effects.process(sample(99, 16), r, false);
+            effects.process(sample(99, 16), false);
             assert!(effects.cadence.previous.is_none());
         }
     }
@@ -351,9 +418,11 @@ mod tests {
         let start = Instant::now() + Duration::from_secs(2);
         for i in 0..8 {
             let x = 16 + 8 * (i as usize / 2);
-            let f = bar(i, x, start + r.time_of_frame(i));
+            let f = bar(i, x, start + r.time_of_frame(i), r);
             let pixels = f.data.clone();
-            let image = effects.process(f, r, false);
+            let result = effects.process(f, false);
+            effects.record_present(&result);
+            let image = result.frame;
             if [4, 6].contains(&i) {
                 assert_ne!(image.data, pixels);
             } else {
@@ -369,7 +438,7 @@ mod tests {
         let mut cadence = Cadence::default();
         let values = [20, 21, 40, 41, 60, 60, 80, 80, 100, 120, 140, 160];
         for (i, v) in values.into_iter().enumerate() {
-            let (action, prev) = cadence.observe(&sample(i as u64, v), rate(60));
+            let (action, prev) = cadence.observe(&sample(i as u64, v));
             if [4, 6, 8].contains(&i) {
                 assert_eq!(action, Action::Midpoint(None));
                 assert_eq!(prev.unwrap().sequence, i as u64 - 1);
@@ -385,7 +454,12 @@ mod tests {
             let mut cadence = Cadence::default();
             for i in 0..20 {
                 assert_eq!(
-                    cadence.observe(&sample(i, i as u8 * 10), rate(fps)).0,
+                    cadence
+                        .observe(&Frame {
+                            frame_rate: rate(fps),
+                            ..sample(i, i as u8 * 10)
+                        })
+                        .0,
                     Action::Original
                 );
             }
@@ -396,39 +470,72 @@ mod tests {
     fn skip_cuts_stills_gaps_and_format_changes() {
         let mut c = Cadence::default();
         let r = rate(30);
-        for f in [sample(0, 20), sample(1, 20), sample(2, 200), sample(4, 180)] {
-            assert_eq!(c.observe(&f, r).0, Action::Original);
+        let start = Instant::now();
+        let make = |seq, v| Frame {
+            frame_rate: r,
+            ready_at: start + r.time_of_frame(seq),
+            ..sample(seq, v)
+        };
+        for f in [make(0, 20), make(1, 20), make(2, 200), make(4, 180)] {
+            assert_eq!(c.observe(&f).0, Action::Original);
         }
-        let mut changed = sample(5, 160);
+        let mut changed = make(5, 160);
         changed.width = 72;
         changed.height = 96;
-        assert_eq!(c.observe(&changed, r).0, Action::Original);
+        assert_eq!(c.observe(&changed).0, Action::Original);
         let mut late = changed;
         late.sequence += 1;
         late.ready_at += Duration::from_secs(2);
-        assert_eq!(c.observe(&late, r).0, Action::Original);
+        assert_eq!(c.observe(&late).0, Action::Original);
+        c.observe(&sample(9, 20));
+        let switched = Frame {
+            ready_at: Instant::now() + r.time_of_frame(1),
+            ..make(10, 40)
+        };
+        assert_eq!(c.observe(&switched).0, Action::Original);
+    }
+
+    #[test]
+    fn replacement_discards_prepared_midpoint_and_its_timer() {
+        let mut effects = Effects::new(Options {
+            generation: Generation::Motion,
+            deblur: false,
+        });
+        let r = rate(30);
+        let start = Instant::now() + Duration::from_secs(2);
+        effects.process(bar(0, 24, start, r), false);
+        assert!(effects.prepare_early());
+        let preview = effects.process(bar(1, 32, start + r.time_of_frame(1), r), false);
+        assert!(preview.generated && effects.deadline().is_some());
+        let current = bar(2, 40, start + r.time_of_frame(2), r);
+        let shown = effects.resolve(Some(preview), current.clone(), false);
+        effects.record_present(&shown);
+        assert_eq!(shown.frame.data, current.data);
+        assert_eq!(effects.generated, 0);
+        assert!(effects.deadline().is_none());
     }
 
     #[test]
     fn native_30_releases_original_once_and_cancels_on_reset() {
         let mut effects = Effects::new(Options::default());
         let rate = FrameRate::new(30_000, 1001).unwrap();
-        effects.process(sample(0, 10), rate, false);
+        effects.process(sample(0, 10), false);
         assert!(effects.deadline().is_none());
         effects.toggle();
         let start = Instant::now() + Duration::from_secs(1);
-        let a = bar(1, 24, start);
-        let b = bar(2, 32, start + rate.time_of_frame(1));
-        effects.process(a, rate, false);
-        effects.process(b.clone(), rate, false);
+        let a = bar(1, 24, start, rate);
+        let b = bar(2, 32, start + rate.time_of_frame(1), rate);
+        effects.process(a, false);
+        let midpoint = effects.process(b.clone(), false);
+        effects.record_present(&midpoint);
         let at = b.ready_at + rate.time_of_frame(1) / 2;
         assert_eq!(effects.deadline(), Some(at));
         assert!(effects.take_due(at - Duration::from_millis(1)).is_none());
         assert_eq!(effects.take_due(at).unwrap().1.data, b.data);
         assert!(effects.take_due(at).is_none());
         assert_eq!(effects.generated, 1);
-        let next = bar(3, 40, b.ready_at + rate.time_of_frame(1));
-        effects.process(next, rate, false);
+        let next = bar(3, 40, b.ready_at + rate.time_of_frame(1), rate);
+        effects.process(next, false);
         assert!(effects.deadline().is_some());
         effects.reset();
         assert!(effects.deadline().is_none());

@@ -205,6 +205,7 @@ impl VideoSource for SyntheticSource {
 
         Ok(Some(Frame {
             sequence: index,
+            frame_rate: rate,
             width: self.info.mode.width,
             height: self.info.mode.height,
             format: self.info.mode.format,

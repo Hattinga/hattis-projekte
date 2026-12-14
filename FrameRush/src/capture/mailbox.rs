@@ -103,6 +103,15 @@ impl<T> Mailbox<T> {
         }
     }
 
+    /// Preview the current item without consuming its wake. Used with
+    /// Arc-backed video data to start work while waiting for the display.
+    pub fn peek(&self) -> Option<T>
+    where
+        T: Clone,
+    {
+        self.lock().slot.clone()
+    }
+
     /// Takes the newest item, leaving the slot empty.
     pub fn take(&self) -> Option<T> {
         let mut inner = self.lock();
@@ -144,6 +153,18 @@ mod tests {
         let mailbox = Mailbox::<u32>::new();
         assert_eq!(mailbox.take(), None);
         assert_eq!(mailbox.stats(), MailboxStats::default());
+    }
+
+    #[test]
+    fn preview_preserves_the_single_wake_and_allows_replacement() {
+        let mailbox = Mailbox::new();
+        assert_eq!(mailbox.publish(1), PublishOutcome::Stored);
+        assert_eq!(mailbox.peek(), Some(1));
+        assert_eq!(mailbox.stats().taken, 0);
+        assert_eq!(mailbox.publish(2), PublishOutcome::Replaced);
+        assert_eq!(mailbox.take(), Some(2));
+        assert_eq!(mailbox.stats().taken, 1);
+        assert_eq!(mailbox.publish(3), PublishOutcome::Stored);
     }
 
     #[test]

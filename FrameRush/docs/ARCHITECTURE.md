@@ -5,6 +5,7 @@ Stand 14.12.2026 auf Basis von Version 1.0.
 - Ton über WASAPI
 - Geräteauswahl, Wiederverbinden und gemerkte Einstellungen
 - Release-Paket
+- Optionale Zwischenbilder für 60 Hz und experimentelle NVIDIA-Videoeffekte
 
 Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
 (M3) ist bewusst nicht gemessen.
@@ -29,7 +30,7 @@ Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
                                      5. metrics.record_shown()
 ```
 
-Für das Video gibt es zwei Threads und eine Übergabestelle. Der
+Im Standardbetrieb gibt es für das Video zwei Threads und eine Übergabestelle. Der
 Capture-Thread wartet nie auf den Renderer. Der Renderer bekommt immer den
 neuesten Frame, ältere werden verworfen statt gepuffert. Der Ton läuft auf
 einem dritten, eigenen Thread (siehe „Ton“).
@@ -51,6 +52,10 @@ einem dritten, eigenen Thread (siehe „Ton“).
 | `src/capture/synthetic.rs` | synthetische Quelle mit Testbild und Takt, mit Tests |
 | `src/capture/media_foundation.rs` | MF-Geräte, gemeldete Medientypen und alle Attribute auflisten, COM/MF-Sitzung |
 | `src/capture/media_foundation/source.rs` | `MediaFoundationSource`: asynchroner Source Reader, NV12-Kopie, Farbraum, mit Tests |
+| `src/effects/mod.rs` | Vergleich der Eingangsbilder, Zeitplanung, Verwerfen überholter Ergebnisse |
+| `src/effects/motion.rs` | CPU-Bewegungsschätzung in NV12 und BGRA |
+| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Farbumrechnung und Laden der optionalen DLL |
+| `native/vfx/adapter.cpp` | C-Schnittstelle zum NVIDIA Video Effects SDK |
 | `src/render/mod.rs` | wgpu/DX12: Surface, Pipelines, Upload, Present, Letterbox |
 | `src/render/*.wgsl` | Fullscreen-Dreieck, BGRA- und NV12-Shader, Overlay |
 | `src/metrics.rs` | FPS, Drops, Software-Zeiten |
@@ -91,6 +96,37 @@ mehr das Bild liest. Hält etwa eine Diagnose alle drei Bilder fest, bekommt
 das nächste Bild einen separaten Puffer. Nach `upload_frame` gibt der
 Renderer seine Referenz noch vor dem Present frei. Bei einem Formatwechsel
 legt die Quelle die Puffer neu an.
+
+## Optionale Videoeffekte
+
+Der normale Ablauf oben bleibt bei ausgeschalteten Effekten erhalten. Mit
+**O** oder aktiver Interpolation hält FrameRush eine Referenz auf das letzte
+Eingangsbild. Ein Vergleich jedes 127. Pixels erkennt nahezu identische
+Bilder und starke Schnitte. Die letzten 16 Vergleiche dienen der Anzeige.
+Bei 60 Hz müssen zwei aufeinanderfolgende Paare erkennbar sein, bevor ein
+Zwischenbild die erste Lieferung eines neuen Paars ersetzen darf. Die zweite
+Lieferung zeigt das echte Bild. Bei 30 Hz gibt es stattdessen einen Termin
+auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang.
+Die zweite Präsentation erhöht `SHOWN`, ohne eine weitere Abholung zu zählen.
+Die aktuelle Rate kommt aus jedem Frame, auch nach einer Neuverhandlung.
+
+Zur Vorbereitung kann der Viewer vor `acquire` mit `mailbox.peek()` eine
+Referenz auf das aktuelle Bild holen. Dabei bleibt der Slot belegt, sodass
+die Quelle weiter Bilder ersetzen kann, ohne zusätzliche Weckrufe auszulösen.
+Erst nach `acquire` folgt wie üblich genau ein `take`. Bei abweichender
+Sequenz oder Zeit verwirft der Viewer das vorbereitete Ergebnis und den
+zugehörigen Timer. Ein zweiter Rechendurchgang entfällt.
+
+Motion sucht pro 24×24-Block eine Verschiebung in beide Richtungen. Bei
+unsicherer Zuordnung bleiben die Pixel des neueren Bildes erhalten. Das
+Zeitbudget bis zum Abbruch beträgt 13 ms ab Eingang. NVIDIA nutzt einen
+eigenen Worker mit höchstens einem offenen Auftrag. Während des Ladens oder
+nach Ablauf von 14 ms ab Beginn des Anzeigeschritts bleibt das Original bzw.
+ein bereits fertiges Motion-Bild verfügbar. Verspätete Antworten werden
+verworfen. Bei Wechsel zwischen BGRA und NV12 behält der Renderer beide
+Textursätze gleicher Größe. Vorherige Eingaben und umgerechnete Bilder
+können zusätzliche Puffer belegen. Zwischenbilder werden nie wieder Eingaben
+für die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
 
 ## Present-Pfad
 

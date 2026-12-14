@@ -283,6 +283,10 @@ impl Renderer {
         }
     }
 
+    pub fn configured(&self) -> bool {
+        self.configured
+    }
+
     /// Gets the next swapchain image. This is where the present mode and frame
     /// latency make the thread wait. `None` means: skip this frame.
     pub fn acquire(&mut self) -> Option<wgpu::SurfaceTexture> {

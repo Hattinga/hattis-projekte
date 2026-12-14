@@ -418,6 +418,7 @@ impl MediaFoundationSource {
 
         Ok(Some(Frame {
             sequence: self.clock.next(read.timestamp),
+            frame_rate: self.stream.frame_rate,
             width: self.stream.width,
             height: self.stream.height,
             format: PixelFormat::Nv12,

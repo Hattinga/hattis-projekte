@@ -239,6 +239,8 @@ impl FrameBuffers {
 /// One video frame owned by the pipeline.
 #[derive(Clone)]
 pub struct Frame {
+    /// Current negotiated rate, which may change while a device is open.
+    pub frame_rate: FrameRate,
     /// Monotonic per-source counter. Gaps mean the source itself skipped
     /// frames (as opposed to the mailbox dropping them).
     pub sequence: u64,
@@ -531,6 +533,7 @@ mod tests {
             }
             Ok(Some(Frame {
                 sequence: self.next,
+                frame_rate: self.info.mode.frame_rate,
                 width: 2,
                 height: 2,
                 format: PixelFormat::Bgra8,

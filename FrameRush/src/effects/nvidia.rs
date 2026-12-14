@@ -224,6 +224,7 @@ mod tests {
     fn image(sequence: u64) -> Frame {
         Frame {
             sequence,
+            frame_rate: crate::capture::FrameRate::new(60, 1).unwrap(),
             width: 2,
             height: 2,
             format: PixelFormat::Bgra8,

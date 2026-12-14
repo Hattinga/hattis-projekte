@@ -13,7 +13,24 @@ Work in `FrameRush/` on `codex/framerush-performance` in the Hattinga/hattis-pro
 
 1. Optional bridge in `native/vfx/adapter.cpp` and `scripts/build-vfx.ps1`. The bridge exports versioned C functions for create/run/destroy. Inputs and output are tightly packed BGRA8. Bit 0 selects 2× Video Frame Generation and bit 1 selects Video Super Resolution Deblur Medium at 1:1. One session on one thread. All calls are synchronous inside the worker. Compare against [NVIDIA VFX samples](https://github.com/NVIDIA-Maxine/VFX-SDK-Samples/tree/52011f8) if SDK headers change.
 2. Viewer integration in `src/effects`, `src/app.rs`, `src/cli.rs`, `src/capture` and `src/render`. Debug tests passed (86, 3 ignored), Clippy clean. Early DX12 synthetic tests showed 30 fps input with 60 presents/s after warm-up, detected paired input and zero interpolation on live-rate synthetic 60. The CPU mock with both effects produced 141 midpoints at 640×360 in 5 s. One 1080p mock run missed every deadline with 15.9 ms ready-to-present even on passthrough. Investigate waiting on FIFO before starting effects.
-3. Before packaging, check mid-stream format changes, late timers, metrics, fmt, Clippy, debug/release tests and synthetic smoke runs. Write end-user setup in `docs/VIDEO_EFFECTS.md` and package via `./scripts/package.ps1 -Preview`.
+3. Resolved that timing issue. Taking before FIFO acquire let the event queue continuously refill in a stress run, starving the exit timer. Keep the final design in [ARCHITECTURE.md](ARCHITECTURE.md). Preview an Arc with `peek`, process it while the slot is occupied, acquire, then take exactly once. Discard an obsolete preview and its timer. Frame rate travels with each frame through media type changes. Timed originals count as presents only. Rustfmt, Clippy with warnings denied, debug and release tests passed (89 each, 3 ignored). See [VIDEO_EFFECTS.md](VIDEO_EFFECTS.md) for user setup.
+
+## Synthetic checks after the timing fix
+
+Windows x64, Ryzen 7 7730U with AMD Radeon, release EXE, DX12 FIFO, NV12, overlay enabled, audio disabled. Each row is a single 5 s run including startup. Shown counts include repeats and midpoints. The current laptop logs are under ignored `target/perf/peek_*/FrameRush/framerush.log`. They may disappear on a clean checkout.
+
+| Input and effect at 1080p unless noted | Published | Shown | Generated | Deblurred | Late NVIDIA requests |
+|---|---:|---:|---:|---:|---:|
+| Paired 60, effects off | 302 | 296 | 0 | 0 | — |
+| Paired 60, Motion | 302 | 296 | 146 | 0 | — |
+| Distinct 60, Motion | 302 | 295 | 0 | 0 | — |
+| Native 30, Motion | 152 | 235 | 117 | 0 | — |
+| Paired 60, NVIDIA requested without DLL | 303 | 297 | 0 | 0 | 0 |
+| Paired 60, CPU mock VFG | 303 | 295 | 142 | 0 | 2 |
+| Paired 60, CPU mock VFG and deblur | 303 | 289 | 127 | 279 | 3 |
+| Native 30, CPU mock both, 640×360 | 152 | 291 | 144 | 289 | 0 |
+
+The native 30 Motion run lost 31 frames in a first-second startup stall and then showed 59–60 fps in the following complete windows. The paired test showed `LIKELY 30 IN 60` even with effects off, distinct 60 showed `LIKELY 60 IN 60` and the missing DLL showed `RTX UNAVAILABLE`. All eight runs exited normally. Counts from the CPU mock say nothing about RTX speed or quality. No PS5 footage or hardware latency measurements are implied.
 
 ## Safety and verification
 

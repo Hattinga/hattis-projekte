@@ -399,13 +399,21 @@ impl App {
         self.last_audio_state = None;
     }
 
-    /// New frame in the mailbox: acquire → take newest → upload → present.
+    /// Always acquire before take. A cheap Arc preview lets effects run
+    /// before the FIFO wait while the mailbox still coalesces new arrivals.
     fn on_frame_ready(&mut self) {
         // Per the mailbox contract every wake-up takes exactly once, also on
         // paths that cannot present, so the next frame triggers a new wake.
         let Some(renderer) = self.renderer.as_mut() else {
             drop(self.mailbox.take());
             return;
+        };
+        let preview = if renderer.configured() && self.effects.prepare_early() {
+            self.mailbox
+                .peek()
+                .map(|f| self.effects.process(f, self.settings.overlay))
+        } else {
+            None
         };
         let target = renderer.acquire();
         let taken_at = Instant::now();
@@ -414,31 +422,32 @@ impl App {
             return;
         };
         self.last_frame_at = Some(taken_at);
-        // No swapchain image (e.g. minimized): drop the frame without
-        // uploading it; nothing would show it.
-        match target {
-            Some(target) => {
-                let frame = if let Some(info) = &self.source {
-                    self.effects
-                        .process(frame, info.mode.frame_rate, self.settings.overlay)
-                } else {
-                    frame
-                };
-                renderer.upload_frame(&frame);
-                // wgpu has staged its own copy. Let capture reuse these bytes
-                // even if presentation blocks on the display.
-                drop(frame.data);
-                renderer.draw_and_present(target, true);
-                let presented_at = Instant::now();
-                self.metrics
-                    .record_shown(frame.sequence, frame.ready_at, taken_at, presented_at);
-                self.last_present = Some(presented_at);
-            }
-            None => {
-                self.effects.reset();
-                self.metrics.record_not_shown(frame.sequence);
-            }
+        let Some(target) = target else {
+            self.effects.reset();
+            self.metrics.record_not_shown(frame.sequence);
+            return;
+        };
+        // Media Foundation can renegotiate the format without reconnecting.
+        if let Some(info) = &mut self.source {
+            info.mode = VideoMode {
+                width: frame.width,
+                height: frame.height,
+                frame_rate: frame.frame_rate,
+                format: frame.format,
+            };
         }
+        let output = self.effects.resolve(preview, frame, self.settings.overlay);
+        self.effects.record_present(&output);
+        let frame = output.frame;
+        renderer.upload_frame(&frame);
+        // wgpu has staged its own copy. Let capture reuse these bytes
+        // even if presentation blocks on the display.
+        drop(frame.data);
+        renderer.draw_and_present(target, true);
+        let presented_at = Instant::now();
+        self.metrics
+            .record_shown(frame.sequence, frame.ready_at, taken_at, presented_at);
+        self.last_present = Some(presented_at);
     }
 
     /// Only native 30 fps needs a second presentation. Never consume a
@@ -454,13 +463,19 @@ impl App {
             self.effects.reset();
             return;
         };
-        let taken = Instant::now();
-        let frame = self.effects.finish_original(at, frame);
-        renderer.upload_frame(&frame);
+        if self.mailbox.stats().pending {
+            return;
+        }
+        let output = self.effects.finish_original(at, frame);
+        if self.mailbox.stats().pending {
+            return;
+        }
+        renderer.upload_frame(&output.frame);
         renderer.draw_and_present(target, true);
         let presented = Instant::now();
+        self.effects.record_present(&output);
         self.metrics
-            .record_shown(frame.sequence, frame.ready_at, taken, presented);
+            .record_present(output.frame.ready_at, presented);
         self.last_present = Some(presented);
     }
 

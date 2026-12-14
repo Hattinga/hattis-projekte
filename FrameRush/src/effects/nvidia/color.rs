@@ -73,6 +73,7 @@ mod tests {
     fn nv12(width: u32, height: u32, color: ColorSpace, data: &[u8]) -> Frame {
         Frame {
             sequence: 0,
+            frame_rate: crate::capture::FrameRate::new(60, 1).unwrap(),
             width,
             height,
             color,
