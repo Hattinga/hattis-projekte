@@ -35,6 +35,11 @@ entpackten Ordner in PowerShell starten.
 .\FrameRush.exe --synthetic --fps 60 --overlay --frame-gen motion
 ```
 
+Für einen automatischen Test aller drei Fälle und einen Vergleich mit
+ausgeschalteten Effekten genügt `.\scripts\check-effects.ps1`. Das Skript
+verwendet eigene Einstellungen im angezeigten temporären Ordner und öffnet
+weder die Capture-Karte noch Audiogeräte.
+
 - **30 in 60** läuft nach der Erkennung beispielsweise als B, B/C, C, C/D,
   D. B/C ist ein berechnetes Bild auf halbem Weg. Der Viewer zeigt es beim
   ersten Eintreffen von C und das Original beim zweiten. Die Ausgabe bleibt
@@ -77,13 +82,19 @@ enthält den Adapter als Quelltext. Für Motion genügt die EXE allein.
 .\install_feature.ps1 -features nvvfxvideoframegeneration,nvvfxvideosuperres
 ```
 
-4. Zurück im **entpackten FrameRush-Ordner** den Adapter bauen und mit
-   dem Testbild starten. Den Beispielpfad an die eigene Installation anpassen.
+4. Zurück im **entpackten FrameRush-Ordner** den Adapter bauen und automatisch
+   prüfen. Den Beispielpfad an die eigene Installation anpassen.
 
 ```powershell
 $sdk = 'C:\VFXSDK'
-.\scripts\build-vfx.ps1 -SdkRoot $sdk -Launch -ViewerArgs @('--synthetic-pairs','--frame-gen','nvidia','--overlay')
+.\scripts\build-vfx.ps1 -SdkRoot $sdk -Check
 ```
+
+   Die sechs kurzen Durchläufe testen auch die Schärfung separat und
+   zusammen mit der Zwischenbildberechnung. `Pass` prüft, ob der Viewer
+   Bilder anzeigt und die erwarteten Zähler steigen oder auf null bleiben.
+   Die Logdateien zeigen Aussetzer und Zeitüberschreitungen. Die Bildqualität
+   muss zusätzlich am Monitor beurteilt werden.
 
 5. Bei weiteren Starts mit der gespeicherten Karte den Build überspringen.
    Jeweils nur einen der folgenden Befehle ausführen. Die zweite Variante

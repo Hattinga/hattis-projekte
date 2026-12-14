@@ -9,6 +9,16 @@ Work in `FrameRush/` on `codex/framerush-performance` in the Hattinga/hattis-pro
 - A 30 fps game can send A A B B C C over HDMI at 60 Hz. Show a cadence estimate on O. G enables interpolation. Do not equate capture or presentation rate with engine frames or input responsiveness.
 - HDMI carries the final image. The [Streamline guide](https://github.com/NVIDIA-RTX/Streamline/blob/main/docs/ProgrammingGuideDLSS_G.md) requires game buffers such as depth and motion vectors for DLSS Frame Generation. [NVIDIA's DLSS 5 SDK access update](https://forums.developer.nvidia.com/t/official-dlss-5-neural-rendering-plugin-access-for-unreal-engine-5-8-2/382731) describes partner-only availability. Revisit only if there is an official API supporting video-only input. Never label this implementation DLSS.
 
+## Resume here
+
+The portable preview is implemented. Commits `28bda9c`, `9223162` and `c18a991` cover the adapter, viewer integration and timing fix respectively. The next meaningful validation requires the RTX desktop. Do not copy the development mock to that machine.
+
+1. Rebuild on the desktop with `cargo build --release --locked` or extract the preview ZIP. No Rust toolchain is needed for the latter. Follow [VIDEO_EFFECTS.md](VIDEO_EFFECTS.md) for VS, NVIDIA VFX SDK 1.3.x and the two feature packages.
+2. Run `.\scripts\build-vfx.ps1 -SdkRoot C:\VFXSDK -Check` with the actual SDK path. Keep the screen awake and record GPU, driver, SDK version, ZIP or Git revision and logs. A missing header, import library, proxy or model is a setup issue to diagnose before benchmarking. No vendor files are in the ZIP.
+3. Check all six rows. Inspect `GENERATED`, `DEBLUR`, `LATE`, mailbox drops and the steady-state interval in each log. A pass only checks the presence or absence of outputs. Compare ten seconds of continuous camera movement on the same display with effects off, Motion, NVIDIA VFG and deblur separately. Only combine the latter two if both work. Investigate conversion / host transfers and the capture-to-acquire phase if results often miss 14 ms. Avoid increasing the buffer depth to hide misses.
+4. With PS5 and UGREEN, compare a known 30 fps game mode and a 60 fps mode at 1080p60. Check `O` and `G`, HUD artifacts, sharp edges, hard cuts, audio sync, full screen, minimize, disconnect/reconnect, mode switches and Discord window share. Keep opt-in defaults. A high-speed camera or equivalent is needed for actual HDMI-to-display latency.
+5. Append real results and open defects here. Commit and push verified work on this branch. Leave unrelated monorepo files untouched.
+
 ## Checkpoints
 
 1. Optional bridge in `native/vfx/adapter.cpp` and `scripts/build-vfx.ps1`. The bridge exports versioned C functions for create/run/destroy. Inputs and output are tightly packed BGRA8. Bit 0 selects 2× Video Frame Generation and bit 1 selects Video Super Resolution Deblur Medium at 1:1. One session on one thread. All calls are synchronous inside the worker. Compare against [NVIDIA VFX samples](https://github.com/NVIDIA-Maxine/VFX-SDK-Samples/tree/52011f8) if SDK headers change.
@@ -40,7 +50,14 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo test --release --locked
 cargo build --release --locked
-.\target\release\framerush.exe --synthetic-pairs --frame-gen motion --no-audio --overlay --exit-after 10
+.\scripts\check-effects.ps1
+.\scripts\package.ps1 -Preview
 ```
 
 Avoid blanket `--ignored` runs because some tests open attached devices. Logs are at `%LOCALAPPDATA%\FrameRush\framerush.log`. Use isolated APPDATA and LOCALAPPDATA in the test shell to preserve preferences. Never publish SDK files, NGC credentials, build output or mock DLLs. A temporary mock in ignored `target/vfx-mock` performs a CPU average and identity deblur. MSVC compilation against that mock and direct ABI tests for all three flag combinations, padded rows and invalid arguments passed. This checks integration only. Actual NVIDIA headers, loading the models, output quality, latency and GPU performance remain unverified.
+
+`check-effects.ps1` uses private per-run folders under `%TEMP%\FrameRush-check-*` and restores the caller's environment. The six-case check via `build-vfx.ps1 -Check` passed against the **CPU mock**. Paired 1080p counts varied strongly (44 generated in one 6 s mock run versus 142 in the 5 s run above). The test verifies basic operation. It does not guarantee frame rates. The packaging script recreates the selected dist folder. Keep the original ZIP by passing `-Preview`. Output is ignored by Git and can be rebuilt with the commands above.
+
+## Extracted preview verification
+
+`dist/FrameRush-1.0.0-effects-preview-windows-x64.zip` built in release mode with the Windows icon. SHA-256 for the local archive was `DCE84AB544187FB13042D348664CD93B8190B9D709D1F4AF700C73E68F728B44`. The archive contains the viewer, README, license, installer, video effects guide, two PowerShell scripts and C++ source. No DLLs. A fresh extraction passed all four portable cases under Windows PowerShell, each 6 seconds at 1080p. Paired-off generated 0, paired-on 171, distinct 60 generated 0 and native 30 generated 176 with 352 presentations. These totals include startup.

@@ -7,10 +7,12 @@ param(
     [Parameter(Mandatory)] [string] $SdkRoot,
     [string] $ExePath,
     [switch] $Launch,
+    [switch] $Check,
     [switch] $SkipBuild,
     [string[]] $ViewerArgs = @()
 )
 $ErrorActionPreference = 'Stop'
+if ($Check -and $Launch) { throw 'Use -Check or -Launch separately.' }
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $ExePath) {
     $ExePath = Join-Path $root 'target\release\framerush.exe'
@@ -89,13 +91,17 @@ if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) {
     throw "Missing $dll. Build once without -SkipBuild."
 }
 Write-Host "VFX adapter $dll"
-if ($Launch) {
+if ($Launch -or $Check) {
     $savedPath = $env:PATH
     try {
         # The core and feature DLLs are installed in different directories.
         $env:PATH = ($bins -join ';') + ';' + $savedPath
-        & $exe @ViewerArgs | Out-Host
-        if ($LASTEXITCODE -ne 0) { throw "FrameRush exited with code $LASTEXITCODE" }
+        if ($Check) {
+            & (Join-Path $PSScriptRoot 'check-effects.ps1') -ExePath $exe -Nvidia
+        } else {
+            & $exe @ViewerArgs | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "FrameRush exited with code $LASTEXITCODE" }
+        }
     } finally {
         $env:PATH = $savedPath
     }
