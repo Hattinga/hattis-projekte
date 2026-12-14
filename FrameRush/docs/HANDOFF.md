@@ -1,6 +1,6 @@
 # FrameRush handoff · 2026-12-14
 
-Work in `FrameRush/` on `feat/framerush-fruc`, branched from `codex/framerush-performance`, in the Hattinga/hattis-projekte monorepo. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Commit verified checkpoints on the work branch. No merge or release requested.
+Work in `FrameRush/` on `feat/framerush-fruc`, branched from `codex/framerush-performance`, in the Hattinga/hattis-projekte monorepo. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Jonas wants verified checkpoints committed and pushed regularly on the work branch. Ask before the first push of a session. No merge or release requested.
 
 ## Goal and scope
 
@@ -11,13 +11,13 @@ Work in `FrameRush/` on `feat/framerush-fruc`, branched from `codex/framerush-pe
 
 ## Resume here
 
-`--frame-gen nvidia` now uses NVIDIA Optical Flow FRUC (`71343ac`). The NVIDIA VFX SDK path was dropped because NGC only offers it with an NVIDIA AI Enterprise subscription. Its adapter remains in history (`28bda9c`) in case NVIDIA opens access. Deblur went with it. Results so far are in "NVIDIA Optical Flow FRUC on the RTX desktop" at the end.
+`--frame-gen nvidia` now uses NVIDIA Optical Flow FRUC (`71343ac`). The NVIDIA VFX SDK path was dropped because NGC offered it only with an NVIDIA AI Enterprise subscription when tried on 2026-12-14 (other NGC listings mention the Developer Program, so this may change). Its adapter remains in history (`28bda9c`) in case NVIDIA opens access. Deblur went with it. Results so far are in "NVIDIA Optical Flow FRUC on the RTX desktop" at the end.
 
 1. On the desktop the Optical Flow SDK 5.0.7 is extracted at `C:\OpticalFlowSDK` (outside the repo). Run `cargo build --release --locked`, then `.\scripts\build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -Check`. Add `-Installed` for the Start-menu copy after `install.ps1`.
 2. With PS5 and UGREEN (`--device 25854`), compare a known 30 fps game mode and a 60 fps mode at 1080p60 with effects off, Motion and NVIDIA. Watch `GENERATED`, `LATE`, `FALLBACK`, mailbox drops, the `FRUC jobs` debug line (average and maximum call time and primes per 60 jobs with `RUST_LOG=warn,framerush=debug`) and the present intervals. Judge smoothness by eye: on synthetic input the CPU-side present intervals with FRUC alternate between about 3 and 30 ms, and whether the display repeats frames is unknown.
 3. Check `O` and `G`, HUD artifacts, sharp edges, hard cuts, audio sync, full screen, minimize, disconnect/reconnect, mode switches and Discord window share. Keep opt-in defaults. A high-speed camera or equivalent is needed for actual HDMI-to-display latency.
 4. If FRUC often misses 14 ms on real footage, options are running it one slot ahead (more latency) or limiting it to native 30 fps input. Avoid increasing the buffer depth to hide misses.
-5. Append real results and open defects here. Commit verified work on this branch. Leave unrelated monorepo files untouched.
+5. Append real results and open defects here. Commit and push verified work on this branch. Leave unrelated monorepo files untouched.
 
 ## Checkpoints
 
@@ -59,7 +59,7 @@ cargo build --release --locked
 Avoid blanket `--ignored` runs because some tests open attached devices. Logs are at `%LOCALAPPDATA%\FrameRush\framerush.log`. Use isolated APPDATA and LOCALAPPDATA in the test shell to preserve preferences. Never commit or publish SDK files, `NvOFFRUC.dll`, `cudart64_110.dll`, build output or mock DLLs. `build-fruc.ps1` copies the two NVIDIA files next to the chosen EXE only, `package.ps1` never includes them, and `install.ps1 -Uninstall` removes them with the install folder. Run `package.ps1` without redirecting its stderr: under `$ErrorActionPreference = 'Stop'` PowerShell 5.1 turns cargo's progress output into a terminating error when `2>&1` is used.
 
 `check-effects.ps1` uses private per-run folders under `%TEMP%\FrameRush-check-*` and restores the caller's environment. The test verifies basic operation. It does not guarantee frame rates. The packaging script recreates the selected dist folder. Keep the original ZIP by passing `-Preview`. Output is ignored by Git and can be rebuilt with the commands above. The earlier VFX mock checks are described in the historical laptop section.
-## Extracted preview verification
+## Extracted preview verification (historical, laptop build)
 
 `dist/FrameRush-1.0.0-effects-preview-windows-x64.zip` built in release mode with the Windows icon. SHA-256 for the local archive was `DCE84AB544187FB13042D348664CD93B8190B9D709D1F4AF700C73E68F728B44`. The archive contains the viewer, README, license, installer, video effects guide, two PowerShell scripts and C++ source. No DLLs. A fresh extraction passed all four portable cases under Windows PowerShell, each 6 seconds at 1080p. Paired-off generated 0, paired-on 171, distinct 60 generated 0 and native 30 generated 176 with 352 presentations. These totals include startup.
 
@@ -130,10 +130,12 @@ Earlier runs of the same build showed `LATE 1` and, in 8 s visible-window runs, 
 
 Present timing differs from Motion. Steady one-second windows with FRUC showed present intervals of about 1–5 ms minimum and 28–37 ms maximum, while Motion and effects off stayed between 14 and 19 ms. Ready→present averaged 5.3–6.1 ms (paired) and 13.8–14.0 ms (native 30) with FRUC, compared with 1.8–2.0 and 10.3–10.6 ms with Motion. The main thread blocks on the FRUC worker for up to 14 ms, which shifts midpoint presents late within their slot. Whether the display then repeats a frame is not observable with the current metrics. DXGI frame statistics or a camera would tell.
 
+**Extracted preview.** `dist/FrameRush-1.0.0-effects-preview-windows-x64.zip` (SHA-256 `D6DBB052E69C107A76991E2C8A1A916F3F5768967519B82F9F008C213F93E3B5`) contains the viewer, README, license, installer, the video effects guide, `build-fruc.ps1`, `check-effects.ps1` and the adapter source, no DLLs. Following VIDEO_EFFECTS.md from a fresh extraction, `build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -Check` built the adapter, copied the two NVIDIA files next to the extracted EXE and passed 4/4: paired-on 133 generated, `LATE 0  FALLBACK 32`, native 30 154 generated, `LATE 0  FALLBACK 11`.
+
 **Open.**
 
 - Judge FRUC smoothness on the PS5 against Motion and effects off. If the late presents cause visible judder, compute midpoints one slot ahead or present them on a timer, as native 30 does for originals.
 - Measure FRUC cost and the `FALLBACK` rate on real footage. About 20% of synthetic pairs fell back, possibly because of the changing counter.
-- Check whether the UGREEN delivers byte-identical HDMI repeats. Otherwise every paired job primes and costs about twice as much.
-- `G` selects Motion unless the viewer starts with `--frame-gen nvidia`, and the Start-menu shortcut passes no options. NVIDIA from the Start menu needs a setting or a second shortcut.
+- Check the `primes` count on real paired input. The worker continues across a byte-identical repeat or one within the cadence tolerance (`compare`) with the next sequence number. If the card's repeats differ more, every paired job primes and costs about twice as much.
+- `G` selects Motion unless the viewer starts with `--frame-gen nvidia`, and the Start-menu shortcut passes no options. NVIDIA from the Start menu needs a setting or a second shortcut. Not decided yet.
 - Transfers use pageable memory. Upload and readback took 0.2–0.5 ms per 1080p frame in the probes, so pinned buffers are not a priority.

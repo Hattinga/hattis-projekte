@@ -89,9 +89,11 @@ Latenz sind noch offen. Für Motion genügt die EXE allein.
    `GENERATED` wie erwartet steigt oder auf null bleibt. Die Bildqualität
    muss zusätzlich am Monitor beurteilt werden.
 
-4. Für die installierte Kopie aus dem Startmenü `-Installed` anhängen und
-   FrameRush vorher schließen. `install.ps1 -Uninstall` entfernt die Dateien
-   mit dem Programmordner. Bei weiteren Starts den Build überspringen:
+4. Für die installierte Kopie `-Installed` anhängen und FrameRush vorher
+   schließen. `install.ps1 -Uninstall` entfernt die Dateien mit dem
+   Programmordner. Die Verknüpfung im Startmenü startet ohne Optionen, dort
+   wählt **G** also Motion. NVIDIA mit `--frame-gen nvidia` starten, etwa so,
+   ohne erneuten Build:
 
 ```powershell
 .\scripts\build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -SkipBuild -Launch -ViewerArgs @('--frame-gen','nvidia','--overlay')
@@ -99,8 +101,8 @@ Latenz sind noch offen. Für Motion genügt die EXE allein.
 
 - `--frame-gen nvidia` wählt FRUC für **G**. Ohne diese Option nutzt **G**
   den Modus Motion. `--rtx-deblur` aus der früheren Variante mit dem
-  NVIDIA VFX SDK gibt es nicht mehr. Dieses SDK erfordert NVIDIA AI
-  Enterprise.
+  NVIDIA VFX SDK gibt es nicht mehr. NGC bot dieses SDK beim Versuch am
+  14.12.2026 nur mit einem Abo für NVIDIA AI Enterprise an.
 - `RTX WAITING` zeigt den Start oder eine laufende Berechnung an.
   `RTX READY` meldet einen bereiten Adapter. Erst steigende Werte bei
   `GENERATED` zeigen an, dass Zwischenbilder präsentiert wurden. `LATE`
