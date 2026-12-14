@@ -11,7 +11,7 @@ Work in `FrameRush/` on `codex/framerush-performance` in the Hattinga/hattis-pro
 
 ## Resume here
 
-The portable preview is implemented. Commits `28bda9c`, `9223162` and `c18a991` cover the adapter, viewer integration and timing fix respectively. The next meaningful validation requires the RTX desktop. Do not copy the development mock to that machine.
+The portable preview is implemented. Commits `28bda9c`, `9223162` and `c18a991` cover the adapter, viewer integration and timing fix respectively. The next meaningful validation requires the RTX desktop. Do not copy the development mock to that machine. The checks without the SDK are done on the desktop, see "RTX desktop, no SDK" at the end. Steps 1–5 below remain.
 
 1. Rebuild on the desktop with `cargo build --release --locked` or extract the preview ZIP. No Rust toolchain is needed for the latter. Follow [VIDEO_EFFECTS.md](VIDEO_EFFECTS.md) for VS, NVIDIA VFX SDK 1.3.x and the two feature packages.
 2. Run `.\scripts\build-vfx.ps1 -SdkRoot C:\VFXSDK -Check` with the actual SDK path. Keep the screen awake and record GPU, driver, SDK version, ZIP or Git revision and logs. A missing header, import library, proxy or model is a setup issue to diagnose before benchmarking. No vendor files are in the ZIP.
@@ -61,3 +61,33 @@ Avoid blanket `--ignored` runs because some tests open attached devices. Logs ar
 ## Extracted preview verification
 
 `dist/FrameRush-1.0.0-effects-preview-windows-x64.zip` built in release mode with the Windows icon. SHA-256 for the local archive was `DCE84AB544187FB13042D348664CD93B8190B9D709D1F4AF700C73E68F728B44`. The archive contains the viewer, README, license, installer, video effects guide, two PowerShell scripts and C++ source. No DLLs. A fresh extraction passed all four portable cases under Windows PowerShell, each 6 seconds at 1080p. Paired-off generated 0, paired-on 171, distinct 60 generated 0 and native 30 generated 176 with 352 presentations. These totals include startup.
+
+## RTX desktop, no SDK (2026-12-14)
+
+No NVIDIA SDK, no live capture and no PS5 footage. All numbers are software timestamps from synthetic sources.
+
+**Environment.** Windows 11 Pro 26H2 (build 26300), Intel Core i7-14700K, 32 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB (Blackwell, compute capability 12.0), driver 621.40, Rust 1.100.0 (MSVC). Base revision `d64b007` plus the fix below. Two 1920×1080 monitors at 60 Hz, both on the RTX: ASUS VG248 over HDMI and HP 24x over DisplayPort. The Intel UHD 770 drives no display. wgpu chose the RTX with DX12, `Bgra8Unorm`, FIFO and frame latency 1 and reported Mailbox, Fifo and Immediate. Runs started like `check-effects.ps1` with `Start-Process -WindowStyle Hidden` at a 1280×720 client size. The desktop was in use during the measurements (browser, SDK download).
+
+**Verification after the fix.** `cargo fmt --check`, Clippy with warnings denied, debug and release tests (89 passed, 3 ignored each), the release build, `check-effects.ps1` (4/4) and `package.ps1 -Preview` passed. A fresh extraction of the new preview ZIP passed all four portable cases. Paired-on generated 169 and native 30 generated 175 with 352 presentations. The archive has no DLLs. Its SHA-256 was `8EE42AEF5269A9EB6813118DB5E6CAFA74692D7931D675AFE5A49F77073A24F1`.
+
+**Defect fixed: one-second stalls at native 30 with Motion.** `show_original` acquired a swapchain image and returned without presenting it when a capture arrived during the wait. On DX12 wgpu waits for the DXGI frame-latency waitable in `acquire` and does not release it on discard. The next acquire then blocked for wgpu's 1000 ms timeout, and about 30 frames were dropped. The timed original is now always presented once acquired. It skips the optional deblur if a capture is pending. The mailbox contract violation path in `on_frame_ready` presents the current image for the same reason. Evidence: in 22 instrumented runs, dropped acquires and stall windows matched one to one. In 20 interleaved A/B runs per build (5 s, 1080p, native 30, Motion), the old build stalled in 8 runs with gaps of 1045–1062 ms. Shown ranged from 165 to 294 (median 292). The fixed build had no gap above 115 ms and showed 285–294 (median 292). The laptop row "Native 30, Motion" above lost 31 frames in a first-second stall with the same signature. That is likely the same cause, not re-verified on AMD. `check-effects.ps1` passed with the bug present. It now fails a case if any present interval exceeds 250 ms and lists `MaxGapMs`. Against the old EXE it caught the stall in one of two suite runs.
+
+| Input and effect at 1080p, 5 runs of 5 s | Published | Shown | Generated | Deblurred | Late | Mailbox drops | Steady interval ms | Steady misses | Ready→present avg ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Paired 60, effects off | 302 | 292–294 | 0 | 0 | — | 7–9 | 15.9–17.4 | 0 | 0.9–1.1 |
+| Paired 60, Motion | 302 | 291–294 | 142–144 | 0 | — | 7–10 | 15.0–17.8 | 0 | 1.1–1.3 |
+| Distinct 60, Motion | 302 | 292–294 | 0 | 0 | — | 7–9 | 15.9–17.4 | 0 | 0.9–1.0 |
+| Native 30, Motion | 152 | 291–294 | 144–146 | 0 | — | 2–3 | 15.0–18.3, one run 2.8–38.8 | 0 | 9.3–10.2 |
+| Paired 60, NVIDIA requested without DLL | 302 | 292–294 | 0 | 0 | 0 | 7–9 | 15.7–17.2, one run 6.7–30.9 | 0 | 0.9–1.2 |
+
+Mailbox drops all happened in the first second, plus one at shutdown in one run. "Steady" covers the three complete one-second windows after the first. "Steady misses" sums 60 minus shown fps over those windows, so it has one-second resolution. Paired runs showed `LIKELY 30 IN 60` and distinct runs `LIKELY 60 IN 60`. One run without the DLL ended without an estimate. The missing DLL showed `RTX UNAVAILABLE` while the video continued. Paired 60 with effects off met every refresh in the steady windows, with no interval above 17.4 ms. Ready→present depends on the phase between the synthetic clock and VBlank. One paired-off `check-effects` run averaged 6.0 ms.
+
+**SDK prerequisites.** Present: Visual Studio Build Tools 2022 17.14 with MSVC 14.44 x64 (found by `vswhere` with `VC.Tools.x86.x64`), `Launch-VsDevShell.ps1`, Windows SDK 10.0.26100 with `rc.exe`, Windows PowerShell 5.1. Missing: the VFX SDK core 1.3.x (no `C:\VFXSDK`), the features `nvVFXVideoFrameGeneration` and `nvVFXVideoSuperRes`, and the NGC CLI and API key. Whether `install_feature.ps1` needs the CLI is unverified, so follow NVIDIA's guide. `build-vfx.ps1` calls `cl.exe` directly and needs no CMake.
+
+**Devices.** `--list-devices` with isolated settings lists `[1] UGREEN 25854` with 139 modes, mode `#0` NV12 1920×1080 at 60 fps. The audio input is "Digitale Audioschnittstelle (UGREEN 25854)". Also connected: "UGREEN Camera 4K" `[0]` and "C505 HD Webcam" `[2]`. Select the card with `--device 25854`, not "UGREEN". No live capture ran.
+
+**Open.**
+
+- Before the fix, three consecutive runs within 17 s presented nothing. Every capture was counted as not shown while the event loop kept ticking. On DX12 this points to an unconfigured surface after a zero-size resize, so probably a window minimized by desktop activity. It did not recur in more than 60 later runs. If it does, log the sizes in `Renderer::resize`.
+- Follow-up idea: when a capture arrives while the 30 Hz timer holds an acquired image, the capture now waits one refresh. Handing that image to the capture would save the refresh. wgpu panics on `configure` while a `SurfaceTexture` is alive, which such a change must respect.
+- Steps 1–5 above remain: NVIDIA rows, PS5 and UGREEN live tests, and HDMI-to-display latency.
