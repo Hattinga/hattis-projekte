@@ -225,12 +225,12 @@ pub struct PlayoutBuffer {
     max: usize,
     playing: bool,
     level_ema: f64,
-    since_correction: u32,
+    since_correction: usize,
     stats: PlayoutStats,
 }
 
 /// Output frames between two single-frame drift corrections (0.2 %).
-const CORRECTION_INTERVAL: u32 = 500;
+const CORRECTION_INTERVAL: usize = 500;
 /// Weight of the newest level in the smoothed level (per `pull`).
 const LEVEL_SMOOTHING: f64 = 0.05;
 
@@ -268,7 +268,7 @@ impl PlayoutBuffer {
     }
 
     /// Appends interleaved samples (whole frames).
-    pub fn push(&mut self, interleaved: &[f32]) {
+    pub fn push(&mut self, interleaved: impl IntoIterator<Item = f32>) {
         self.samples.extend(interleaved);
     }
 
@@ -296,6 +296,23 @@ impl PlayoutBuffer {
         self.level_ema += (self.level() as f64 - self.level_ema) * LEVEL_SMOOTHING;
         let high = (self.target + self.tolerance) as f64;
         let low = self.target.saturating_sub(self.tolerance) as f64;
+
+        // The drift decision is fixed for this entire pull. In the normal
+        // range apply gain in contiguous runs and advance the queue once.
+        if (low..=high).contains(&self.level_ema) && self.samples.len() >= out.len() {
+            let (first, second) = self.samples.as_slices();
+            let (head, tail) = out.split_at_mut(first.len().min(out.len()));
+            for (dst, src) in [(head, first), (tail, second)] {
+                for (slot, sample) in dst.iter_mut().zip(src) {
+                    *slot = sample * gain;
+                }
+            }
+            self.samples.drain(..out.len());
+            // Once due, keep the correction armed until drift requires it.
+            self.since_correction =
+                (self.since_correction + out.len() / ch).min(CORRECTION_INTERVAL);
+            return;
+        }
 
         for frame in out.chunks_exact_mut(ch) {
             if self.level() == 0 {
@@ -347,32 +364,81 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "manual CPU benchmark, run in release mode"]
+    fn bench_cpu_audio_playout() {
+        use std::hint::black_box;
+
+        let mut b = PlayoutBuffer::new(2, 96_000, 30);
+        let packet = ramp(960, 1.0);
+        let mut out = vec![0.0; packet.len()];
+        b.push_silence(1920);
+        let start = std::time::Instant::now();
+        for _ in 0..20_000 {
+            b.push(black_box(&packet).iter().copied());
+            b.pull(&mut out, black_box(0.75));
+            black_box(&out);
+        }
+        println!("96 kHz stereo: {:?}/10 ms packet", start.elapsed() / 20_000);
+        assert_eq!(b.stats(), PlayoutStats::default());
+        assert_eq!(b.level(), 1920);
+    }
+
+    #[test]
     fn waits_for_the_target_level_then_plays_in_order() {
         let mut b = buffer();
         assert_eq!(b.target(), 30);
-        b.push(&ramp(20, 1.0));
+        b.push(ramp(20, 1.0));
         let mut out = vec![9.0; 10 * 2];
         b.pull(&mut out, 1.0);
         assert!(out.iter().all(|&s| s == 0.0), "silence before the target");
         assert_eq!(b.level(), 20, "nothing consumed while prefilling");
 
-        b.push(&ramp(10, 21.0));
+        b.push(ramp(10, 21.0));
         b.pull(&mut out, 0.5);
         assert_eq!(&out[..4], &[0.5, -0.5, 1.0, -1.0]);
         assert_eq!(b.level(), 20);
     }
 
     #[test]
+    fn steady_playout_preserves_order_across_ring_wrap_and_arms_drift_control() {
+        let mut b = buffer();
+        b.push(ramp(30, 0.0));
+        let mut out = [0.0; 17 * 2];
+        let mut wrapped = false;
+        for i in 0..32 {
+            wrapped |= b.samples.as_slices().0.len() < out.len();
+            let start = (i * 17) as f32;
+            b.pull(&mut out, 0.5);
+            assert_eq!(
+                out.as_slice(),
+                ramp(17, start).iter().map(|s| s * 0.5).collect::<Vec<_>>()
+            );
+            b.push(ramp(17, start + 30.0));
+        }
+        assert!(wrapped);
+        assert_eq!(b.stats(), PlayoutStats::default());
+        assert_eq!(b.level(), 30);
+
+        // More than 500 frames played without a correction. Crossing the
+        // upper threshold should now skip the very next frame.
+        b.level_ema = 40.0;
+        b.push_silence(11);
+        b.pull(&mut out, 1.0);
+        assert_eq!(b.stats().dropped, 1);
+        assert_eq!(&out[..2], &[545.0, -545.0]);
+    }
+
+    #[test]
     fn underrun_gives_silence_and_restarts_prefill() {
         let mut b = buffer();
-        b.push(&ramp(30, 1.0));
+        b.push(ramp(30, 1.0));
         let mut out = vec![0.0; 40 * 2];
         b.pull(&mut out, 1.0);
         assert_eq!(out[58], 30.0, "frame 30 played");
         assert!(out[60..].iter().all(|&s| s == 0.0), "then silence");
         assert_eq!(b.stats().underruns, 1);
         // Not playing again until the target is reached.
-        b.push(&ramp(5, 1.0));
+        b.push(ramp(5, 1.0));
         let mut out = vec![1.0; 5 * 2];
         b.pull(&mut out, 1.0);
         assert!(out.iter().all(|&s| s == 0.0));
@@ -394,7 +460,7 @@ mod tests {
                 carry += 1.0;
                 frames -= 1;
             }
-            b.push(&vec![0.25; frames as usize * 2]);
+            b.push(std::iter::repeat_n(0.25, frames as usize * 2));
             b.pull(&mut out, 1.0);
         }
     }
@@ -414,7 +480,7 @@ mod tests {
     #[test]
     fn slow_source_is_corrected_by_repeating_frames() {
         let mut b = buffer();
-        b.push(&vec![0.25; 30 * 2]);
+        b.push([0.25; 30 * 2]);
         run_drift(&mut b, -0.01, 5000);
         assert!(b.stats().inserted > 20, "{:?}", b.stats());
         assert_eq!(b.stats().underruns, 0, "{:?}", b.stats());
@@ -423,7 +489,7 @@ mod tests {
     #[test]
     fn backlog_after_a_stall_is_trimmed_to_the_target() {
         let mut b = buffer();
-        b.push(&vec![0.1; 400 * 2]);
+        b.push([0.1; 400 * 2]);
         let mut out = vec![0.0; 10 * 2];
         b.pull(&mut out, 1.0);
         assert_eq!(b.stats().trimmed, 370);
