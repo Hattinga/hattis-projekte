@@ -128,6 +128,30 @@ Fotodiode messen.
 
 ## Messwerte
 
+**CPU-Tests ohne Gerät (14.12.2026)** auf einem Ryzen 7 7730U mit Windows
+x64 und Rust 1.98.1. Die Tabelle zeigt den Median aus je fünf Läufen im
+Release-Profil. Der Vergleich nutzt denselben Testaufbau vor und nach der
+Pufferoptimierung.
+
+| Arbeitsschritt | Vorher (Commit `1b4a9ed`) | Nachher |
+|---|---:|---:|
+| NV12 1920×1080 dicht kopieren | 844 µs | 134 µs |
+| NV12 mit 1088 reservierten Y-Zeilen kopieren | 979 µs | 136 µs |
+| NV12 mit 1088 Y-Zeilen und 2048 Byte Zeilenabstand kopieren | 1020 µs | 162 µs |
+| 10 ms Stereo bei 96 kHz einreihen und mit Lautstärke ausgeben | 7,29 µs | 0,52 µs |
+
+Pro Lauf wurden 500 Bilder je Layout aus dem RAM kopiert und 20 000
+Audiopakete bei stabilem Füllstand verarbeitet. Die Zeiten umfassen
+ausschließlich die CPU-Arbeit in diesen Funktionen. Die Latenz der
+Capture-Karte, der Tonausgabe und der Anzeige lässt sich daraus nicht ableiten.
+
+**Viewer mit Testbild auf demselben Rechner** (1920×1080 NV12, 60 fps,
+Fenster 1280×720, DX12, FIFO, ohne Ton und Statistik). In je drei Läufen
+sank der Median der Prozess-CPU-Zeit von 198 auf 120 ms pro Sekunde.
+Gemessen wurden jeweils sechs Sekunden nach zwei Sekunden Aufwärmzeit.
+Beide Builds zeigten danach im Mittel rund 60 fps. Beim Start ersetzte die
+Mailbox in beiden Builds noch einzelne Frames.
+
 **Mit der Karte (24.11.2026):** UGREEN 25854, NV12 1920×1080 @ 60, PS5 mit
 HDCP aus. Debug-Build, Fenster 1280×720, FIFO, Frame-Latenz 1. PS Remote Play
 lief auf demselben PC, Kasperskys Programmüberwachung war aus. 10 s:
@@ -204,7 +228,8 @@ Prüfungen wie in CLAUDE.md:
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-cargo test -- --ignored   # Media-Foundation-Test, öffnet kurz alle Kameras
+cargo test --release --locked bench_cpu_ -- --ignored --nocapture --test-threads=1
+cargo test enumeration_runs -- --ignored   # öffnet kurz alle Kameras
 ```
 
 Mehr Log: `$env:RUST_LOG="debug"`. `$env:FRAMERUSH_MF_LOW_LATENCY="1"` setzt

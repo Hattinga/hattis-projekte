@@ -1,6 +1,6 @@
 # FrameRush: Architektur
 
-Stand: Version 1.0 (2026-11-24).
+Stand 14.12.2026 auf Basis von Version 1.0.
 - Live-Vorschau von der UGREEN-Karte (NV12 1080p60) über Media Foundation
 - Ton über WASAPI
 - Geräteauswahl, Wiederverbinden und gemerkte Einstellungen
@@ -79,6 +79,19 @@ Weckkanal der Kapazität 1: 50 000 Frames, Reihenfolge streng steigend, und
 Resize, Expose und Overlay-Umschalten präsentieren deshalb die **vorhandene**
 Textur neu und nehmen nichts aus der Mailbox.
 
+### Wiederverwendung der Bildpuffer
+
+Jede Quelle hält bis zu drei Bildpuffer (`FrameBuffers`). So kann die Quelle
+ein Bild schreiben, während eines in der Mailbox liegt und der Renderer
+noch eines hochlädt. Die Mailbox hat weiterhin nur einen Platz. Bei 1080p
+NV12 belegen drei gefüllte Puffer zusammen rund 9,3 MB.
+
+`Arc::get_mut` gibt den Speicher erst zum Überschreiben frei, wenn niemand
+mehr das Bild liest. Hält etwa eine Diagnose alle drei Bilder fest, bekommt
+das nächste Bild einen separaten Puffer. Nach `upload_frame` gibt der
+Renderer seine Referenz noch vor dem Present frei. Bei einem Formatwechsel
+legt die Quelle die Puffer neu an.
+
 ## Present-Pfad
 
 1. **Erst `acquire`, dann `take`.** `Surface::get_current_texture` blockiert
@@ -97,14 +110,19 @@ Textur neu und nehmen nichts aus der Mailbox.
 4. **Upload:** `Queue::write_texture`, eine Textur pro Plane: NV12 als
    `R8Unorm` (Y) plus `Rg8Unorm` (CbCr in halber Auflösung), BGRA als
    `Bgra8Unorm`. Die Farbumrechnung passiert im Fragment-Shader. Pro Frame
-   gehen 3,1 MB (NV12) über PCIe. Zero-Copy, D3D11-Interop und
-   Puffer-Recycling kommen erst nach dem Profiling mit echter Hardware (M3).
+   lädt der Renderer 3,1 MB (NV12, 1080p) hoch. Die Kopie aus dem
+   Media-Foundation-Sample und der Upload bleiben auch mit den
+   wiederverwendeten CPU-Puffern erhalten.
 5. **Farbe:** NV12 wird als BT.709, Limited Range interpretiert. Die
    Swapchain ist bevorzugt `Bgra8Unorm` ohne sRGB, sodass die gamma-kodierten
    Videowerte unverändert durchgehen. Bei einer sRGB-Swapchain linearisiert
    der Shader vorher.
 6. **Letterbox** über den Viewport, auf ganze Pixel gerundet. 1080p auf einem
    1080p-Vollbild wird also 1:1 abgebildet.
+7. **Minimiertes Fenster:** Erst nach erfolgreichem `acquire` lädt der
+   Renderer Bild und Overlay hoch. Bis dahin hält er nur die neueste
+   Overlay-Maske im Arbeitsspeicher. So muss er beim Überspringen eines
+   Frames keine leeren Befehle an die GPU schicken.
 
 ### Backend: nur DX12
 
@@ -158,8 +176,10 @@ Stand 2026-11-24: Live-Vorschau mit der UGREEN 25854 in NV12 1080p60 geprüft
   `ReadSample` unterwegs. `next_frame` wartet höchstens 200 ms und gibt
   sonst `Ok(None)` zurück, damit ein Stopp auch ohne Signal ankommt.
 - Puffer: `IMF2DBuffer2::Lock2DSize` → Pitch und Länge; die CbCr-Ebene liegt
-  hinter den *allokierten* Y-Zeilen (z. B. 1088 statt 1080), zeilenweise in
-  das dichte `Frame`-Layout kopiert. Ohne 2D-Schnittstelle:
+  hinter den *allokierten* Y-Zeilen (z. B. 1088 statt 1080). Ein dichtes
+  Bild wird am Stück kopiert, bei einer Lücke zwischen den Ebenen jede
+  Ebene einzeln. Nur bei zusätzlichem Platz am Zeilenende wird zeilenweise
+  kopiert. Ohne 2D-Schnittstelle:
   `MF_MT_DEFAULT_STRIDE`.
 - Farbe: `MF_MT_YUV_MATRIX` und `MF_MT_VIDEO_NOMINAL_RANGE` →
   `Frame::color` → Uniform im NV12-Shader (BT.601/BT.709, Limited/Full).
@@ -231,6 +251,10 @@ dekodiert) gegen MJPG mit eigener Dekodierung (M3).
   der Ausgabe (auf dem Entwicklungs-PC 96 kHz), mit `AUTOCONVERTPCM`. Windows
   rechnet also um, FrameRush braucht keinen eigenen Resampler.
 - **`PlayoutBuffer`:**
+  - Die Eingabewerte gelangen direkt in den Ringpuffer. Bei normalem
+    Füllstand und genügend Samples berechnet FrameRush die Lautstärke für
+    das ganze Paket und entnimmt es in einem Schritt. Der Ausgabepuffer
+    wird einmal beim Start des Streams angelegt.
   - Ziel 30 ms
   - Wiedergabe beginnt erst, wenn das Ziel erreicht ist; Unterlauf ergibt
     Stille und ein neues Vorpuffern
