@@ -1,6 +1,6 @@
 # FrameRush handoff · 2026-12-14
 
-Work in `FrameRush/` on `feat/framerush-fruc`, branched from `codex/framerush-performance`, in the Hattinga/hattis-projekte monorepo. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Jonas wants verified checkpoints committed and pushed regularly on the work branch. Ask before the first push of a session. No merge or release requested.
+Work in `FrameRush/` in the Hattinga/hattis-projekte monorepo. `codex/framerush-performance` and `feat/framerush-fruc` were merged into `main` on 2026-12-14. Start new work on a fresh branch from `main`. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Jonas wants verified checkpoints committed and pushed regularly on the work branch. Ask before the first push of a session. No merge or release requested.
 
 ## Goal and scope
 
