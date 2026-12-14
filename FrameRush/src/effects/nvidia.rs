@@ -172,14 +172,18 @@ impl Worker {
 }
 
 /// FRUC keeps the last frame it was fed and must see each image only once.
-/// A pair continues from it when its left frame is that same image, as with
-/// consecutive native 30 fps pairs or a byte-identical HDMI repeat. Anything
-/// else (a gap, a timeout, a repeat that differs) restarts from `prev`.
+/// A pair continues from it when its left frame is that same image: the
+/// previous right frame at native 30 fps, or the HDMI repeat that followed
+/// it, byte-identical or within the cadence check's tolerance for capture
+/// noise. Anything else (a gap, a timeout, a changed image) restarts from
+/// `prev`, which costs a second FRUC call.
 fn continues(fed: Option<&Frame>, prev: &Frame) -> bool {
     fed.is_some_and(|last| {
-        last.format == prev.format
+        Config::of(last) == Config::of(prev)
             && last.color == prev.color
-            && (Arc::ptr_eq(&last.data, &prev.data) || last.data == prev.data)
+            && (Arc::ptr_eq(&last.data, &prev.data)
+                || last.data == prev.data
+                || (prev.sequence == last.sequence.wrapping_add(1) && super::compare(last, prev).0))
     })
 }
 
@@ -336,9 +340,33 @@ mod tests {
         assert!(continues(Some(&a), &a));
         // A separately captured, byte-identical HDMI repeat continues.
         assert!(continues(Some(&a), &image(2, 10)));
-        assert!(!continues(Some(&a), &image(2, 11)));
+        assert!(!continues(Some(&a), &image(2, 30)));
         let mut full = image(2, 10);
         full.color.range = crate::capture::YuvRange::Full;
         assert!(!continues(Some(&a), &full));
+    }
+
+    #[test]
+    fn fruc_continues_across_a_noisy_hdmi_repeat_only_in_sequence() {
+        let frame = |sequence, noise: u8| {
+            let mut f = image(sequence, 0);
+            // Large enough for the sparse comparison to tolerate one sample.
+            f.width = 640;
+            f.height = 360;
+            let mut data: Vec<u8> = (0..640 * 360 * 3 / 2).map(|i| (i % 200) as u8).collect();
+            // Capture noise: one luma value off by more than the threshold.
+            data[0] = data[0].wrapping_add(noise);
+            f.data = data.into();
+            f
+        };
+        let b = frame(10, 0);
+        let repeat = frame(11, 20);
+        assert_ne!(b.data, repeat.data);
+        assert!(continues(Some(&b), &repeat));
+        // The same near-twin after a gap, or a genuinely new image, restarts.
+        assert!(!continues(Some(&b), &frame(12, 20)));
+        let mut changed = frame(11, 0);
+        std::sync::Arc::make_mut(&mut changed.data)[..640 * 360].fill(255);
+        assert!(!continues(Some(&b), &changed));
     }
 }

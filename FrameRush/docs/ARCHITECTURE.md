@@ -130,10 +130,11 @@ die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
 
 FRUC erhält NV12 oder BGRA unverändert und merkt sich das zuletzt übergebene
 Bild. Ein Paar setzt daran an, wenn sein linkes Bild dasselbe Bild ist: bei
-nativen 30 fps das vorige rechte Bild, bei HDMI-Doppelbildern eine
-bytegleiche Wiederholung. Sonst, etwa nach einer Lücke, einer
-Zeitüberschreitung oder einer abweichenden Wiederholung, übergibt der Worker
-das linke Bild vorher mit `bSkipWarp`. Das kostet einen zweiten FRUC-Aufruf.
+nativen 30 fps das vorige rechte Bild, bei HDMI-Doppelbildern die direkt
+folgende Wiederholung, bytegleich oder innerhalb der Toleranz des
+Kadenzvergleichs für Aufnahmerauschen. Sonst, etwa nach einer Lücke, einer
+Zeitüberschreitung oder einem geänderten Bild, übergibt der Worker das linke
+Bild vorher mit `bSkipWarp`. Das kostet einen zweiten FRUC-Aufruf.
 Jede Sitzung hat einen eigenen CUDA-Kontext und lädt `NvOFFRUC.dll` selbst,
 weil ein Formatwechsel im selben Kontext FRUC dauerhaft lahmlegt. Verwirft
 FRUC ein Zwischenbild, zeigt der Viewer das Original und zählt `FALLBACK`.
