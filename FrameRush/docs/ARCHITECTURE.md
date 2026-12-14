@@ -5,7 +5,7 @@ Stand 14.12.2026 auf Basis von Version 1.0.
 - Ton über WASAPI
 - Geräteauswahl, Wiederverbinden und gemerkte Einstellungen
 - Release-Paket
-- Optionale Zwischenbilder für 60 Hz und experimentelle NVIDIA-Videoeffekte
+- Optionale Zwischenbilder für 60 Hz, auf der CPU (Motion) oder experimentell mit NVIDIA Optical Flow FRUC
 
 Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
 (M3) ist bewusst nicht gemessen.
@@ -54,8 +54,8 @@ einem dritten, eigenen Thread (siehe „Ton“).
 | `src/capture/media_foundation/source.rs` | `MediaFoundationSource`: asynchroner Source Reader, NV12-Kopie, Farbraum, mit Tests |
 | `src/effects/mod.rs` | Vergleich der Eingangsbilder, Zeitplanung, Verwerfen überholter Ergebnisse |
 | `src/effects/motion.rs` | CPU-Bewegungsschätzung in NV12 und BGRA |
-| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Farbumrechnung und Laden der optionalen DLL |
-| `native/vfx/adapter.cpp` | C-Schnittstelle zum NVIDIA Video Effects SDK |
+| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Fortsetzung des FRUC-Zustands und Laden der optionalen DLL |
+| `native/fruc/adapter.cpp` | C-Schnittstelle zu NVIDIA Optical Flow FRUC (`NvOFFRUC.dll`) |
 | `src/render/mod.rs` | wgpu/DX12: Surface, Pipelines, Upload, Present, Letterbox |
 | `src/render/*.wgsl` | Fullscreen-Dreieck, BGRA- und NV12-Shader, Overlay |
 | `src/metrics.rs` | FPS, Drops, Software-Zeiten |
@@ -125,9 +125,18 @@ eigenen Worker mit höchstens einem offenen Auftrag. Während des Ladens oder
 nach Ablauf von 14 ms ab Beginn des Anzeigeschritts bleibt das Original bzw.
 ein bereits fertiges Motion-Bild verfügbar. Verspätete Antworten werden
 verworfen. Bei Wechsel zwischen BGRA und NV12 behält der Renderer beide
-Textursätze gleicher Größe. Vorherige Eingaben und umgerechnete Bilder
-können zusätzliche Puffer belegen. Zwischenbilder werden nie wieder Eingaben
-für die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
+Textursätze gleicher Größe. Zwischenbilder werden nie wieder Eingaben für
+die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
+
+FRUC erhält NV12 oder BGRA unverändert und merkt sich das zuletzt übergebene
+Bild. Ein Paar setzt daran an, wenn sein linkes Bild dasselbe Bild ist: bei
+nativen 30 fps das vorige rechte Bild, bei HDMI-Doppelbildern eine
+bytegleiche Wiederholung. Sonst, etwa nach einer Lücke, einer
+Zeitüberschreitung oder einer abweichenden Wiederholung, übergibt der Worker
+das linke Bild vorher mit `bSkipWarp`. Das kostet einen zweiten FRUC-Aufruf.
+Jede Sitzung hat einen eigenen CUDA-Kontext und lädt `NvOFFRUC.dll` selbst,
+weil ein Formatwechsel im selben Kontext FRUC dauerhaft lahmlegt. Verwirft
+FRUC ein Zwischenbild, zeigt der Viewer das Original und zählt `FALLBACK`.
 
 ## Present-Pfad
 

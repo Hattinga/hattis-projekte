@@ -98,7 +98,8 @@ Standbilder, Bildrauschen oder ein separat animiertes HUD können die Schätzung
 verfälschen. Das Spiel selbst läuft unverändert.
 
 Die [Anleitung zu den Videoeffekten](docs/VIDEO_EFFECTS.md) erklärt den
-eingebauten Modus und die experimentelle NVIDIA-Variante für 1080p bei 60 Hz.
+eingebauten Modus und die experimentelle NVIDIA-Variante mit Optical Flow FRUC
+für 1080p bei 60 Hz.
 
 ## Voraussetzungen
 
