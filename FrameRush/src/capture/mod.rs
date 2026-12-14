@@ -214,6 +214,28 @@ pub struct SourceInfo {
     pub mode: VideoMode,
 }
 
+/// One buffer each for the renderer, the mailbox and the source. These are
+/// backing allocations, not a queue: only the mailbox can hold a pending frame.
+#[derive(Default)]
+struct FrameBuffers([Arc<Vec<u8>>; 3]);
+
+impl FrameBuffers {
+    /// Reuse storage only after the last reader has released it. The source
+    /// never waits for a reader, even if a diagnostic keeps extra frames.
+    fn fill(&mut self, write: impl FnOnce(&mut Vec<u8>)) -> Arc<Vec<u8>> {
+        for buffer in &mut self.0 {
+            if let Some(bytes) = Arc::get_mut(buffer) {
+                bytes.clear();
+                write(bytes);
+                return Arc::clone(buffer);
+            }
+        }
+        let mut bytes = Vec::new();
+        write(&mut bytes);
+        Arc::new(bytes)
+    }
+}
+
 /// One video frame owned by the pipeline.
 pub struct Frame {
     /// Monotonic per-source counter. Gaps mean the source itself skipped
@@ -223,7 +245,7 @@ pub struct Frame {
     pub height: u32,
     pub format: PixelFormat,
     /// Tightly packed planes, `format.frame_len(width, height)` bytes.
-    pub data: Vec<u8>,
+    pub data: Arc<Vec<u8>>,
     /// YUV matrix and range (ignored for RGB formats).
     pub color: ColorSpace,
     /// Software timestamp taken when the frame became available to the
@@ -444,6 +466,25 @@ mod tests {
     use super::*;
 
     #[test]
+    fn buffers_reuse_only_released_frames() {
+        let mut buffers = FrameBuffers::default();
+        let shown = buffers.fill(|b| b.extend_from_slice(&[1, 2]));
+        let pending = buffers.fill(|b| b.extend_from_slice(&[3, 4]));
+        let next = buffers.fill(|b| b.push(5));
+        let extra = buffers.fill(|b| b.push(6));
+        assert_eq!(shown.as_slice(), [1, 2]);
+        assert_eq!(pending.as_slice(), [3, 4]);
+        assert_eq!(next.as_slice(), [5]);
+        assert_eq!(extra.as_slice(), [6]);
+
+        let ptr = pending.as_ptr();
+        drop(pending);
+        let reused = buffers.fill(|b| b.push(7));
+        assert_eq!(reused.as_ptr(), ptr);
+        assert_eq!(reused.as_slice(), [7]);
+    }
+
+    #[test]
     fn frame_len_matches_plane_layout() {
         assert_eq!(
             PixelFormat::Bgra8.frame_len(1920, 1080),
@@ -492,7 +533,7 @@ mod tests {
                 width: 2,
                 height: 2,
                 format: PixelFormat::Bgra8,
-                data: vec![0; 16],
+                data: Arc::new(vec![0; 16]),
                 color: ColorSpace::BT709_LIMITED,
                 ready_at: Instant::now(),
             }))

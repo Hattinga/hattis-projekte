@@ -259,7 +259,6 @@ impl App {
         self.started = Instant::now();
         self.metrics = ViewerMetrics::new(self.started);
         self.next_tick = self.started + STATS_INTERVAL;
-        self.overlay_changed();
         Ok(())
     }
 
@@ -409,6 +408,9 @@ impl App {
         match target {
             Some(target) => {
                 renderer.upload_frame(&frame);
+                // wgpu has staged its own copy. Let capture reuse these bytes
+                // even if presentation blocks on the display.
+                drop(frame.data);
                 renderer.draw_and_present(target, true);
                 let presented_at = Instant::now();
                 self.metrics

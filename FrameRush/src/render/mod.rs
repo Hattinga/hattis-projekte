@@ -72,6 +72,9 @@ struct OverlayTexture {
     height: u32,
     texture: wgpu::Texture,
     bind_group: wgpu::BindGroup,
+    /// Empty after upload. While minimized, keep only the latest mask on
+    /// the CPU so no GPU staging memory or empty submits are needed.
+    pending_mask: Vec<u8>,
 }
 
 pub struct Renderer {
@@ -265,6 +268,9 @@ impl Renderer {
     }
 
     pub fn resize(&mut self, size: PhysicalSize<u32>) {
+        if self.configured && (size.width, size.height) == (self.config.width, self.config.height) {
+            return;
+        }
         self.configured = size.width > 0 && size.height > 0;
         if self.configured {
             self.config.width = size.width;
@@ -276,19 +282,6 @@ impl Renderer {
     /// Gets the next swapchain image. This is where the present mode and frame
     /// latency make the thread wait. `None` means: skip this frame.
     pub fn acquire(&mut self) -> Option<wgpu::SurfaceTexture> {
-        let target = self.try_acquire();
-        if target.is_none() {
-            // `write_texture`/`write_buffer` only stage the data; wgpu sends
-            // it (and later frees the staging memory) with the next submit.
-            // Without a present (minimized window) nothing else submits, and
-            // ~3 MB per 1080p frame piled up until the GPU ran out of memory.
-            // An empty submit flushes whatever is pending.
-            self.queue.submit(std::iter::empty());
-        }
-        target
-    }
-
-    fn try_acquire(&mut self) -> Option<wgpu::SurfaceTexture> {
         if !self.configured {
             return None;
         }
@@ -465,11 +458,6 @@ impl Renderer {
         }
         let cols = lines.iter().map(|l| font::text_width(l)).max().unwrap_or(0) + 2 * PAD;
         let rows = lines.len() * (font::GLYPH_HEIGHT + LINE_GAP) - LINE_GAP + 2 * PAD;
-        let mut mask = vec![0u8; cols * rows];
-        for (i, line) in lines.iter().enumerate() {
-            let top = PAD + i * (font::GLYPH_HEIGHT + LINE_GAP);
-            font::rasterize(line, |x, y| mask[(top + y) * cols + PAD + x] = 255);
-        }
         let (width, height) = (cols as u32, rows as u32);
         if self
             .overlay
@@ -510,15 +498,35 @@ impl Renderer {
                 height,
                 texture,
                 bind_group,
+                pending_mask: Vec::new(),
             });
         }
-        let overlay = self.overlay.as_ref().expect("created above");
-        write_plane(&self.queue, &overlay.texture, &mask, width, width, height);
+        let mask = &mut self.overlay.as_mut().expect("created above").pending_mask;
+        mask.clear();
+        mask.resize(cols * rows, 0);
+        for (i, line) in lines.iter().enumerate() {
+            let top = PAD + i * (font::GLYPH_HEIGHT + LINE_GAP);
+            font::rasterize(line, |x, y| mask[(top + y) * cols + PAD + x] = 255);
+        }
     }
 
     /// Draws the current video texture (letterboxed) and optionally the
     /// overlay into `target`, then presents it.
     pub fn draw_and_present(&mut self, target: wgpu::SurfaceTexture, show_overlay: bool) {
+        if show_overlay
+            && let Some(overlay) = &mut self.overlay
+            && !overlay.pending_mask.is_empty()
+        {
+            write_plane(
+                &self.queue,
+                &overlay.texture,
+                &overlay.pending_mask,
+                overlay.width,
+                overlay.width,
+                overlay.height,
+            );
+            overlay.pending_mask.clear();
+        }
         let view = target.texture.create_view(&Default::default());
         let mut encoder = self
             .device
