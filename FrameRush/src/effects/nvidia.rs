@@ -9,6 +9,19 @@ use std::time::{Duration, Instant};
 
 use crate::capture::{Frame, PixelFormat};
 
+/// The optional adapter sits next to the EXE (see scripts/build-fruc.ps1).
+fn adapter_path() -> Option<std::path::PathBuf> {
+    std::env::current_exe()
+        .ok()
+        .map(|exe| exe.with_file_name("FrameRushFruc.dll"))
+}
+
+/// Whether the NVIDIA adapter is installed. Says nothing about the driver,
+/// the NVIDIA runtime files or the GPU, which load on first use.
+pub(super) fn installed() -> bool {
+    cfg!(windows) && adapter_path().is_some_and(|p| p.is_file())
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct Config {
     width: u32,
@@ -63,6 +76,10 @@ impl Backend {
             Some(w) if !w.busy => "  RTX READY",
             _ => "  RTX WAITING",
         }
+    }
+
+    pub(super) fn failed(&self) -> bool {
+        self.failed
     }
 
     fn fail(&mut self, err: String) {

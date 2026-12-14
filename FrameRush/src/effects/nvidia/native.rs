@@ -38,9 +38,7 @@ impl Session {
     /// Must be created, used and dropped on one thread (the CUDA context
     /// belongs to the creating thread).
     pub(super) fn new(config: Config, bytes: usize) -> Result<Self, String> {
-        let path = std::env::current_exe()
-            .map_err(|e| e.to_string())?
-            .with_file_name("FrameRushFruc.dll");
+        let path = super::adapter_path().ok_or("Cannot locate FrameRush.exe")?;
         if !path.is_file() {
             return Err("Missing FrameRushFruc.dll - see build-fruc.ps1".into());
         }
