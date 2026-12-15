@@ -61,67 +61,63 @@ Für Spiele, bei denen jede Millisekunde zählt, **G** ausgeschaltet lassen.
 
 ## Optionaler NVIDIA-Modus für den RTX-PC
 
-**Experimentell.** Auf dem AMD-Entwicklungsrechner wurden der eingebaute
-Modus und die Schnittstelle mit einem Testmodul geprüft. Der Build mit
-dem echten NVIDIA-SDK und die KI-Bildqualität sind noch offen. Das ZIP
-enthält den Adapter als Quelltext. Für Motion genügt die EXE allein.
+**Experimentell.** NVIDIA Optical Flow FRUC (Frame Rate Up Conversion) aus
+dem kostenlosen Optical Flow SDK berechnet Zwischenbilder aus zwei fertigen
+Videobildern. Es nutzt die Optical-Flow-Hardware der GeForce-Karten ab RTX 20
+(Turing). Geprüft auf einer RTX 5060 Ti mit Treiber 621.40 und SDK 5.0.7, mit
+synthetischen Bildern. PS5-Material, Bildqualität im Spiel und die echte
+Latenz sind noch offen. Für Motion genügt die EXE allein.
 
 1. Windows x64, aktuellen NVIDIA-Treiber und Visual Studio 2022 oder neuer
-   mit „Desktopentwicklung mit C++“ und Windows SDK verwenden.
-   [NVIDIA Video Frame Generation](https://docs.nvidia.com/maxine/vfx/latest/Filters/VideoFrameGeneration.html)
-   unterstützt unter Windows Ada und Blackwell.
-2. [VFX SDK Core für Windows x64](https://catalog.ngc.nvidia.com/orgs/nvidia/maxine/resources/vfx_sdk_core)
-   aus der Reihe 1.3.x nach [NVIDIAs Installationsanleitung](https://docs.nvidia.com/maxine/vfx/latest/WindowsVFXSDK/InstalltheVFXSDK.html)
-   einrichten. Als Beispiel dient `C:\VFXSDK`. NGC-Zugang und persönlichen
-   API-Schlüssel lokal einrichten. Den Schlüssel weder in den Quellcode noch
-   ins Log übernehmen.
-3. Im Unterordner `features` des SDK beide Pakete installieren. Das
-   Build-Skript benötigt beide Header auch dann, wenn nur ein Effekt läuft.
+   bzw. dessen Build Tools mit „Desktopentwicklung mit C++“ verwenden. Ein
+   CUDA-Toolkit ist nicht nötig.
+2. Mit einem kostenlosen Konto im NVIDIA Developer Program das
+   [Optical Flow SDK](https://developer.nvidia.com/opticalflow/download)
+   herunterladen und entpacken, zum Beispiel nach `C:\OpticalFlowSDK`.
+   NVIDIA AI Enterprise wird nicht benötigt.
+3. Im **entpackten FrameRush-Ordner** den Adapter bauen und automatisch
+   prüfen. Im Quellbaum zuerst `cargo build --release --locked` ausführen.
 
 ```powershell
-.\install_feature.ps1 -features nvvfxvideoframegeneration,nvvfxvideosuperres
+.\scripts\build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -Check
 ```
 
-4. Zurück im **entpackten FrameRush-Ordner** den Adapter bauen und automatisch
-   prüfen. Den Beispielpfad an die eigene Installation anpassen.
-
-```powershell
-$sdk = 'C:\VFXSDK'
-.\scripts\build-vfx.ps1 -SdkRoot $sdk -Check
-```
-
-   Die sechs kurzen Durchläufe testen auch die Schärfung separat und
-   zusammen mit der Zwischenbildberechnung. `Pass` prüft, ob der Viewer
-   Bilder anzeigt und die erwarteten Zähler steigen oder auf null bleiben.
-   Die Logdateien zeigen Aussetzer und Zeitüberschreitungen. Die Bildqualität
+   Das Skript baut `FrameRushFruc.dll` und legt sie zusammen mit
+   `NvOFFRUC.dll` und `cudart64_110.dll` aus dem SDK neben die EXE. Vorher
+   prüft es die NVIDIA-Signatur beider Dateien, der Adapter beim Laden
+   erneut. Die vier kurzen Durchläufe prüfen, ob Bilder angezeigt werden und
+   `GENERATED` wie erwartet steigt oder auf null bleibt. Die Bildqualität
    muss zusätzlich am Monitor beurteilt werden.
 
-5. Bei weiteren Starts mit der gespeicherten Karte den Build überspringen.
-   Jeweils nur einen der folgenden Befehle ausführen. Die zweite Variante
-   testet die Schärfung separat.
+4. Für die installierte Kopie `-Installed` anhängen und FrameRush vorher
+   schließen. `install.ps1 -Uninstall` entfernt die Dateien mit dem
+   Programmordner. Die Verknüpfung im Startmenü startet ohne Optionen, dort
+   wählt **G** also Motion. NVIDIA mit `--frame-gen nvidia` starten, etwa so,
+   ohne erneuten Build:
 
 ```powershell
-.\scripts\build-vfx.ps1 -SdkRoot $sdk -SkipBuild -Launch -ViewerArgs @('--frame-gen','nvidia','--overlay')
-.\scripts\build-vfx.ps1 -SdkRoot $sdk -SkipBuild -Launch -ViewerArgs @('--rtx-deblur','--overlay')
+.\scripts\build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -SkipBuild -Launch -ViewerArgs @('--frame-gen','nvidia','--overlay')
 ```
 
-Das Skript legt `FrameRushVfx.dll` neben die EXE und ergänzt die Suchpfade
-für das SDK nur während des Starts. Bei einer Kopie durch `install.ps1`
-mit `-ExePath` die tatsächlich verwendete EXE angeben. Im Quellbaum zuerst
-`cargo build --release --locked` ausführen. Die SDK-Dateien bleiben im SDK.
-
-- `--frame-gen nvidia` wählt NVIDIA Video Frame Generation für **G**.
-  `--rtx-deblur` ist unabhängig davon und kann zusätzlich angegeben werden.
-  [Video Super Resolution](https://docs.nvidia.com/maxine/vfx/latest/Filters/VideoSuperResolution.html)
-  läuft in Deblur Medium (13) bei unveränderter Auflösung.
+- `--frame-gen nvidia` wählt FRUC für **G**. Ohne diese Option nutzt **G**
+  den Modus Motion. `--rtx-deblur` aus der früheren Variante mit dem
+  NVIDIA VFX SDK gibt es nicht mehr. NGC bot dieses SDK beim Versuch am
+  14.12.2026 nur mit einem Abo für NVIDIA AI Enterprise an.
 - `RTX WAITING` zeigt den Start oder eine laufende Berechnung an.
   `RTX READY` meldet einen bereiten Adapter. Erst steigende Werte bei
-  `GENERATED` bzw. `DEBLUR` zeigen an, dass Ergebnisse präsentiert wurden.
-  `LATE` zählt abgelaufene Zeitbudgets. Bei häufigen Ausfällen die Effekte
-  einzeln prüfen oder Motion wählen.
+  `GENERATED` zeigen an, dass Zwischenbilder präsentiert wurden. `LATE`
+  zählt abgelaufene Zeitbudgets von 14 ms. `FALLBACK` zählt Zwischenbilder,
+  die FRUC selbst als unzuverlässig verworfen hat, etwa bei Schnitten. Dann
+  zeigt der Viewer das Original.
+- Ein Zwischenbild dauerte bei 1080p NV12 auf der RTX 5060 Ti etwa 5 ms bei
+  wenig Bildänderung und 8–13 ms beim bewegten Testbild. Je mehr sich das
+  Bild ändert, desto länger rechnet FRUC. Steigt `LATE` im Spiel häufig,
+  Motion ausprobieren.
 - Bei `RTX UNAVAILABLE` läuft das normale Video weiter. Die Ursache steht
-  in `%LOCALAPPDATA%\FrameRush\framerush.log`. Nach Korrektur neu starten.
-  Ohne SDK zum Testen einfach die EXE starten und **G** drücken.
+  in `%LOCALAPPDATA%\FrameRush\framerush.log`, meist fehlende Dateien neben
+  der EXE. Nach Korrektur neu starten.
+- Die NVIDIA-Dateien unterliegen NVIDIAs Lizenz. Sie bleiben auf dem
+  eigenen PC und werden weder mit FrameRush verteilt noch eingecheckt.
 
 ## Grenzen von DLSS
 
@@ -130,5 +126,6 @@ Das HDMI-Signal enthält das fertige Bild samt HUD. Für
 fehlen Spielinformationen wie Tiefe und Bewegungsvektoren.
 [NVIDIA beschreibt den Zugang zum DLSS-5-SDK](https://forums.developer.nvidia.com/t/official-dlss-5-neural-rendering-plugin-access-for-unreal-engine-5-8-2/382731)
 als auf Partner beschränkt (Stand der Prüfung 14.12.2026).
-FrameRush verwendet deshalb Verfahren für fertige Videobilder. Es integriert
-weder DLSS 5 Neural Rendering noch DLSS Frame Generation.
+FrameRush verwendet deshalb Verfahren für fertige Videobilder (Motion,
+Optical Flow FRUC). Es integriert weder DLSS 5 Neural Rendering noch DLSS
+Frame Generation.

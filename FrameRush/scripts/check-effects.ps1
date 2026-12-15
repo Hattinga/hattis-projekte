@@ -1,5 +1,5 @@
 # Synthetic viewer checks only. Run from the checkout or unpacked preview.
-# For NVIDIA, use build-vfx.ps1 -SdkRoot <path> -Check to set the SDK paths.
+# For NVIDIA, install the adapter first: build-fruc.ps1 -SdkRoot <path> -Check.
 [CmdletBinding()]
 param(
     [string] $ExePath,
@@ -23,10 +23,6 @@ $cases = @(
     @{ Name='distinct'; Options=@('--synthetic','--fps','60','--frame-gen',$mode); Expected='60 IN 60' }
     @{ Name='native'; Options=@('--synthetic','--fps','30','--frame-gen',$mode); Generate=$true }
 )
-if ($Nvidia) {
-    $cases += @{ Name='deblur'; Options=@('--synthetic','--rtx-deblur'); Deblur=$true }
-    $cases += @{ Name='both'; Options=@('--synthetic-pairs','--frame-gen',$mode,'--rtx-deblur'); Generate=$true; Deblur=$true }
-}
 Write-Host "Testing $exe with $mode. Logs and isolated settings in $suite"
 $roaming, $local, $rustLog = $env:APPDATA, $env:LOCALAPPDATA, $env:RUST_LOG
 $failed = 0
@@ -47,17 +43,23 @@ try {
         }
         $line = Get-Content -LiteralPath $log -Tail 10 |
             Where-Object { $_ -match 'final statistics' } | Select-Object -Last 1
-        if ($line -notmatch 'shown=(\d+) .*generated=(\d+) enhanced=(\d+) effects=(.*)') {
+        if ($line -notmatch 'shown=(\d+) .*generated=(\d+) effects=(.*)') {
             throw "Missing final statistics in $log"
         }
-        $shown, $generated, $enhanced, $status = [int]$Matches[1], [int]$Matches[2], [int]$Matches[3], $Matches[4]
+        $shown, $generated, $status = [int]$Matches[1], [int]$Matches[2], $Matches[3]
+        # Longest gap between presents in the per-second debug lines. Startup
+        # stays below about 60 ms. A gap near 1000 ms means a blocked acquire.
+        $gap = (Get-Content -LiteralPath $log | ForEach-Object {
+            if ($_ -match 'present interval min \S+ max ([\d.]+) ms') { [double]$Matches[1] }
+        } | Measure-Object -Maximum).Maximum
+        if ($gap -gt 250) { Write-Warning "Presentation stalled for $gap ms in $($case.Name)." }
         $ok = ($shown -gt 0) -and (($generated -gt 0) -eq [bool]$case.Generate) -and
-              (($enhanced -gt 0) -eq [bool]$case.Deblur) -and ($status -notmatch 'UNAVAILABLE')
+              ($status -notmatch 'UNAVAILABLE') -and ($gap -le 250)
         if ($case.Expected -and -not ($status.Contains($case.Expected))) {
             Write-Warning "Unstable cadence at shutdown in $($case.Name), check the log for drops."
         }
         if (-not $ok) { $failed++ }
-        [PSCustomObject]@{ Case=$case.Name; Pass=$ok; Shown=$shown; Generated=$generated; Enhanced=$enhanced; Status=$status }
+        [PSCustomObject]@{ Case=$case.Name; Pass=$ok; Shown=$shown; Generated=$generated; MaxGapMs=$gap; Status=$status }
     }
 } finally {
     $env:APPDATA, $env:LOCALAPPDATA, $env:RUST_LOG = $roaming, $local, $rustLog

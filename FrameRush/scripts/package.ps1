@@ -82,8 +82,8 @@ Copy-Item $exe (Join-Path $dir 'FrameRush.exe')
 Copy-Item scripts\install.ps1 $dir
 Copy-Item README.md $dir
 Copy-Item (Join-Path (Split-Path -Parent $root) 'LICENSE') $dir
-# Optional VFX adapter source only. Never copy SDK binaries or local build output.
-foreach ($file in 'docs\VIDEO_EFFECTS.md', 'scripts\build-vfx.ps1', 'scripts\check-effects.ps1', 'native\vfx\adapter.cpp') {
+# Optional FRUC adapter source only. Never copy SDK binaries or local build output.
+foreach ($file in 'docs\VIDEO_EFFECTS.md', 'scripts\build-fruc.ps1', 'scripts\check-effects.ps1', 'native\fruc\adapter.cpp') {
     $target = Join-Path $dir $file
     New-Item -ItemType Directory -Force (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath $file -Destination $target

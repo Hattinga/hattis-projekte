@@ -34,7 +34,6 @@ impl FromStr for Generation {
 #[derive(Debug, Default, PartialEq, Eq, Clone, Copy)]
 pub struct Options {
     pub generation: Generation,
-    pub deblur: bool,
 }
 
 #[derive(Default)]
@@ -147,21 +146,18 @@ pub struct Effects {
     nvidia: nvidia::Backend,
     pending: Option<(Instant, Frame)>,
     pub generated: u64,
-    pub enhanced: u64,
 }
 
 pub struct Output {
     pub frame: Frame,
     generated: bool,
-    enhanced: bool,
 }
 
 impl Output {
-    fn original(frame: Frame) -> Self {
+    pub fn original(frame: Frame) -> Self {
         Self {
             frame,
             generated: false,
-            enhanced: false,
         }
     }
 }
@@ -176,7 +172,6 @@ impl Effects {
             nvidia: nvidia::Backend::default(),
             pending: None,
             generated: 0,
-            enhanced: 0,
         }
     }
 
@@ -188,19 +183,17 @@ impl Effects {
     /// Do useful processing before the potentially blocking FIFO acquire
     /// only when an effect can apply. Otherwise retain latest-frame delivery.
     pub fn prepare_early(&self) -> bool {
-        self.options.deblur
-            || (self.enabled
-                && (self.cadence.pairs > 0
-                    || self
-                        .cadence
-                        .previous
-                        .as_ref()
-                        .is_some_and(|f| (29.0..=30.5).contains(&f.frame_rate.as_f64()))))
+        self.enabled
+            && (self.cadence.pairs > 0
+                || self
+                    .cadence
+                    .previous
+                    .as_ref()
+                    .is_some_and(|f| (29.0..=30.5).contains(&f.frame_rate.as_f64())))
     }
 
     pub fn record_present(&mut self, output: &Output) {
         self.generated += u64::from(output.generated);
-        self.enhanced += u64::from(output.enhanced);
     }
 
     pub fn toggle(&mut self) {
@@ -219,12 +212,12 @@ impl Effects {
         };
         let mut line = format!("FG {name}  GENERATED {}", self.generated);
         line.push_str(self.cadence.estimate());
-        if self.options.deblur {
-            line.push_str(&format!("  DEBLUR {}", self.enhanced));
-        }
-        if self.options.deblur || (self.enabled && self.options.generation == Generation::Nvidia) {
+        if self.enabled && self.options.generation == Generation::Nvidia {
             line.push_str(self.nvidia.status());
-            line.push_str(&format!("  LATE {}", self.nvidia.late));
+            line.push_str(&format!(
+                "  LATE {}  FALLBACK {}",
+                self.nvidia.late, self.nvidia.fallback
+            ));
         }
         line
     }
@@ -270,27 +263,6 @@ impl Effects {
         }
     }
 
-    // A real 30 Hz source has a second slot. Apply the same optional
-    // sharpening as on the midpoint, with the budget for this slot.
-    pub fn finish_original(&mut self, at: Instant, frame: Frame) -> Output {
-        if self.options.deblur
-            && let Some(image) = self.nvidia.run(
-                &frame,
-                None,
-                self.options.generation == Generation::Nvidia,
-                true,
-                at,
-            )
-        {
-            return Output {
-                frame: image,
-                generated: false,
-                enhanced: true,
-            };
-        }
-        Output::original(frame)
-    }
-
     /// Only present speculative work if it still belongs to the newest
     /// capture. Never spend a second processing budget in the same slot.
     pub fn resolve(&mut self, preview: Option<Output>, newest: Frame, overlay: bool) -> Output {
@@ -320,52 +292,34 @@ impl Effects {
             }
             (Action::Original, None)
         };
-        let use_vfg = self.enabled && self.options.generation == Generation::Nvidia;
-        let mut output = None;
-        let mut enhanced = false;
-        let mut generated = false;
-        if self.enabled
-            && self.options.generation == Generation::Motion
-            && let Some(prev) = &previous
-        {
-            output = motion::interpolate(prev, &frame, &mut self.buffers);
-            generated = output.is_some();
-        }
-        if use_vfg || self.options.deblur {
-            let pair = if use_vfg { previous.as_ref() } else { None };
-            if let Some(result) = self.nvidia.run(
-                output.as_ref().unwrap_or(&frame),
-                pair,
-                use_vfg,
-                self.options.deblur,
-                frame.ready_at,
-            ) {
-                enhanced = self.options.deblur;
-                generated |= pair.is_some();
-                output = Some(result);
+        let output = match (self.enabled, self.options.generation) {
+            (true, Generation::Motion) => previous
+                .as_ref()
+                .and_then(|prev| motion::interpolate(prev, &frame, &mut self.buffers)),
+            // Called for every frame so the runtime starts before the first pair.
+            (true, Generation::Nvidia) => {
+                self.nvidia.run(&frame, previous.as_ref(), frame.ready_at)
             }
-        }
+            _ => None,
+        };
         let Some(image) = output else {
             return Output::original(frame);
         };
-        if generated {
-            let slot = if let Action::Midpoint(Some(half)) = action {
-                half
-            } else {
-                rate.time_of_frame(1)
-            };
-            let at = frame.ready_at + slot;
-            if Instant::now() >= at {
-                return Output::original(frame);
-            }
-            if matches!(action, Action::Midpoint(Some(_))) {
-                self.pending = Some((at, frame));
-            }
+        let slot = if let Action::Midpoint(Some(half)) = action {
+            half
+        } else {
+            rate.time_of_frame(1)
+        };
+        let at = frame.ready_at + slot;
+        if Instant::now() >= at {
+            return Output::original(frame);
+        }
+        if matches!(action, Action::Midpoint(Some(_))) {
+            self.pending = Some((at, frame));
         }
         Output {
             frame: image,
-            generated,
-            enhanced,
+            generated: true,
         }
     }
 }
@@ -436,7 +390,6 @@ mod tests {
     fn paired_hdmi_schedules_midpoints_in_place_only() {
         let mut effects = Effects::new(Options {
             generation: Generation::Motion,
-            deblur: false,
         });
         let r = rate(60);
         let start = Instant::now() + Duration::from_secs(2);
@@ -523,7 +476,6 @@ mod tests {
     fn replacement_discards_prepared_midpoint_and_its_timer() {
         let mut effects = Effects::new(Options {
             generation: Generation::Motion,
-            deblur: false,
         });
         let r = rate(30);
         let start = Instant::now() + Duration::from_secs(2);

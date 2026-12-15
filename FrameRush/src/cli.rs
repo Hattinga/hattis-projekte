@@ -46,7 +46,6 @@ AUDIO:
 
 DISPLAY:
     --frame-gen <MODE>       off | motion | nvidia (30 to 60, also doubled HDMI)
-    --rtx-deblur             NVIDIA Video Super Resolution deblur at source size
     --present-mode <MODE>    fifo | mailbox | immediate      [default: fifo]
     --frame-latency <1-3>    Max. frames queued for display  [default: 1]
     --fullscreen             Start in borderless fullscreen
@@ -205,7 +204,13 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Command, String> 
                 pairs = true;
             }
             "--frame-gen" => config.effects.generation = value("--frame-gen")?.parse()?,
-            "--rtx-deblur" => config.effects.deblur = true,
+            "--rtx-deblur" => {
+                return Err(
+                    "--rtx-deblur was removed: the NVIDIA VFX SDK is not publicly \
+                            available. --frame-gen nvidia now uses Optical Flow FRUC."
+                        .into(),
+                );
+            }
             "--fullscreen" => config.fullscreen = Some(true),
             "--overlay" => config.overlay = Some(true),
             "--no-overlay" => config.overlay = Some(false),
@@ -440,11 +445,11 @@ mod tests {
             run(&["--frame-gen", "motion"]).effects.generation,
             Generation::Motion
         );
-        let c = run(&["--synthetic", "--frame-gen", "nvidia", "--rtx-deblur"]);
-        assert!(c.effects.deblur);
+        let c = run(&["--synthetic", "--frame-gen", "nvidia"]);
         assert_eq!(c.effects.generation, Generation::Nvidia);
         assert!(parse_args(&["--frame-gen", "dlss"]).is_err());
-        assert!(parse_args(&["--device", "1", "--probe", "--rtx-deblur"]).is_err());
+        assert!(parse_args(&["--synthetic", "--rtx-deblur"]).is_err());
+        assert!(parse_args(&["--device", "1", "--probe", "--frame-gen", "motion"]).is_err());
     }
 
     #[test]

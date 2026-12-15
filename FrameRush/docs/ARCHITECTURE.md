@@ -5,7 +5,7 @@ Stand 14.12.2026 auf Basis von Version 1.0.
 - Ton über WASAPI
 - Geräteauswahl, Wiederverbinden und gemerkte Einstellungen
 - Release-Paket
-- Optionale Zwischenbilder für 60 Hz und experimentelle NVIDIA-Videoeffekte
+- Optionale Zwischenbilder für 60 Hz, auf der CPU (Motion) oder experimentell mit NVIDIA Optical Flow FRUC
 
 Die synthetische Quelle bleibt für Tests ohne Karte. Ende-zu-Ende-Latenz
 (M3) ist bewusst nicht gemessen.
@@ -54,8 +54,8 @@ einem dritten, eigenen Thread (siehe „Ton“).
 | `src/capture/media_foundation/source.rs` | `MediaFoundationSource`: asynchroner Source Reader, NV12-Kopie, Farbraum, mit Tests |
 | `src/effects/mod.rs` | Vergleich der Eingangsbilder, Zeitplanung, Verwerfen überholter Ergebnisse |
 | `src/effects/motion.rs` | CPU-Bewegungsschätzung in NV12 und BGRA |
-| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Farbumrechnung und Laden der optionalen DLL |
-| `native/vfx/adapter.cpp` | C-Schnittstelle zum NVIDIA Video Effects SDK |
+| `src/effects/nvidia.rs` und `src/effects/nvidia/` | Worker, Fortsetzung des FRUC-Zustands und Laden der optionalen DLL |
+| `native/fruc/adapter.cpp` | C-Schnittstelle zu NVIDIA Optical Flow FRUC (`NvOFFRUC.dll`) |
 | `src/render/mod.rs` | wgpu/DX12: Surface, Pipelines, Upload, Present, Letterbox |
 | `src/render/*.wgsl` | Fullscreen-Dreieck, BGRA- und NV12-Shader, Overlay |
 | `src/metrics.rs` | FPS, Drops, Software-Zeiten |
@@ -106,7 +106,8 @@ Bilder und starke Schnitte. Die letzten 16 Vergleiche dienen der Anzeige.
 Bei 60 Hz müssen zwei aufeinanderfolgende Paare erkennbar sein, bevor ein
 Zwischenbild die erste Lieferung eines neuen Paars ersetzen darf. Die zweite
 Lieferung zeigt das echte Bild. Bei 30 Hz gibt es stattdessen einen Termin
-auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang.
+auf halber Strecke zur nächsten Lieferung. Ein neueres Bild hat Vorrang,
+solange der Termin noch kein Swapchain-Bild hat (siehe Present-Pfad).
 Die zweite Präsentation erhöht `SHOWN`, ohne eine weitere Abholung zu zählen.
 Die aktuelle Rate kommt aus jedem Frame, auch nach einer Neuverhandlung.
 
@@ -124,16 +125,31 @@ eigenen Worker mit höchstens einem offenen Auftrag. Während des Ladens oder
 nach Ablauf von 14 ms ab Beginn des Anzeigeschritts bleibt das Original bzw.
 ein bereits fertiges Motion-Bild verfügbar. Verspätete Antworten werden
 verworfen. Bei Wechsel zwischen BGRA und NV12 behält der Renderer beide
-Textursätze gleicher Größe. Vorherige Eingaben und umgerechnete Bilder
-können zusätzliche Puffer belegen. Zwischenbilder werden nie wieder Eingaben
-für die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
+Textursätze gleicher Größe. Zwischenbilder werden nie wieder Eingaben für
+die Bewegungsschätzung. Siehe [Bedienung und SDK](VIDEO_EFFECTS.md).
+
+FRUC erhält NV12 oder BGRA unverändert und merkt sich das zuletzt übergebene
+Bild. Ein Paar setzt daran an, wenn sein linkes Bild dasselbe Bild ist: bei
+nativen 30 fps das vorige rechte Bild, bei HDMI-Doppelbildern die direkt
+folgende Wiederholung, bytegleich oder innerhalb der Toleranz des
+Kadenzvergleichs für Aufnahmerauschen. Sonst, etwa nach einer Lücke, einer
+Zeitüberschreitung oder einem geänderten Bild, übergibt der Worker das linke
+Bild vorher mit `bSkipWarp`. Das kostet einen zweiten FRUC-Aufruf.
+Jede Sitzung hat einen eigenen CUDA-Kontext und lädt `NvOFFRUC.dll` selbst,
+weil ein Formatwechsel im selben Kontext FRUC dauerhaft lahmlegt. Verwirft
+FRUC ein Zwischenbild, zeigt der Viewer das Original und zählt `FALLBACK`.
 
 ## Present-Pfad
 
 1. **Erst `acquire`, dann `take`.** `Surface::get_current_texture` blockiert
    je nach Present-Modus und `desired_maximum_frame_latency`, bei FIFO bis
    zum nächsten VBlank. Wer vorher den Frame nimmt, zeigt einen Frame, der
-   während des Wartens veraltet ist.
+   während des Wartens veraltet ist. **Jedes erhaltene Bild wird präsentiert.**
+   Unter DX12 wartet `acquire` auf das Frame-Latency-Waitable von DXGI. Ein
+   verworfenes Bild gibt es nicht wieder frei, und das nächste `acquire`
+   hängt bis zum Timeout von wgpu (1 s). Deshalb zeigt der 30-Hz-Termin nach
+   `acquire` das Original auch dann, wenn inzwischen ein neues Bild wartet.
+   Das neue Bild folgt eine Bildschirmperiode später.
 2. **Frame-Latenz 1** (Standard, `--frame-latency 1..3`): DX12
    `SetMaximumFrameLatency(1)`, also höchstens ein Bild in der Warteschlange.
    Die GPU-Last ist winzig, deshalb kostet das keinen Durchsatz.
