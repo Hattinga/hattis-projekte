@@ -15,10 +15,11 @@ use std::time::{Duration, Instant};
 
 use winit::application::ApplicationHandler;
 use winit::dpi::{LogicalSize, PhysicalPosition, PhysicalSize};
-use winit::event::{ElementState, WindowEvent};
+use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy};
 use winit::keyboard::{Key, NamedKey};
 use winit::monitor::MonitorHandle;
+use winit::window::CursorIcon;
 use winit::window::{Fullscreen, Window, WindowId};
 
 use crate::audio::{AudioHandle, AudioOptions, AudioState, AudioStatus};
@@ -30,10 +31,11 @@ use crate::capture::{
 use crate::cli::{SourceChoice, ViewerConfig};
 use crate::effects::{Effects, Output};
 use crate::error::AppError;
-use crate::metrics::{DurationStats, Snapshot, ViewerMetrics};
+use crate::metrics::{Snapshot, ViewerMetrics};
 use crate::platform;
 use crate::render::{Renderer, RendererOptions};
 use crate::settings::{Settings, WindowGeometry};
+use crate::ui::{Action, Ui, View};
 
 /// Statistics window and overlay refresh interval.
 const STATS_INTERVAL: Duration = Duration::from_secs(1);
@@ -152,6 +154,10 @@ struct App {
 
     /// Device names while the chooser is open.
     chooser: Option<Vec<String>>,
+    ui: Ui,
+    help: bool,
+    pressed: Option<Action>,
+    controls: bool,
     toast: Option<(Vec<String>, Instant)>,
     /// Last position and size outside fullscreen, for the settings.
     windowed: Option<WindowGeometry>,
@@ -194,6 +200,10 @@ impl App {
             audio_for: None,
             last_audio_state: None,
             chooser: None,
+            ui: Ui::new(),
+            help: false,
+            pressed: None,
+            controls: true,
             toast: None,
             cursor_hidden: false,
             last_mouse_move: now,
@@ -211,6 +221,7 @@ impl App {
     fn start(&mut self, event_loop: &ActiveEventLoop) -> Result<(), AppError> {
         let mut attributes = Window::default_attributes()
             .with_title("FrameRush")
+            .with_theme(Some(winit::window::Theme::Dark))
             .with_inner_size(LogicalSize::new(1280.0, 720.0))
             .with_min_inner_size(LogicalSize::new(320.0, 180.0));
         // Restore the last window position only if it is still on a monitor
@@ -368,8 +379,12 @@ impl App {
                 window.set_title(&format!("FrameRush - {}", info.name));
             }
         }
-        self.show_toast(vec![format!("{}  {}", info.name, info.mode)]);
+        self.controls = true;
+        self.last_mouse_move = Instant::now();
+        let title = info.name.clone();
+        let mode = info.mode.to_string();
         self.source = Some(info);
+        self.show_toast(vec![title, mode]);
     }
 
     /// (Re)starts audio monitoring for `device` if enabled and not running.
@@ -528,14 +543,9 @@ impl App {
         }
         self.watch_audio();
         if let Some(err) = self.effects.take_error() {
-            self.show_toast(vec!["RTX EFFECTS UNAVAILABLE".into(), err]);
+            self.show_toast(vec!["NVIDIA effects unavailable".into(), err]);
         }
-        if self.cursor_hidden != self.should_hide_cursor(now) {
-            self.cursor_hidden = !self.cursor_hidden;
-            if let Some(window) = &self.window {
-                window.set_cursor_visible(!self.cursor_hidden);
-            }
-        }
+        self.controls = self.controls_visible(now);
         self.overlay_changed();
     }
 
@@ -548,102 +558,109 @@ impl App {
             return;
         }
         match &status.state {
-            AudioState::NoInput { wanted } => self.show_toast(vec![format!(
-                "NO AUDIO INPUT FOUND FOR {wanted} - VIDEO ONLY"
-            )]),
+            AudioState::NoInput { wanted } => self.show_toast(vec![
+                "Video only".into(),
+                format!("No matching audio input for {wanted}"),
+            ]),
             AudioState::Playing { output, .. } => {
-                self.show_toast(vec![format!("AUDIO TO {output}")]);
+                self.show_toast(vec!["Audio connected".into(), output.clone()])
             }
             AudioState::Retrying(_) | AudioState::Starting => {}
         }
         self.last_audio_state = Some(status.state);
     }
 
-    fn should_hide_cursor(&self, now: Instant) -> bool {
-        let fullscreen = self
-            .window
-            .as_ref()
-            .is_some_and(|w| w.fullscreen().is_some());
-        fullscreen && now.saturating_duration_since(self.last_mouse_move) >= CURSOR_HIDE_AFTER
+    fn controls_visible(&self, now: Instant) -> bool {
+        now.saturating_duration_since(self.last_mouse_move) < CURSOR_HIDE_AFTER
+            || self.pressed.is_some()
     }
 
     fn refresh_overlay(&mut self) {
-        let lines = self.overlay_lines();
-        if let Some(renderer) = self.renderer.as_mut() {
-            renderer.set_overlay_text(&lines);
+        let status = self.status_lines();
+        let (Some(renderer), Some(window)) = (&mut self.renderer, &self.window) else {
+            return;
+        };
+        let size = window.inner_size();
+        let audio = if self.settings.overlay {
+            audio_lines(
+                self.audio.as_ref().map(AudioHandle::status).as_ref(),
+                &self.settings,
+                matches!(self.target, Some(Target::Device { .. })),
+            )
+        } else {
+            Vec::new()
+        };
+        let layers = self.ui.render(
+            size.width,
+            size.height,
+            window.scale_factor() as f32,
+            View {
+                source: self.source.as_ref(),
+                snapshot: self.last_snapshot.as_ref(),
+                settings: &self.settings,
+                renderer: renderer.info(),
+                effects: &self.effects,
+                picker: self.chooser.as_deref(),
+                can_close: self.target.is_some(),
+                help: self.help,
+                controls: self.controls,
+                status: &status,
+                toast: self
+                    .toast
+                    .as_ref()
+                    .map_or(&[], |(lines, _)| lines.as_slice()),
+                audio: &audio,
+            },
+        );
+        renderer.set_overlays(layers);
+        window.set_cursor(if self.ui.focus().is_some() {
+            CursorIcon::Pointer
+        } else {
+            CursorIcon::Default
+        });
+        let hide = window.fullscreen().is_some()
+            && self.chooser.is_none()
+            && !self.help
+            && status.is_empty()
+            && !self.controls;
+        if self.cursor_hidden != hide {
+            self.cursor_hidden = hide;
+            window.set_cursor_visible(!hide);
         }
     }
 
-    fn overlay_lines(&self) -> Vec<String> {
-        let mut lines = Vec::new();
-        if let Some(names) = &self.chooser {
-            lines.extend(chooser_lines(names, self.target.is_some()));
-            lines.push(String::new());
-        }
-        lines.extend(self.status_lines());
-        if let Some((toast, _)) = &self.toast {
-            lines.extend(toast.iter().cloned());
-        }
-        if self.settings.overlay {
-            if !lines.is_empty() {
-                lines.push(String::new());
-            }
-            lines.extend(stats_lines(
-                self.source.as_ref(),
-                self.last_snapshot.as_ref(),
-                self.renderer.as_ref(),
-                audio_line(
-                    self.audio.as_ref().map(AudioHandle::status).as_ref(),
-                    &self.settings,
-                    matches!(self.target, Some(Target::Device { .. })),
-                ),
-            ));
-            lines.push(self.effects.status());
-        }
-        lines
-            .into_iter()
-            .map(|l| short(&l, 120).to_ascii_uppercase())
-            .collect()
-    }
-
-    /// Connection problems; always visible, also with the overlay off.
     fn status_lines(&self) -> Vec<String> {
         let name = self.target.as_ref().map_or_else(String::new, target_label);
         match &self.link {
             Link::Idle => Vec::new(),
-            Link::Connecting => vec![format!("CONNECTING TO {name} ...")],
+            Link::Connecting => vec!["Connecting…".into(), name],
             Link::Retrying {
                 error: SourceErrorKind::NotFound,
                 ..
             } => vec![
-                format!("WAITING FOR {name} - NOT CONNECTED"),
-                "PLUG IN THE CAPTURE CARD, OR PRESS D TO CHOOSE ANOTHER DEVICE".into(),
+                "Waiting for a capture device".into(),
+                name,
+                "Reconnect the USB card or choose another source.".into(),
             ],
             Link::Retrying { at, message, .. } => vec![
                 format!(
-                    "RECONNECTING IN {} S  (R: NOW)",
+                    "Reconnecting in {} s",
                     at.saturating_duration_since(Instant::now()).as_secs() + 1
                 ),
                 message.clone(),
             ],
             Link::Stuck { message } => vec![
+                "Camera unavailable".into(),
                 message.clone(),
-                "CLOSE OTHER APPS THAT USE THE DEVICE (CAMERA APP, OBS, DISCORD CAMERA), THEN PRESS R.".into(),
-                "IF THAT DOES NOT HELP: REPLUG THE DEVICE OR RESTART WINDOWS.".into(),
+                "Close other camera apps or reconnect the card.".into(),
             ],
             Link::Live { since } => {
-                let silent = self
-                    .last_frame_at
-                    .unwrap_or(*since)
-                    .elapsed();
+                let silent = self.last_frame_at.unwrap_or(*since).elapsed();
                 if silent >= NO_FRAMES_WARNING_AFTER {
-                    // Seen so far: security software blocking the camera
-                    // stream. The UGREEN 25854 sends a "No Signal" picture
-                    // without HDMI input, so a missing signal does not stop
-                    // frames on that card.
                     vec![
-                        format!("NO PICTURE FROM {name} FOR {} S", silent.as_secs()),
-                        "BLOCKED BY SECURITY SOFTWARE (CAMERA PROTECTION)? IN USE BY ANOTHER APP?".into(),
+                        format!("No picture for {} s", silent.as_secs()),
+                        name,
+                        "Check camera access and other apps using the card.".into(),
                     ]
                 } else {
                     Vec::new()
@@ -665,6 +682,9 @@ impl App {
         });
         #[cfg(not(windows))]
         let names = Vec::new();
+        self.ui.page = 0;
+        self.help = false;
+        self.toast = None;
         self.chooser = Some(names);
         self.overlay_changed();
     }
@@ -704,9 +724,8 @@ impl App {
         };
         tracing::info!(fullscreen = next.is_some(), "toggle fullscreen");
         self.settings.fullscreen = next.is_some();
-        self.cursor_hidden = next.is_some();
-        window.set_cursor_visible(!self.cursor_hidden);
         window.set_fullscreen(next);
+        self.overlay_changed();
     }
 
     fn set_volume(&mut self, volume: u8) {
@@ -716,23 +735,101 @@ impl App {
             audio.set_muted(false);
             audio.set_volume(self.settings.volume);
         }
-        self.show_toast(vec![format!("VOLUME {} %", self.settings.volume)]);
+        self.show_toast(vec![format!("Volume  {}%", self.settings.volume)]);
     }
 
     fn toggle_mute(&mut self) {
+        if self.settings.volume == 0 {
+            self.set_volume(VOLUME_STEP);
+            return;
+        }
         self.settings.muted = !self.settings.muted;
         if let Some(audio) = &self.audio {
             audio.set_muted(self.settings.muted);
         }
         let text = if self.settings.muted {
-            "MUTED (M: SOUND ON)".to_string()
+            "Audio muted".to_string()
         } else {
-            format!("SOUND ON, VOLUME {} %", self.settings.volume)
+            format!("Audio on  ·  {}%", self.settings.volume)
         };
         self.show_toast(vec![text]);
     }
 
+    fn activate(&mut self, action: Action) {
+        match action {
+            Action::Picker | Action::Refresh => self.open_chooser(),
+            Action::Select(index) => self.choose(index),
+            Action::Test => {
+                self.chooser = None;
+                self.stop_audio();
+                self.target = Some(Target::Synthetic {
+                    mode: ViewerConfig::default().mode,
+                    pairs: true,
+                });
+                self.busy_failures = 0;
+                self.attempts = 0;
+                self.connect();
+            }
+            Action::Dismiss => {
+                if self.help {
+                    self.help = false;
+                } else if self.target.is_some() {
+                    self.chooser = None;
+                }
+                self.overlay_changed();
+            }
+            Action::Retry => {
+                self.busy_failures = 0;
+                self.connect();
+            }
+            Action::PrevPage | Action::NextPage => {
+                if action == Action::NextPage {
+                    self.ui.page += 1;
+                } else {
+                    self.ui.page = self.ui.page.saturating_sub(1);
+                }
+                self.overlay_changed();
+            }
+            Action::Volume(volume) => self.set_volume(volume),
+            Action::Mute => self.toggle_mute(),
+            Action::Motion => {
+                self.effects.toggle();
+                let mode = match self.effects.generation() {
+                    crate::effects::Generation::Off => "Frame generation off",
+                    crate::effects::Generation::Nvidia => "Frame generation  ·  NVIDIA",
+                    crate::effects::Generation::Motion => "Frame generation  ·  Motion",
+                };
+                self.show_toast(vec![mode.into()]);
+            }
+            Action::Stats | Action::HideStats => {
+                self.settings.overlay = action == Action::Stats && !self.settings.overlay;
+                self.overlay_changed();
+            }
+            Action::Help => {
+                self.help = !self.help;
+                self.overlay_changed();
+            }
+            Action::Fullscreen => self.toggle_fullscreen(),
+        }
+    }
+
     fn on_key(&mut self, key: &Key, repeat: bool) {
+        if self.help {
+            if !repeat && matches!(key, Key::Named(NamedKey::F1 | NamedKey::Escape)) {
+                self.activate(Action::Dismiss);
+            }
+            return;
+        }
+        if self.chooser.is_some()
+            && matches!(key, Key::Named(NamedKey::PageUp | NamedKey::PageDown))
+        {
+            self.activate(if matches!(key, Key::Named(NamedKey::PageUp)) {
+                Action::PrevPage
+            } else {
+                Action::NextPage
+            });
+            return;
+        }
         let digit = match key {
             Key::Character(c) => c.chars().next().and_then(|c| c.to_digit(10)),
             _ => None,
@@ -741,7 +838,9 @@ impl App {
             && d >= 1
             && !repeat
         {
-            self.choose(d as usize - 1);
+            if let Some(index) = self.ui.number(d as usize) {
+                self.choose(index);
+            }
             return;
         }
         let character = |s: &str| matches!(key, Key::Character(c) if c.eq_ignore_ascii_case(s));
@@ -773,17 +872,12 @@ impl App {
                     self.toggle_fullscreen();
                 }
             }
-            Key::Named(NamedKey::F1) => self.show_toast(help_lines()),
-            _ if character("m") => self.toggle_mute(),
-            _ if character("g") => {
-                let status = self.effects.toggle();
-                self.show_toast(vec![status]);
-            }
-            _ if character("o") => {
-                self.settings.overlay = !self.settings.overlay;
-                self.overlay_changed();
-            }
-            _ if character("d") => self.open_chooser(),
+            Key::Named(NamedKey::F1) => self.activate(Action::Help),
+            _ if character("m") => self.activate(Action::Mute),
+            _ if character("g") => self.activate(Action::Motion),
+            _ if character("o") => self.activate(Action::Stats),
+            _ if character("d") => self.activate(Action::Picker),
+            _ if character("t") && self.chooser.is_some() => self.activate(Action::Test),
             _ if character("r") => {
                 if matches!(self.link, Link::Retrying { .. } | Link::Stuck { .. }) {
                     self.busy_failures = 0;
@@ -841,6 +935,9 @@ impl App {
     /// When the event loop must wake up next.
     fn next_wake(&self) -> Instant {
         let mut wake = self.next_tick;
+        if self.controls && self.pressed.is_none() {
+            wake = wake.min(self.last_mouse_move + CURSOR_HIDE_AFTER);
+        }
         if let Some(at) = self.effects.deadline() {
             wake = wake.min(at);
         }
@@ -896,8 +993,10 @@ impl ApplicationHandler<AppEvent> for App {
                     g.width = size.width;
                     g.height = size.height;
                 }
+                self.refresh_overlay();
                 self.redraw();
             }
+            WindowEvent::ScaleFactorChanged { .. } => self.overlay_changed(),
             WindowEvent::Moved(pos) => {
                 if let Some(window) = &self.window
                     && window.fullscreen().is_none()
@@ -912,13 +1011,44 @@ impl ApplicationHandler<AppEvent> for App {
                     });
                 }
             }
-            WindowEvent::CursorMoved { .. } => {
+            WindowEvent::CursorMoved { position, .. } => {
                 self.last_mouse_move = Instant::now();
-                if self.cursor_hidden {
-                    self.cursor_hidden = false;
-                    if let Some(window) = &self.window {
-                        window.set_cursor_visible(true);
+                let changed = self
+                    .ui
+                    .move_pointer(Some((position.x as f32, position.y as f32)));
+                let refresh = changed || !self.controls;
+                self.controls = true;
+                if let (Some(Action::Volume(_)), Some(Action::Volume(value))) =
+                    (self.pressed, self.ui.focus())
+                    && self.settings.volume != value
+                {
+                    self.set_volume(value);
+                } else if refresh {
+                    self.overlay_changed();
+                }
+            }
+            WindowEvent::CursorLeft { .. } | WindowEvent::Focused(false) => {
+                self.pressed = None;
+                if self.ui.move_pointer(None) {
+                    self.overlay_changed();
+                }
+            }
+            WindowEvent::MouseInput {
+                button: MouseButton::Left,
+                state,
+                ..
+            } => {
+                let hit = self.ui.focus();
+                if state.is_pressed() {
+                    self.pressed = hit;
+                    if let Some(Action::Volume(volume)) = hit {
+                        self.set_volume(volume);
                     }
+                } else if let Some(action) = self.pressed.take()
+                    && Some(action) == hit
+                    && !matches!(action, Action::Volume(_))
+                {
+                    self.activate(action);
                 }
             }
             WindowEvent::RedrawRequested => self.redraw(),
@@ -952,9 +1082,16 @@ impl ApplicationHandler<AppEvent> for App {
         if now >= self.next_tick {
             self.tick(now);
             self.next_tick = now + STATS_INTERVAL;
-        } else if self.toast.as_ref().is_some_and(|(_, until)| now >= *until) {
-            self.toast = None;
-            self.overlay_changed();
+        } else {
+            let visible = self.controls_visible(now);
+            let expired = self.toast.as_ref().is_some_and(|(_, until)| now >= *until);
+            if expired {
+                self.toast = None;
+            }
+            if expired || visible != self.controls {
+                self.controls = visible;
+                self.overlay_changed();
+            }
         }
         let wake = deadline.map_or(self.next_wake(), |d| d.min(self.next_wake()));
         event_loop.set_control_flow(ControlFlow::WaitUntil(wake));
@@ -1030,44 +1167,11 @@ fn short(text: &str, max: usize) -> String {
     }
 }
 
-fn chooser_lines(names: &[String], can_cancel: bool) -> Vec<String> {
-    let mut lines = vec![if names.is_empty() {
-        "NO CAPTURE DEVICE FOUND - PLUG IN THE CARD AND PRESS D".to_string()
-    } else {
-        "CHOOSE THE CAPTURE DEVICE: PRESS ITS NUMBER".to_string()
-    }];
-    lines.extend(
-        names
-            .iter()
-            .take(9)
-            .enumerate()
-            .map(|(i, name)| format!("  {}  {name}", i + 1)),
-    );
-    if can_cancel {
-        lines.push("ESC: KEEP THE CURRENT DEVICE".into());
-    }
-    lines
-}
-
-fn help_lines() -> Vec<String> {
-    vec![
-        "F11 / ALT+ENTER  FULLSCREEN (ESC LEAVES)".into(),
-        "M  MUTE     + / -  VOLUME".into(),
-        "O  STATISTICS OVERLAY".into(),
-        "G  FRAME GENERATION (ADDS LATENCY)".into(),
-        "D  CHOOSE DEVICE     R  RECONNECT NOW".into(),
-    ]
-}
-
 fn ms(d: Option<Duration>) -> String {
     d.map_or_else(
         || "-".into(),
         |d| format!("{:.1}", d.as_secs_f64() * 1000.0),
     )
-}
-
-fn avg_max(s: &DurationStats) -> String {
-    format!("AVG {} MAX {} MS", ms(s.mean()), ms(s.max()))
 }
 
 fn log_line(s: &Snapshot) -> String {
@@ -1085,78 +1189,43 @@ fn log_line(s: &Snapshot) -> String {
     )
 }
 
-fn stats_lines(
-    source: Option<&SourceInfo>,
-    snapshot: Option<&Snapshot>,
-    renderer: Option<&Renderer>,
-    audio: String,
-) -> Vec<String> {
-    let mut lines = vec![match source {
-        Some(info) => format!("{}  {}", info.name, info.mode),
-        None => "NO SOURCE".into(),
-    }];
-    match snapshot {
-        Some(s) => {
-            lines.push(format!(
-                "IN {:.1} FPS   SHOWN {:.1} FPS",
-                s.input_fps, s.shown_fps
-            ));
-            lines.push(format!(
-                "DROPS  MAILBOX {}  SOURCE {}  NOT SHOWN {}",
-                s.dropped_mailbox, s.dropped_source, s.not_shown
-            ));
-            lines.push(format!("READY>TAKE     {}", avg_max(&s.ready_to_take)));
-            lines.push(format!("READY>PRESENT  {}", avg_max(&s.ready_to_present)));
-            lines.push(format!(
-                "PRESENT INTERVAL MIN {} MAX {} MS",
-                ms(s.present_interval.min()),
-                ms(s.present_interval.max())
-            ));
-        }
-        None => lines.push("MEASURING...".into()),
-    }
-    lines.push(audio);
-    if let Some(r) = renderer {
-        let info = r.info();
-        lines.push(format!(
-            "{} {:?} LATENCY {} {:?}  {}",
-            info.backend, info.present_mode, info.frame_latency, info.surface_format, info.adapter
-        ));
-    }
-    lines.push("SOFTWARE TIMING ONLY, NOT HDMI-TO-PHOTON LATENCY".into());
-    lines.push("F1 KEYS   F11 FULLSCREEN   M MUTE   +/- VOLUME   O OVERLAY".into());
-    lines
-}
-
-fn audio_line(audio: Option<&AudioStatus>, settings: &Settings, device: bool) -> String {
+fn audio_lines(audio: Option<&AudioStatus>, settings: &Settings, device: bool) -> Vec<String> {
     if !device {
-        return "AUDIO: NONE FOR THE TEST PATTERN".into();
+        return vec!["Test pattern  ·  No audio".into()];
     }
-    let volume = if settings.muted {
-        "MUTED".to_string()
-    } else {
-        format!("VOL {} %", settings.volume)
-    };
     let Some(status) = audio else {
-        return if settings.audio {
-            "AUDIO: STARTS WITH THE DEVICE".into()
-        } else {
-            "AUDIO: OFF (--audio TURNS IT ON)".into()
-        };
+        return vec![
+            if settings.audio {
+                "Waiting for audio"
+            } else {
+                "Audio off  ·  Use --audio to enable"
+            }
+            .into(),
+        ];
     };
-    let s = status.stats;
+    let volume = if settings.muted {
+        "Muted".into()
+    } else {
+        format!("{}%", settings.volume)
+    };
     match &status.state {
-        AudioState::Starting => format!("AUDIO: STARTING  {volume}"),
-        AudioState::NoInput { wanted } => format!("AUDIO: NO INPUT FOR {wanted}"),
-        AudioState::Retrying(err) => format!("AUDIO: RETRYING - {err}"),
+        AudioState::Starting => vec!["Starting audio…".into()],
+        AudioState::NoInput { wanted } => vec![format!("No audio input for {wanted}")],
+        AudioState::Retrying(err) => vec![format!("Retrying audio  ·  {err}")],
         AudioState::Playing {
             output,
             sample_rate,
             ..
-        } => format!(
-            "AUDIO > {output}  {sample_rate} HZ  BUF {:.0} MS  UNDERRUNS {}  DRIFT -{} +{}  {volume}",
-            status.buffer_ms, s.underruns, s.dropped, s.inserted
-        ),
+        } => {
+            let stats = status.stats;
+            vec![
+                format!("{volume}  ·  {} Hz  ·  {output}", sample_rate),
+                format!(
+                    "{:.0} ms buffer  ·  {} underruns  ·  Drift −{} / +{}",
+                    status.buffer_ms, stats.underruns, stats.dropped, stats.inserted
+                ),
+            ]
+        }
     }
 }
 
@@ -1168,16 +1237,5 @@ mod tests {
     fn long_texts_are_cut() {
         assert_eq!(short("abc", 5), "abc");
         assert_eq!(short("abcdefgh", 6), "abc...");
-    }
-
-    #[test]
-    fn chooser_lists_up_to_nine_devices() {
-        let names: Vec<String> = (1..=12).map(|i| format!("Cam {i}")).collect();
-        let lines = chooser_lines(&names, true);
-        assert!(lines[1].contains("1  Cam 1"));
-        assert!(lines[9].contains("9  Cam 9"));
-        assert!(lines.last().unwrap().contains("ESC"));
-        assert_eq!(lines.len(), 11);
-        assert!(chooser_lines(&[], false)[0].contains("NO CAPTURE DEVICE"));
     }
 }

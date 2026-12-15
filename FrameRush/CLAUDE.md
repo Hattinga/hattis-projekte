@@ -1,6 +1,6 @@
 # FrameRush — Claude Development Instructions
 
-**Current work (2026-12-14)** · Read [docs/HANDOFF.md](docs/HANDOFF.md)
+**Current work (2026-12-15)** · Read [docs/HANDOFF.md](docs/HANDOFF.md)
 first for the performance branch, video effects, checks and open hardware tests.
 The original MVP plan below is historical.
 

@@ -196,20 +196,19 @@ impl Effects {
         self.generated += u64::from(output.generated);
     }
 
-    pub fn toggle(&mut self) -> String {
+    pub fn toggle(&mut self) {
         self.reset();
         self.enabled = !self.enabled;
         if self.options.generation == Generation::Off {
             self.options.generation = Generation::Motion;
         }
-        self.status()
     }
 
     pub fn status(&self) -> String {
-        let name = match (self.enabled, self.options.generation) {
-            (true, Generation::Motion) => "MOTION",
-            (true, Generation::Nvidia) => "NVIDIA",
-            _ => "OFF",
+        let name = match self.generation() {
+            Generation::Motion => "MOTION",
+            Generation::Nvidia => "NVIDIA",
+            Generation::Off => "OFF",
         };
         let mut line = format!("FG {name}  GENERATED {}", self.generated);
         line.push_str(self.cadence.estimate());
@@ -221,6 +220,31 @@ impl Effects {
             ));
         }
         line
+    }
+
+    pub fn generation(&self) -> Generation {
+        if self.enabled {
+            self.options.generation
+        } else {
+            Generation::Off
+        }
+    }
+
+    /// Oldest comparison in the high bit, 1 means a repeated image.
+    pub fn repeats(&self) -> Option<u16> {
+        (self.cadence.samples >= 16).then_some(self.cadence.repeats)
+    }
+
+    pub fn rtx_status(&self) -> Option<String> {
+        if self.generation() != Generation::Nvidia {
+            return None;
+        }
+        Some(format!(
+            "{}  ·  Late {}  ·  Fallback {}",
+            self.nvidia.status().trim(),
+            self.nvidia.late,
+            self.nvidia.fallback
+        ))
     }
 
     pub fn take_error(&mut self) -> Option<String> {
@@ -304,6 +328,24 @@ impl Effects {
 mod tests {
     use super::*;
     use crate::capture::{ColorSpace, FrameRate};
+
+    #[test]
+    fn rtx_overlay_tracks_fruc_counters_only_while_enabled() {
+        let mut effects = Effects::new(Options {
+            generation: Generation::Nvidia,
+        });
+        effects.nvidia.late = 3;
+        effects.nvidia.fallback = 7;
+        assert_eq!(
+            effects.rtx_status().as_deref(),
+            Some("RTX WAITING  ·  Late 3  ·  Fallback 7")
+        );
+        effects.toggle();
+        assert_eq!(effects.rtx_status(), None);
+        effects.toggle();
+        assert!(effects.rtx_status().is_some());
+        assert_eq!(Effects::new(Options::default()).rtx_status(), None);
+    }
 
     fn rate(fps: u32) -> FrameRate {
         FrameRate::new(fps, 1).unwrap()

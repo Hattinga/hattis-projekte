@@ -1,6 +1,25 @@
-# FrameRush handoff · 2026-12-14
+# FrameRush handoff · 2026-12-15
 
-Work in `FrameRush/` in the Hattinga/hattis-projekte monorepo. `codex/framerush-performance` and `feat/framerush-fruc` were merged into `main` on 2026-12-14. Start new work on a fresh branch from `main`. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Jonas wants verified checkpoints committed and pushed regularly on the work branch. Ask before the first push of a session. No merge or release requested.
+## FrameRush 1.1.0 · 2026-12-15
+
+Release tag [framerush-v1.1.0](https://github.com/Hattinga/hattis-projekte/releases/tag/framerush-v1.1.0) on main supersedes the preview below. Start follow-up work from current main. Reserve GitHub Latest for omnidl. Build with `.\scripts\package.ps1` without the preview flag.
+
+Windows x64 ZIP SHA-256 `6CAECAE680C1B014A6721BE9F8F26F7C139E5F206ADA064E637A6E4DCFB7DD91`. The extracted package passed all four `.\scripts\check-effects.ps1 -Seconds 5` cases on AMD. Generated counts were 0 paired off, 141 paired on, 0 distinct and 143 native. Desktop FRUC and PS5 checks remain under “Resume here”.
+
+## UI checkpoint · 2026-12-15
+
+The active UI work continues on `codex/framerush-performance`. The previous performance work and split-F icon (`d64b007`) reached main. The new viewer UI (`ffcaf65`) now includes main through `9243441` via merge `2be6e9a`. Continue on the UI branch until integrated. The NVIDIA backend is Optical Flow FRUC. Its status row shows Late and Fallback. Keep the desktop test instructions under “Resume here”.
+
+- Move the mouse for the controls. Try dragging volume, F1 for persistent help, D for the paged picker, T in the picker for paired synthetic input, O for the 16-comparison cadence strip and G for interpolation. G uses Motion unless started with `--frame-gen nvidia`.
+- `src/ui/` paints cached RGBA layers with system Segoe UI or the built-in bitmap fallback. Verify layouts with `cargo test --quiet --locked --release ui::tests::render_ui_previews -- --ignored --exact` and inspect `target/ui-preview/`. These images use fixtures. Avoid running unrelated ignored hardware tests by accident.
+- AMD laptop checks passed with `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked` and `cargo test --release --locked` (93 passed, 4 ignored per profile). The targeted preview test also passed. The FRUC counter unit test uses in-memory values without loading NVIDIA libraries.
+- Rebuild with `.\scripts\package.ps1 -Preview`. Local `dist/FrameRush-1.0.0-effects-preview-windows-x64.zip` SHA-256 `671DDF4DD556202D30CBE6E589E2CB8B51AC52E3B949C53EAD7E7663E03FEF5D` contains the FRUC source and scripts, no DLLs. Earlier ZIP hashes below refer to earlier builds.
+- Unpacked viewer, synthetic pairs, 1280×720. The first fixed-delay click check timed out during a slow start (14.7 seconds to renderer ready). Waiting for the source to open before clicking help, close, stats, generation and volume passed. The viewer exited cleanly with volume 49, overlay on and 159 Motion frames generated over the run. Real PS5 input and FRUC with this UI still need checking on the desktop.
+- From the unpacked ZIP, `.\scripts\check-effects.ps1 -Seconds 4` passed 4/4 on AMD. Paired off generated 0, paired on 112, distinct 60 generated 0 and native 30 generated 111. Largest logged presentation gap was 80.1 ms including startup.
+
+## Repository context · 2026-12-14
+
+Work in `FrameRush/` in the Hattinga/hattis-projekte monorepo. `codex/framerush-performance` and `feat/framerush-fruc` were merged into `main` on 2026-12-14. The viewer already exists. The early MVP milestones in CLAUDE.md are historical. Run `git status -sb`, `git log -8 --oneline -- .` and inspect uncommitted changes first. Keep other projects and the parent .codex directory out of commits. Jonas wants verified checkpoints committed and pushed regularly on the work branch. Ask before the first push of a session. No merge or release requested.
 
 ## Goal and scope
 

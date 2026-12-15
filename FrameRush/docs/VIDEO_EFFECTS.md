@@ -7,16 +7,17 @@ bis zum Programmende. Der Ton läuft unverändert weiter.
 ## Prüfen, wie viele Bilder sich ändern
 
 Im Spiel die Kamera für ein paar Sekunden gleichmäßig schwenken und mit **O**
-die Statistik einblenden. `IN` misst die Lieferungen der Karte. Die letzte
-Zeile vergleicht Bildausschnitte **vor** jedem Effekt. FrameRush betrachtet
-dafür die letzten 16 Vergleiche bei einem Eingang um 60 Hz.
+die Statistik einblenden. `Input fps` misst die Lieferungen der Karte. Bei rund
+60 Hz zeigt die Leiste unter den Bildraten die letzten 16 Vergleiche
+**vor** den Effekten. Hohe grüne Balken markieren Änderungen, kurze graue
+Balken wahrscheinliche Wiederholungen. Bei Platzmangel das Fenster vergrößern.
 
 | Anzeige | Beobachtung | Empfehlung |
 |---|---|---|
-| `LIKELY 30 IN 60` | Auf jedes neue Bild folgt ein fast identisches Bild, etwa A A B B C C | Mit **G** die Glättung ausprobieren |
-| `LIKELY 60 IN 60` | Das Bild ändert sich bei jeder Lieferung | Zwischenbilder aus lassen |
-| `CADENCE UNCLEAR` | Stillstand oder wechselnde Abstände | Während eines längeren Schwenks erneut prüfen |
-| Keine Schätzung | Zu wenige Vergleiche nach Start oder Lücke, oder andere Eingangsrate | `IN`, Modus und `DROPS` prüfen |
+| `Likely 30 in 60` | Auf jedes neue Bild folgt ein fast identisches Bild, etwa A A B B C C | Mit **G** die Glättung ausprobieren |
+| `Likely 60 in 60` | Das Bild ändert sich bei jeder Lieferung | Zwischenbilder aus lassen |
+| `Cadence unclear` | Stillstand oder wechselnde Abstände | Während eines längeren Schwenks erneut prüfen |
+| Keine Schätzung | Zu wenige Vergleiche nach Start oder Lücke, oder andere Eingangsrate | `Input fps`, Modus und verworfene Bilder prüfen |
 
 Die Anzeige schätzt sichtbare Änderungen. Eine unabhängig laufende Spieluhr,
 ein animiertes HUD, Rauschen oder geringe Bewegung können die Schätzung
@@ -49,10 +50,10 @@ weder die Capture-Karte noch Audiogeräte.
   Eintreffen an, sofern es noch aktuell ist. Bei gleichbleibendem Bild,
   Schnitten oder fehlender Bewegungsschätzung entfällt das Zwischenbild.
 - **60 unterschiedliche Bilder pro Sekunde** brauchen keine Zwischenbilder
-  auf einem 60-Hz-Monitor. In diesem Fall soll `GENERATED` stehen bleiben.
+  auf einem 60-Hz-Monitor. In diesem Fall soll `Generated` stehen bleiben.
   Andere Frequenzen wie 24, 50 oder 120 Hz werden ebenfalls durchgereicht.
 
-`GENERATED` zählt seit dem Start angezeigte Zwischenbilder. Bei aufwendigen
+`Generated` zählt seit dem Start angezeigte Zwischenbilder. Bei aufwendigen
 Szenen verwirft der Viewer verspätete Ergebnisse. Die Bildrate des Spiels
 und seine Eingabeverarbeitung bleiben gleich. Die Darstellung kann sich
 um etwa eine Bildschirmperiode (16,7 ms bei 60 Hz) plus Rechenzeit verzögern.
@@ -86,7 +87,7 @@ Latenz sind noch offen. Für Motion genügt die EXE allein.
    `NvOFFRUC.dll` und `cudart64_110.dll` aus dem SDK neben die EXE. Vorher
    prüft es die NVIDIA-Signatur beider Dateien, der Adapter beim Laden
    erneut. Die vier kurzen Durchläufe prüfen, ob Bilder angezeigt werden und
-   `GENERATED` wie erwartet steigt oder auf null bleibt. Die Bildqualität
+   `Generated` wie erwartet steigt oder auf null bleibt. Die Bildqualität
    muss zusätzlich am Monitor beurteilt werden.
 
 4. Für die installierte Kopie `-Installed` anhängen und FrameRush vorher
@@ -105,13 +106,13 @@ Latenz sind noch offen. Für Motion genügt die EXE allein.
   14.12.2026 nur mit einem Abo für NVIDIA AI Enterprise an.
 - `RTX WAITING` zeigt den Start oder eine laufende Berechnung an.
   `RTX READY` meldet einen bereiten Adapter. Erst steigende Werte bei
-  `GENERATED` zeigen an, dass Zwischenbilder präsentiert wurden. `LATE`
-  zählt abgelaufene Zeitbudgets von 14 ms. `FALLBACK` zählt Zwischenbilder,
+  `Generated` zeigen an, dass Zwischenbilder präsentiert wurden. `Late`
+  zählt abgelaufene Zeitbudgets von 14 ms. `Fallback` zählt Zwischenbilder,
   die FRUC selbst als unzuverlässig verworfen hat, etwa bei Schnitten. Dann
   zeigt der Viewer das Original.
 - Ein Zwischenbild dauerte bei 1080p NV12 auf der RTX 5060 Ti etwa 5 ms bei
   wenig Bildänderung und 8–13 ms beim bewegten Testbild. Je mehr sich das
-  Bild ändert, desto länger rechnet FRUC. Steigt `LATE` im Spiel häufig,
+  Bild ändert, desto länger rechnet FRUC. Steigt `Late` im Spiel häufig,
   Motion ausprobieren.
 - Bei `RTX UNAVAILABLE` läuft das normale Video weiter. Die Ursache steht
   in `%LOCALAPPDATA%\FrameRush\framerush.log`, meist fehlende Dateien neben

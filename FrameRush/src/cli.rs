@@ -64,8 +64,10 @@ KEYS:
     O                        Statistics overlay
     G                        Toggle frame generation (adds latency)
     D                        Choose another capture device
+    T                        Open a test pattern from the source picker
+    Page Up / Page Down      Change page in the source picker
     R                        Reconnect now
-    F1                       Show the keys
+    F1                       Show / hide keyboard shortcuts
 
 Settings are remembered in %APPDATA%\\FrameRush\\settings.ini (delete it to
 reset), the log is written to %LOCALAPPDATA%\\FrameRush\\framerush.log.
