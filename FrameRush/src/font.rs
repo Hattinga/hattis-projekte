@@ -1,8 +1,7 @@
 //! Tiny built-in 5×7 bitmap font.
 //!
-//! Used for the frame counter burned into the synthetic test pattern and for
-//! the statistics overlay. It avoids pulling in a font rasterizer crate for a
-//! handful of uppercase status lines. Lowercase input is rendered uppercase;
+//! Used for the synthetic frame counter and as a fallback if Windows fonts
+//! cannot be loaded. Lowercase input is rendered uppercase;
 //! characters without a glyph render as `?`.
 
 /// Glyph width in cells.

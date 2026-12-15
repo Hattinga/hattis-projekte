@@ -2,8 +2,8 @@
 //!
 //! Frames are uploaded with `Queue::write_texture` into one texture per plane
 //! (BGRA8: one; NV12: Y as R8 + CbCr as RG8) and converted to RGB in the
-//! fragment shader. Video is letterboxed with the viewport; the statistics
-//! overlay is a small R8 mask texture drawn with alpha blending.
+//! fragment shader. Video is letterboxed with the viewport. The UI is
+//! composited at native pixel size from cached premultiplied RGBA layers.
 //!
 //! Present path order matters for latency: the caller first acquires the
 //! swapchain image ([`Renderer::acquire`], which is where FIFO/frame-latency
@@ -17,16 +17,11 @@ use winit::window::Window;
 
 use crate::capture::{ColorSpace, Frame, PixelFormat, YuvMatrix, YuvRange};
 use crate::cli::PresentModeChoice;
-use crate::font;
+use crate::ui::Layer;
 
 const COMMON_WGSL: &str = include_str!("common.wgsl");
 const VIDEO_WGSL: &str = include_str!("video.wgsl");
 const OVERLAY_WGSL: &str = include_str!("overlay.wgsl");
-
-/// Overlay position from the top-left corner, in logical pixels.
-const OVERLAY_MARGIN: f64 = 12.0;
-/// Overlay text size: physical pixels per font cell at 100 % DPI scaling.
-const OVERLAY_CELL: f64 = 2.0;
 
 pub struct RendererOptions {
     pub present_mode: PresentModeChoice,
@@ -68,13 +63,9 @@ struct VideoTextures {
 }
 
 struct OverlayTexture {
-    width: u32,
-    height: u32,
+    layer: Layer,
     texture: wgpu::Texture,
     bind_group: wgpu::BindGroup,
-    /// Empty after upload. While minimized, keep only the latest mask on
-    /// the CPU so no GPU staging memory or empty submits are needed.
-    pending_mask: Vec<u8>,
 }
 
 pub struct Renderer {
@@ -100,7 +91,9 @@ pub struct Renderer {
     // Alternating NV12 originals and NVIDIA BGRA midpoints must not
     // recreate the textures on every present.
     alternate_video: Option<VideoTextures>,
-    overlay: Option<OverlayTexture>,
+    overlays: Vec<OverlayTexture>,
+    /// Only the latest UI update needs to reach the next acquired surface.
+    pending_overlays: Option<Vec<Layer>>,
     info: RendererInfo,
 }
 
@@ -184,20 +177,20 @@ impl Renderer {
             surface.configure(&device, &config);
         }
 
-        let video_module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("video"),
-            source: wgpu::ShaderSource::Wgsl(
-                format!(
-                    "const SRGB_TARGET: bool = {};\n{COMMON_WGSL}\n{VIDEO_WGSL}",
-                    format.is_srgb()
-                )
-                .into(),
-            ),
-        });
-        let overlay_module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("overlay"),
-            source: wgpu::ShaderSource::Wgsl(format!("{COMMON_WGSL}\n{OVERLAY_WGSL}").into()),
-        });
+        let shader = |label, source: &str| {
+            device.create_shader_module(wgpu::ShaderModuleDescriptor {
+                label: Some(label),
+                source: wgpu::ShaderSource::Wgsl(
+                    format!(
+                        "const SRGB_TARGET: bool = {};\n{COMMON_WGSL}\n{source}",
+                        format.is_srgb()
+                    )
+                    .into(),
+                ),
+            })
+        };
+        let video_module = shader("video", VIDEO_WGSL);
+        let overlay_module = shader("overlay", OVERLAY_WGSL);
         let bgra = create_pipeline(&device, &video_module, "fs_bgra", 1, false, format, None);
         let nv12 = create_pipeline(&device, &video_module, "fs_nv12", 2, true, format, None);
         let overlay_pipeline = create_pipeline(
@@ -207,7 +200,7 @@ impl Renderer {
             1,
             false,
             format,
-            Some(wgpu::BlendState::ALPHA_BLENDING),
+            Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
         );
         let yuv_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("yuv params"),
@@ -262,7 +255,8 @@ impl Renderer {
             yuv_color: None,
             video: None,
             alternate_video: None,
-            overlay: None,
+            overlays: Vec::new(),
+            pending_overlays: None,
             info,
         })
     }
@@ -464,85 +458,99 @@ impl Renderer {
         }
     }
 
-    /// Rasterizes `lines` with the built-in font into the overlay mask.
-    pub fn set_overlay_text(&mut self, lines: &[String]) {
-        const PAD: usize = 2;
-        const LINE_GAP: usize = 3;
-        if lines.is_empty() {
-            self.overlay = None;
-            return;
+    /// Replace the UI in back-to-front order. While minimized no staging
+    /// allocations or GPU copies are made, even during repeated updates.
+    pub fn set_overlays(&mut self, layers: Vec<Layer>) {
+        if layers.is_empty() {
+            self.pending_overlays = None;
+            self.overlays.clear();
+        } else {
+            self.pending_overlays = Some(layers);
         }
-        let cols = lines.iter().map(|l| font::text_width(l)).max().unwrap_or(0) + 2 * PAD;
-        let rows = lines.len() * (font::GLYPH_HEIGHT + LINE_GAP) - LINE_GAP + 2 * PAD;
-        let (width, height) = (cols as u32, rows as u32);
-        if self
-            .overlay
-            .as_ref()
-            .is_none_or(|o| o.width != width || o.height != height)
-        {
-            let texture = self.device.create_texture(&wgpu::TextureDescriptor {
-                label: Some("overlay"),
-                size: wgpu::Extent3d {
-                    width,
-                    height,
-                    depth_or_array_layers: 1,
+    }
+
+    fn create_overlay(&self, layer: Layer) -> OverlayTexture {
+        let texture = self.device.create_texture(&wgpu::TextureDescriptor {
+            label: Some("overlay"),
+            size: wgpu::Extent3d {
+                width: layer.pixels.width(),
+                height: layer.pixels.height(),
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: wgpu::TextureDimension::D2,
+            format: wgpu::TextureFormat::Rgba8Unorm,
+            usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+            view_formats: &[],
+        });
+        let view = texture.create_view(&Default::default());
+        let bind_group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("overlay"),
+            layout: &self.overlay_pipeline.layout,
+            entries: &[
+                wgpu::BindGroupEntry {
+                    binding: 0,
+                    resource: wgpu::BindingResource::Sampler(&self.nearest_sampler),
                 },
-                mip_level_count: 1,
-                sample_count: 1,
-                dimension: wgpu::TextureDimension::D2,
-                format: wgpu::TextureFormat::R8Unorm,
-                usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                view_formats: &[],
-            });
-            let view = texture.create_view(&Default::default());
-            let bind_group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("overlay"),
-                layout: &self.overlay_pipeline.layout,
-                entries: &[
-                    wgpu::BindGroupEntry {
-                        binding: 0,
-                        resource: wgpu::BindingResource::Sampler(&self.nearest_sampler),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 1,
-                        resource: wgpu::BindingResource::TextureView(&view),
-                    },
-                ],
-            });
-            self.overlay = Some(OverlayTexture {
-                width,
-                height,
-                texture,
-                bind_group,
-                pending_mask: Vec::new(),
-            });
+                wgpu::BindGroupEntry {
+                    binding: 1,
+                    resource: wgpu::BindingResource::TextureView(&view),
+                },
+            ],
+        });
+        OverlayTexture {
+            layer,
+            texture,
+            bind_group,
         }
-        let mask = &mut self.overlay.as_mut().expect("created above").pending_mask;
-        mask.clear();
-        mask.resize(cols * rows, 0);
-        for (i, line) in lines.iter().enumerate() {
-            let top = PAD + i * (font::GLYPH_HEIGHT + LINE_GAP);
-            font::rasterize(line, |x, y| mask[(top + y) * cols + PAD + x] = 255);
+    }
+
+    fn upload_overlays(&mut self, layers: Vec<Layer>) {
+        self.overlays.truncate(layers.len());
+        for (i, layer) in layers.into_iter().enumerate() {
+            if let Some(old) = self.overlays.get_mut(i)
+                && old.layer.pixels.width() == layer.pixels.width()
+                && old.layer.pixels.height() == layer.pixels.height()
+            {
+                // A position-only change needs a different viewport, no upload.
+                let unchanged = old.layer.pixels == layer.pixels;
+                old.layer = layer;
+                if unchanged {
+                    continue;
+                }
+            } else {
+                let overlay = self.create_overlay(layer);
+                if i < self.overlays.len() {
+                    self.overlays[i] = overlay;
+                } else {
+                    self.overlays.push(overlay);
+                }
+            }
+            let overlay = &self.overlays[i];
+            let pixels = &overlay.layer.pixels;
+            write_plane(
+                &self.queue,
+                &overlay.texture,
+                pixels.data(),
+                pixels.width() * 4,
+                pixels.width(),
+                pixels.height(),
+            );
         }
     }
 
     /// Draws the current video texture (letterboxed) and optionally the
     /// overlay into `target`, then presents it.
     pub fn draw_and_present(&mut self, target: wgpu::SurfaceTexture, show_overlay: bool) {
-        if show_overlay
-            && let Some(overlay) = &mut self.overlay
-            && !overlay.pending_mask.is_empty()
-        {
-            write_plane(
-                &self.queue,
-                &overlay.texture,
-                &overlay.pending_mask,
-                overlay.width,
-                overlay.width,
-                overlay.height,
-            );
-            overlay.pending_mask.clear();
+        if show_overlay && let Some(layers) = self.pending_overlays.take() {
+            self.upload_overlays(layers);
         }
+        let clear = if self.video.is_none() {
+            picker_background(self.config.format.is_srgb())
+        } else {
+            wgpu::Color::BLACK
+        };
         let view = target.texture.create_view(&Default::default());
         let mut encoder = self
             .device
@@ -557,7 +565,7 @@ impl Renderer {
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(wgpu::Color::BLACK),
+                        load: wgpu::LoadOp::Clear(clear),
                         store: wgpu::StoreOp::Store,
                     },
                 })],
@@ -575,20 +583,26 @@ impl Renderer {
                 pass.set_bind_group(0, &video.bind_group, &[]);
                 pass.draw(0..3, 0..1);
             }
-            if show_overlay && let Some(overlay) = &self.overlay {
-                let scale = self.window.scale_factor();
-                let cell = (OVERLAY_CELL * scale).round().max(1.0) as f32;
-                let margin = (OVERLAY_MARGIN * scale).round() as f32;
-                let w = (overlay.width as f32 * cell)
-                    .min(target_w as f32 - margin)
-                    .max(1.0);
-                let h = (overlay.height as f32 * cell)
-                    .min(target_h as f32 - margin)
-                    .max(1.0);
-                pass.set_viewport(margin, margin, w, h, 0.0, 1.0);
+            if show_overlay && !self.overlays.is_empty() {
                 pass.set_pipeline(&self.overlay_pipeline.pipeline);
-                pass.set_bind_group(0, &overlay.bind_group, &[]);
-                pass.draw(0..3, 0..1);
+                for overlay in &self.overlays {
+                    let Layer { x, y, pixels } = &overlay.layer;
+                    if *x >= target_w || *y >= target_h {
+                        continue;
+                    }
+                    // The surface clips the viewport during a resize. Keep
+                    // the UI at 1:1 instead of squeezing it into the window.
+                    pass.set_viewport(
+                        *x as f32,
+                        *y as f32,
+                        pixels.width() as f32,
+                        pixels.height() as f32,
+                        0.0,
+                        1.0,
+                    );
+                    pass.set_bind_group(0, &overlay.bind_group, &[]);
+                    pass.draw(0..3, 0..1);
+                }
             }
         }
         self.queue.submit([encoder.finish()]);
@@ -598,6 +612,25 @@ impl Renderer {
             self.reconfigure_after_present = false;
             self.surface.configure(&self.device, &self.config);
         }
+    }
+}
+
+/// #0c0d0f on either surface format. All three channels are above the
+/// linear toe of the sRGB transfer curve.
+fn picker_background(srgb: bool) -> wgpu::Color {
+    let channel = |v: f64| {
+        let c = v / 255.0;
+        if srgb {
+            ((c + 0.055) / 1.055).powf(2.4)
+        } else {
+            c
+        }
+    };
+    wgpu::Color {
+        r: channel(12.0),
+        g: channel(13.0),
+        b: channel(15.0),
+        a: 1.0,
     }
 }
 

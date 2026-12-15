@@ -21,6 +21,7 @@ mod platform;
 mod probe;
 mod render;
 mod settings;
+mod ui;
 
 use std::fs::File;
 use std::path::PathBuf;

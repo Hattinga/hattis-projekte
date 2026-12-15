@@ -203,20 +203,19 @@ impl Effects {
         self.enhanced += u64::from(output.enhanced);
     }
 
-    pub fn toggle(&mut self) -> String {
+    pub fn toggle(&mut self) {
         self.reset();
         self.enabled = !self.enabled;
         if self.options.generation == Generation::Off {
             self.options.generation = Generation::Motion;
         }
-        self.status()
     }
 
     pub fn status(&self) -> String {
-        let name = match (self.enabled, self.options.generation) {
-            (true, Generation::Motion) => "MOTION",
-            (true, Generation::Nvidia) => "NVIDIA",
-            _ => "OFF",
+        let name = match self.generation() {
+            Generation::Motion => "MOTION",
+            Generation::Nvidia => "NVIDIA",
+            Generation::Off => "OFF",
         };
         let mut line = format!("FG {name}  GENERATED {}", self.generated);
         line.push_str(self.cadence.estimate());
@@ -228,6 +227,31 @@ impl Effects {
             line.push_str(&format!("  LATE {}", self.nvidia.late));
         }
         line
+    }
+
+    pub fn generation(&self) -> Generation {
+        if self.enabled {
+            self.options.generation
+        } else {
+            Generation::Off
+        }
+    }
+
+    /// Oldest comparison in the high bit, 1 means a repeated image.
+    pub fn repeats(&self) -> Option<u16> {
+        (self.cadence.samples >= 16).then_some(self.cadence.repeats)
+    }
+
+    pub fn rtx_status(&self) -> Option<String> {
+        if !self.options.deblur && self.generation() != Generation::Nvidia {
+            return None;
+        }
+        let mut status = self.nvidia.status().trim().to_owned();
+        if self.options.deblur {
+            status.push_str(&format!("  ·  Deblur {}", self.enhanced));
+        }
+        status.push_str(&format!("  ·  Late {}", self.nvidia.late));
+        Some(status)
     }
 
     pub fn take_error(&mut self) -> Option<String> {

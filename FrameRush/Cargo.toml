@@ -9,6 +9,8 @@ repository = "https://github.com/Hattinga/hattis-projekte"
 publish = false
 
 [dependencies]
+ab_glyph = "0.2.32"
+tiny-skia = "0.12.0"
 pollster = "1.0.3"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
