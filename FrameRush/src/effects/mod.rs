@@ -236,15 +236,15 @@ impl Effects {
     }
 
     pub fn rtx_status(&self) -> Option<String> {
-        if !self.options.deblur && self.generation() != Generation::Nvidia {
+        if self.generation() != Generation::Nvidia {
             return None;
         }
-        let mut status = self.nvidia.status().trim().to_owned();
-        if self.options.deblur {
-            status.push_str(&format!("  ·  Deblur {}", self.enhanced));
-        }
-        status.push_str(&format!("  ·  Late {}", self.nvidia.late));
-        Some(status)
+        Some(format!(
+            "{}  ·  Late {}  ·  Fallback {}",
+            self.nvidia.status().trim(),
+            self.nvidia.late,
+            self.nvidia.fallback
+        ))
     }
 
     pub fn take_error(&mut self) -> Option<String> {
@@ -328,6 +328,24 @@ impl Effects {
 mod tests {
     use super::*;
     use crate::capture::{ColorSpace, FrameRate};
+
+    #[test]
+    fn rtx_overlay_tracks_fruc_counters_only_while_enabled() {
+        let mut effects = Effects::new(Options {
+            generation: Generation::Nvidia,
+        });
+        effects.nvidia.late = 3;
+        effects.nvidia.fallback = 7;
+        assert_eq!(
+            effects.rtx_status().as_deref(),
+            Some("RTX WAITING  ·  Late 3  ·  Fallback 7")
+        );
+        effects.toggle();
+        assert_eq!(effects.rtx_status(), None);
+        effects.toggle();
+        assert!(effects.rtx_status().is_some());
+        assert_eq!(Effects::new(Options::default()).rtx_status(), None);
+    }
 
     fn rate(fps: u32) -> FrameRate {
         FrameRate::new(fps, 1).unwrap()

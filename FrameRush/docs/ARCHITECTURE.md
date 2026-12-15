@@ -59,7 +59,8 @@ einem dritten, eigenen Thread (siehe „Ton“).
 | `src/render/mod.rs` | wgpu/DX12: Surface, Pipelines, Upload, Present, Letterbox |
 | `src/render/*.wgsl` | Fullscreen-Dreieck, BGRA- und NV12-Shader, Overlay |
 | `src/metrics.rs` | FPS, Drops, Software-Zeiten |
-| `src/font.rs` | 5×7-Bitmap-Font für Testbild und Overlay |
+| `src/font.rs` | 5×7-Bitmap-Font für Testbild und als Ersatzschrift |
+| `src/ui/` | Geräteauswahl, Steuerleiste, Statistik und Hilfe mit DPI-Skalierung, tiny-skia und ab_glyph (Segoe UI aus Windows) |
 | `src/error.rs` | `AppError` mit Meldungen für Nutzer |
 
 ## Latest-Frame-Mailbox
@@ -172,8 +173,9 @@ FRUC ein Zwischenbild, zeigt der Viewer das Original und zählt `FALLBACK`.
 6. **Letterbox** über den Viewport, auf ganze Pixel gerundet. 1080p auf einem
    1080p-Vollbild wird also 1:1 abgebildet.
 7. **Minimiertes Fenster:** Erst nach erfolgreichem `acquire` lädt der
-   Renderer Bild und Overlay hoch. Bis dahin hält er nur die neueste
-   Overlay-Maske im Arbeitsspeicher. So muss er beim Überspringen eines
+   Renderer Bild und Overlay hoch. Bis dahin hält er die aktuellen
+   UI-Ebenen im Arbeitsspeicher. Jede Ebene verwendet RGBA mit vormultipliziertem
+   Alpha. Nur geänderte Ebenen benötigen einen Upload. So muss er beim Überspringen eines
    Frames keine leeren Befehle an die GPU schicken.
 
 ### Backend: nur DX12
@@ -193,7 +195,7 @@ wgpu ist ohne Vulkan, GL und Metal gebaut. Die Gründe:
   seinem Slot und gibt ihn frei. Dieses Warten simuliert den Takt der
   Hardware; einen festen Sleep im Videopfad gibt es nicht. Liegt der Thread
   zurück, überspringt er verpasste Slots, statt sie in einem Schwall
-  nachzuliefern. Die übersprungenen Slots zählen als `DROPS SOURCE`.
+  nachzuliefern. Die übersprungenen Slots zählen als `Source drops`.
 - Das Testbild wird zum größten Teil einmal vorberechnet. Pro Frame kommen
   eine Kopie (3,1 MB bei NV12) und ein paar Rechtecke dazu.
 - Inhalt: Frame-Zähler und Zeitstempel oben rechts (das Overlay sitzt oben
@@ -237,7 +239,7 @@ Stand 2026-11-24: Live-Vorschau mit der UGREEN 25854 in NV12 1080p60 geprüft
   `Frame::color` → Uniform im NV12-Shader (BT.601/BT.709, Limited/Full).
   Fehlen die Angaben: BT.601 bis 576 Zeilen, sonst BT.709, Limited Range.
 - Sequenznummern aus den Zeitstempeln der Samples, damit Lücken als
-  `DROPS SOURCE` sichtbar werden.
+  `Source drops` sichtbar werden.
 - Abbau: `Flush` → auf `OnFlush` warten → Reader freigeben → Quelle
   `Shutdown` → `MFShutdown`. Das Freigeben des Readers hing, solange
   Kaspersky den Stream sperrte (siehe Befund). Deshalb wartet
@@ -331,7 +333,7 @@ dekodiert) gegen MJPG mit eigener Dekodierung (M3).
 - `scripts\package.ps1` baut `dist\FrameRush-<Version>\` und die Zip-Datei.
   Scheitert `--release` an gesperrten Build-Skripten, nimmt es den
   optimierten Dev-Profil-Build (Begründung im Skript).
-- **Icon:** `assets\framerush.ico` (gezeichnet von `scripts\make-icon.ps1`)
+- **Icon:** Geteiltes F in Limettengrün, `assets\framerush.ico` (gezeichnet von `scripts\make-icon.ps1`)
   wird über `assets\framerush.rc` mit `rc.exe` zur `.res` kompiliert und per
   `cargo rustc -- -C link-arg=…` nur in FrameRush.exe gelinkt. Bewusst ohne
   `build.rs`, denn ein weiteres neues Build-Skript würde Kaspersky sperren.

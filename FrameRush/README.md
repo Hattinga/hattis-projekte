@@ -27,8 +27,8 @@ Vergleich mit OBS. Null Latenz gibt es nicht: Die Karte puffert, USB
    Kopie und Verknüpfungen. Einstellungen und Logs bleiben in beiden Fällen.
    Gilt eine Freigabe in der Sicherheitssoftware (siehe unten) nur für den
    alten Pfad der EXE, muss sie für den neuen Pfad neu angelegt werden.
-2. Beim ersten Start listet FrameRush die Capture-Geräte auf: die Nummer der
-   Karte drücken (bei der UGREEN-Karte „UGREEN 25854“). Ab dann öffnet
+2. Beim ersten Start listet FrameRush die Capture-Geräte auf: die Karte
+   anklicken oder die angezeigte Nummer drücken (bei der UGREEN-Karte „UGREEN 25854“). Ab dann öffnet
    FrameRush die Karte direkt.
 3. **PS5:** HDCP ausschalten (Einstellungen → System → HDMI → HDCP
    aktivieren: aus), sonst bleibt das Bild schwarz. Geschützte Inhalte wie
@@ -39,7 +39,12 @@ Der Ton kommt aus dem Audio-Eingang der Karte („Digitale Audioschnittstelle
 (UGREEN 25854)“) und geht auf die Windows-Standardausgabe. FrameRush nimmt
 nur den Eingang, der nach der Karte benannt ist, und **nie** ein Mikrofon.
 
-### Tasten
+### Bedienung
+
+Eine Mausbewegung zeigt die Steuerleiste unten im Bild. Dort lassen sich
+Quelle, Ton, Zwischenbilder, Statistik, Hilfe und Vollbild steuern. Den
+Lautstärkeregler kannst du ziehen. Nach zwei Sekunden Ruhe blendet sich
+die Leiste wieder aus.
 
 | Taste | Wirkung |
 |---|---|
@@ -50,11 +55,12 @@ nur den Eingang, der nach der Karte benannt ist, und **nie** ein Mikrofon.
 | G | Zwischenbilder an/aus. Standardmäßig aus, weil sie die Verzögerung erhöhen können |
 | D | anderes Capture-Gerät wählen |
 | R | sofort neu verbinden (nach einem Fehler) |
-| F1 | Tasten anzeigen |
+| F1 | Tastenkürzel einblenden, mit F1, Esc oder × schließen |
+| Bild ↑ / Bild ↓ | In der Geräteauswahl blättern |
+| 1–9 | Gerät auf der sichtbaren Seite wählen |
+| T | In der Geräteauswahl ein Testbild mit Bildpaaren ohne Ton starten |
 
-Kurze Meldungen (Lautstärke, Ton aus, Gerät verbunden) erscheinen oben links
-und verschwinden nach gut 2 s. Statusmeldungen, etwa „WAITING FOR … - NOT
-CONNECTED“, bleiben stehen, solange das Problem besteht.
+Kurze Meldungen verschwinden automatisch. Bei Verbindungsproblemen bleibt der Status sichtbar.
 
 ### Was FrameRush sich merkt
 
@@ -90,9 +96,9 @@ Bildrate bis 60 fps, dann das größte Bild. Bei der UGREEN-Karte ist das
 ### Hat das Spiel 30 oder 60 fps?
 
 Bei 60 fps von der Karte **O** drücken und die Kamera im Spiel gleichmäßig
-schwenken. `LIKELY 30 IN 60` bedeutet, dass FrameRush regelmäßig Bildpaare
+schwenken. `Likely 30 in 60` bedeutet, dass FrameRush regelmäßig Bildpaare
 erkennt. Dann kann **G** die Bewegung mit berechneten Zwischenbildern glätten.
-Bei `LIKELY 60 IN 60` ändern sich die Bilder bereits in jedem Zeitschritt.
+Bei `Likely 60 in 60` ändern sich die Bilder bereits in jedem Zeitschritt.
 Für die geringste Verzögerung die Funktion ausgeschaltet lassen.
 Standbilder, Bildrauschen oder ein separat animiertes HUD können die Schätzung
 verfälschen. Das Spiel selbst läuft unverändert.
@@ -119,7 +125,7 @@ für 1080p bei 60 Hz.
 - **„UGREEN Camera 4K“** ist eine Webcam, nicht die Karte.
 - **Kaspersky** sperrt auf dem Entwicklungs-PC den Kamera-Stream für das
   selbst gebaute Programm. Das Gerät öffnet sich, aber es kommen keine Bilder
-  (Overlay „NO PICTURE FROM … FOR … S“). Mit ausgeschalteter
+  (Overlay „No picture for … s“). Mit ausgeschalteter
   „Programmüberwachung“ läuft alles. Eine Ausnahme nur für die Datei
   `framerush.exe` hat am 24.11. **nicht** gereicht.
 
@@ -127,16 +133,16 @@ für 1080p bei 60 Hz.
 
 | Zeile | Bedeutung |
 |---|---|
-| `IN … FPS` | Frames pro Sekunde, die die Quelle liefert |
-| `SHOWN … FPS` | Präsentationen pro Sekunde einschließlich Wiederholungen und Zwischenbildern |
-| `FG … GENERATED …` | Modus und Zahl der präsentierten Zwischenbilder seit Programmstart |
-| `DROPS MAILBOX` | Frames, die ein neuerer Frame ersetzt hat, bevor der Renderer sie abholte. Gewollt, so entsteht kein Rückstau |
-| `DROPS SOURCE` | Lücken in den Zeitstempeln bzw. Sequenznummern der Quelle |
-| `NOT SHOWN` | abgeholt, aber nicht präsentiert (Fenster minimiert, kein Swapchain-Bild) |
-| `READY>TAKE` | Frame fertig → vom Renderer abgeholt, inklusive Warten auf das Swapchain-Bild |
-| `READY>PRESENT` | Frame fertig → `present()` zurückgekehrt |
-| `PRESENT INTERVAL` | Abstand zwischen zwei Presents, also die Gleichmäßigkeit der Bildfolge |
-| `AUDIO > …` | Tonausgabe, Abtastrate, Puffer (Ziel ~30 ms), Aussetzer, Drift-Korrekturen (entfernte/doppelte Einzel-Frames) |
+| `Input fps` | Frames pro Sekunde, die die Quelle liefert |
+| `Shown fps` | Präsentationen pro Sekunde einschließlich Wiederholungen und Zwischenbildern |
+| `Frame generation / Generated` | Modus und Zahl der präsentierten Zwischenbilder seit Programmstart |
+| `Mailbox drops` | Frames, die ein neuerer Frame ersetzt hat, bevor der Renderer sie abholte. Gewollt, so entsteht kein Rückstau |
+| `Source drops` | Lücken in den Zeitstempeln bzw. Sequenznummern der Quelle |
+| `Not shown` | abgeholt, aber nicht präsentiert (Fenster minimiert, kein Swapchain-Bild) |
+| `Ready → take` | Frame fertig → vom Renderer abgeholt, inklusive Warten auf das Swapchain-Bild |
+| `Ready → present` | Frame fertig → `present()` zurückgekehrt |
+| `Present interval` | Abstand zwischen zwei Presents, also die Gleichmäßigkeit der Bildfolge |
+| `Audio` | Tonausgabe, Abtastrate, Puffer (Ziel ~30 ms), Aussetzer, Drift-Korrekturen (entfernte/doppelte Einzel-Frames) |
 
 Alle Zeiten sind **Software-Zeitstempel** dieses Prozesses. Sie enthalten
 weder Puffer und USB der Karte noch DWM, Scan-out oder Panel. Die echte
@@ -199,11 +205,11 @@ zu Lauf (der Takt der Quelle liegt zufällig zum VBlank).
 
 | Symptom | Ursache und Lösung |
 |---|---|
-| „NO PICTURE FROM … FOR … S“, die Windows-Kamera-App zeigt aber ein Bild; FrameRush lässt sich danach eventuell nicht beenden | Sicherheitssoftware sperrt den Kamera-Stream (siehe oben, Kaspersky). Für FrameRush freigeben bzw. die Programmüberwachung ausschalten. Hängende Reste verschwinden erst nach einem Neustart von Windows. |
-| „WAITING FOR … - NOT CONNECTED“ | Die Karte ist nicht eingesteckt oder hat einen anderen Namen. Einstecken; FrameRush verbindet sich dann von selbst. Mit D ein anderes Gerät wählen. |
+| „No picture for … s“, die Windows-Kamera-App zeigt aber ein Bild; FrameRush lässt sich danach eventuell nicht beenden | Sicherheitssoftware sperrt den Kamera-Stream (siehe oben, Kaspersky). Für FrameRush freigeben bzw. die Programmüberwachung ausschalten. Hängende Reste verschwinden erst nach einem Neustart von Windows. |
+| „Waiting for a capture device“ | Die Karte ist nicht eingesteckt oder hat einen anderen Namen. Einstecken; FrameRush verbindet sich dann von selbst. Mit D ein anderes Gerät wählen. |
 | „… BUSY“, `0xC00D3704` | Eine andere App hält die Karte (Kamera-App, OBS, Discord-Kamera). Die App schließen, dann R. Hilft das nicht, Windows neu starten. |
 | Schwarzes Bild, PS5 läuft | HDCP an der PS5 ausschalten (siehe oben). |
-| Kein Ton, Toast „NO AUDIO INPUT FOUND FOR …“ | Die Karte hat keinen Audio-Eingang mit ihrem Namen. `--list-devices` zeigt die Eingänge. |
+| Kein Ton, Toast „Video only“ | Die Karte hat keinen Audio-Eingang mit ihrem Namen. `--list-devices` zeigt die Eingänge. |
 | Ton auf dem falschen Gerät | Windows-Standardausgabe ändern, oder `--audio-output "<Namensteil>"` (wird gemerkt). |
 | FrameRush startet nicht, fehlende `MFPlat.dll` | Windows-N-Edition: „Media Feature Pack“ installieren. |
 | `no DX12 GPU adapter can present to this window` | Grafiktreiber aktualisieren, DX12-fähige GPU nötig. |
