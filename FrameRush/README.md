@@ -5,7 +5,14 @@ die PS5 über eine günstige USB-Capture-Karte in 1920×1080 bei 60 fps an,
 spielt den Ton auf dem PC-Headset ab, und das Fenster lässt sich in Discord
 teilen.
 
-**Version 1.0.** Am 24.11.2026 mit der UGREEN-Karte („UGREEN 25854“) und
+**Version 1.1.0** bringt eine neue Geräteauswahl, Maussteuerung und eine
+Statistik für wiederholte Bilder. Zwischenbilder sind optional und beim
+Start ausgeschaltet. Motion ist integriert. Für NVIDIA FRUC ist die
+[zusätzliche Einrichtung](docs/VIDEO_EFFECTS.md) erforderlich.
+Die neue Oberfläche und die Zwischenbilder wurden mit synthetischen
+Quellen geprüft. Der PS5-Praxistest für diese Version steht noch aus.
+
+**Praxistest der Version 1.0.** Am 24.11.2026 mit der UGREEN-Karte („UGREEN 25854“) und
 einer PS5 geprüft: Bild in 1920×1080 mit 60 fps, Ton im Headset, Vollbild,
 USB oder HDMI abziehen und wieder anstecken (FrameRush verbindet sich von
 selbst neu), Neustart mit gemerkter Karte, Fenster teilen in Discord.

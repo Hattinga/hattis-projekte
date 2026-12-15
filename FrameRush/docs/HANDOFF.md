@@ -1,5 +1,11 @@
 # FrameRush handoff · 2026-12-15
 
+## FrameRush 1.1.0 · 2026-12-15
+
+Release tag [framerush-v1.1.0](https://github.com/Hattinga/hattis-projekte/releases/tag/framerush-v1.1.0) on main supersedes the preview below. Start follow-up work from current main. Reserve GitHub Latest for omnidl. Build with `.\scripts\package.ps1` without the preview flag.
+
+Windows x64 ZIP SHA-256 `6CAECAE680C1B014A6721BE9F8F26F7C139E5F206ADA064E637A6E4DCFB7DD91`. The extracted package passed all four `.\scripts\check-effects.ps1 -Seconds 5` cases on AMD. Generated counts were 0 paired off, 141 paired on, 0 distinct and 143 native. Desktop FRUC and PS5 checks remain under “Resume here”.
+
 ## UI checkpoint · 2026-12-15
 
 The active UI work continues on `codex/framerush-performance`. The previous performance work and split-F icon (`d64b007`) reached main. The new viewer UI (`ffcaf65`) now includes main through `9243441` via merge `2be6e9a`. Continue on the UI branch until integrated. The NVIDIA backend is Optical Flow FRUC. Its status row shows Late and Fallback. Keep the desktop test instructions under “Resume here”.
