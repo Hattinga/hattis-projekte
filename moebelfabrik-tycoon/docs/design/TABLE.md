@@ -1,5 +1,7 @@
 # Beistelltisch01 als zweites Rezept
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](FERTIGUNG.md).
+
 Stand 25. November 2026. Entwurfsvertrag für **P10-01**, Rezept `Beistelltisch01`, Version 1. Mengen, Zeiten und Preise sind vorläufige Prüfwerte wie beim [Hockerrezept](PRODUCTION.md). Die Maße und der Wirtschaftsvergleich sind per [Skript](../../tools/tests/p10-01-sidetable-fit.mjs) nachgerechnet (39 von 39 Prüfungen). Es gibt noch kein Modell und keine Umsetzung im Spiel. [Beleg](../evidence/P10.md#p10-01--beistelltisch-als-zweites-rezept)
 
 [Spielkern](CORE.md) · [Wirtschaft](ECONOMY.md) · [Maßblatt](DIMENSIONS.md) · [Verladekette](LOGISTICS.md) · [Zustandsregeln](../technical/STATE.md)

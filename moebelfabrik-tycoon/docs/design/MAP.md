@@ -1,5 +1,14 @@
 # Spielkarte · organisch gewachsene Stadt
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](WELT.md).
+
+## Verbindlicher Neuaufbau in Blender · 16.12.2026
+
+Jonas hat den vollständigen Neuaufbau der sichtbaren Stadt einschließlich Gelände in Blender beauftragt. Die jetzige Roblox-Terrain-Karte dient dem Fahr- und Spieltest. Für den Umbau bleiben die Anschlüsse von Grundstücken, Toren, Lieferhöfen, Straßen und Gehwegen messbare Referenzen. Hänge, Böschungen, Bachbett, Ufer, Wiesen und der Fernhorizont erhalten zusammenhängende Formen und Materialien. Keine nachträgliche Grasdecke über den Straßen.
+
+Der erste Vergleichsausschnitt führt vom Bauplatz West über die Hofeinfahrt zur ersten Kreuzung. Abnahme aus Augenhöhe, Quad-Kamera und Fabrikübersicht mit Prüfung auf Nähte, freiliegende Kanten, Steigungen und Überdeckung. Den Rest der Stadt erst nach diesem Vergleich kachelweise anschließen. Für einen späteren Industrieausbau eigene Flächen für Lager, Lkw-Wendeplatz und weitere Linien reservieren. Die bestehenden Grundstücke und das Straßennetz nicht pauschal skalieren.
+
+
 Stand 12. November 2026. **P02-03R**, erste Stadt-Greybox. Verbindliche Nutzerklärung: eine gewachsene Stadt ohne Spiegelung, mit mehreren Tischlereien. Die kleine Werkstatt bleibt ausschließlich das KI-Vergleichsobjekt. Die alte Ringfassung ist archiviert und kein Endkonzept.
 
 ## Aktueller Grundriss

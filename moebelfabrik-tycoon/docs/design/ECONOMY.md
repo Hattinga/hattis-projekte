@@ -1,5 +1,7 @@
 # Wirtschaft
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](HANDEL.md).
+
 Der Betrieb verdient Spielgeld mit gelagerten Möbeln, die der Spieler an Käufer ausliefert. Der [Spielkern](CORE.md) beschreibt den Warenfluss und die Entwicklung von Handarbeit zu Personal und Förderbändern.
 
 ## Einkauf und Lagerproduktion

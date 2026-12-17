@@ -1,6 +1,9 @@
 # Art Direction und Asset-Vertrag
 
-Die Fabrik wirkt wie eine glaubwürdig gebaute, leicht stilisierte Tischlerei. Die Spielregeln stehen im [Spielkern](CORE.md). Der [Startplan](../plan/00-start.md) übersetzt diese Kriterien in die Musterprobe. Die erste Assetserie richtet sich nach dem Umfang der [Prototypabnahme](../plan/03-prototyp-abnahme.md).
+**Vorgabe von Jonas vom 16.12.2026.** Alle sichtbaren 3D-Assets entstehen in Blender. Dazu gehören die gesamte [Karte einschließlich Landschaft](MAP.md), Vegetation, Gebäude, Straßen, Maschinen, Werkstücke, fertige Möbel, Fahrzeuge, Regale, Beschilderung, Dekoration und räumliche Baumarkierungen. Die sichtbaren Roblox-Platzhalter sind vorläufig. Interaktionen, Textlokalisierung, unsichtbare Kollisionen, Wegpunkte und Spielzustand bleiben in Roblox. Neue Upload-Exporte gehen direkt in den gemeinsamen Ordner `~/RobloxUploads`.
+
+
+Die [Blender-Studie](../plan/AS-blender.md) legt die Gestaltung für das [neue Spielkonzept](CORE.md) fest. Bis zur Stilfreigabe dienen frühere Paletten, P01-Maße und Muster als Vergleichswerte. Bei Abweichungen gilt der AS-Auftrag.
 
 ## Stil, Maßstab und Referenzen
 

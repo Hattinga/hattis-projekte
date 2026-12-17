@@ -1,5 +1,7 @@
 # Greybox-Stellplan
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](WELT.md).
+
 Stand 12. November 2026. P02-02, Revision 1. Konkrete Testgeometrie für den [Waren- und Maßvertrag](DIMENSIONS.md) und die [Stationsübergaben](PRODUCTION.md). Die Probe liegt neben Fables bestehender Werkstatt und ist ein Testaufbau vor der späteren Art-Integration.
 
 **Klarstellung:** Weder die kleine Vergleichswerkstatt noch dieses technische Stationsfeld sind das vorgesehene Fabrikgebäude oder der Grundriss der Spielkarte. Die separate Kartenplanung steht in [MAP](MAP.md). Die [P02-02-Trageabnahme](../evidence/P02-02.md) ist am 13.11. bestanden; der Aufbau bleibt ein technisches Testfeld und kein fertiger Spielbereich.

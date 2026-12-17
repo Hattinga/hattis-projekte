@@ -1,5 +1,7 @@
 # Warenzustände und gemeinsames Maßblatt
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](CORE.md).
+
 Stand 12. November 2026. **P01-03 / P01-05**, Entwurf für `Hocker01`, Version 1. Neue Waren-, Stations- und Fahrzeugmaße sind Sollwerte für die Greybox. Vorhandene Werkstattmaße sind getrennt als Quellenwerte gekennzeichnet. Es wurde kein neues Modell importiert oder im Spiel vermessen.
 
 [Rezept und Stationen](PRODUCTION.md) · [Verladekette](LOGISTICS.md) · [Art Direction](ART.md) · [Maßvergleich als SVG](../evidence/P01-massblatt.svg) · [Prüfbeleg](../evidence/P01-03-06.md)

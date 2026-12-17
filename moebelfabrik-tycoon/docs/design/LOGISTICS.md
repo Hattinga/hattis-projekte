@@ -1,5 +1,7 @@
 # Verladekette für Hocker01
 
+> Mess- und Entwurfsreferenz aus dem Prototyp. Für neue Aufgaben gilt die [aktuelle Fachplanung](HANDEL.md).
+
 Stand 12. November 2026. **P01-04**, Entwurf Version 1. Mengen und Plätze sind Prüfwerte. [Rezept und Stationen](PRODUCTION.md) bestimmen die Warenfolge, [Maßblatt](DIMENSIONS.md) die Hüllen und Ladehöhen. [STATE](../technical/STATE.md) und [ECONOMY](ECONOMY.md) bleiben für Bestand und Abrechnung verbindlich.
 
 ## Orte und Kapazitäten
