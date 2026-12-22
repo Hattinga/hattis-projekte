@@ -286,9 +286,14 @@ function Hud.create(player: Player, playerGui: Instance, handlers: Handlers): Hu
 	toastDetail.AutomaticSize = Enum.AutomaticSize.Y
 	toastDetail.LayoutOrder = 2
 
-	local client = Instance.new("LocalScript")
+	local client: LocalScript
+	if workspace:GetAttribute("WestTycoon") == true then
+		client = (game:GetService("ServerStorage").WestHud :: LocalScript):Clone()
+	else
+		client = Instance.new("LocalScript")
+		client.Source = CLIENT
+	end
 	client.Name = "HudClient"
-	client.Source = CLIENT
 	client.Parent = gui
 
 	local hud: Hud = {gui = gui, player = player, remote = remote, followingId = nil, offerId = nil, toastId = 0,

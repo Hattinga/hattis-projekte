@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkstück · Stilprüfung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#f9fafc;font:16px/1.45 system-ui}main{max-width:1360px;margin:auto;padding:3vw}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:1.6em}strong{font-size:22px;letter-spacing:-.7px}small{color:#a7bad8;letter-spacing:2px;font-weight:650}button,a{color:inherit;font:inherit;text-decoration:none}button{background:#1c2738;border:1px solid #354156;border-radius:6px;cursor:pointer;padding:9px 16px}button:hover{background:#31415b}button[aria-pressed=true]{background:#3655ed;border-color:#637aff}nav{gap:7px}img{width:100%;display:block;border-radius:8px;max-height:68vh;object-fit:contain;background:#c6cfd8}figure{margin:18px 0}figcaption{padding:14px 0;color:#d4deef}footer{border-top:1px solid #334054;padding:16px 0;color:#afbfda}a{text-decoration:underline;text-underline-offset:4px}#all{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#all img{margin:6px 0}#all[hidden],figure[hidden]{display:none}@media(max-width:720px){#all{grid-template-columns:1fr}button{padding:7px 10px}}
+</style>
+<main>
+<header><strong>Werkstück</strong><small>AS-08 &nbsp; / &nbsp; STILPRÜFUNG &nbsp; B</small></header>
+<nav aria-label="Ansichten"></nav>
+<figure><a id="zoom"><img id="shot" alt=""></a><figcaption></figcaption></figure>
+<section id="all" hidden></section>
+<footer>Mit ← und → wechseln · Bild für volle Auflösung anklicken <a href="../03-line/Maschinen.mp4">Maschinenfilm</a><a href="../03-line/Motion.glb">Animation</a><a href="Review.blend">Blender</a><a href="Review.glb">GLB</a></footer>
+</main>
+<script>
+const frames=[
+['Start','StartView','Eine Werkbank, drei Ablageplätze und das Quad. Die hintere Hallenfläche bleibt frei.'],
+['Handbetrieb','ManualView','Zuschnitt, Schleifen, Montage, Lackieren und Verpacken. Das Materialregal steht links hinten.'],
+['Industrie','IndustrialView','Vorne stehen die gekapselten Stationen, dahinter die Maschinenstraße mit vier Eingabepaketen und doppeltem Bandantrieb.'],
+['Vergleich','',''],
+['Graustufen','Monochrome','Prüfansicht für Silhouetten und Größenunterschiede.'],
+['Montage','Machine','Schrauben unter der Arbeitsplatte, Rohhocker unter dem Werkzeug und drei belegte Ausgänge.'],
+['Werkstücke','Product','Zuschnitt, Schliff, Rohhocker, lackierter Hocker und versandfertiger Karton.'],
+['Rohrbrücke','Bridge','Versorgungsleitungen, Lüfter und Kartontransport auf der Maschinenstraße.'],
+['Quad leer','../05-fleet/ATV','Sandfarbene Verkleidung mit Stahlbügel, zwei Trägern und Profilreifen.'],
+['Quad','Vehicle','Großes Holzpaket auf dem Heckträger.'],
+['Grundstück','../06-campus/Industrial','Flächenstudie mit zwei manuellen und acht automatischen Linien.'],
+['Kreuzung','../07-district/QuadRoad','Blick vom Quad auf die Kreuzung am Ende der Steigung.'],
+['Sechs Firmen','../07-district/SixLots','Vier Grundstücke an der Hauptstraße und zwei gedrehte Grundstücke am Querast.']
+]
+let active=2
+const nav=document.querySelector('nav'),fig=document.querySelector('figure'),grid=document.querySelector('#all'),img=document.querySelector('#shot')
+function show(index){
+ active=(index+frames.length)%frames.length
+ const [title,path,note]=frames[active]
+ Array.from(nav.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)))
+ fig.hidden=!path
+ grid.hidden=!!path
+ if(path){img.src=path+'.png'
+ img.alt=note
+ document.querySelector('#zoom').href=img.src
+ document.querySelector('figcaption').textContent=note}
+}
+frames.forEach(([title,path,note],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>show(i)
+ nav.append(btn)
+ if(i<3){const link=document.createElement('a')
+ link.href=path+'.png'
+ const preview=new Image()
+ preview.src=link.href
+ preview.alt=note
+ link.append(preview,title)
+ grid.append(link)}
+})
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(active+1)
+if(e.key==='ArrowLeft')show(active-1)})
+show(active)
+</script></html>
+

@@ -233,3 +233,15 @@ Nicht einzeln wiederholt wurden P05-04, P05-05, P05-06/07, P06-03 und P06-08. Ih
 - `P1005Loop` im Modus `jig` wurde nicht wiederholt.
 - Die Spanngurte am Anhänger liegen auf der Greybox-Oberkante (0,15 m). Das HQ-Paket ist 5 mm niedriger. Der Spalt wird mit dem Fahrzeug in MA-07 bewertet.
 - Text auf den Etikettfeldern (`Label_*`), Statuslampe und bewegte Teile (Blatt, Drehteller, Lüfter) kommen mit den Animationen, siehe [HQ-README](../../assets/hq/README.md#nächste-schritte-in-studio).
+
+## MA-04 · Werkhalle West01 aus Blender
+
+15.12.2026 · [Paket](../../assets/workshop/ma04/README.md) · Test-Place 79033653140107, Version 144 im Edit-Modus ausgelesen. Die Unterseite der Bodenplatte liegt mittig bei (47,4 / 0 / 105) m. Das Tor zeigt nach +Z. Blender 5.1.1 exportierte vier Meshes mit 7.852 Dreiecken. Der Rückimport ergab 0 mm Abweichung.
+
+`python tools/tests/ma04-workshop.py` mit trimesh 4.12.2 prüfte die GLB gegen die gemessenen Maße. Das 4 × 4 m große Tor und der Bereich um die vier Stationen sind frei. Die 4,04 m breite Gegenprobe traf 422 Dreiecke. Das vorhandene Schild schneidet 133 Dreiecke am Dach. Am vorgeschlagenen Mittelpunkt (0 / 5,95 / 5,6125) m relativ zur Bodenunterseite sind es null. Beide SurfaceGuis erhalten. Dach, Glas, Kamerasicht, Warenwege und Schild sind nach dem Import im Spiel zu prüfen.
+
+Jonas legte die GLB im freigegebenen Ordner `~/RobloxUploads` ab. SHA-256 `B60331C3E2E4C2A56E81B0EDBDCBBAF8D451BBF18E089A19E9792730BE6C3510` stimmt mit der geprüften Ausgabe überein. Asset `136471114971487`, Revision 1, freigegeben. Die vier MeshParts liegen nach Drehung und Skalierung höchstens 0,046 mm von den Sollhüllen entfernt. Alle sind verankert und ohne Kollision, Berührung oder Abfrage. Die drei Texturzuordnungen sind vorhanden. Glas erhielt die fehlende Tönung und 54 % Transparenz.
+
+Der [Builder](../../tools/studio/build-ma-04-workshop.luau) setzte das Schild vor die Traufe und korrigierte die Schriftstauchung über die CanvasSize beider SurfaceGuis von 800 × 600 auf 1200 × 84. In Studio zeigen beide den Text „Tischlerei West“. [Hofansicht im Spiel](../../assets/workshop/ma04/renders/WestStreet.jpg). [MA04Roof](../../tools/studio/ma-04-roof.client.luau) blendet das Dach lokal bei Kamerafokus in der Halle ab 4,90 m Kamerahöhe bis 5,60 m aus. Im Play-Client mit festen Kamerapositionen geprüft. Von oben war der Transparenzmodifikator 1, innen auf Augenhöhe und außerhalb 0. [Blick von oben](../../assets/workshop/ma04/renders/WestInside.jpg). Bei laufender Demo überschneiden sich einzelne Stationshinweise in der Aufsicht. Das Dach wirft absichtlich keinen Schatten, damit die Linie lesbar bleibt.
+
+**Fehler und Wiederholung.** Der erste P10-05-Lauf `plain` stoppte bei „Montage · Rohhocker“ nach 59 s mit 1,493 m statt höchstens 1,45 m. Die Messung übersprang die unsichtbare, weiterhin kollidierende Bodenplatte. Mit dem vorhandenen Attribut `HiddenGround` maß sie auf dem Boden wieder 1,350 m und 0 m Abstand zur Auflage. Grenzwerte, Messskript und Spielgeometrie blieben unverändert.

@@ -1,13 +1,10 @@
-# Projektstatus · 17.12.2026
+# Projektstatus · 22.12.2026
 
-**Nächste Aufgabe AS-01** im [Blender-Meilenstein](../plan/AS-blender.md). [Plan geprüft](../evidence/PLAN-01.md), Varianten und Stilentscheidung offen. Kein Gameplay-Auftrag.
+**WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Nächster Auftrag für Gameplay ist T03 am eigenen Regalfach mit Kapazitätsgrenze und Wiedereinstieg. Reale Altprofilkopien bleiben offen.
 
-- [Blender-Modeler](../roles/BLENDER.md) erstellt unter `assets/art-study/01-style/` zwei vergleichbare Szenen mit Werkbank, Holzpaket, Hocker, Regalfeld, Fassade und Größenfigur. Sechs Vergleichsbilder, Quellen, GLB-Rückimport und Prüfblatt gemäß AS-01.
-- [Lead](../roles/LEAD.md) hält nach Sichtung die Entscheidung in [ART](../design/ART.md) fest und pflegt Checkliste und Status. Vor Schreibarbeit [Workflow](WORKFLOW.md) lesen. Für die Produktvorgaben gilt [CORE](../design/CORE.md).
-- Während AS bleiben Spielcode, Studio, Uploads und Veröffentlichung unberührt. Keine Stilfreigabe aus alten Screenshots ableiten.
+- [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
+- [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
+- [IN-01 abgenommen](../evidence/IN01.md) im privaten Place 79033653140107, Version 160. R15-Griff, Regal, Quad, Maß, Kollision, Kamera und Geräteprofil geprüft. Kein Publish.
+- AS-08 am 17.12.2026 bestätigt. [Galerie](../../assets/art-study/08-review/Vergleich.html) · [Maßblatt](../design/ART.md).
 
-Planungsstand im Worktree `ma04-hall/hattis-projekte/moebelfabrik-tycoon` auf `codex/ma04-hall`. Lokale Vorarbeiten vorhanden. Vor Fortsetzung Branch und Änderungen prüfen. Fehlt AS im Checkout, zuerst den Arbeitsstand klären.
-
-Zuletzt dokumentierter privater Test ist [Version 155](../evidence/MA04T.md) vom 16.12. Kein neuer Lauf für diesen Plan. [Früherer Status](STATUS-2026-12-16.md) und [alter Plan](../../PLAN-PROTOTYP.md) bleiben als Belege erhalten. Frühere Aufgaben laufen nicht automatisch weiter.
-
-[Masterplan](../../UMSETZUNGSPLAN.md) · [Entscheidungen](../design/ENTSCHEIDUNGEN.md) · [Nachweise und Quellen](WISSEN.md)
+Arbeitsstand im Worktree `ma04-hall/hattis-projekte/moebelfabrik-tycoon` auf `codex/ma04-hall`. Lokale Vorarbeiten erhalten. [Früherer Status](STATUS-2026-12-16.md) und [alter Plan](../../PLAN-PROTOTYP.md) bleiben als Belege erhalten. Frühere Aufgaben laufen nicht automatisch weiter.

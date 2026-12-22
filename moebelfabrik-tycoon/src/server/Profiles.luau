@@ -8,7 +8,7 @@ local Equipment = require(script.Parent.Equipment)
 export type WorkerHire = {revision: number, price: number, assigned: boolean?, route: string?}
 export type BeltPermit = {revision: number, price: number, sourceId: string, targetId: string, stopped: boolean?}
 export type Progress = {version: number, selectedRecipeId: string, selectedRecipeVersion: number,
-	firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -19,10 +19,11 @@ Profiles.PROGRESS_VERSION = 1
 local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
-	equipment=true}
+	equipment=true, language=true, buildStage=true, yard=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
+local YARD_FIELDS = {built=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
 	INITIALIZED="Fehlendes Profil bestätigt und Startmuster erstellt; noch nicht gespeichert oder freigegeben.",
@@ -68,6 +69,25 @@ local function validate(data: any, ownerUserId: number): string?
 	if data.state.schemaVersion~=State.SCHEMA_VERSION then return "UNSUPPORTED_STATE_VERSION" end
 	if data.state.ownerUserId~=ownerUserId then return "OWNER_MISMATCH" end
 	if not State.validate(data.state) then return "INVALID_STATE" end
+	-- MA-04T: absent on older saves. Each paid stage requires at least one state revision.
+	local stage=progress.buildStage
+	if stage~=nil and (not positiveInteger(stage) or stage>9 or stage>data.state.revision) then
+		return "INVALID_PROGRESS"
+	end
+	-- SYS-01: absent until the starter kit is collected. The build catalogue checks names and order.
+	if progress.language~=nil and not table.find({"en","de","es","fr","pt","it","pl"}, progress.language) then
+		return "INVALID_PROGRESS"
+	end
+	local yard=progress.yard
+	if yard~=nil then
+		if not record(yard, YARD_FIELDS) or not plain(yard.built) then return "INVALID_PROGRESS" end
+		local paid=1
+		for id, owned in yard.built do
+			if type(id)~="string" or #id==0 or #id>32 or owned~=true then return "INVALID_PROGRESS" end
+			paid+=1
+		end
+		if paid>data.state.revision then return "INVALID_PROGRESS" end
+	end
 	local worker=progress.firstWorker
 	if worker~=nil and (not record(worker, WORKER_HIRE_FIELDS) or not positiveInteger(worker.price)
 		or not positiveInteger(worker.revision) or worker.revision>data.state.revision

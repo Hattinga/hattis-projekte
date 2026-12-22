@@ -1,0 +1,130 @@
+-- OP-01 traffic. Local cars on a closed loop through the village, right-hand lanes.
+-- Lane points come from the child module Lanes: {[1]={Vector3,...},[2]={...}}, evenly spaced, in driving order.
+local run=game:GetService("RunService")
+local players=game:GetService("Players")
+local world=workspace:WaitForChild("WerkstueckWM02",60)
+local models=game.ReplicatedStorage:WaitForChild("OPCars",60)
+if not world or not models then return end
+local lanes=require(script:WaitForChild("Lanes"))
+local M=.28
+local PER_LANE=5
+local SHOW=620 -- studs from the camera
+local TOP=9.5/M
+local paint={Hatch={"D8483B","3E7CB1","E9B44C"},Wagon={"3B8F84","5B6C8F","B8BDC2"},Van={"F5F1E6","E3A03B","F5F1E6"}}
+local body={Hatch="D8483B",Wagon="3B8F84",Van="F5F1E6"}
+local kinds={"Hatch","Wagon","Van","Hatch","Wagon"}
+local FLIP=CFrame.Angles(0,math.pi,0) -- the models face +Z
+
+for _,lane in lanes do
+ lane.count=#lane
+ local sum=0
+ for i=1,lane.count do sum+=(lane[i%lane.count+1]-lane[i]).Magnitude end
+ lane.step=sum/lane.count lane.length=sum
+end
+local function at(lane,s)
+ local f=(s/lane.step)%lane.count
+ local i=math.floor(f)
+ return lane[i+1]:Lerp(lane[(i+1)%lane.count+1],f-i)
+end
+
+local cars={}
+local function build(lane,index,offset)
+ local kind=kinds[(index+offset-1)%#kinds+1]
+ local model=models:FindFirstChild(kind):Clone()
+ local car={lane=lane,s=lane.length*(index-1)/PER_LANE+offset*40,v=0,goal=TOP,spin=0,parts={},rests={},model=model}
+ local color=Color3.fromHex(paint[kind][(index+offset)%3+1])
+ for _,o in model:GetChildren() do
+  if not o:IsA("BasePart") then continue end
+  if o.Name==kind.."_Body_"..body[kind] then o.Color=color end
+  local wheel=o.Name:match("_Wheel") or o.Name:match("_Rim")
+  table.insert(car.parts,o)
+  table.insert(car.rests,{cf=o.CFrame,wheel=wheel~=nil,front=o.Name:find("F[LR]_")~=nil})
+  if o.Name:find("_WheelFL") then car.radius=o.Position.Y car.front=math.abs(o.Position.Z) end
+  if o.Name:find("_WheelRL") then car.rear=math.abs(o.Position.Z) end
+ end
+ local size=model:GetExtentsSize()
+ car.half=size.Z/2
+ local hull=Instance.new("Part")
+ hull.Name="CarHull" hull.Transparency=1 hull.Anchored=true hull.CastShadow=false
+ hull.CanTouch=false hull.CanQuery=false hull.CanCollide=true
+ hull.Size=Vector3.new(size.X*.86,size.Y*.8,size.Z)
+ hull.Parent=model
+ table.insert(car.parts,hull)
+ table.insert(car.rests,{cf=CFrame.new(0,size.Y*.55,0)})
+ table.insert(cars,car)
+end
+for n,lane in lanes do for i=1,PER_LANE do build(lane,i,n-1) end end
+
+-- Everything a car has to stop for: people and quads, parked or driven.
+local function obstacles()
+ local list={}
+ for _,p in players:GetPlayers() do
+  local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+  if root then table.insert(list,{root.Position,1.5/M}) end
+ end
+ for _,name in {"West","Heide","Hang","Au","Muehle","Sued"} do
+  local plot=world:FindFirstChild(name)
+  local yard=plot and plot:FindFirstChild("Business")
+  local quad=yard and yard:FindFirstChild("Quad")
+  local chassis=quad and quad:FindFirstChild("Chassis")
+  if chassis then table.insert(list,{chassis.Position,2.3/M}) end
+ end
+ return list
+end
+local function think()
+ local blocked=obstacles()
+ for _,c in cars do
+  -- Slow down for bends, measured over the next eight metres.
+  local a=(at(c.lane,c.s+3/M)-at(c.lane,c.s)).Unit
+  local b=(at(c.lane,c.s+11/M)-at(c.lane,c.s+8/M)).Unit
+  local goal=TOP*math.clamp(1.12-1.1*a:Angle(b),.32,1)
+  local room=math.huge
+  for _,other in cars do
+   if other~=c and other.lane==c.lane then
+    local gap=(other.s-c.s)%c.lane.length-other.half-c.half
+    if gap>-c.half and gap<20/M then room=math.min(room,gap) end
+   end
+  end
+  local nose=at(c.lane,c.s)
+  for _,o in blocked do
+   if (o[1]-nose).Magnitude>28/M then continue end
+   for d=-3,16 do -- starts beside the bonnet so nobody close by gets pushed
+    local p=at(c.lane,c.s+c.half+d/M)
+    local flat=(o[1]-p)*Vector3.new(1,0,1)
+    if flat.Magnitude<o[2]+.4/M and math.abs(o[1].Y-p.Y)<4/M then room=math.min(room,d/M) break end
+   end
+  end
+  c.goal=math.min(goal,math.max(0,(room-2.2/M)*.9))
+ end
+end
+
+local clock=0
+run.RenderStepped:Connect(function(dt)
+ dt=math.min(dt,.1)
+ clock-=dt
+ if clock<=0 then clock=.1 think() end
+ local eye=workspace.CurrentCamera.CFrame.Position
+ local parts,frames={},{}
+ for _,c in cars do
+  local rate=if c.goal<c.v then 9/M else 2.6/M
+  c.v+=math.clamp(c.goal-c.v,-rate*dt,rate*dt)
+  c.s=(c.s+c.v*dt)%c.lane.length
+  local near=(at(c.lane,c.s)-eye).Magnitude<SHOW
+  if near~=(c.model.Parent~=nil) then c.model.Parent=if near then workspace else nil end
+  if not near then continue end
+  local front,rear=at(c.lane,c.s+c.front),at(c.lane,c.s-c.rear)
+  local base=CFrame.lookAt(rear,front)*CFrame.new(0,0,-c.rear)*FLIP
+  c.spin=(c.spin+c.v*dt/c.radius)%(2*math.pi)
+  local ahead=base:VectorToObjectSpace(at(c.lane,c.s+c.front+1.5/M)-front)
+  local steer=math.clamp(math.atan2(ahead.X,ahead.Z),-.5,.5)
+  for i,o in c.parts do
+   local r=c.rests[i]
+   local cf=r.cf
+   if r.wheel then
+    cf=CFrame.new(cf.Position)*CFrame.Angles(0,if r.front then steer else 0,0)*CFrame.Angles(c.spin,0,0)*cf.Rotation
+   end
+   table.insert(parts,o) table.insert(frames,base*cf)
+  end
+ end
+ if #parts>0 then workspace:BulkMoveTo(parts,frames,Enum.BulkMoveMode.FireCFrameChanged) end
+end)

@@ -2,6 +2,8 @@
 
 ## Einkauf und Fahrzeuge
 
+**Festlegung vom 21.12.2026 für WM-02D.** Der Baumarkt ist begehbar. An der Kasse entscheidet der Spieler pro Kauf zwischen direkter Übergabe in die Hand und Verladung auf das eigene abgestellte Fahrzeug. In die Hände passen genau zwei normale Pakete oder ein großes Paket. „Klein“ bezeichnet in älteren Tabellen die normale Größe. Auf dem Quad gelten dieselben Grenzen. Bei befülltem Ziel bleibt der Kauf gesperrt. Manuelles Umladen am Quad ist möglich. Der erste Test verwendet für Holz 30/60 $ und für zugeschnittene Pakete 42/85 $ Verkaufserlös. Die Verladegebühr ist im Test noch ausgesetzt.
+
 Ein zentraler Baumarkt führt sämtliche Verbrauchsgüter und leere Paletten. Kleine und große Pakete sowie ganze Materialpaletten sind wählbar. Ware aus dem Regal an die Kasse tragen oder dort per Menü kaufen. Übergabe in die Hand oder gegen kleine Gebühr direkt auf das eigene Fahrzeug am Stellplatz. Vor Zahlung Geld, Ort, Eigentümer und Platz prüfen.
 
 | Fahrzeug | Ladung als Alternativen |

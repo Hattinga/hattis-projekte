@@ -1,0 +1,7517 @@
+{
+ "asset": "OP_Nature",
+ "sha256": {
+  "OP_NatureNE.glb": "fa8710f7a61db5cefa70d88c3698813092a0b7b7dad207f1699e52538e709208",
+  "OP_NatureNW.glb": "406385c5bf9421b3e43a2559f6c7a624d2913cdf8e0dde995b22a78ee7db201e",
+  "OP_NatureSE.glb": "94a53b19a79cdafb7f6ac4c606503809e3f693933446ba7ff8f13c85ab231de4",
+  "OP_NatureSW.glb": "710e1e30e3760182234c5a4d391968f1f085df1f461c7bd19c347599f62ddcc7"
+ },
+ "frame": "world",
+ "objects": {
+  "Nature_00_01_84664E": {
+   "center": [
+    -514.23853,
+    -269.39508,
+    13.90233
+   ],
+   "size": [
+    0.38428,
+    0.38449,
+    1.78445
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 6,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_01_43805C": {
+   "center": [
+    -514.30872,
+    -269.15536,
+    16.1822
+   ],
+   "size": [
+    2.8114,
+    2.73895,
+    4.04619
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_01_629F4A": {
+   "center": [
+    -514.35388,
+    -269.3244,
+    18.44951
+   ],
+   "size": [
+    0.99481,
+    0.99136,
+    2.63837
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 10,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_02_84664E": {
+   "center": [
+    -514.10596,
+    -153.87552,
+    86.12315
+   ],
+   "size": [
+    0.67627,
+    0.67537,
+    2.92836
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 6,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_02_43805C": {
+   "center": [
+    -513.73145,
+    -153.52629,
+    90.02423
+   ],
+   "size": [
+    4.19977,
+    4.47147,
+    7.12081
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_02_629F4A": {
+   "center": [
+    -514.06812,
+    -153.93518,
+    94.0768
+   ],
+   "size": [
+    1.25067,
+    1.36253,
+    4.51352
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 10,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_02_A5A49A": {
+   "center": [
+    -535.5354,
+    -238.38205,
+    -10.06282
+   ],
+   "size": [
+    28.23511,
+    14.79507,
+    1.20608
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 64,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_03_84664E": {
+   "center": [
+    -512.36707,
+    -76.89149,
+    72.96841
+   ],
+   "size": [
+    0.67719,
+    39.64846,
+    17.92691
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_03_43805C": {
+   "center": [
+    -511.62854,
+    -76.76149,
+    76.20237
+   ],
+   "size": [
+    4.52927,
+    42.3982,
+    11.79871
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_00_03_629F4A": {
+   "center": [
+    -512.46057,
+    -76.54284,
+    78.21017
+   ],
+   "size": [
+    3.89047,
+    42.35229,
+    11.30089
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_01_84664E": {
+   "center": [
+    -450.03925,
+    -317.69989,
+    33.9105
+   ],
+   "size": [
+    122.8107,
+    114.82272,
+    86.50191
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 432,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_01_43805C": {
+   "center": [
+    -449.7196,
+    -322.45453,
+    37.12617
+   ],
+   "size": [
+    123.86017,
+    107.63577,
+    89.17344
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 862,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_01_629F4A": {
+   "center": [
+    -451.02435,
+    -318.29401,
+    36.69135
+   ],
+   "size": [
+    125.65604,
+    116.63297,
+    94.21254
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 955,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_01_93BC4C": {
+   "center": [
+    -450.49295,
+    -305.49341,
+    28.33593
+   ],
+   "size": [
+    128.49115,
+    91.06577,
+    77.50217
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 265,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_01_A5A49A": {
+   "center": [
+    -439.58209,
+    -262.07788,
+    -9.45971
+   ],
+   "size": [
+    55.59653,
+    6.69717,
+    2.33554
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 79,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_02_84664E": {
+   "center": [
+    -447.0625,
+    -188.90034,
+    48.10706
+   ],
+   "size": [
+    127.16483,
+    122.79446,
+    115.03465
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 650,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_02_43805C": {
+   "center": [
+    -447.86069,
+    -181.04192,
+    50.70616
+   ],
+   "size": [
+    126.94,
+    108.04905,
+    116.38082
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1012,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_02_629F4A": {
+   "center": [
+    -446.43976,
+    -189.41974,
+    49.98924
+   ],
+   "size": [
+    128.72012,
+    122.44722,
+    120.8127
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1604,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_02_93BC4C": {
+   "center": [
+    -413.04297,
+    -188.01447,
+    13.60202
+   ],
+   "size": [
+    57.26181,
+    125.05113,
+    48.03738
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 488,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_02_A5A49A": {
+   "center": [
+    -468.41754,
+    -241.60625,
+    -9.35184
+   ],
+   "size": [
+    87.26221,
+    18.65433,
+    3.09836
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 138,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_03_84664E": {
+   "center": [
+    -446.92352,
+    -65.27129,
+    52.6293
+   ],
+   "size": [
+    126.62387,
+    125.49672,
+    111.11832
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 774,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_03_43805C": {
+   "center": [
+    -446.72693,
+    -64.91405,
+    56.50601
+   ],
+   "size": [
+    130.48123,
+    126.81383,
+    117.45515
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2862,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_03_629F4A": {
+   "center": [
+    -446.53131,
+    -63.66335,
+    57.44233
+   ],
+   "size": [
+    127.6622,
+    128.40231,
+    122.04042
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3160,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_03_93BC4C": {
+   "center": [
+    -446.617,
+    -64.97767,
+    37.05097
+   ],
+   "size": [
+    122.29752,
+    129.50395,
+    81.41238
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1226,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_03_ECE7DA": {
+   "center": [
+    -410.01013,
+    -46.54237,
+    19.59635
+   ],
+   "size": [
+    45.14615,
+    87.7746,
+    42.98153
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 109,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_01_04_84664E": {
+   "center": [
+    -448.97336,
+    62.20946,
+    56.97729
+   ],
+   "size": [
+    126.0722,
+    123.28512,
+    108.43773
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 584,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_04_43805C": {
+   "center": [
+    -447.12527,
+    61.82162,
+    54.59294
+   ],
+   "size": [
+    125.85809,
+    127.92419,
+    101.21452
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1854,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_04_629F4A": {
+   "center": [
+    -449.39868,
+    61.96184,
+    58.60866
+   ],
+   "size": [
+    129.03867,
+    125.47023,
+    118.92339
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2046,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_04_93BC4C": {
+   "center": [
+    -450.28452,
+    60.38554,
+    54.71035
+   ],
+   "size": [
+    124.98773,
+    119.96896,
+    110.68104
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 834,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_04_A5A49A": {
+   "center": [
+    -389.04553,
+    69.29171,
+    2.02868
+   ],
+   "size": [
+    8.35977,
+    61.21468,
+    2.20012
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 180,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_84664E": {
+   "center": [
+    -447.2265,
+    191.92838,
+    56.41298
+   ],
+   "size": [
+    125.26834,
+    124.05278,
+    104.74208
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 355,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_43805C": {
+   "center": [
+    -446.98642,
+    193.90314,
+    59.39083
+   ],
+   "size": [
+    128.87335,
+    124.10715,
+    110.8027
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1019,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_E5982F": {
+   "center": [
+    -395.09003,
+    130.91273,
+    9.86918
+   ],
+   "size": [
+    6.26724,
+    5.30313,
+    5.31592
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 128,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_629F4A": {
+   "center": [
+    -447.133,
+    193.90198,
+    60.73818
+   ],
+   "size": [
+    127.29382,
+    122.33156,
+    113.61487
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1094,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_93BC4C": {
+   "center": [
+    -437.29449,
+    197.06729,
+    45.06889
+   ],
+   "size": [
+    99.24911,
+    115.49069,
+    77.27426
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 170,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_05_ECE7DA": {
+   "center": [
+    -437.58026,
+    159.70006,
+    42.32659
+   ],
+   "size": [
+    96.11722,
+    38.37466,
+    74.86722
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 18,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_06_84664E": {
+   "center": [
+    -448.32507,
+    309.03448,
+    59.26759
+   ],
+   "size": [
+    127.01901,
+    106.4518,
+    104.40986
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 330,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_06_43805C": {
+   "center": [
+    -448.6933,
+    309.29535,
+    61.36775
+   ],
+   "size": [
+    129.57797,
+    109.42789,
+    105.45313
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 860,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_06_629F4A": {
+   "center": [
+    -448.44061,
+    308.89441,
+    62.77883
+   ],
+   "size": [
+    127.65869,
+    108.48413,
+    111.03818
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 895,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_06_93BC4C": {
+   "center": [
+    -439.79681,
+    326.6507,
+    63.87522
+   ],
+   "size": [
+    109.28757,
+    71.42337,
+    85.94193
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 195,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_01_06_ECE7DA": {
+   "center": [
+    -431.70663,
+    335.07037,
+    67.10249
+   ],
+   "size": [
+    95.05438,
+    52.05814,
+    71.81017
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 37,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_01_84664E": {
+   "center": [
+    -318.89212,
+    -320.01645,
+    32.98041
+   ],
+   "size": [
+    124.67462,
+    109.59595,
+    84.8997
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 799,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_01_43805C": {
+   "center": [
+    -320.80682,
+    -321.25934,
+    36.3442
+   ],
+   "size": [
+    125.51428,
+    109.24429,
+    90.60346
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1282,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_01_E5982F": {
+   "center": [
+    -316.24341,
+    -299.64429,
+    6.56636
+   ],
+   "size": [
+    124.47867,
+    55.2262,
+    29.95584
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 363,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_01_629F4A": {
+   "center": [
+    -321.11249,
+    -320.37021,
+    37.06076
+   ],
+   "size": [
+    125.74033,
+    110.84375,
+    94.95582
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2170,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_01_93BC4C": {
+   "center": [
+    -319.26456,
+    -314.92194,
+    12.63471
+   ],
+   "size": [
+    121.62842,
+    110.88181,
+    46.10324
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 768,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_01_A5A49A": {
+   "center": [
+    -336.61429,
+    -266.46619,
+    -9.2834
+   ],
+   "size": [
+    52.33075,
+    10.39459,
+    2.32845
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 150,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_84664E": {
+   "center": [
+    -320.51447,
+    -197.49179,
+    -2.74044
+   ],
+   "size": [
+    127.66287,
+    112.44133,
+    13.38171
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1339,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_43805C": {
+   "center": [
+    -348.32446,
+    -201.27225,
+    -2.96256
+   ],
+   "size": [
+    77.15012,
+    80.87735,
+    11.21797
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 959,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_E5982F": {
+   "center": [
+    -344.80157,
+    -190.07513,
+    -1.93825
+   ],
+   "size": [
+    49.52713,
+    109.88795,
+    12.8517
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1304,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_629F4A": {
+   "center": [
+    -320.93591,
+    -194.53941,
+    -2.54817
+   ],
+   "size": [
+    128.71417,
+    118.84967,
+    15.7363
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3530,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_93BC4C": {
+   "center": [
+    -320.18015,
+    -196.53285,
+    -2.22614
+   ],
+   "size": [
+    127.72943,
+    115.03024,
+    16.3842
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2523,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_02_A5A49A": {
+   "center": [
+    -325.82907,
+    -191.43582,
+    -7.27947
+   ],
+   "size": [
+    117.61798,
+    126.3582,
+    6.96038
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1140,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_84664E": {
+   "center": [
+    -306.43365,
+    -97.37839,
+    0.00855
+   ],
+   "size": [
+    86.96848,
+    42.63155,
+    9.44958
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 182,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_43805C": {
+   "center": [
+    -319.74487,
+    -89.52131,
+    -2.52776
+   ],
+   "size": [
+    126.93723,
+    61.31996,
+    3.31236
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 404,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_E5982F": {
+   "center": [
+    -330.13397,
+    -63.43542,
+    -1.99127
+   ],
+   "size": [
+    90.50565,
+    127.26827,
+    3.51863
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 255,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_629F4A": {
+   "center": [
+    -320.96844,
+    -63.65008,
+    0.79483
+   ],
+   "size": [
+    126.76395,
+    127.37946,
+    10.8543
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2642,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_93BC4C": {
+   "center": [
+    -322.39893,
+    -62.39933,
+    2.50114
+   ],
+   "size": [
+    124.15005,
+    126.0979,
+    14.09082
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1390,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_03_ECE7DA": {
+   "center": [
+    -327.07745,
+    -68.11403,
+    -0.5339
+   ],
+   "size": [
+    97.00778,
+    120.43515,
+    7.57714
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 625,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_02_04_84664E": {
+   "center": [
+    -320.56403,
+    65.87283,
+    5.79583
+   ],
+   "size": [
+    125.52902,
+    125.63976,
+    13.5372
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 581,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_04_43805C": {
+   "center": [
+    -322.97144,
+    63.57724,
+    5.48733
+   ],
+   "size": [
+    124.31473,
+    121.80493,
+    12.22125
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1548,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_04_629F4A": {
+   "center": [
+    -319.76831,
+    64.44276,
+    7.0887
+   ],
+   "size": [
+    128.05943,
+    127.6799,
+    16.27304
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 5215,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_04_93BC4C": {
+   "center": [
+    -318.26892,
+    65.15324,
+    6.02354
+   ],
+   "size": [
+    119.10574,
+    129.90538,
+    14.52744
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2322,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_04_A5A49A": {
+   "center": [
+    -371.52795,
+    6.09232,
+    -0.67161
+   ],
+   "size": [
+    2.6459,
+    2.44749,
+    0.7023
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 90,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_04_9270C8": {
+   "center": [
+    -327.88354,
+    61.34546,
+    1.84289
+   ],
+   "size": [
+    108.46783,
+    121.71412,
+    4.33988
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1425,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_84664E": {
+   "center": [
+    -320.38721,
+    195.5065,
+    8.79968
+   ],
+   "size": [
+    109.49579,
+    119.511,
+    10.1973
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 559,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_43805C": {
+   "center": [
+    -318.31424,
+    195.79291,
+    9.5862
+   ],
+   "size": [
+    126.29155,
+    124.28853,
+    11.95027
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 797,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_E5982F": {
+   "center": [
+    -315.70471,
+    165.51096,
+    8.85923
+   ],
+   "size": [
+    116.01736,
+    69.43114,
+    9.83103
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 543,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_629F4A": {
+   "center": [
+    -319.58746,
+    192.26453,
+    11.14626
+   ],
+   "size": [
+    124.10635,
+    128.24672,
+    15.50518
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3957,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_93BC4C": {
+   "center": [
+    -317.40125,
+    189.67929,
+    9.88606
+   ],
+   "size": [
+    117.08591,
+    120.96312,
+    12.7675
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2075,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_05_ECE7DA": {
+   "center": [
+    -317.78043,
+    179.17064,
+    6.67384
+   ],
+   "size": [
+    111.0556,
+    96.84103,
+    5.44111
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 586,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_84664E": {
+   "center": [
+    -322.19327,
+    309.97269,
+    28.495
+   ],
+   "size": [
+    122.8551,
+    108.14821,
+    42.85968
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 342,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_43805C": {
+   "center": [
+    -322.8269,
+    309.42075,
+    32.00026
+   ],
+   "size": [
+    126.18326,
+    111.01312,
+    47.73365
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 800,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_629F4A": {
+   "center": [
+    -322.11627,
+    309.61407,
+    32.84039
+   ],
+   "size": [
+    124.96814,
+    108.98157,
+    51.49599
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1221,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_93BC4C": {
+   "center": [
+    -321.38422,
+    288.96063,
+    16.05894
+   ],
+   "size": [
+    123.32654,
+    69.33441,
+    14.50368
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 219,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_A5A49A": {
+   "center": [
+    -343.65912,
+    297.35233,
+    21.60391
+   ],
+   "size": [
+    80.84518,
+    25.14862,
+    20.01391
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 119,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_02_06_9270C8": {
+   "center": [
+    -319.78177,
+    271.38867,
+    9.72847
+   ],
+   "size": [
+    63.87207,
+    30.18344,
+    4.46213
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_01_84664E": {
+   "center": [
+    -190.43622,
+    -309.5799,
+    25.16088
+   ],
+   "size": [
+    119.20367,
+    105.89401,
+    68.64122
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 424,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_01_43805C": {
+   "center": [
+    -191.19733,
+    -309.87839,
+    25.24262
+   ],
+   "size": [
+    122.39845,
+    109.23714,
+    68.52202
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1244,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_01_E5982F": {
+   "center": [
+    -195.88974,
+    -279.09229,
+    -3.03626
+   ],
+   "size": [
+    65.55443,
+    39.83035,
+    11.5202
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 529,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_01_629F4A": {
+   "center": [
+    -192.25307,
+    -309.75299,
+    26.09966
+   ],
+   "size": [
+    123.70724,
+    107.43765,
+    70.59932
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2067,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_01_93BC4C": {
+   "center": [
+    -210.81619,
+    -302.29962,
+    17.4942
+   ],
+   "size": [
+    89.52208,
+    90.16415,
+    53.27191
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 467,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_01_A5A49A": {
+   "center": [
+    -166.66916,
+    -257.79608,
+    -9.45025
+   ],
+   "size": [
+    76.22966,
+    4.32841,
+    2.36934
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_84664E": {
+   "center": [
+    -193.53055,
+    -191.63834,
+    -5.28975
+   ],
+   "size": [
+    124.9749,
+    121.52866,
+    11.24055
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1546,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_43805C": {
+   "center": [
+    -178.27774,
+    -182.92587,
+    -2.64684
+   ],
+   "size": [
+    96.95161,
+    105.64697,
+    9.96813
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 510,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_629F4A": {
+   "center": [
+    -193.27005,
+    -192.98334,
+    -1.57933
+   ],
+   "size": [
+    125.70947,
+    128.04543,
+    17.67732
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3960,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_93BC4C": {
+   "center": [
+    -192.3447,
+    -192.77145,
+    -2.94531
+   ],
+   "size": [
+    128.01497,
+    126.00435,
+    14.94417
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3451,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_C4935A": {
+   "center": [
+    -159.99934,
+    -243.57877,
+    -9.71931
+   ],
+   "size": [
+    1.7576,
+    6.05,
+    0.08099
+   ],
+   "color": [
+    196,
+    147,
+    90
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 228,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_02_A5A49A": {
+   "center": [
+    -193.23651,
+    -198.56425,
+    -7.18692
+   ],
+   "size": [
+    109.99405,
+    114.63138,
+    7.13445
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 750,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_84664E": {
+   "center": [
+    -192.16666,
+    -60.73981,
+    0.88912
+   ],
+   "size": [
+    118.42003,
+    93.78963,
+    8.56582
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 196,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_43805C": {
+   "center": [
+    -213.20566,
+    -70.54446,
+    -1.47691
+   ],
+   "size": [
+    86.65472,
+    93.8903,
+    5.63435
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 456,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_E5982F": {
+   "center": [
+    -185.50917,
+    -50.85711,
+    -1.11984
+   ],
+   "size": [
+    113.39923,
+    102.23404,
+    3.2555
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 445,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_629F4A": {
+   "center": [
+    -190.7536,
+    -59.69394,
+    2.41234
+   ],
+   "size": [
+    123.6814,
+    119.7077,
+    13.24796
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2898,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_93BC4C": {
+   "center": [
+    -192.33902,
+    -64.88962,
+    3.48819
+   ],
+   "size": [
+    120.74399,
+    105.22565,
+    14.04632
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1505,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_03_ECE7DA": {
+   "center": [
+    -185.27699,
+    -57.95942,
+    2.14081
+   ],
+   "size": [
+    112.51813,
+    88.10302,
+    9.63971
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 545,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_03_04_84664E": {
+   "center": [
+    -196.24673,
+    69.98183,
+    5.77203
+   ],
+   "size": [
+    119.55701,
+    114.17037,
+    11.36064
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 297,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_04_43805C": {
+   "center": [
+    -196.03659,
+    63.8128,
+    5.27277
+   ],
+   "size": [
+    120.07568,
+    113.9335,
+    10.94762
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 710,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_04_E5982F": {
+   "center": [
+    -232.84244,
+    64.05065,
+    4.55214
+   ],
+   "size": [
+    39.67618,
+    126.90816,
+    8.66667
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 458,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_04_629F4A": {
+   "center": [
+    -193.23117,
+    64.93365,
+    6.71886
+   ],
+   "size": [
+    128.91223,
+    128.36972,
+    14.00008
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2494,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_04_93BC4C": {
+   "center": [
+    -193.79602,
+    65.37438,
+    6.55633
+   ],
+   "size": [
+    127.46313,
+    125.25344,
+    13.55406
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1103,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_04_ECE7DA": {
+   "center": [
+    -192.24457,
+    65.50899,
+    5.6661
+   ],
+   "size": [
+    127.25981,
+    104.98405,
+    11.06088
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 376,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_84664E": {
+   "center": [
+    -189.97757,
+    196.12292,
+    9.40285
+   ],
+   "size": [
+    120.59523,
+    120.03691,
+    12.24326
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 977,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_43805C": {
+   "center": [
+    -192.6358,
+    207.52264,
+    9.65289
+   ],
+   "size": [
+    124.83226,
+    101.49873,
+    12.2628
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1306,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_E5982F": {
+   "center": [
+    -191.58702,
+    205.57092,
+    8.88181
+   ],
+   "size": [
+    123.07761,
+    90.52876,
+    10.57798
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1390,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_629F4A": {
+   "center": [
+    -192.37044,
+    196.10007,
+    10.89313
+   ],
+   "size": [
+    128.10709,
+    121.22211,
+    15.37915
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4935,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_93BC4C": {
+   "center": [
+    -191.6434,
+    193.41669,
+    9.68371
+   ],
+   "size": [
+    128.60669,
+    116.95186,
+    13.23345
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3812,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_05_A5A49A": {
+   "center": [
+    -194.24307,
+    203.7117,
+    5.23498
+   ],
+   "size": [
+    101.19815,
+    71.63705,
+    3.47415
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 412,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_84664E": {
+   "center": [
+    -194.25063,
+    309.1842,
+    12.04586
+   ],
+   "size": [
+    121.63437,
+    107.02164,
+    9.97398
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 306,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_43805C": {
+   "center": [
+    -197.28577,
+    308.88135,
+    14.16907
+   ],
+   "size": [
+    119.3546,
+    110.41281,
+    13.82168
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 858,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_E5982F": {
+   "center": [
+    -191.97504,
+    318.43179,
+    14.97725
+   ],
+   "size": [
+    96.98767,
+    92.24951,
+    9.15338
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_629F4A": {
+   "center": [
+    -193.87016,
+    308.99765,
+    16.51052
+   ],
+   "size": [
+    123.97888,
+    107.91591,
+    19.08797
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1364,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_93BC4C": {
+   "center": [
+    -193.55859,
+    299.05127,
+    14.4838
+   ],
+   "size": [
+    124.21323,
+    86.69978,
+    15.00526
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 465,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_03_06_ECE7DA": {
+   "center": [
+    -190.37485,
+    310.98215,
+    14.37815
+   ],
+   "size": [
+    14.95705,
+    25.73358,
+    5.95
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_01_84664E": {
+   "center": [
+    -63.79977,
+    -315.28198,
+    30.20748
+   ],
+   "size": [
+    126.79338,
+    118.27051,
+    79.2299
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 738,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_01_43805C": {
+   "center": [
+    -63.91487,
+    -322.0351,
+    33.08651
+   ],
+   "size": [
+    128.81961,
+    107.97046,
+    84.0882
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 800,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_01_E5982F": {
+   "center": [
+    -49.21294,
+    -279.46057,
+    -8.22167
+   ],
+   "size": [
+    53.73011,
+    5.90192,
+    0.37769
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 75,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_01_629F4A": {
+   "center": [
+    -64.09398,
+    -316.08521,
+    33.74394
+   ],
+   "size": [
+    128.83487,
+    120.33221,
+    88.32291
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1358,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_01_93BC4C": {
+   "center": [
+    -66.62395,
+    -311.80823,
+    28.65198
+   ],
+   "size": [
+    115.80218,
+    111.60092,
+    78.13792
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 523,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_01_A5A49A": {
+   "center": [
+    -61.77272,
+    -263.69824,
+    -9.32921
+   ],
+   "size": [
+    114.25788,
+    13.12146,
+    2.52482
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 210,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_84664E": {
+   "center": [
+    -64.25916,
+    -208.92702,
+    -1.95668
+   ],
+   "size": [
+    127.86338,
+    93.74103,
+    15.03076
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1069,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_43805C": {
+   "center": [
+    -66.26037,
+    -194.80249,
+    -2.09275
+   ],
+   "size": [
+    121.25827,
+    106.03474,
+    12.68242
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1375,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_E5982F": {
+   "center": [
+    -72.62531,
+    -192.68259,
+    -1.59251
+   ],
+   "size": [
+    114.52101,
+    89.12657,
+    13.50126
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1427,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_629F4A": {
+   "center": [
+    -64.04284,
+    -197.06152,
+    -1.76605
+   ],
+   "size": [
+    128.07698,
+    118.26671,
+    17.30155
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4540,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_93BC4C": {
+   "center": [
+    -60.85477,
+    -196.91647,
+    -2.13592
+   ],
+   "size": [
+    121.8461,
+    118.31653,
+    16.56189
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1973,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_02_A5A49A": {
+   "center": [
+    -57.47264,
+    -216.61334,
+    -7.33026
+   ],
+   "size": [
+    100.2648,
+    81.03729,
+    6.94255
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 870,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_84664E": {
+   "center": [
+    -90.49274,
+    -65.84754,
+    1.41365
+   ],
+   "size": [
+    59.09742,
+    113.975,
+    9.8583
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 136,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_43805C": {
+   "center": [
+    -108.7986,
+    -67.64038,
+    -1.64611
+   ],
+   "size": [
+    36.42737,
+    117.57384,
+    3.85584
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_629F4A": {
+   "center": [
+    -65.19524,
+    -66.84286,
+    2.97058
+   ],
+   "size": [
+    125.59572,
+    121.0534,
+    13.84681
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2489,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_93BC4C": {
+   "center": [
+    -65.91075,
+    -65.85748,
+    3.8153
+   ],
+   "size": [
+    124.15343,
+    114.51525,
+    14.96026
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 884,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_9270C8": {
+   "center": [
+    -54.77411,
+    -64.26356,
+    -1.58018
+   ],
+   "size": [
+    93.58686,
+    111.28883,
+    3.93441
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 580,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_03_ECE7DA": {
+   "center": [
+    -59.25672,
+    -84.67686,
+    -0.30969
+   ],
+   "size": [
+    101.17172,
+    75.93965,
+    6.57587
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 410,
+   "file": "OP_NatureSW.glb"
+  },
+  "Nature_04_04_84664E": {
+   "center": [
+    -62.50869,
+    68.15743,
+    4.6902
+   ],
+   "size": [
+    124.66077,
+    119.78202,
+    9.09816
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 383,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_04_43805C": {
+   "center": [
+    -63.09403,
+    63.21075,
+    6.01806
+   ],
+   "size": [
+    127.8354,
+    113.40233,
+    10.64035
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 728,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_04_E5982F": {
+   "center": [
+    -87.60854,
+    61.7906,
+    4.93623
+   ],
+   "size": [
+    70.94944,
+    95.47151,
+    8.62208
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 513,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_04_629F4A": {
+   "center": [
+    -63.42036,
+    67.99089,
+    7.41938
+   ],
+   "size": [
+    128.88072,
+    120.83008,
+    14.37546
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2394,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_04_93BC4C": {
+   "center": [
+    -63.05973,
+    68.56055,
+    7.05701
+   ],
+   "size": [
+    128.77113,
+    120.74689,
+    13.824
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1912,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_04_ECE7DA": {
+   "center": [
+    -61.45498,
+    65.06395,
+    6.31787
+   ],
+   "size": [
+    122.9833,
+    88.45195,
+    10.75352
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 287,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_84664E": {
+   "center": [
+    -65.5729,
+    195.9646,
+    8.59313
+   ],
+   "size": [
+    125.00511,
+    109.29622,
+    10.77061
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 664,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_43805C": {
+   "center": [
+    -78.20576,
+    192.15633,
+    9.52402
+   ],
+   "size": [
+    101.8503,
+    128.60385,
+    12.49421
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1645,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_629F4A": {
+   "center": [
+    -64.59474,
+    192.41534,
+    11.31452
+   ],
+   "size": [
+    128.15997,
+    127.9192,
+    16.11912
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 5008,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_93BC4C": {
+   "center": [
+    -64.96402,
+    192.07298,
+    9.72372
+   ],
+   "size": [
+    125.32289,
+    127.97916,
+    13.08534
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2450,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_9270C8": {
+   "center": [
+    -84.74971,
+    197.82307,
+    5.69295
+   ],
+   "size": [
+    68.95972,
+    117.37003,
+    3.46429
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 750,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_05_ECE7DA": {
+   "center": [
+    -72.7664,
+    192.99802,
+    8.97467
+   ],
+   "size": [
+    106.60039,
+    113.73491,
+    10.04913
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 776,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_84664E": {
+   "center": [
+    -62.65594,
+    312.63211,
+    12.36626
+   ],
+   "size": [
+    124.93825,
+    104.46637,
+    13.01473
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 504,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_43805C": {
+   "center": [
+    -62.37247,
+    311.80453,
+    12.71413
+   ],
+   "size": [
+    127.10583,
+    108.8457,
+    12.09292
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1922,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_629F4A": {
+   "center": [
+    -62.59074,
+    311.74854,
+    14.69731
+   ],
+   "size": [
+    126.23971,
+    106.62207,
+    16.36572
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3897,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_93BC4C": {
+   "center": [
+    -62.67464,
+    287.14536,
+    13.44125
+   ],
+   "size": [
+    127.53716,
+    62.35176,
+    14.61257
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 925,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_9270C8": {
+   "center": [
+    -72.72966,
+    279.81894,
+    8.67689
+   ],
+   "size": [
+    91.59159,
+    25.64258,
+    2.1605
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 375,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_04_06_ECE7DA": {
+   "center": [
+    -51.0634,
+    291.77383,
+    11.74165
+   ],
+   "size": [
+    103.45538,
+    50.28229,
+    8.89908
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 463,
+   "file": "OP_NatureNW.glb"
+  },
+  "Nature_05_01_84664E": {
+   "center": [
+    65.03433,
+    -315.69672,
+    27.00358
+   ],
+   "size": [
+    125.8558,
+    117.46768,
+    72.30566
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 294,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_01_43805C": {
+   "center": [
+    65.25764,
+    -316.14767,
+    27.17337
+   ],
+   "size": [
+    128.56497,
+    119.79028,
+    71.91841
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 772,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_01_E5982F": {
+   "center": [
+    44.99036,
+    -282.74557,
+    -8.23449
+   ],
+   "size": [
+    1.46479,
+    1.83014,
+    0.36399
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 30,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_01_629F4A": {
+   "center": [
+    65.04781,
+    -316.41443,
+    27.90978
+   ],
+   "size": [
+    126.47748,
+    119.82187,
+    74.50262
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 967,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_01_93BC4C": {
+   "center": [
+    70.72993,
+    -318.57025,
+    17.35438
+   ],
+   "size": [
+    115.96783,
+    117.92615,
+    52.9817
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 284,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_01_A5A49A": {
+   "center": [
+    48.33523,
+    -261.39578,
+    -8.49228
+   ],
+   "size": [
+    33.0517,
+    12.9079,
+    1.12547
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 81,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_84664E": {
+   "center": [
+    63.80572,
+    -191.96678,
+    -1.65697
+   ],
+   "size": [
+    127.38384,
+    128.02136,
+    15.58823
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1947,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_43805C": {
+   "center": [
+    70.14398,
+    -202.5878,
+    -1.56192
+   ],
+   "size": [
+    116.98407,
+    110.29407,
+    12.40843
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1323,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_E5982F": {
+   "center": [
+    66.02259,
+    -173.99713,
+    0.04273
+   ],
+   "size": [
+    121.64796,
+    92.00211,
+    11.28474
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1813,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_629F4A": {
+   "center": [
+    64.10552,
+    -191.58722,
+    -1.3693
+   ],
+   "size": [
+    129.32137,
+    128.96843,
+    18.09547
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 6732,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_93BC4C": {
+   "center": [
+    64.40917,
+    -190.18996,
+    -2.07237
+   ],
+   "size": [
+    128.80919,
+    125.65479,
+    16.69004
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4279,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_02_A5A49A": {
+   "center": [
+    63.75689,
+    -197.24538,
+    -7.08851
+   ],
+   "size": [
+    117.53053,
+    118.01559,
+    7.21807
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 900,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_84664E": {
+   "center": [
+    65.05525,
+    -65.15421,
+    0.62485
+   ],
+   "size": [
+    124.02296,
+    122.58804,
+    8.99402
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 253,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_43805C": {
+   "center": [
+    62.46189,
+    -80.92337,
+    -0.27661
+   ],
+   "size": [
+    125.19451,
+    93.67129,
+    4.94601
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 307,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_629F4A": {
+   "center": [
+    63.07964,
+    -67.19337,
+    0.57143
+   ],
+   "size": [
+    126.63091,
+    122.55934,
+    9.12523
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2723,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_93BC4C": {
+   "center": [
+    64.79339,
+    -64.8534,
+    2.68047
+   ],
+   "size": [
+    127.55467,
+    126.60815,
+    12.88667
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1415,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_9270C8": {
+   "center": [
+    68.48817,
+    -71.76985,
+    -1.66717
+   ],
+   "size": [
+    111.49229,
+    99.13176,
+    3.54707
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 410,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_03_ECE7DA": {
+   "center": [
+    78.83395,
+    -60.88677,
+    2.01074
+   ],
+   "size": [
+    96.21145,
+    110.161,
+    9.74208
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 705,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_05_04_84664E": {
+   "center": [
+    63.48593,
+    63.65868,
+    4.35745
+   ],
+   "size": [
+    114.3149,
+    47.33415,
+    6.71239
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 242,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_04_43805C": {
+   "center": [
+    59.136,
+    71.8828,
+    3.95562
+   ],
+   "size": [
+    118.99844,
+    54.40113,
+    5.47812
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 344,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_04_629F4A": {
+   "center": [
+    63.29708,
+    77.24728,
+    5.44207
+   ],
+   "size": [
+    125.47129,
+    101.43487,
+    10.00881
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2342,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_04_93BC4C": {
+   "center": [
+    64.50097,
+    69.06784,
+    6.6589
+   ],
+   "size": [
+    124.82431,
+    80.80307,
+    12.21787
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1186,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_04_9270C8": {
+   "center": [
+    69.58237,
+    81.2935,
+    2.81445
+   ],
+   "size": [
+    69.90996,
+    93.57397,
+    3.55816
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 490,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_04_ECE7DA": {
+   "center": [
+    63.25943,
+    82.59878,
+    5.74647
+   ],
+   "size": [
+    81.70667,
+    90.37737,
+    9.42567
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 180,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_84664E": {
+   "center": [
+    77.17078,
+    194.58298,
+    7.68098
+   ],
+   "size": [
+    93.42204,
+    120.55736,
+    8.02741
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 355,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_43805C": {
+   "center": [
+    70.54203,
+    205.34525,
+    9.91308
+   ],
+   "size": [
+    107.00208,
+    102.17065,
+    11.51144
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1290,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_629F4A": {
+   "center": [
+    68.94688,
+    191.95406,
+    11.41273
+   ],
+   "size": [
+    117.29668,
+    127.7583,
+    15.50964
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 5230,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_93BC4C": {
+   "center": [
+    64.5684,
+    193.15088,
+    9.87199
+   ],
+   "size": [
+    111.45216,
+    122.91713,
+    12.5057
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1965,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_9270C8": {
+   "center": [
+    68.96317,
+    190.23111,
+    6.01913
+   ],
+   "size": [
+    117.55048,
+    124.54875,
+    3.37266
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 905,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_05_ECE7DA": {
+   "center": [
+    74.74911,
+    190.35168,
+    6.02754
+   ],
+   "size": [
+    98.01111,
+    124.72595,
+    3.32817
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 659,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_84664E": {
+   "center": [
+    61.84143,
+    311.24756,
+    12.75313
+   ],
+   "size": [
+    120.07091,
+    106.11929,
+    11.62527
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 491,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_43805C": {
+   "center": [
+    61.21568,
+    311.49933,
+    13.24752
+   ],
+   "size": [
+    123.32054,
+    107.18417,
+    12.26873
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2170,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_E5982F": {
+   "center": [
+    40.35616,
+    286.82416,
+    8.39707
+   ],
+   "size": [
+    68.37715,
+    51.52957,
+    4.23438
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 320,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_629F4A": {
+   "center": [
+    64.56229,
+    311.09491,
+    14.17189
+   ],
+   "size": [
+    129.00433,
+    109.53116,
+    16.48583
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3113,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_93BC4C": {
+   "center": [
+    70.26289,
+    311.34024,
+    15.0051
+   ],
+   "size": [
+    114.73139,
+    108.75989,
+    16.18106
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 825,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_05_06_ECE7DA": {
+   "center": [
+    63.29317,
+    290.24048,
+    11.87857
+   ],
+   "size": [
+    126.69786,
+    58.80377,
+    11.07498
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 253,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_01_84664E": {
+   "center": [
+    196.49881,
+    -315.49551,
+    22.18555
+   ],
+   "size": [
+    119.10889,
+    117.98004,
+    63.27001
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 900,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_01_43805C": {
+   "center": [
+    196.92587,
+    -316.53009,
+    24.71712
+   ],
+   "size": [
+    122.6543,
+    118.20993,
+    65.53685
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 892,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_01_E5982F": {
+   "center": [
+    195.07506,
+    -272.49365,
+    -8.30032
+   ],
+   "size": [
+    115.55795,
+    12.40344,
+    0.54584
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 240,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_01_629F4A": {
+   "center": [
+    196.78955,
+    -315.97107,
+    24.37339
+   ],
+   "size": [
+    120.89606,
+    119.60068,
+    69.58195
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1523,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_01_93BC4C": {
+   "center": [
+    208.28444,
+    -283.44885,
+    -3.26185
+   ],
+   "size": [
+    71.36755,
+    54.56152,
+    14.31177
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 455,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_01_A5A49A": {
+   "center": [
+    189.89368,
+    -264.61813,
+    -9.16171
+   ],
+   "size": [
+    92.5735,
+    19.58594,
+    2.39688
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 150,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_84664E": {
+   "center": [
+    186.05499,
+    -196.79034,
+    -3.81035
+   ],
+   "size": [
+    116.20106,
+    117.6488,
+    11.31469
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 862,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_43805C": {
+   "center": [
+    195.26578,
+    -197.4601,
+    -4.38062
+   ],
+   "size": [
+    122.19084,
+    102.68188,
+    8.17496
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1031,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_E5982F": {
+   "center": [
+    182.35809,
+    -188.49951,
+    -2.03305
+   ],
+   "size": [
+    109.84206,
+    111.76122,
+    12.69755
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1435,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_629F4A": {
+   "center": [
+    191.48901,
+    -192.31039,
+    -2.4007
+   ],
+   "size": [
+    129.265,
+    127.43596,
+    16.0306
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4299,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_93BC4C": {
+   "center": [
+    180.69316,
+    -192.49472,
+    -2.17476
+   ],
+   "size": [
+    107.98296,
+    126.72563,
+    16.48494
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2350,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_02_A5A49A": {
+   "center": [
+    193.49283,
+    -202.98259,
+    -7.16206
+   ],
+   "size": [
+    125.48781,
+    107.48245,
+    6.99394
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1020,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_84664E": {
+   "center": [
+    184.8259,
+    -34.72409,
+    1.66689
+   ],
+   "size": [
+    103.51219,
+    40.52567,
+    8.57808
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 236,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_43805C": {
+   "center": [
+    187.61041,
+    -68.43842,
+    -1.34231
+   ],
+   "size": [
+    110.46217,
+    94.30386,
+    2.4905
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 158,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_E5982F": {
+   "center": [
+    194.68985,
+    -65.30268,
+    -1.38774
+   ],
+   "size": [
+    116.75069,
+    125.14315,
+    3.72814
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 915,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_629F4A": {
+   "center": [
+    193.75735,
+    -65.30125,
+    3.52167
+   ],
+   "size": [
+    125.81323,
+    124.85712,
+    14.55543
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3478,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_93BC4C": {
+   "center": [
+    192.14226,
+    -66.47654,
+    2.96612
+   ],
+   "size": [
+    123.84088,
+    101.16245,
+    11.21226
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 948,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_03_ECE7DA": {
+   "center": [
+    193.12314,
+    -40.08635,
+    1.34018
+   ],
+   "size": [
+    119.81958,
+    74.52023,
+    6.60722
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 630,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_06_04_84664E": {
+   "center": [
+    200.92764,
+    73.29839,
+    5.1424
+   ],
+   "size": [
+    108.6729,
+    105.72227,
+    8.94024
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 374,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_04_43805C": {
+   "center": [
+    188.6785,
+    74.0673,
+    3.05813
+   ],
+   "size": [
+    118.52205,
+    100.43204,
+    4.7287
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 548,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_04_E5982F": {
+   "center": [
+    199.59418,
+    63.36404,
+    6.24761
+   ],
+   "size": [
+    107.42635,
+    121.61658,
+    12.06263
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1428,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_04_629F4A": {
+   "center": [
+    191.16479,
+    64.82472,
+    6.90104
+   ],
+   "size": [
+    124.06625,
+    124.33485,
+    14.18504
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3755,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_04_93BC4C": {
+   "center": [
+    193.00905,
+    74.21396,
+    7.16761
+   ],
+   "size": [
+    127.96561,
+    109.40856,
+    13.42205
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1408,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_84664E": {
+   "center": [
+    192.6781,
+    192.00107,
+    9.96565
+   ],
+   "size": [
+    129.30104,
+    124.79466,
+    12.56551
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 718,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_43805C": {
+   "center": [
+    192.80066,
+    192.45938,
+    9.56762
+   ],
+   "size": [
+    131.70386,
+    125.52029,
+    11.68225
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1743,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_629F4A": {
+   "center": [
+    192.52444,
+    191.03845,
+    11.24353
+   ],
+   "size": [
+    130.23877,
+    125.59731,
+    15.13959
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 5480,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_93BC4C": {
+   "center": [
+    196.32285,
+    192.07124,
+    10.22969
+   ],
+   "size": [
+    115.98892,
+    128.10019,
+    13.14653
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3260,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_9270C8": {
+   "center": [
+    191.48773,
+    190.14505,
+    5.83782
+   ],
+   "size": [
+    121.25569,
+    96.43813,
+    2.60858
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 810,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_05_ECE7DA": {
+   "center": [
+    192.0184,
+    188.76694,
+    8.8743
+   ],
+   "size": [
+    122.19125,
+    117.96605,
+    10.25409
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 799,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_84664E": {
+   "center": [
+    193.26485,
+    310.75708,
+    13.60688
+   ],
+   "size": [
+    125.65848,
+    108.6127,
+    13.05256
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 345,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_43805C": {
+   "center": [
+    192.04202,
+    310.36719,
+    13.89635
+   ],
+   "size": [
+    126.10478,
+    110.93845,
+    12.35602
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1026,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_E5982F": {
+   "center": [
+    188.17001,
+    275.05554,
+    8.29715
+   ],
+   "size": [
+    115.46327,
+    5.87323,
+    0.66988
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 165,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_629F4A": {
+   "center": [
+    194.07434,
+    310.10458,
+    15.02396
+   ],
+   "size": [
+    128.59979,
+    110.15723,
+    16.15603
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1799,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_93BC4C": {
+   "center": [
+    196.90608,
+    301.72964,
+    12.84594
+   ],
+   "size": [
+    105.29837,
+    84.98334,
+    11.47827
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 417,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_06_06_ECE7DA": {
+   "center": [
+    198.63449,
+    287.20447,
+    9.06295
+   ],
+   "size": [
+    93.65462,
+    19.95404,
+    1.43255
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 75,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_01_84664E": {
+   "center": [
+    319.63626,
+    -316.38873,
+    24.68161
+   ],
+   "size": [
+    127.49696,
+    115.24338,
+    67.2672
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_01_43805C": {
+   "center": [
+    319.19067,
+    -316.44897,
+    26.72163
+   ],
+   "size": [
+    128.69209,
+    117.68976,
+    69.8306
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 870,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_01_E5982F": {
+   "center": [
+    322.60355,
+    -278.28387,
+    -8.08898
+   ],
+   "size": [
+    57.62518,
+    10.64612,
+    0.81299
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 90,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_01_629F4A": {
+   "center": [
+    320.57916,
+    -316.78647,
+    28.95592
+   ],
+   "size": [
+    129.72791,
+    116.38257,
+    75.99715
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1033,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_01_93BC4C": {
+   "center": [
+    317.86273,
+    -309.28528,
+    12.60184
+   ],
+   "size": [
+    107.3945,
+    87.04703,
+    43.04911
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 225,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_01_A5A49A": {
+   "center": [
+    311.74005,
+    -262.47134,
+    -9.50395
+   ],
+   "size": [
+    103.7471,
+    12.75623,
+    2.39541
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 291,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_84664E": {
+   "center": [
+    320.28094,
+    -191.18474,
+    -3.68518
+   ],
+   "size": [
+    127.52798,
+    128.285,
+    11.61376
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1796,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_43805C": {
+   "center": [
+    320.38623,
+    -189.638,
+    -2.3785
+   ],
+   "size": [
+    129.42387,
+    91.27715,
+    11.45098
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1470,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_629F4A": {
+   "center": [
+    320.22412,
+    -190.57152,
+    -1.79014
+   ],
+   "size": [
+    128.36649,
+    129.74289,
+    17.25447
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 8278,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_93BC4C": {
+   "center": [
+    318.08936,
+    -191.78293,
+    -1.87132
+   ],
+   "size": [
+    121.72137,
+    127.4769,
+    17.09231
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2921,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_A5A49A": {
+   "center": [
+    315.22351,
+    -199.94635,
+    -7.21718
+   ],
+   "size": [
+    115.59653,
+    113.18349,
+    7.07762
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 870,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_02_9270C8": {
+   "center": [
+    326.26996,
+    -191.01166,
+    -5.69938
+   ],
+   "size": [
+    116.49258,
+    124.79234,
+    5.35613
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1925,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_84664E": {
+   "center": [
+    320.29446,
+    -68.81497,
+    1.23219
+   ],
+   "size": [
+    113.97925,
+    116.39826,
+    9.49222
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 598,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_43805C": {
+   "center": [
+    322.63452,
+    -63.75053,
+    0.71072
+   ],
+   "size": [
+    111.78494,
+    119.90588,
+    8.39311
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 838,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_629F4A": {
+   "center": [
+    321.96204,
+    -65.2057,
+    2.67723
+   ],
+   "size": [
+    122.43716,
+    125.10603,
+    12.6536
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4545,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_93BC4C": {
+   "center": [
+    322.73453,
+    -66.06983,
+    3.23759
+   ],
+   "size": [
+    118.06616,
+    125.06754,
+    13.77397
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2860,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_9270C8": {
+   "center": [
+    322.29797,
+    -81.90556,
+    -1.97989
+   ],
+   "size": [
+    102.81943,
+    82.23766,
+    2.23443
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 645,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_03_ECE7DA": {
+   "center": [
+    331.82507,
+    -86.76295,
+    -2.14592
+   ],
+   "size": [
+    103.01862,
+    72.87833,
+    2.73601
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 408,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_07_04_84664E": {
+   "center": [
+    321.93671,
+    64.90671,
+    4.91837
+   ],
+   "size": [
+    118.24564,
+    122.48295,
+    9.77569
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 342,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_04_43805C": {
+   "center": [
+    326.71542,
+    61.05396,
+    5.48058
+   ],
+   "size": [
+    115.59772,
+    117.42282,
+    10.71046
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1285,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_04_E5982F": {
+   "center": [
+    312.10306,
+    71.87384,
+    6.7314
+   ],
+   "size": [
+    111.05444,
+    69.98336,
+    11.94823
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 867,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_04_629F4A": {
+   "center": [
+    320.69489,
+    65.49027,
+    7.08538
+   ],
+   "size": [
+    127.95981,
+    124.48519,
+    13.94199
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3615,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_04_93BC4C": {
+   "center": [
+    321.02676,
+    67.72424,
+    7.42825
+   ],
+   "size": [
+    119.4259,
+    118.03739,
+    14.54328
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1221,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_04_A5A49A": {
+   "center": [
+    337.06415,
+    72.43063,
+    2.56577
+   ],
+   "size": [
+    33.39221,
+    64.18248,
+    3.61469
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 360,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_84664E": {
+   "center": [
+    322.9408,
+    198.65657,
+    10.97448
+   ],
+   "size": [
+    122.52213,
+    114.06256,
+    13.91629
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 474,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_43805C": {
+   "center": [
+    319.58258,
+    198.6727,
+    10.45002
+   ],
+   "size": [
+    117.98434,
+    117.62434,
+    12.32585
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1615,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_E5982F": {
+   "center": [
+    328.1532,
+    220.84857,
+    6.04954
+   ],
+   "size": [
+    100.97638,
+    37.56471,
+    2.52627
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 520,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_629F4A": {
+   "center": [
+    319.90692,
+    194.11052,
+    11.74657
+   ],
+   "size": [
+    128.35454,
+    124.71426,
+    15.31922
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 4945,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_93BC4C": {
+   "center": [
+    323.64294,
+    196.13382,
+    10.28906
+   ],
+   "size": [
+    121.47278,
+    117.40854,
+    12.7226
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2298,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_05_ECE7DA": {
+   "center": [
+    319.85797,
+    215.76459,
+    7.82239
+   ],
+   "size": [
+    128.44313,
+    47.75282,
+    6.63134
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 773,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_84664E": {
+   "center": [
+    319.23245,
+    309.99091,
+    17.74826
+   ],
+   "size": [
+    125.3526,
+    106.05405,
+    21.30651
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 364,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_43805C": {
+   "center": [
+    319.20694,
+    310.41379,
+    18.32849
+   ],
+   "size": [
+    129.04884,
+    109.57622,
+    20.58864
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1038,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_629F4A": {
+   "center": [
+    319.51602,
+    310.02155,
+    19.03281
+   ],
+   "size": [
+    126.33582,
+    107.56052,
+    23.68248
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1575,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_93BC4C": {
+   "center": [
+    321.91629,
+    283.22028,
+    13.63171
+   ],
+   "size": [
+    124.34937,
+    52.54688,
+    13.04997
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 593,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_9270C8": {
+   "center": [
+    318.58594,
+    290.09344,
+    11.78997
+   ],
+   "size": [
+    109.60257,
+    24.98019,
+    6.20051
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 70,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_07_06_ECE7DA": {
+   "center": [
+    316.4689,
+    291.26886,
+    11.16588
+   ],
+   "size": [
+    112.76465,
+    35.03397,
+    6.95631
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 77,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_01_84664E": {
+   "center": [
+    447.27063,
+    -322.16541,
+    36.68141
+   ],
+   "size": [
+    127.00323,
+    104.82028,
+    91.92365
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 360,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_01_43805C": {
+   "center": [
+    446.52185,
+    -322.50708,
+    39.29646
+   ],
+   "size": [
+    130.7023,
+    106.95847,
+    94.18217
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 930,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_01_629F4A": {
+   "center": [
+    446.8559,
+    -321.62006,
+    39.31819
+   ],
+   "size": [
+    128.26559,
+    107.19702,
+    97.57138
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1022,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_01_93BC4C": {
+   "center": [
+    438.3576,
+    -307.1008,
+    34.89262
+   ],
+   "size": [
+    104.548,
+    77.95709,
+    88.60445
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 219,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_01_A5A49A": {
+   "center": [
+    457.30597,
+    -264.94434,
+    -9.17814
+   ],
+   "size": [
+    23.58661,
+    8.72067,
+    2.51635
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 65,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_84664E": {
+   "center": [
+    447.71436,
+    -190.89401,
+    40.27439
+   ],
+   "size": [
+    126.87491,
+    125.65694,
+    99.38783
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 730,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_43805C": {
+   "center": [
+    447.57507,
+    -193.06107,
+    42.2408
+   ],
+   "size": [
+    129.75296,
+    125.1481,
+    95.49906
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1507,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_E5982F": {
+   "center": [
+    421.44263,
+    -195.02888,
+    10.1819
+   ],
+   "size": [
+    66.8558,
+    42.52783,
+    31.89941
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 179,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_629F4A": {
+   "center": [
+    447.51706,
+    -190.65186,
+    40.48494
+   ],
+   "size": [
+    128.07788,
+    128.51685,
+    101.80061
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1935,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_93BC4C": {
+   "center": [
+    433.28784,
+    -180.8187,
+    9.18195
+   ],
+   "size": [
+    95.87573,
+    109.70618,
+    39.19799
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 460,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_02_A5A49A": {
+   "center": [
+    435.40643,
+    -242.32416,
+    -9.43062
+   ],
+   "size": [
+    94.32394,
+    20.56839,
+    2.95783
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 261,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_84664E": {
+   "center": [
+    446.96323,
+    -65.18986,
+    37.90818
+   ],
+   "size": [
+    126.39319,
+    122.76035,
+    82.60371
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 533,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_43805C": {
+   "center": [
+    446.35455,
+    -66.57204,
+    39.28462
+   ],
+   "size": [
+    129.02493,
+    124.29169,
+    85.83368
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1587,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_E5982F": {
+   "center": [
+    453.06836,
+    -55.49173,
+    41.97334
+   ],
+   "size": [
+    120.91516,
+    62.33839,
+    84.18358
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 140,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_629F4A": {
+   "center": [
+    446.40851,
+    -64.52345,
+    40.29853
+   ],
+   "size": [
+    127.61111,
+    127.00991,
+    87.95826
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1991,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_93BC4C": {
+   "center": [
+    448.05814,
+    -78.17563,
+    38.49161
+   ],
+   "size": [
+    119.38281,
+    93.08002,
+    84.2095
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 436,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_03_A5A49A": {
+   "center": [
+    390.93286,
+    -51.19259,
+    -1.36686
+   ],
+   "size": [
+    1.90634,
+    3.23262,
+    0.69188
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 90,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_08_04_84664E": {
+   "center": [
+    446.21393,
+    63.24141,
+    49.58093
+   ],
+   "size": [
+    120.69949,
+    124.01254,
+    97.88407
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 628,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_04_43805C": {
+   "center": [
+    446.42773,
+    63.31052,
+    53.28696
+   ],
+   "size": [
+    123.7211,
+    126.11456,
+    102.38092
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2284,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_04_E5982F": {
+   "center": [
+    404.7442,
+    75.6405,
+    11.15658
+   ],
+   "size": [
+    27.48679,
+    65.88432,
+    19.2455
+   ],
+   "color": [
+    229,
+    152,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 228,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_04_629F4A": {
+   "center": [
+    445.2464,
+    62.69154,
+    53.47696
+   ],
+   "size": [
+    122.94785,
+    125.99529,
+    107.45466
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2345,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_04_93BC4C": {
+   "center": [
+    423.61975,
+    48.73374,
+    22.13423
+   ],
+   "size": [
+    79.08301,
+    95.40513,
+    44.76852
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 430,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_04_ECE7DA": {
+   "center": [
+    390.01086,
+    43.09055,
+    6.29067
+   ],
+   "size": [
+    8.45685,
+    35.11091,
+    9.3638
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 27,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_84664E": {
+   "center": [
+    446.95825,
+    191.60107,
+    41.00993
+   ],
+   "size": [
+    126.18646,
+    119.76872,
+    73.59638
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 468,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_43805C": {
+   "center": [
+    448.29205,
+    191.8479,
+    44.30838
+   ],
+   "size": [
+    126.74188,
+    123.25761,
+    79.91804
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1562,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_629F4A": {
+   "center": [
+    447.54007,
+    191.74197,
+    45.7068
+   ],
+   "size": [
+    127.04694,
+    122.69157,
+    83.04131
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1738,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_93BC4C": {
+   "center": [
+    446.75644,
+    192.2533,
+    34.89901
+   ],
+   "size": [
+    125.98224,
+    120.89772,
+    62.12359
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 530,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_9270C8": {
+   "center": [
+    387.87997,
+    227.41916,
+    6.90978
+   ],
+   "size": [
+    6.23663,
+    21.67268,
+    0.7319
+   ],
+   "color": [
+    146,
+    112,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 95,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_05_ECE7DA": {
+   "center": [
+    436.59528,
+    212.5137,
+    24.42283
+   ],
+   "size": [
+    105.18869,
+    76.71196,
+    38.33521
+   ],
+   "color": [
+    236,
+    231,
+    218
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 149,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_06_84664E": {
+   "center": [
+    446.97632,
+    308.63721,
+    51.04231
+   ],
+   "size": [
+    121.23831,
+    105.39172,
+    87.6479
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 312,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_06_43805C": {
+   "center": [
+    447.84674,
+    308.95941,
+    53.07365
+   ],
+   "size": [
+    125.04538,
+    109.31529,
+    90.06535
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 788,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_06_629F4A": {
+   "center": [
+    447.04773,
+    308.68506,
+    55.74172
+   ],
+   "size": [
+    123.20422,
+    107.57607,
+    96.94128
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 935,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_06_93BC4C": {
+   "center": [
+    444.16992,
+    310.97839,
+    52.9461
+   ],
+   "size": [
+    120.97675,
+    94.67877,
+    91.65246
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 110,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_08_06_A5A49A": {
+   "center": [
+    393.91351,
+    306.42755,
+    17.95885
+   ],
+   "size": [
+    1.71481,
+    2.42563,
+    1.04115
+   ],
+   "color": [
+    165,
+    164,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_02_84664E": {
+   "center": [
+    514.38562,
+    -191.37642,
+    62.22854
+   ],
+   "size": [
+    0.97363,
+    63.52835,
+    85.66196
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_09_02_43805C": {
+   "center": [
+    514.97485,
+    -223.12564,
+    23.43129
+   ],
+   "size": [
+    2.72687,
+    2.61418,
+    4.00204
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_09_02_629F4A": {
+   "center": [
+    514.72705,
+    -222.8139,
+    25.67487
+   ],
+   "size": [
+    0.78015,
+    0.88927,
+    2.59447
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 10,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_09_02_93BC4C": {
+   "center": [
+    514.37634,
+    -159.42978,
+    106.45658
+   ],
+   "size": [
+    6.87006,
+    6.47981,
+    6.16052
+   ],
+   "color": [
+    147,
+    188,
+    76
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "file": "OP_NatureSE.glb"
+  },
+  "Nature_09_05_84664E": {
+   "center": [
+    512.31342,
+    132.83995,
+    81.60944
+   ],
+   "size": [
+    0.71964,
+    0.74612,
+    3.33355
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 6,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_05_43805C": {
+   "center": [
+    511.86789,
+    132.94943,
+    85.94746
+   ],
+   "size": [
+    4.68451,
+    5.36629,
+    7.64968
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_05_629F4A": {
+   "center": [
+    511.99554,
+    132.6926,
+    90.23267
+   ],
+   "size": [
+    1.3667,
+    1.59505,
+    5.03538
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 10,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_06_84664E": {
+   "center": [
+    513.92523,
+    328.49792,
+    91.88441
+   ],
+   "size": [
+    1.14551,
+    28.99384,
+    14.31892
+   ],
+   "color": [
+    132,
+    102,
+    78
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_06_43805C": {
+   "center": [
+    513.56036,
+    328.63196,
+    93.73959
+   ],
+   "size": [
+    4.09058,
+    32.23618,
+    15.4894
+   ],
+   "color": [
+    67,
+    128,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 30,
+   "file": "OP_NatureNE.glb"
+  },
+  "Nature_09_06_629F4A": {
+   "center": [
+    513.95026,
+    328.27551,
+    97.68269
+   ],
+   "size": [
+    2.06934,
+    29.96521,
+    15.42567
+   ],
+   "color": [
+    98,
+    159,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 30,
+   "file": "OP_NatureNE.glb"
+  }
+ },
+ "collision": [
+  {
+   "name": "Steg",
+   "center": [
+    -160.0,
+    -243.654,
+    -9.79
+   ],
+   "size": [
+    1.8,
+    6.2,
+    0.2
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Log",
+   "center": [
+    264.074,
+    214.526,
+    5.543
+   ],
+   "size": [
+    4.1,
+    0.52,
+    0.48
+   ],
+   "yaw": 232.9
+  },
+  {
+   "name": "Log",
+   "center": [
+    281.855,
+    -120.893,
+    -3.145
+   ],
+   "size": [
+    4.09,
+    0.52,
+    0.48
+   ],
+   "yaw": 49.3
+  },
+  {
+   "name": "Log",
+   "center": [
+    -107.283,
+    249.318,
+    7.069
+   ],
+   "size": [
+    4.13,
+    0.52,
+    0.48
+   ],
+   "yaw": 351.7
+  },
+  {
+   "name": "Log",
+   "center": [
+    -162.346,
+    14.474,
+    0.5
+   ],
+   "size": [
+    2.94,
+    0.52,
+    0.48
+   ],
+   "yaw": 109.3
+  },
+  {
+   "name": "Log",
+   "center": [
+    219.597,
+    135.481,
+    4.082
+   ],
+   "size": [
+    4.05,
+    0.52,
+    0.48
+   ],
+   "yaw": 27.9
+  },
+  {
+   "name": "Log",
+   "center": [
+    366.301,
+    106.572,
+    4.028
+   ],
+   "size": [
+    2.62,
+    0.52,
+    0.48
+   ],
+   "yaw": 356.5
+  },
+  {
+   "name": "Log",
+   "center": [
+    389.895,
+    -200.346,
+    -5.279
+   ],
+   "size": [
+    3.82,
+    0.52,
+    0.48
+   ],
+   "yaw": 341.0
+  },
+  {
+   "name": "Log",
+   "center": [
+    21.418,
+    -197.104,
+    -5.239
+   ],
+   "size": [
+    3.28,
+    0.52,
+    0.48
+   ],
+   "yaw": 327.5
+  },
+  {
+   "name": "Log",
+   "center": [
+    373.413,
+    -92.87,
+    -2.36
+   ],
+   "size": [
+    2.82,
+    0.52,
+    0.48
+   ],
+   "yaw": 187.3
+  },
+  {
+   "name": "Log",
+   "center": [
+    -197.512,
+    -265.763,
+    -8.457
+   ],
+   "size": [
+    2.87,
+    0.52,
+    0.48
+   ],
+   "yaw": 116.0
+  },
+  {
+   "name": "Log",
+   "center": [
+    55.65,
+    275.454,
+    8.02
+   ],
+   "size": [
+    4.06,
+    0.52,
+    0.48
+   ],
+   "yaw": 311.3
+  }
+ ],
+ "removedTrunks": [],
+ "replaces": [
+  "Flora_00_01_Bark_654E3D",
+  "Flora_00_01_Fir_284F46",
+  "Flora_00_01_Fir_366853",
+  "Flora_00_01_Fir_477E59",
+  "Flora_00_01_Stone_847E72",
+  "Flora_00_02_Bark_654E3D",
+  "Flora_00_02_Fir_284F46",
+  "Flora_00_02_Fir_366853",
+  "Flora_00_02_Fir_477E59",
+  "Flora_00_02_Stone_847E72",
+  "Flora_00_03_Bark_654E3D",
+  "Flora_00_03_Fir_284F46",
+  "Flora_00_03_Fir_366853",
+  "Flora_00_03_Fir_477E59",
+  "Flora_01_01_Bark_654E3D",
+  "Flora_01_01_Fir_284F46",
+  "Flora_01_01_Fir_366853",
+  "Flora_01_01_Fir_477E59",
+  "Flora_01_01_Stone_847E72",
+  "Flora_01_02_Bark_654E3D",
+  "Flora_01_02_Fir_284F46",
+  "Flora_01_02_Fir_366853",
+  "Flora_01_02_Fir_477E59",
+  "Flora_01_02_Stone_847E72",
+  "Flora_01_03_Bark_654E3D",
+  "Flora_01_03_Fir_284F46",
+  "Flora_01_03_Fir_366853",
+  "Flora_01_03_Fir_477E59",
+  "Flora_01_04_Bark_654E3D",
+  "Flora_01_04_Fir_284F46",
+  "Flora_01_04_Fir_366853",
+  "Flora_01_04_Fir_477E59",
+  "Flora_01_05_Bark_654E3D",
+  "Flora_01_05_Fir_284F46",
+  "Flora_01_05_Fir_366853",
+  "Flora_01_05_Fir_477E59",
+  "Flora_01_06_Bark_654E3D",
+  "Flora_01_06_Fir_284F46",
+  "Flora_01_06_Fir_366853",
+  "Flora_01_06_Fir_477E59",
+  "Flora_02_01_Bark_654E3D",
+  "Flora_02_01_Fir_284F46",
+  "Flora_02_01_Fir_366853",
+  "Flora_02_01_Fir_477E59",
+  "Flora_02_01_Stone_847E72",
+  "Flora_02_02_Bark_654E3D",
+  "Flora_02_02_Fir_284F46",
+  "Flora_02_02_Fir_366853",
+  "Flora_02_02_Fir_477E59",
+  "Flora_02_02_Leaf_41704A",
+  "Flora_02_02_Leaf_538346",
+  "Flora_02_02_Leaf_61934A",
+  "Flora_02_02_Leaf_6C933E",
+  "Flora_02_02_Leaf_7AA242",
+  "Flora_02_02_Leaf_A4BA4E",
+  "Flora_02_02_Leaf_AD672D",
+  "Flora_02_02_Leaf_DB9B36",
+  "Flora_02_02_Stone_847E72",
+  "Flora_02_03_Bark_654E3D",
+  "Flora_02_03_Fir_284F46",
+  "Flora_02_03_Fir_366853",
+  "Flora_02_03_Fir_477E59",
+  "Flora_02_03_Leaf_538346",
+  "Flora_02_03_Leaf_6C933E",
+  "Flora_02_03_Leaf_7AA242",
+  "Flora_02_03_Leaf_A4BA4E",
+  "Flora_02_03_Leaf_AD672D",
+  "Flora_02_03_Leaf_DB9B36",
+  "Flora_02_04_Bark_654E3D",
+  "Flora_02_04_Fir_284F46",
+  "Flora_02_04_Fir_366853",
+  "Flora_02_04_Fir_477E59",
+  "Flora_02_04_Leaf_41704A",
+  "Flora_02_04_Leaf_538346",
+  "Flora_02_04_Leaf_61934A",
+  "Flora_02_04_Leaf_6C933E",
+  "Flora_02_04_Leaf_7AA242",
+  "Flora_02_04_Leaf_A4BA4E",
+  "Flora_02_04_Leaf_AD672D",
+  "Flora_02_04_Leaf_DB9B36",
+  "Flora_02_05_Bark_654E3D",
+  "Flora_02_05_Fir_284F46",
+  "Flora_02_05_Fir_366853",
+  "Flora_02_05_Fir_477E59",
+  "Flora_02_05_Leaf_41704A",
+  "Flora_02_05_Leaf_538346",
+  "Flora_02_05_Leaf_61934A",
+  "Flora_02_05_Leaf_6C933E",
+  "Flora_02_05_Leaf_7AA242",
+  "Flora_02_05_Leaf_A4BA4E",
+  "Flora_02_05_Leaf_AD672D",
+  "Flora_02_05_Leaf_DB9B36",
+  "Flora_02_06_Bark_654E3D",
+  "Flora_02_06_Fir_284F46",
+  "Flora_02_06_Fir_366853",
+  "Flora_02_06_Fir_477E59",
+  "Flora_03_01_Bark_654E3D",
+  "Flora_03_01_Fir_284F46",
+  "Flora_03_01_Fir_366853",
+  "Flora_03_01_Fir_477E59",
+  "Flora_03_01_Stone_847E72",
+  "Flora_03_02_Bark_654E3D",
+  "Flora_03_02_Fir_284F46",
+  "Flora_03_02_Fir_366853",
+  "Flora_03_02_Fir_477E59",
+  "Flora_03_02_Leaf_41704A",
+  "Flora_03_02_Leaf_538346",
+  "Flora_03_02_Leaf_61934A",
+  "Flora_03_02_Leaf_6C933E",
+  "Flora_03_02_Leaf_7AA242",
+  "Flora_03_02_Leaf_A4BA4E",
+  "Flora_03_02_Leaf_AD672D",
+  "Flora_03_02_Leaf_DB9B36",
+  "Flora_03_02_Stone_847E72",
+  "Flora_03_03_Bark_654E3D",
+  "Flora_03_03_Fir_284F46",
+  "Flora_03_03_Fir_366853",
+  "Flora_03_03_Fir_477E59",
+  "Flora_03_03_Leaf_538346",
+  "Flora_03_03_Leaf_6C933E",
+  "Flora_03_03_Leaf_7AA242",
+  "Flora_03_03_Leaf_A4BA4E",
+  "Flora_03_03_Leaf_AD672D",
+  "Flora_03_03_Leaf_DB9B36",
+  "Flora_03_04_Bark_654E3D",
+  "Flora_03_04_Fir_284F46",
+  "Flora_03_04_Fir_366853",
+  "Flora_03_04_Fir_477E59",
+  "Flora_03_04_Leaf_41704A",
+  "Flora_03_04_Leaf_538346",
+  "Flora_03_04_Leaf_61934A",
+  "Flora_03_04_Leaf_7AA242",
+  "Flora_03_05_Bark_654E3D",
+  "Flora_03_05_Fir_284F46",
+  "Flora_03_05_Fir_366853",
+  "Flora_03_05_Fir_477E59",
+  "Flora_03_05_Leaf_41704A",
+  "Flora_03_05_Leaf_538346",
+  "Flora_03_05_Leaf_61934A",
+  "Flora_03_05_Leaf_6C933E",
+  "Flora_03_05_Leaf_7AA242",
+  "Flora_03_05_Leaf_A4BA4E",
+  "Flora_03_05_Leaf_AD672D",
+  "Flora_03_05_Leaf_DB9B36",
+  "Flora_03_06_Bark_654E3D",
+  "Flora_03_06_Fir_284F46",
+  "Flora_03_06_Fir_366853",
+  "Flora_03_06_Fir_477E59",
+  "Flora_04_01_Bark_654E3D",
+  "Flora_04_01_Fir_284F46",
+  "Flora_04_01_Fir_366853",
+  "Flora_04_01_Fir_477E59",
+  "Flora_04_01_Stone_847E72",
+  "Flora_04_02_Bark_654E3D",
+  "Flora_04_02_Fir_284F46",
+  "Flora_04_02_Fir_366853",
+  "Flora_04_02_Fir_477E59",
+  "Flora_04_02_Leaf_41704A",
+  "Flora_04_02_Leaf_61934A",
+  "Flora_04_02_Leaf_6C933E",
+  "Flora_04_02_Leaf_A4BA4E",
+  "Flora_04_02_Leaf_AD672D",
+  "Flora_04_02_Leaf_DB9B36",
+  "Flora_04_02_Stone_847E72",
+  "Flora_04_03_Bark_654E3D",
+  "Flora_04_03_Fir_284F46",
+  "Flora_04_03_Fir_366853",
+  "Flora_04_03_Fir_477E59",
+  "Flora_04_03_Leaf_538346",
+  "Flora_04_03_Leaf_6C933E",
+  "Flora_04_03_Leaf_7AA242",
+  "Flora_04_03_Leaf_A4BA4E",
+  "Flora_04_03_Leaf_AD672D",
+  "Flora_04_03_Leaf_DB9B36",
+  "Flora_04_04_Bark_654E3D",
+  "Flora_04_04_Fir_284F46",
+  "Flora_04_04_Fir_366853",
+  "Flora_04_04_Fir_477E59",
+  "Flora_04_04_Leaf_41704A",
+  "Flora_04_04_Leaf_538346",
+  "Flora_04_04_Leaf_61934A",
+  "Flora_04_04_Leaf_6C933E",
+  "Flora_04_04_Leaf_7AA242",
+  "Flora_04_04_Leaf_A4BA4E",
+  "Flora_04_05_Bark_654E3D",
+  "Flora_04_05_Fir_284F46",
+  "Flora_04_05_Fir_366853",
+  "Flora_04_05_Fir_477E59",
+  "Flora_04_05_Leaf_41704A",
+  "Flora_04_05_Leaf_538346",
+  "Flora_04_05_Leaf_61934A",
+  "Flora_04_05_Leaf_6C933E",
+  "Flora_04_05_Leaf_7AA242",
+  "Flora_04_05_Leaf_A4BA4E",
+  "Flora_04_05_Leaf_AD672D",
+  "Flora_04_05_Leaf_DB9B36",
+  "Flora_04_06_Bark_654E3D",
+  "Flora_04_06_Fir_284F46",
+  "Flora_04_06_Fir_366853",
+  "Flora_04_06_Fir_477E59",
+  "Flora_05_01_Bark_654E3D",
+  "Flora_05_01_Fir_284F46",
+  "Flora_05_01_Fir_366853",
+  "Flora_05_01_Fir_477E59",
+  "Flora_05_01_Stone_847E72",
+  "Flora_05_02_Bark_654E3D",
+  "Flora_05_02_Fir_284F46",
+  "Flora_05_02_Fir_366853",
+  "Flora_05_02_Fir_477E59",
+  "Flora_05_02_Leaf_41704A",
+  "Flora_05_02_Leaf_538346",
+  "Flora_05_02_Leaf_61934A",
+  "Flora_05_02_Leaf_6C933E",
+  "Flora_05_02_Leaf_7AA242",
+  "Flora_05_02_Leaf_A4BA4E",
+  "Flora_05_02_Leaf_AD672D",
+  "Flora_05_02_Leaf_DB9B36",
+  "Flora_05_02_Stone_847E72",
+  "Flora_05_03_Bark_654E3D",
+  "Flora_05_03_Fir_284F46",
+  "Flora_05_03_Fir_366853",
+  "Flora_05_03_Fir_477E59",
+  "Flora_05_03_Leaf_41704A",
+  "Flora_05_03_Leaf_538346",
+  "Flora_05_03_Leaf_61934A",
+  "Flora_05_03_Leaf_6C933E",
+  "Flora_05_03_Leaf_7AA242",
+  "Flora_05_03_Leaf_A4BA4E",
+  "Flora_05_03_Leaf_AD672D",
+  "Flora_05_03_Leaf_DB9B36",
+  "Flora_05_04_Bark_654E3D",
+  "Flora_05_04_Fir_284F46",
+  "Flora_05_04_Fir_366853",
+  "Flora_05_04_Fir_477E59",
+  "Flora_05_04_Leaf_41704A",
+  "Flora_05_04_Leaf_538346",
+  "Flora_05_04_Leaf_61934A",
+  "Flora_05_04_Leaf_6C933E",
+  "Flora_05_04_Leaf_7AA242",
+  "Flora_05_04_Leaf_A4BA4E",
+  "Flora_05_05_Bark_654E3D",
+  "Flora_05_05_Fir_284F46",
+  "Flora_05_05_Fir_366853",
+  "Flora_05_05_Fir_477E59",
+  "Flora_05_05_Leaf_538346",
+  "Flora_05_05_Leaf_7AA242",
+  "Flora_05_06_Bark_654E3D",
+  "Flora_05_06_Fir_284F46",
+  "Flora_05_06_Fir_366853",
+  "Flora_05_06_Fir_477E59",
+  "Flora_06_01_Bark_654E3D",
+  "Flora_06_01_Fir_284F46",
+  "Flora_06_01_Fir_366853",
+  "Flora_06_01_Fir_477E59",
+  "Flora_06_01_Stone_847E72",
+  "Flora_06_02_Bark_654E3D",
+  "Flora_06_02_Fir_284F46",
+  "Flora_06_02_Fir_366853",
+  "Flora_06_02_Fir_477E59",
+  "Flora_06_02_Leaf_41704A",
+  "Flora_06_02_Leaf_538346",
+  "Flora_06_02_Leaf_61934A",
+  "Flora_06_02_Leaf_6C933E",
+  "Flora_06_02_Leaf_7AA242",
+  "Flora_06_02_Leaf_A4BA4E",
+  "Flora_06_02_Leaf_AD672D",
+  "Flora_06_02_Leaf_DB9B36",
+  "Flora_06_02_Stone_847E72",
+  "Flora_06_03_Bark_654E3D",
+  "Flora_06_03_Fir_284F46",
+  "Flora_06_03_Fir_366853",
+  "Flora_06_03_Fir_477E59",
+  "Flora_06_03_Leaf_41704A",
+  "Flora_06_03_Leaf_538346",
+  "Flora_06_03_Leaf_61934A",
+  "Flora_06_03_Leaf_6C933E",
+  "Flora_06_03_Leaf_7AA242",
+  "Flora_06_03_Leaf_A4BA4E",
+  "Flora_06_04_Bark_654E3D",
+  "Flora_06_04_Fir_284F46",
+  "Flora_06_04_Fir_366853",
+  "Flora_06_04_Fir_477E59",
+  "Flora_06_04_Leaf_41704A",
+  "Flora_06_04_Leaf_538346",
+  "Flora_06_04_Leaf_61934A",
+  "Flora_06_04_Leaf_6C933E",
+  "Flora_06_04_Leaf_7AA242",
+  "Flora_06_04_Leaf_A4BA4E",
+  "Flora_06_04_Leaf_AD672D",
+  "Flora_06_04_Leaf_DB9B36",
+  "Flora_06_05_Bark_654E3D",
+  "Flora_06_05_Fir_284F46",
+  "Flora_06_05_Fir_366853",
+  "Flora_06_05_Fir_477E59",
+  "Flora_06_05_Leaf_41704A",
+  "Flora_06_05_Leaf_538346",
+  "Flora_06_05_Leaf_61934A",
+  "Flora_06_05_Leaf_6C933E",
+  "Flora_06_05_Leaf_7AA242",
+  "Flora_06_05_Leaf_A4BA4E",
+  "Flora_06_05_Leaf_AD672D",
+  "Flora_06_05_Leaf_DB9B36",
+  "Flora_06_06_Bark_654E3D",
+  "Flora_06_06_Fir_284F46",
+  "Flora_06_06_Fir_366853",
+  "Flora_06_06_Fir_477E59",
+  "Flora_07_01_Bark_654E3D",
+  "Flora_07_01_Fir_284F46",
+  "Flora_07_01_Fir_366853",
+  "Flora_07_01_Fir_477E59",
+  "Flora_07_01_Stone_847E72",
+  "Flora_07_02_Bark_654E3D",
+  "Flora_07_02_Fir_284F46",
+  "Flora_07_02_Fir_366853",
+  "Flora_07_02_Fir_477E59",
+  "Flora_07_02_Leaf_41704A",
+  "Flora_07_02_Leaf_538346",
+  "Flora_07_02_Leaf_61934A",
+  "Flora_07_02_Leaf_6C933E",
+  "Flora_07_02_Leaf_7AA242",
+  "Flora_07_02_Leaf_A4BA4E",
+  "Flora_07_02_Leaf_AD672D",
+  "Flora_07_02_Leaf_DB9B36",
+  "Flora_07_02_Stone_847E72",
+  "Flora_07_03_Bark_654E3D",
+  "Flora_07_03_Fir_284F46",
+  "Flora_07_03_Fir_366853",
+  "Flora_07_03_Fir_477E59",
+  "Flora_07_03_Leaf_41704A",
+  "Flora_07_03_Leaf_538346",
+  "Flora_07_03_Leaf_61934A",
+  "Flora_07_03_Leaf_6C933E",
+  "Flora_07_03_Leaf_7AA242",
+  "Flora_07_03_Leaf_A4BA4E",
+  "Flora_07_03_Leaf_AD672D",
+  "Flora_07_03_Leaf_DB9B36",
+  "Flora_07_04_Bark_654E3D",
+  "Flora_07_04_Fir_284F46",
+  "Flora_07_04_Fir_366853",
+  "Flora_07_04_Fir_477E59",
+  "Flora_07_04_Leaf_538346",
+  "Flora_07_04_Leaf_6C933E",
+  "Flora_07_04_Leaf_7AA242",
+  "Flora_07_04_Leaf_A4BA4E",
+  "Flora_07_04_Leaf_AD672D",
+  "Flora_07_04_Leaf_DB9B36",
+  "Flora_07_05_Bark_654E3D",
+  "Flora_07_05_Fir_284F46",
+  "Flora_07_05_Fir_366853",
+  "Flora_07_05_Fir_477E59",
+  "Flora_07_05_Leaf_41704A",
+  "Flora_07_05_Leaf_538346",
+  "Flora_07_05_Leaf_61934A",
+  "Flora_07_05_Leaf_6C933E",
+  "Flora_07_05_Leaf_7AA242",
+  "Flora_07_05_Leaf_A4BA4E",
+  "Flora_07_05_Leaf_AD672D",
+  "Flora_07_05_Leaf_DB9B36",
+  "Flora_07_06_Bark_654E3D",
+  "Flora_07_06_Fir_284F46",
+  "Flora_07_06_Fir_366853",
+  "Flora_07_06_Fir_477E59",
+  "Flora_08_01_Bark_654E3D",
+  "Flora_08_01_Fir_284F46",
+  "Flora_08_01_Fir_366853",
+  "Flora_08_01_Fir_477E59",
+  "Flora_08_01_Stone_847E72",
+  "Flora_08_02_Bark_654E3D",
+  "Flora_08_02_Fir_284F46",
+  "Flora_08_02_Fir_366853",
+  "Flora_08_02_Fir_477E59",
+  "Flora_08_02_Stone_847E72",
+  "Flora_08_03_Bark_654E3D",
+  "Flora_08_03_Fir_284F46",
+  "Flora_08_03_Fir_366853",
+  "Flora_08_03_Fir_477E59",
+  "Flora_08_04_Bark_654E3D",
+  "Flora_08_04_Fir_284F46",
+  "Flora_08_04_Fir_366853",
+  "Flora_08_04_Fir_477E59",
+  "Flora_08_05_Bark_654E3D",
+  "Flora_08_05_Fir_284F46",
+  "Flora_08_05_Fir_366853",
+  "Flora_08_05_Fir_477E59",
+  "Flora_08_06_Bark_654E3D",
+  "Flora_08_06_Fir_284F46",
+  "Flora_08_06_Fir_366853",
+  "Flora_08_06_Fir_477E59",
+  "Flora_09_01_Stone_847E72",
+  "Flora_09_02_Bark_654E3D",
+  "Flora_09_02_Fir_284F46",
+  "Flora_09_02_Fir_366853",
+  "Flora_09_02_Fir_477E59",
+  "Flora_09_02_Stone_847E72",
+  "Flora_09_05_Bark_654E3D",
+  "Flora_09_05_Fir_284F46",
+  "Flora_09_05_Fir_366853",
+  "Flora_09_05_Fir_477E59",
+  "Flora_09_06_Bark_654E3D",
+  "Flora_09_06_Fir_284F46",
+  "Flora_09_06_Fir_366853",
+  "Flora_09_06_Fir_477E59",
+  "Understory_01_02_Boulder_979991",
+  "Understory_01_02_Grass_648734",
+  "Understory_01_02_Grass_AFBF51",
+  "Understory_01_02_Grass_C4C773",
+  "Understory_01_02_Scrub_477640",
+  "Understory_01_02_Scrub_527940",
+  "Understory_01_02_Scrub_6B963F",
+  "Understory_01_02_Scrub_749237",
+  "Understory_01_02_Scrub_8AAD48",
+  "Understory_01_02_Scrub_A9B84C",
+  "Understory_01_03_Boulder_969486",
+  "Understory_01_03_Boulder_979991",
+  "Understory_01_03_Boulder_AEAC99",
+  "Understory_01_03_Grass_648734",
+  "Understory_01_03_Grass_AFBF51",
+  "Understory_01_03_Grass_C4C773",
+  "Understory_01_03_Scrub_446E4A",
+  "Understory_01_03_Scrub_477640",
+  "Understory_01_03_Scrub_527940",
+  "Understory_01_03_Scrub_628B4A",
+  "Understory_01_03_Scrub_6B963F",
+  "Understory_01_03_Scrub_749237",
+  "Understory_01_03_Scrub_8AAD48",
+  "Understory_01_03_Scrub_A9B84C",
+  "Understory_01_04_Boulder_979991",
+  "Understory_01_04_Boulder_AEAC99",
+  "Understory_01_04_Grass_648734",
+  "Understory_01_04_Grass_AFBF51",
+  "Understory_01_04_Grass_C4C773",
+  "Understory_01_04_Scrub_446E4A",
+  "Understory_01_04_Scrub_477640",
+  "Understory_01_04_Scrub_527940",
+  "Understory_01_04_Scrub_628B4A",
+  "Understory_01_04_Scrub_6B963F",
+  "Understory_01_04_Scrub_749237",
+  "Understory_01_04_Scrub_8AAD48",
+  "Understory_01_04_Scrub_A9B84C",
+  "Understory_01_05_Boulder_969486",
+  "Understory_01_05_Boulder_979991",
+  "Understory_01_05_Boulder_AEAC99",
+  "Understory_01_05_Grass_648734",
+  "Understory_01_05_Grass_AFBF51",
+  "Understory_01_05_Grass_C4C773",
+  "Understory_01_05_Scrub_446E4A",
+  "Understory_01_05_Scrub_477640",
+  "Understory_01_05_Scrub_527940",
+  "Understory_01_05_Scrub_628B4A",
+  "Understory_01_05_Scrub_6B963F",
+  "Understory_01_05_Scrub_749237",
+  "Understory_01_05_Scrub_8AAD48",
+  "Understory_01_05_Scrub_A9B84C",
+  "Understory_01_06_Boulder_969486",
+  "Understory_01_06_Boulder_AEAC99",
+  "Understory_01_06_Grass_648734",
+  "Understory_01_06_Grass_AFBF51",
+  "Understory_01_06_Grass_C4C773",
+  "Understory_01_06_Scrub_446E4A",
+  "Understory_01_06_Scrub_477640",
+  "Understory_01_06_Scrub_527940",
+  "Understory_01_06_Scrub_628B4A",
+  "Understory_01_06_Scrub_6B963F",
+  "Understory_01_06_Scrub_8AAD48",
+  "Understory_02_01_Boulder_969486",
+  "Understory_02_01_Boulder_979991",
+  "Understory_02_01_Boulder_AEAC99",
+  "Understory_02_01_Grass_648734",
+  "Understory_02_01_Grass_AFBF51",
+  "Understory_02_01_Grass_C4C773",
+  "Understory_02_01_Scrub_446E4A",
+  "Understory_02_01_Scrub_477640",
+  "Understory_02_01_Scrub_527940",
+  "Understory_02_01_Scrub_628B4A",
+  "Understory_02_01_Scrub_6B963F",
+  "Understory_02_01_Scrub_749237",
+  "Understory_02_01_Scrub_8AAD48",
+  "Understory_02_01_Scrub_A9B84C",
+  "Understory_02_02_Boulder_969486",
+  "Understory_02_02_Boulder_979991",
+  "Understory_02_02_Boulder_AEAC99",
+  "Understory_02_02_Grass_648734",
+  "Understory_02_02_Grass_AFBF51",
+  "Understory_02_02_Grass_C4C773",
+  "Understory_02_02_Scrub_446E4A",
+  "Understory_02_02_Scrub_477640",
+  "Understory_02_02_Scrub_527940",
+  "Understory_02_02_Scrub_628B4A",
+  "Understory_02_02_Scrub_6B963F",
+  "Understory_02_02_Scrub_749237",
+  "Understory_02_02_Scrub_8AAD48",
+  "Understory_02_02_Scrub_A9B84C",
+  "Understory_02_03_Boulder_969486",
+  "Understory_02_03_Boulder_979991",
+  "Understory_02_03_Boulder_AEAC99",
+  "Understory_02_03_Grass_648734",
+  "Understory_02_03_Grass_AFBF51",
+  "Understory_02_03_Grass_C4C773",
+  "Understory_02_03_Scrub_446E4A",
+  "Understory_02_03_Scrub_477640",
+  "Understory_02_03_Scrub_527940",
+  "Understory_02_03_Scrub_628B4A",
+  "Understory_02_03_Scrub_6B963F",
+  "Understory_02_03_Scrub_749237",
+  "Understory_02_03_Scrub_8AAD48",
+  "Understory_02_03_Scrub_A9B84C",
+  "Understory_02_04_Boulder_969486",
+  "Understory_02_04_Boulder_979991",
+  "Understory_02_04_Boulder_AEAC99",
+  "Understory_02_04_Grass_648734",
+  "Understory_02_04_Grass_AFBF51",
+  "Understory_02_04_Grass_C4C773",
+  "Understory_02_04_Scrub_446E4A",
+  "Understory_02_04_Scrub_477640",
+  "Understory_02_04_Scrub_527940",
+  "Understory_02_04_Scrub_628B4A",
+  "Understory_02_04_Scrub_6B963F",
+  "Understory_02_04_Scrub_749237",
+  "Understory_02_04_Scrub_8AAD48",
+  "Understory_02_04_Scrub_A9B84C",
+  "Understory_02_05_Boulder_969486",
+  "Understory_02_05_Boulder_979991",
+  "Understory_02_05_Boulder_AEAC99",
+  "Understory_02_05_Grass_648734",
+  "Understory_02_05_Grass_AFBF51",
+  "Understory_02_05_Grass_C4C773",
+  "Understory_02_05_Scrub_446E4A",
+  "Understory_02_05_Scrub_477640",
+  "Understory_02_05_Scrub_527940",
+  "Understory_02_05_Scrub_628B4A",
+  "Understory_02_05_Scrub_6B963F",
+  "Understory_02_05_Scrub_749237",
+  "Understory_02_05_Scrub_8AAD48",
+  "Understory_02_05_Scrub_A9B84C",
+  "Understory_02_06_Boulder_969486",
+  "Understory_02_06_Boulder_979991",
+  "Understory_02_06_Boulder_AEAC99",
+  "Understory_02_06_Grass_648734",
+  "Understory_02_06_Grass_AFBF51",
+  "Understory_02_06_Grass_C4C773",
+  "Understory_02_06_Scrub_446E4A",
+  "Understory_02_06_Scrub_477640",
+  "Understory_02_06_Scrub_527940",
+  "Understory_02_06_Scrub_628B4A",
+  "Understory_02_06_Scrub_6B963F",
+  "Understory_02_06_Scrub_749237",
+  "Understory_02_06_Scrub_8AAD48",
+  "Understory_02_06_Scrub_A9B84C",
+  "Understory_03_01_Boulder_969486",
+  "Understory_03_01_Boulder_979991",
+  "Understory_03_01_Boulder_AEAC99",
+  "Understory_03_01_Grass_648734",
+  "Understory_03_01_Grass_AFBF51",
+  "Understory_03_01_Grass_C4C773",
+  "Understory_03_01_Scrub_446E4A",
+  "Understory_03_01_Scrub_477640",
+  "Understory_03_01_Scrub_527940",
+  "Understory_03_01_Scrub_628B4A",
+  "Understory_03_01_Scrub_6B963F",
+  "Understory_03_01_Scrub_749237",
+  "Understory_03_01_Scrub_8AAD48",
+  "Understory_03_01_Scrub_A9B84C",
+  "Understory_03_02_Boulder_969486",
+  "Understory_03_02_Boulder_979991",
+  "Understory_03_02_Boulder_AEAC99",
+  "Understory_03_02_Grass_648734",
+  "Understory_03_02_Grass_AFBF51",
+  "Understory_03_02_Grass_C4C773",
+  "Understory_03_02_Scrub_446E4A",
+  "Understory_03_02_Scrub_477640",
+  "Understory_03_02_Scrub_527940",
+  "Understory_03_02_Scrub_628B4A",
+  "Understory_03_02_Scrub_6B963F",
+  "Understory_03_02_Scrub_749237",
+  "Understory_03_02_Scrub_8AAD48",
+  "Understory_03_02_Scrub_A9B84C",
+  "Understory_03_03_Boulder_969486",
+  "Understory_03_03_Boulder_979991",
+  "Understory_03_03_Boulder_AEAC99",
+  "Understory_03_03_Grass_648734",
+  "Understory_03_03_Grass_AFBF51",
+  "Understory_03_03_Grass_C4C773",
+  "Understory_03_03_Scrub_446E4A",
+  "Understory_03_03_Scrub_477640",
+  "Understory_03_03_Scrub_527940",
+  "Understory_03_03_Scrub_628B4A",
+  "Understory_03_03_Scrub_6B963F",
+  "Understory_03_03_Scrub_749237",
+  "Understory_03_03_Scrub_8AAD48",
+  "Understory_03_03_Scrub_A9B84C",
+  "Understory_03_04_Boulder_969486",
+  "Understory_03_04_Boulder_979991",
+  "Understory_03_04_Boulder_AEAC99",
+  "Understory_03_04_Grass_648734",
+  "Understory_03_04_Grass_AFBF51",
+  "Understory_03_04_Grass_C4C773",
+  "Understory_03_04_Scrub_446E4A",
+  "Understory_03_04_Scrub_477640",
+  "Understory_03_04_Scrub_527940",
+  "Understory_03_04_Scrub_628B4A",
+  "Understory_03_04_Scrub_6B963F",
+  "Understory_03_04_Scrub_749237",
+  "Understory_03_04_Scrub_8AAD48",
+  "Understory_03_04_Scrub_A9B84C",
+  "Understory_03_05_Boulder_969486",
+  "Understory_03_05_Boulder_979991",
+  "Understory_03_05_Boulder_AEAC99",
+  "Understory_03_05_Grass_648734",
+  "Understory_03_05_Grass_AFBF51",
+  "Understory_03_05_Grass_C4C773",
+  "Understory_03_05_Scrub_446E4A",
+  "Understory_03_05_Scrub_477640",
+  "Understory_03_05_Scrub_527940",
+  "Understory_03_05_Scrub_628B4A",
+  "Understory_03_05_Scrub_6B963F",
+  "Understory_03_05_Scrub_749237",
+  "Understory_03_05_Scrub_8AAD48",
+  "Understory_03_05_Scrub_A9B84C",
+  "Understory_03_06_Boulder_969486",
+  "Understory_03_06_Boulder_979991",
+  "Understory_03_06_Boulder_AEAC99",
+  "Understory_03_06_Grass_648734",
+  "Understory_03_06_Grass_AFBF51",
+  "Understory_03_06_Grass_C4C773",
+  "Understory_03_06_Scrub_446E4A",
+  "Understory_03_06_Scrub_477640",
+  "Understory_03_06_Scrub_527940",
+  "Understory_03_06_Scrub_628B4A",
+  "Understory_03_06_Scrub_6B963F",
+  "Understory_03_06_Scrub_749237",
+  "Understory_03_06_Scrub_8AAD48",
+  "Understory_03_06_Scrub_A9B84C",
+  "Understory_04_01_Boulder_969486",
+  "Understory_04_01_Boulder_979991",
+  "Understory_04_01_Boulder_AEAC99",
+  "Understory_04_01_Grass_648734",
+  "Understory_04_01_Grass_AFBF51",
+  "Understory_04_01_Grass_C4C773",
+  "Understory_04_01_Scrub_446E4A",
+  "Understory_04_01_Scrub_477640",
+  "Understory_04_01_Scrub_527940",
+  "Understory_04_01_Scrub_628B4A",
+  "Understory_04_01_Scrub_6B963F",
+  "Understory_04_01_Scrub_749237",
+  "Understory_04_01_Scrub_8AAD48",
+  "Understory_04_01_Scrub_A9B84C",
+  "Understory_04_02_Boulder_969486",
+  "Understory_04_02_Boulder_979991",
+  "Understory_04_02_Boulder_AEAC99",
+  "Understory_04_02_Grass_648734",
+  "Understory_04_02_Grass_AFBF51",
+  "Understory_04_02_Grass_C4C773",
+  "Understory_04_02_Scrub_446E4A",
+  "Understory_04_02_Scrub_477640",
+  "Understory_04_02_Scrub_527940",
+  "Understory_04_02_Scrub_628B4A",
+  "Understory_04_02_Scrub_6B963F",
+  "Understory_04_02_Scrub_749237",
+  "Understory_04_02_Scrub_8AAD48",
+  "Understory_04_02_Scrub_A9B84C",
+  "Understory_04_03_Boulder_969486",
+  "Understory_04_03_Boulder_979991",
+  "Understory_04_03_Boulder_AEAC99",
+  "Understory_04_03_Grass_648734",
+  "Understory_04_03_Grass_AFBF51",
+  "Understory_04_03_Grass_C4C773",
+  "Understory_04_03_Scrub_446E4A",
+  "Understory_04_03_Scrub_477640",
+  "Understory_04_03_Scrub_527940",
+  "Understory_04_03_Scrub_628B4A",
+  "Understory_04_03_Scrub_6B963F",
+  "Understory_04_03_Scrub_749237",
+  "Understory_04_03_Scrub_8AAD48",
+  "Understory_04_03_Scrub_A9B84C",
+  "Understory_04_04_Boulder_969486",
+  "Understory_04_04_Boulder_979991",
+  "Understory_04_04_Boulder_AEAC99",
+  "Understory_04_04_Grass_648734",
+  "Understory_04_04_Grass_AFBF51",
+  "Understory_04_04_Grass_C4C773",
+  "Understory_04_04_Scrub_446E4A",
+  "Understory_04_04_Scrub_477640",
+  "Understory_04_04_Scrub_527940",
+  "Understory_04_04_Scrub_628B4A",
+  "Understory_04_04_Scrub_6B963F",
+  "Understory_04_04_Scrub_749237",
+  "Understory_04_04_Scrub_8AAD48",
+  "Understory_04_04_Scrub_A9B84C",
+  "Understory_04_05_Boulder_969486",
+  "Understory_04_05_Boulder_979991",
+  "Understory_04_05_Boulder_AEAC99",
+  "Understory_04_05_Grass_648734",
+  "Understory_04_05_Grass_AFBF51",
+  "Understory_04_05_Grass_C4C773",
+  "Understory_04_05_Scrub_446E4A",
+  "Understory_04_05_Scrub_477640",
+  "Understory_04_05_Scrub_527940",
+  "Understory_04_05_Scrub_628B4A",
+  "Understory_04_05_Scrub_6B963F",
+  "Understory_04_05_Scrub_749237",
+  "Understory_04_05_Scrub_8AAD48",
+  "Understory_04_05_Scrub_A9B84C",
+  "Understory_04_06_Boulder_969486",
+  "Understory_04_06_Boulder_979991",
+  "Understory_04_06_Boulder_AEAC99",
+  "Understory_04_06_Grass_648734",
+  "Understory_04_06_Grass_AFBF51",
+  "Understory_04_06_Grass_C4C773",
+  "Understory_04_06_Scrub_446E4A",
+  "Understory_04_06_Scrub_477640",
+  "Understory_04_06_Scrub_527940",
+  "Understory_04_06_Scrub_628B4A",
+  "Understory_04_06_Scrub_6B963F",
+  "Understory_04_06_Scrub_749237",
+  "Understory_04_06_Scrub_8AAD48",
+  "Understory_04_06_Scrub_A9B84C",
+  "Understory_05_01_Boulder_969486",
+  "Understory_05_01_Boulder_AEAC99",
+  "Understory_05_01_Grass_648734",
+  "Understory_05_01_Grass_AFBF51",
+  "Understory_05_01_Grass_C4C773",
+  "Understory_05_01_Scrub_446E4A",
+  "Understory_05_01_Scrub_477640",
+  "Understory_05_01_Scrub_527940",
+  "Understory_05_01_Scrub_628B4A",
+  "Understory_05_01_Scrub_6B963F",
+  "Understory_05_01_Scrub_749237",
+  "Understory_05_01_Scrub_8AAD48",
+  "Understory_05_01_Scrub_A9B84C",
+  "Understory_05_02_Boulder_969486",
+  "Understory_05_02_Boulder_979991",
+  "Understory_05_02_Boulder_AEAC99",
+  "Understory_05_02_Grass_648734",
+  "Understory_05_02_Grass_AFBF51",
+  "Understory_05_02_Grass_C4C773",
+  "Understory_05_02_Scrub_446E4A",
+  "Understory_05_02_Scrub_477640",
+  "Understory_05_02_Scrub_527940",
+  "Understory_05_02_Scrub_628B4A",
+  "Understory_05_02_Scrub_6B963F",
+  "Understory_05_02_Scrub_749237",
+  "Understory_05_02_Scrub_8AAD48",
+  "Understory_05_02_Scrub_A9B84C",
+  "Understory_05_03_Boulder_969486",
+  "Understory_05_03_Boulder_979991",
+  "Understory_05_03_Boulder_AEAC99",
+  "Understory_05_03_Grass_648734",
+  "Understory_05_03_Grass_AFBF51",
+  "Understory_05_03_Grass_C4C773",
+  "Understory_05_03_Scrub_446E4A",
+  "Understory_05_03_Scrub_477640",
+  "Understory_05_03_Scrub_527940",
+  "Understory_05_03_Scrub_628B4A",
+  "Understory_05_03_Scrub_6B963F",
+  "Understory_05_03_Scrub_749237",
+  "Understory_05_03_Scrub_8AAD48",
+  "Understory_05_03_Scrub_A9B84C",
+  "Understory_05_04_Boulder_969486",
+  "Understory_05_04_Boulder_979991",
+  "Understory_05_04_Boulder_AEAC99",
+  "Understory_05_04_Grass_648734",
+  "Understory_05_04_Grass_AFBF51",
+  "Understory_05_04_Grass_C4C773",
+  "Understory_05_04_Scrub_446E4A",
+  "Understory_05_04_Scrub_477640",
+  "Understory_05_04_Scrub_527940",
+  "Understory_05_04_Scrub_628B4A",
+  "Understory_05_04_Scrub_6B963F",
+  "Understory_05_04_Scrub_749237",
+  "Understory_05_04_Scrub_8AAD48",
+  "Understory_05_04_Scrub_A9B84C",
+  "Understory_05_05_Boulder_969486",
+  "Understory_05_05_Boulder_979991",
+  "Understory_05_05_Boulder_AEAC99",
+  "Understory_05_05_Grass_648734",
+  "Understory_05_05_Grass_AFBF51",
+  "Understory_05_05_Grass_C4C773",
+  "Understory_05_05_Scrub_446E4A",
+  "Understory_05_05_Scrub_477640",
+  "Understory_05_05_Scrub_527940",
+  "Understory_05_05_Scrub_628B4A",
+  "Understory_05_05_Scrub_6B963F",
+  "Understory_05_05_Scrub_749237",
+  "Understory_05_05_Scrub_8AAD48",
+  "Understory_05_05_Scrub_A9B84C",
+  "Understory_05_06_Boulder_969486",
+  "Understory_05_06_Boulder_979991",
+  "Understory_05_06_Boulder_AEAC99",
+  "Understory_05_06_Grass_648734",
+  "Understory_05_06_Grass_AFBF51",
+  "Understory_05_06_Grass_C4C773",
+  "Understory_05_06_Scrub_446E4A",
+  "Understory_05_06_Scrub_477640",
+  "Understory_05_06_Scrub_527940",
+  "Understory_05_06_Scrub_628B4A",
+  "Understory_05_06_Scrub_6B963F",
+  "Understory_05_06_Scrub_749237",
+  "Understory_05_06_Scrub_8AAD48",
+  "Understory_05_06_Scrub_A9B84C",
+  "Understory_06_01_Boulder_969486",
+  "Understory_06_01_Boulder_979991",
+  "Understory_06_01_Boulder_AEAC99",
+  "Understory_06_01_Grass_648734",
+  "Understory_06_01_Grass_AFBF51",
+  "Understory_06_01_Grass_C4C773",
+  "Understory_06_01_Scrub_446E4A",
+  "Understory_06_01_Scrub_477640",
+  "Understory_06_01_Scrub_527940",
+  "Understory_06_01_Scrub_628B4A",
+  "Understory_06_01_Scrub_6B963F",
+  "Understory_06_01_Scrub_749237",
+  "Understory_06_01_Scrub_8AAD48",
+  "Understory_06_01_Scrub_A9B84C",
+  "Understory_06_02_Boulder_969486",
+  "Understory_06_02_Boulder_979991",
+  "Understory_06_02_Boulder_AEAC99",
+  "Understory_06_02_Grass_648734",
+  "Understory_06_02_Grass_AFBF51",
+  "Understory_06_02_Grass_C4C773",
+  "Understory_06_02_Scrub_446E4A",
+  "Understory_06_02_Scrub_477640",
+  "Understory_06_02_Scrub_527940",
+  "Understory_06_02_Scrub_628B4A",
+  "Understory_06_02_Scrub_6B963F",
+  "Understory_06_02_Scrub_749237",
+  "Understory_06_02_Scrub_8AAD48",
+  "Understory_06_02_Scrub_A9B84C",
+  "Understory_06_03_Boulder_969486",
+  "Understory_06_03_Boulder_979991",
+  "Understory_06_03_Boulder_AEAC99",
+  "Understory_06_03_Grass_648734",
+  "Understory_06_03_Grass_AFBF51",
+  "Understory_06_03_Grass_C4C773",
+  "Understory_06_03_Scrub_446E4A",
+  "Understory_06_03_Scrub_477640",
+  "Understory_06_03_Scrub_527940",
+  "Understory_06_03_Scrub_628B4A",
+  "Understory_06_03_Scrub_6B963F",
+  "Understory_06_03_Scrub_749237",
+  "Understory_06_03_Scrub_8AAD48",
+  "Understory_06_03_Scrub_A9B84C",
+  "Understory_06_04_Boulder_969486",
+  "Understory_06_04_Boulder_979991",
+  "Understory_06_04_Boulder_AEAC99",
+  "Understory_06_04_Grass_648734",
+  "Understory_06_04_Grass_AFBF51",
+  "Understory_06_04_Grass_C4C773",
+  "Understory_06_04_Scrub_446E4A",
+  "Understory_06_04_Scrub_477640",
+  "Understory_06_04_Scrub_527940",
+  "Understory_06_04_Scrub_628B4A",
+  "Understory_06_04_Scrub_6B963F",
+  "Understory_06_04_Scrub_749237",
+  "Understory_06_04_Scrub_8AAD48",
+  "Understory_06_04_Scrub_A9B84C",
+  "Understory_06_05_Boulder_969486",
+  "Understory_06_05_Boulder_979991",
+  "Understory_06_05_Boulder_AEAC99",
+  "Understory_06_05_Grass_648734",
+  "Understory_06_05_Grass_AFBF51",
+  "Understory_06_05_Grass_C4C773",
+  "Understory_06_05_Scrub_446E4A",
+  "Understory_06_05_Scrub_477640",
+  "Understory_06_05_Scrub_527940",
+  "Understory_06_05_Scrub_628B4A",
+  "Understory_06_05_Scrub_6B963F",
+  "Understory_06_05_Scrub_749237",
+  "Understory_06_05_Scrub_8AAD48",
+  "Understory_06_05_Scrub_A9B84C",
+  "Understory_06_06_Boulder_969486",
+  "Understory_06_06_Boulder_979991",
+  "Understory_06_06_Boulder_AEAC99",
+  "Understory_06_06_Grass_648734",
+  "Understory_06_06_Grass_AFBF51",
+  "Understory_06_06_Grass_C4C773",
+  "Understory_06_06_Scrub_446E4A",
+  "Understory_06_06_Scrub_477640",
+  "Understory_06_06_Scrub_527940",
+  "Understory_06_06_Scrub_628B4A",
+  "Understory_06_06_Scrub_6B963F",
+  "Understory_06_06_Scrub_749237",
+  "Understory_06_06_Scrub_8AAD48",
+  "Understory_06_06_Scrub_A9B84C",
+  "Understory_07_01_Boulder_969486",
+  "Understory_07_01_Boulder_979991",
+  "Understory_07_01_Boulder_AEAC99",
+  "Understory_07_01_Grass_648734",
+  "Understory_07_01_Grass_AFBF51",
+  "Understory_07_01_Grass_C4C773",
+  "Understory_07_01_Scrub_446E4A",
+  "Understory_07_01_Scrub_477640",
+  "Understory_07_01_Scrub_527940",
+  "Understory_07_01_Scrub_628B4A",
+  "Understory_07_01_Scrub_6B963F",
+  "Understory_07_01_Scrub_749237",
+  "Understory_07_01_Scrub_8AAD48",
+  "Understory_07_01_Scrub_A9B84C",
+  "Understory_07_02_Boulder_969486",
+  "Understory_07_02_Boulder_979991",
+  "Understory_07_02_Boulder_AEAC99",
+  "Understory_07_02_Grass_648734",
+  "Understory_07_02_Grass_AFBF51",
+  "Understory_07_02_Grass_C4C773",
+  "Understory_07_02_Scrub_446E4A",
+  "Understory_07_02_Scrub_477640",
+  "Understory_07_02_Scrub_527940",
+  "Understory_07_02_Scrub_628B4A",
+  "Understory_07_02_Scrub_6B963F",
+  "Understory_07_02_Scrub_749237",
+  "Understory_07_02_Scrub_8AAD48",
+  "Understory_07_02_Scrub_A9B84C",
+  "Understory_07_03_Boulder_969486",
+  "Understory_07_03_Boulder_979991",
+  "Understory_07_03_Boulder_AEAC99",
+  "Understory_07_03_Grass_648734",
+  "Understory_07_03_Grass_AFBF51",
+  "Understory_07_03_Grass_C4C773",
+  "Understory_07_03_Scrub_446E4A",
+  "Understory_07_03_Scrub_477640",
+  "Understory_07_03_Scrub_527940",
+  "Understory_07_03_Scrub_628B4A",
+  "Understory_07_03_Scrub_6B963F",
+  "Understory_07_03_Scrub_749237",
+  "Understory_07_03_Scrub_8AAD48",
+  "Understory_07_03_Scrub_A9B84C",
+  "Understory_07_04_Boulder_969486",
+  "Understory_07_04_Boulder_979991",
+  "Understory_07_04_Boulder_AEAC99",
+  "Understory_07_04_Grass_648734",
+  "Understory_07_04_Grass_AFBF51",
+  "Understory_07_04_Grass_C4C773",
+  "Understory_07_04_Scrub_446E4A",
+  "Understory_07_04_Scrub_477640",
+  "Understory_07_04_Scrub_527940",
+  "Understory_07_04_Scrub_628B4A",
+  "Understory_07_04_Scrub_6B963F",
+  "Understory_07_04_Scrub_749237",
+  "Understory_07_04_Scrub_8AAD48",
+  "Understory_07_04_Scrub_A9B84C",
+  "Understory_07_05_Boulder_969486",
+  "Understory_07_05_Boulder_979991",
+  "Understory_07_05_Boulder_AEAC99",
+  "Understory_07_05_Grass_648734",
+  "Understory_07_05_Grass_AFBF51",
+  "Understory_07_05_Grass_C4C773",
+  "Understory_07_05_Scrub_446E4A",
+  "Understory_07_05_Scrub_477640",
+  "Understory_07_05_Scrub_527940",
+  "Understory_07_05_Scrub_628B4A",
+  "Understory_07_05_Scrub_6B963F",
+  "Understory_07_05_Scrub_749237",
+  "Understory_07_05_Scrub_8AAD48",
+  "Understory_07_05_Scrub_A9B84C",
+  "Understory_07_06_Boulder_969486",
+  "Understory_07_06_Boulder_979991",
+  "Understory_07_06_Boulder_AEAC99",
+  "Understory_07_06_Grass_648734",
+  "Understory_07_06_Grass_AFBF51",
+  "Understory_07_06_Grass_C4C773",
+  "Understory_07_06_Scrub_446E4A",
+  "Understory_07_06_Scrub_477640",
+  "Understory_07_06_Scrub_527940",
+  "Understory_07_06_Scrub_628B4A",
+  "Understory_07_06_Scrub_6B963F",
+  "Understory_07_06_Scrub_749237",
+  "Understory_07_06_Scrub_8AAD48",
+  "Understory_07_06_Scrub_A9B84C",
+  "Understory_08_01_Grass_648734",
+  "Understory_08_01_Grass_AFBF51",
+  "Understory_08_01_Grass_C4C773",
+  "Understory_08_01_Scrub_477640",
+  "Understory_08_01_Scrub_6B963F",
+  "Understory_08_01_Scrub_749237",
+  "Understory_08_01_Scrub_A9B84C",
+  "Understory_08_02_Boulder_969486",
+  "Understory_08_02_Boulder_AEAC99",
+  "Understory_08_02_Grass_648734",
+  "Understory_08_02_Grass_AFBF51",
+  "Understory_08_02_Grass_C4C773",
+  "Understory_08_02_Scrub_477640",
+  "Understory_08_02_Scrub_6B963F",
+  "Understory_08_02_Scrub_749237",
+  "Understory_08_02_Scrub_A9B84C",
+  "Understory_08_03_Boulder_969486",
+  "Understory_08_03_Boulder_979991",
+  "Understory_08_03_Boulder_AEAC99",
+  "Understory_08_03_Grass_648734",
+  "Understory_08_03_Grass_AFBF51",
+  "Understory_08_03_Grass_C4C773",
+  "Understory_08_03_Scrub_477640",
+  "Understory_08_03_Scrub_6B963F",
+  "Understory_08_03_Scrub_749237",
+  "Understory_08_03_Scrub_A9B84C",
+  "Understory_08_04_Boulder_969486",
+  "Understory_08_04_Boulder_979991",
+  "Understory_08_04_Boulder_AEAC99",
+  "Understory_08_04_Grass_648734",
+  "Understory_08_04_Grass_AFBF51",
+  "Understory_08_04_Grass_C4C773",
+  "Understory_08_04_Scrub_446E4A",
+  "Understory_08_04_Scrub_477640",
+  "Understory_08_04_Scrub_527940",
+  "Understory_08_04_Scrub_628B4A",
+  "Understory_08_04_Scrub_6B963F",
+  "Understory_08_04_Scrub_749237",
+  "Understory_08_04_Scrub_8AAD48",
+  "Understory_08_04_Scrub_A9B84C",
+  "Understory_08_05_Boulder_979991",
+  "Understory_08_05_Boulder_AEAC99",
+  "Understory_08_05_Grass_648734",
+  "Understory_08_05_Grass_AFBF51",
+  "Understory_08_05_Grass_C4C773",
+  "Understory_08_05_Scrub_446E4A",
+  "Understory_08_05_Scrub_477640",
+  "Understory_08_05_Scrub_527940",
+  "Understory_08_05_Scrub_628B4A",
+  "Understory_08_05_Scrub_6B963F",
+  "Understory_08_05_Scrub_749237",
+  "Understory_08_05_Scrub_8AAD48",
+  "Understory_08_05_Scrub_A9B84C",
+  "Understory_08_06_Boulder_969486",
+  "Understory_08_06_Boulder_979991",
+  "Understory_08_06_Boulder_AEAC99",
+  "Understory_08_06_Grass_648734",
+  "Understory_08_06_Grass_AFBF51",
+  "Understory_08_06_Grass_C4C773",
+  "Understory_08_06_Scrub_446E4A",
+  "Understory_08_06_Scrub_477640",
+  "Understory_08_06_Scrub_527940",
+  "Understory_08_06_Scrub_628B4A",
+  "Understory_08_06_Scrub_6B963F",
+  "Understory_08_06_Scrub_8AAD48"
+ ]
+}

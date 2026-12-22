@@ -1,6 +1,6 @@
 # AS · Gestaltungsmeilenstein in Blender
 
-17.12.2026 · Erster Meilenstein des [Masterplans](../../UMSETZUNGSPLAN.md). **Aktiv ist AS-01.** Der Lead koordiniert die Abnahme, der Blender-Modeler erstellt die Modelle. Die [Art Direction](../design/ART.md) liefert Maßstab und technische Vorgaben.
+17.12.2026 · Erster Meilenstein des [Masterplans](../../UMSETZUNGSPLAN.md). **AS-08 ist freigegeben. Weiter mit IN-01.** Der Lead koordiniert die Abnahme, der Blender-Modeler erstellt die Modelle. Die [Art Direction](../design/ART.md) liefert Maßstab und technische Vorgaben.
 
 ## Was am Ende auf dem Tisch liegt
 
@@ -33,14 +33,14 @@ Alle Ausgaben liegen unter `assets/art-study/`. Je Paket eine bearbeitbare Quell
 
 ### Reihenfolge und Freigabe
 
-- [ ] AS-01 · Variantenvergleich und Stilwahl
-- [ ] AS-02 · Material- und Formbaukasten
-- [ ] AS-03 · Manuelle Fertigung
-- [ ] AS-04 · Waren und sichtbares Lager
-- [ ] AS-05 · Transport und Größenvergleich
-- [ ] AS-06 · Ausbau und Platzbedarf
-- [ ] AS-07 · Gewerbegebiet und Natur
-- [ ] AS-08 · Zusammenhängende Referenz und Stilfreigabe
+- [x] AS-01 · Variantenvergleich und Stilwahl – [B, rechts](../design/ART.md) am 17.12.2026 gewählt
+- [x] AS-02 · [Material- und Formbaukasten](../../assets/art-study/02-kit/README.md) am 17.12.2026 geprüft
+- [x] AS-03 · [Prüfblatt](../../assets/art-study/03-line/README.md) · Manuelle Fertigung
+- [x] AS-04 · [Prüfblatt](../../assets/art-study/04-stock/README.md) · Waren und sichtbares Lager
+- [x] AS-05 · [Prüfblatt](../../assets/art-study/05-fleet/README.md) · Transport und Größenvergleich
+- [x] AS-06 · [Prüfblatt](../../assets/art-study/06-campus/README.md) · Ausbau und Platzbedarf
+- [x] AS-07 · [Prüfblatt](../../assets/art-study/07-district/README.md) · Gewerbegebiet und Natur
+- [x] AS-08 · [Überarbeitete Referenz](../../assets/art-study/08-review/README.md) am 17.12.2026 durch Jonas freigegeben
 
 AS-03 bis AS-05 nutzen dieselbe freigegebene Materialbibliothek und getrennte Quellen. AS-06 übernimmt deren Maße. AS-07 prüft die Fläche des fertigen Grundstücks. Wenn die größte Fahrzeugkombination nicht rangieren kann oder ein Produkt nur am Text zu erkennen ist, geht das betroffene Modell zurück in die Bearbeitung.
 

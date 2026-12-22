@@ -5,6 +5,45 @@
 
 Die [Blender-Studie](../plan/AS-blender.md) legt die Gestaltung für das [neue Spielkonzept](CORE.md) fest. Bis zur Stilfreigabe dienen frühere Paletten, P01-Maße und Muster als Vergleichswerte. Bei Abweichungen gilt der AS-Auftrag.
 
+## AS-01 · Sichtung am 17.12.2026
+
+[Sechs Blender-Ansichten und Messwerte](../../assets/art-study/01-style/README.md). A zeigt den handwerklichen Einstieg durch ein Holzgestell und warme Lamellen. Bei B heben sich Holzpakete deutlicher von den hellen Regalböden ab. Die blauen Schubladen konkurrieren mit dem Werkstück. Jonas hat am 17.12.2026 die rechte Variante B für AS-02 gewählt. Helle Paneele, dunkle Tragwerke und kräftiges Blau auf austauschbaren Flächen bilden die Grundlage. Die Figur dient ausschließlich dem Größenvergleich. Für [Mitarbeiter](FERTIGUNG.md) übernimmt das Spiel das Aussehen von Roblox-Avataren aus der Freundesliste. Eigene Mitarbeitermodelle entfallen. Die abschließende Stilfreigabe folgt in AS-08.
+
+Für beide Varianten wurden die Auflager hinter Lamellen und Werkzeugtafel ergänzt und der Bildrand unter den Hockerfüßen vergrößert. Die sechs Ansichten wurden nach der Korrektur neu gerendert und verglichen.
+
+## AS-02 · Materialbibliothek
+
+Der [Baukasten](../../assets/art-study/02-kit/README.md) übernimmt B mit Blau als Standard. Violett und Cyan dienen dem Farbvergleich. Nur die separaten Markenblenden verwenden Brand. Warnstreifen und der neutrale Signalträger bleiben fest. Die drei Signale unterscheiden sich auch ohne Farbe durch Höhe und Form. Die Scheibe nutzt in Blender Alpha 0,15 für freie Sicht auf den Werkzeugkopf. Die Wirkung in Studio wird bei der Integration geprüft.
+
+## AS-08 · Stilfreigabe am 17.12.2026
+
+[Galerie](../../assets/art-study/08-review/Vergleich.html) · [Vergleich und Quellen](../../assets/art-study/08-review/README.md) · [Messdaten aller Exporte](../../assets/art-study/08-review/audit.json)
+
+Die Auswahl aus AS-01 bleibt B. Der helle Aufbau mit dunklem Stahl, Eichenauflagen und blauen Wechselblenden setzt die Ware vom Tragwerk ab. A mit Holzunterbau und petrolfarbenen Trägern sowie der Mischvorschlag aus A und hellen Regalen werden nicht weiterverfolgt. Cyan und Violett belegen die Austauschbarkeit, Blau bleibt Standard. Im Graubild unterscheiden sich offene Werkbänke, Schutzhauben und Maschinenstraße durch ihre Silhouetten. Jonas hat die überarbeitete Referenz am 17.12.2026 freigegeben und IN-01 beauftragt.
+
+### Maßblatt und Nacharbeit
+
+Meter im Blender-Modell, Z oben. Teilezahl als getrennte Meshes nach Materialbündelung im jeweiligen Export. Zahlen gelten für die ganze Prüfszene einschließlich Wiederholungen und Vergleichsstufen. Dichte in Pixeln je Meter als Flächenmittel über texturierte Dreiecke aus UV-Fläche und Modellfläche. Vier wiederverwendbare 512er Texturen für zwei Holzarten, Beton und Warnband. Untexturierte Materialien sind aus der Dichte ausgenommen.
+
+| Familie | Maßprobe in m | Meshes | Dreiecke | px/m | Offene Arbeit |
+|---|---|---:|---:|---:|---|
+| [Stil B](../../assets/art-study/01-style/README.md) | Figur 1,72 hoch, Hocker 0,40 × 0,40 × 0,45 | 47 | 42.112 | 509,38 | Echte Avatare und Reichweiten prüfen |
+| [Baukasten](../../assets/art-study/02-kit/README.md) | Arbeitsbett 2,06 × 1,10 | 28 | 24.900 | 512 | Glas und Signale in Studio prüfen |
+| [Handlinie](../../assets/art-study/03-line/README.md) | Stationen alle 4,05, Arbeitshöhe 0,90 | 307 | 187.452 | 512 | Griffkopplung und Haubenöffnung |
+| [Waren](../../assets/art-study/04-stock/README.md) | Palette 1,20 × 0,80 × 0,144 | 130 | 115.872 | 512 | Zuschnitt und Schliff stärker durch Form unterscheiden, oberes Fach testen |
+| [Transport](../../assets/art-study/05-fleet/README.md) | Gabeloberkante 0,092, Dock 0,96 | 235 | 147.192 | 512 | Rollen, Lenkung, Brücke und Lastbewegung |
+| [Grundstück](../../assets/art-study/06-campus/README.md) | 100 × 90, Starterhalle 32 × 26 | 283 | 79.596 | 512 | Rangieren, Lagerzugang und Dachausblendung |
+| [Gelände](../../assets/art-study/07-district/README.md) | Straße 10 breit, 5 % Rampe, Kurvenradius 5 | 84 | 168.544 | 511,88 | Fahrzeiten, Fernsicht und vier gegen sechs Spieler messen |
+| [Vergleich](../../assets/art-study/08-review/README.md) | Hallenausschnitt 26 × 15 | 576 | 355.364 | 512 | IN-01 in privatem Studio-Stand |
+
+### Überarbeitung der Referenz
+
+Das [Quad](../../assets/art-study/05-fleet/ATV.png) folgt Jonas’ Bildvorlage mit sandfarbenen Kotflügeln, schwarzen Bügeln, grobem Reifenprofil und zwei Trägern. Der bisherige blaue Entwurf entfällt. Der Einzelexport hat 34 Meshes und 27.720 Dreiecke mit einfarbigen Materialien. Die Ladehöhe beträgt jetzt 0,836 m.
+
+Die [fünf Maschinen](../../assets/art-study/03-line/Maschinen.mp4) haben feste Leitungen, flexible Anschlüsse und bewegliche Werkzeuge. Der gemeinsame Clip umfasst 194 Meshes und 138.576 Dreiecke bei 512 px/m. Die hintere [Maschinenstraße](../../assets/art-study/08-review/Bridge.png) hat eine Rohrbrücke und separate Antriebe. Diese Bewegung ist in Review.blend enthalten. Die Rückimportprüfung für Motion.glb ergab über sechs Zeitpunkte maximal 0,002 mm Abweichung.
+
+Die AS-03- und AS-04-Muster verwenden unterschiedliche Trägerbreiten. Für die Serie ist der gemeinsame Ladungsträger vor dem Aufbau der Stationsanschlüsse festzulegen. Fahrzeuge und Gelände sind lokale Maßstudien. Die GLB-Rückimporte belegen Geometrie, keine Gerätefreigabe.
+
 ## Stil, Maßstab und Referenzen
 
 Helles Holz, gestrichene Wandflächen und dunkler Maschinenstahl bilden eine ruhige Umgebung für gut erkennbare Werkstücke. Die vorläufige Palette verwendet Wandweiß `#E8E0D1`, Holz `#C59664`, Stahl `#34383C`, Grün `#788678` und Sicherheitsorange `#D88B3D`. Farbmarkierungen unterstützen Formen, Symbole und Beschriftung.

@@ -49,6 +49,12 @@ local body = character:FindFirstChild("HumanoidRootPart") :: BasePart
 local hand = "Demo.Hand"
 local TTL = 600
 local logisticsEnabled = workspace:GetAttribute("P06LoadingDemo") == true
+local westTycoon = workspace:GetAttribute("WestTycoon") == true
+if westTycoon then
+	assert(logisticsEnabled, "WestTycoon requires P06LoadingDemo")
+	assert(serverStorage:FindFirstChild("WestHud") and serverStorage:FindFirstChild("WestFacing"), "West client templates missing")
+	assert(not serverStorage:FindFirstChild("WestBuild"), "WestTycoon already running")
+end
 local workerBindings: {[string]: WorkerRoute.Binding} = {}
 if logisticsEnabled then
 	workerBindings.Saw = WorkerRoute.bind(line.Stations)
@@ -244,6 +250,86 @@ if resumeRig then
 	end
 end
 
+local busy = false
+local closing = false
+local beltShift: BeltShift.Shift? = nil
+local workerShift: WorkerShift.Shift? = nil
+if resumeRig then
+	local function release(): Persistence.Result
+		if closing then return controller.snapshot() end
+		closing = true
+		if workerShift then WorkerShift.stop(workerShift) end
+		if beltShift then beltShift.closing = true end
+		while busy or controller.snapshot().inFlight do task.wait() end
+		return controller.release()
+	end
+	local releaseHook = Instance.new("BindableFunction")
+	releaseHook.Name = "P0607Release"
+	releaseHook.OnInvoke = release
+	releaseHook.Parent = serverStorage
+	players.PlayerRemoving:Connect(function(leaving)
+		if leaving == player then release() end
+	end)
+	game:BindToClose(function() release() end)
+end
+
+-- MA-04T: same session as the production line. No HUD, prompts, automation
+-- or test hooks before the last mandatory station has been paid for.
+if westTycoon then
+	local prices = {10, 20, 20, 10, 10, 60, 90, 120, 160}
+	local build = Instance.new("BindableFunction")
+	build.Name = "WestBuild"
+	local function status(reason: string?): any
+		local data = confirmed().data
+		local stage = data.progress.buildStage or 0
+		return {stage = stage, money = data.state.money, price = prices[stage + 1], reason = reason}
+	end
+	build.OnInvoke = function(user: Player, action: string, expectedStage: number?): any
+		if user ~= player or player.Parent ~= players then return {stage = 0, money = 0, reason = "NOT_OWNER"} end
+		if closing then return status("BUSY") end
+		if action == "status" then return status(nil) end
+		if action ~= "buy" then return status("INVALID_ACTION") end
+		local snap = controller.snapshot()
+		if busy or snap.inFlight or snap.status ~= "Confirmed" or not snap.confirmed then return status("BUSY") end
+		local data = snap.confirmed.data
+		local stage = data.progress.buildStage or 0
+		if expectedStage ~= stage then return status("STALE_STAGE") end
+		local price = prices[stage + 1]
+		if not price then return status("COMPLETE") end
+		-- Reserve all remaining mandatory stations plus the first wood package.
+		local reserve = Purchases.PRICE
+		for i = stage + 2, 5 do reserve += prices[i] end
+		if data.state.money < price + reserve then return status("INSUFFICIENT_FUNDS") end
+		data.progress.buildStage = stage + 1
+		data.state.money -= price
+		data.state.revision += 1
+		busy = true
+		local saved = controller.save(data, TTL)
+		busy = false
+		return status(if saved.ok then nil else "SAVE_FAILED")
+	end
+	build.Parent = serverStorage
+	-- Bootstrap requires this module asynchronously. Keep the lease alive
+	-- while the player builds, even if they pause before placing the first saw.
+	local nextCheck = 0
+	while (confirmed().data.progress.buildStage or 0) < 5 do
+		if closing or player.Parent ~= players then
+			build:Destroy()
+			return {demo = "WestTycoon", playerReady = false}
+		end
+		if not busy and os.clock() >= nextCheck then
+			nextCheck = os.clock() + 2
+			local snap = controller.snapshot()
+			if snap.unknown then
+				controller.reconcile()
+			elseif snap.confirmed and snap.confirmed.expiresAt - os.time() < 120 then
+				controller.save(snap.confirmed.data, TTL)
+			end
+		end
+		task.wait(0.1)
+	end
+end
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "P0509LineDemo"
 gui.ResetOnSpawn = false
@@ -252,15 +338,20 @@ local banner = Instance.new("TextLabel")
 banner.Name = "Status"
 banner.Position = UDim2.fromScale(0.5, 0.04)
 banner.AnchorPoint = Vector2.new(0.5, 0)
-banner.Size = UDim2.new(0.9, 0, 0, 84)
+banner.Size = if westTycoon then UDim2.new(0.9, 0, 0, 64) else UDim2.new(0.9, 0, 0, 84)
 local limit = Instance.new("UISizeConstraint")
 limit.MaxSize = Vector2.new(680, 84)
 limit.Parent = banner
 banner.BackgroundColor3 = Color3.fromRGB(32, 38, 32)
 banner.TextColor3 = Color3.fromRGB(255, 248, 222)
 banner.TextWrapped = true
-banner.TextSize = 17
+banner.TextSize = if westTycoon then 14 else 17
 banner.Font = Enum.Font.GothamMedium
+if westTycoon then
+	banner.BackgroundColor3 = Color3.fromHex("102F32")
+	banner.Position = UDim2.fromScale(.5,.008)
+	Instance.new("UICorner",banner)
+end
 banner.Parent = gui
 
 -- P10-03: the operating HUD (overview panel, confirmations, recipe button) belongs to the management demo only.
@@ -295,13 +386,9 @@ local beltPrompt: ProximityPrompt? = nil
 local powerPrompt: ProximityPrompt? = nil
 local buyPrompt: ProximityPrompt? = nil -- P10-02: price and package follow the selected recipe
 local recipePrompt: ProximityPrompt? = nil
-local beltShift: BeltShift.Shift? = nil
 local workerStarted = false
-local workerShift: WorkerShift.Shift? = nil
 local workerCargo: string? = nil
 local workerRecoveryPrompt: ProximityPrompt? = nil
-local busy = false
-local closing = false
 local lastMessage = if loading then "Beim Holzlieferanten mit R kaufen und mit E verladen."
 	else "Testholz am Rohstofflager mit E aufnehmen."
 if loading and confirmed().data.state.money < Purchases.PRICE and next(confirmed().data.state.batches) == nil then
@@ -1011,9 +1098,12 @@ end
 
 -- Facing station rows share one aisle stand marker (e.g. Montage.Output / Finish.Input, both 4.3 studs away).
 -- The client offers only prompts in front of the avatar, so E always means the station the player faces.
-local facing = Instance.new("LocalScript")
-facing.Name = "P0509Facing"
-facing.Source = [[
+local facing: LocalScript
+if westTycoon then
+	facing = (serverStorage.WestFacing :: LocalScript):Clone()
+else
+	facing = Instance.new("LocalScript")
+	facing.Source = [[
 local player = game:GetService("Players").LocalPlayer
 local collection = game:GetService("CollectionService")
 local prompts = {}
@@ -1048,6 +1138,8 @@ game:GetService("RunService").RenderStepped:Connect(function()
 	end
 end)
 ]]
+end
+facing.Name = "P0509Facing"
 facing.Parent = playerGui
 
 -- Real-time line: finish due runs, start ready stations, refresh signs; keep the session alive.
@@ -1203,26 +1295,8 @@ if saveDelay then
 	end
 	renew.Parent = serverStorage
 end
-if resumeRig then
-	local function release(): Persistence.Result
-		if closing then return controller.snapshot() end
-		closing = true
-		if workerShift then WorkerShift.stop(workerShift) end
-		if beltShift then beltShift.closing = true end
-		while busy or controller.snapshot().inFlight do task.wait() end
-		return controller.release()
-	end
-	local releaseHook = Instance.new("BindableFunction")
-	releaseHook.Name = "P0607Release"
-	releaseHook.OnInvoke = release
-	releaseHook.Parent = serverStorage
-	players.PlayerRemoving:Connect(function(leaving)
-		if leaving == player then release() end
-	end)
-	game:BindToClose(function() release() end)
-end
 local entrance = line.Route:FindFirstChild("01_Eingang")
-if entrance and entrance:IsA("BasePart") then
+if not westTycoon and entrance and entrance:IsA("BasePart") then
 	local position = entrance.Position + Vector3.new(0, 3, 0)
 	local focus = Vector3.new(line.Stores.Rohstofflager.Slot1.Position.X, position.Y, line.Stores.Rohstofflager.Slot1.Position.Z)
 	character:PivotTo(CFrame.lookAt(position, focus))

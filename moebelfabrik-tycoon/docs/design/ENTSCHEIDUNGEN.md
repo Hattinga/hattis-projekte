@@ -12,11 +12,15 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 | D06 | Gültig | [Rebirths](FORTSCHRITT.md) erweitern den kaufbaren Umfang. Firmenbesitz und permanente Vorteile getrennt speichern. |
 | D07 | Gültig | [Spielwelt](WELT.md) mit gleichen Grundstücken und organischem Straßennetz. Eigene Übersetzungen für alle Spielertexte. |
 
+## Ergänzungen vom 17.12.2026
+
+- **D08 · Gültig.** [Variante B](ART.md) ist nach der Überarbeitung von Quad und Maschinen am 17.12.2026 für die Serie freigegeben (O01).
+- **D09 · Gültig.** [Mitarbeiter](FERTIGUNG.md) verwenden Freundesavatare. Die Größenfigur bleibt eine reine Maßhilfe.
+
 ## Offene Entscheidungen nach spätestem Klärungstermin
 
 | ID | Termin | Offener Punkt und Arbeitsvorschlag |
 |---|---|---|
-| O01 | AS-01 und AS-08 | Farbwelt, Form und Größenwirkung anhand gleicher Blickwinkel vergleichen. Vor der Abnahme ist keine Variante verbindlich. |
 | O02 | WM-01 | Grundstückszahl aus AS-07 anhand von Fläche und Wegen wählen. In WM-02 mit Fahrzeiten bestätigen. |
 | O03 | SYS-01 | Profilmigration und Verhalten bei fehlendem Freundesavatar klären. Vorschlag für die Figur ist ein neutrales Ersatzmodell. |
 | O04 | R0-01 | Preise, Verbräuche, Zeit, Belohnungen und Schutz vor Zahlungsunfähigkeit testen. Ziel ist eine spielbare erste Fahrt auch bei übersprungenem Tutorial. |

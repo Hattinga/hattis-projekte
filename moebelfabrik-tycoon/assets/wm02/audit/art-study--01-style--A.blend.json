@@ -1,0 +1,27 @@
+{
+ "source": "art-study/01-style/A.blend",
+ "meshes": 48,
+ "triangles": 42112,
+ "findings": [
+  {
+   "pair": [
+    "Hall_Steel",
+    "Hall_Steel"
+   ],
+   "area": 0.01188,
+   "pairs": 12,
+   "sample": [
+    [
+     -2.799999952316284,
+     1.4829000234603882,
+     1.3269000053405762
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ]
+}

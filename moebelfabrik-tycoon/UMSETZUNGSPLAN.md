@@ -7,10 +7,17 @@
 | ID | Verantwortlich | Lieferumfang | Abnahme |
 |---|---|---|---|
 | AS-01 bis AS-08 | Blender, Lead | [Stil und Referenzmodelle](docs/plan/AS-blender.md) | Vergleichsszenen, Rückimporte und dokumentierte Stilfreigabe |
-| IN-01 | Studio | Referenzpaket in wiederherstellbaren privaten Teststand übernehmen | Avatar greift korrekt, Paket passt auf Quad und Regal, Maß, Kollision, Kamera und Geräteprofil dokumentiert |
-| WM-01 | Blender | [Gesamte Karte](docs/design/WELT.md) und Serienmodule für den Start bauen | Durchgehendes Gelände, Fahrbahnen, Höfe und Platz für Endausbau auf jedem Grundstück |
+| [IN-01 ✓](docs/evidence/IN01.md) | Studio | Referenzpaket in wiederherstellbaren privaten Teststand übernehmen | Avatar greift korrekt, Paket passt auf Quad und Regal, Maß, Kollision, Kamera und Geräteprofil dokumentiert |
+| [WM-01 ✓](docs/evidence/WM01.md) | Blender | [Gesamte Karte](docs/design/WELT.md) und Serienmodule für den Start bauen | Durchgehendes Gelände, Fahrbahnen, Höfe und Platz für Endausbau auf jedem Grundstück |
 | WM-02 | Studio | Fahrbare Karte mit Grundstücken, Baumarkt und Abnehmer integrieren | Streckenvergleich, Stellplätze und Rettungsfunktion gemäß T02 |
-| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden |
+| WM-02B | Studio und Gameplay | [Bodenbuttons, 21 Baukäufe und Ausbauplan für SYS-01 bis R5](docs/plan/TYCOON.md) | [Einzelkäufe und Kollisionen](docs/evidence/WM02B.md), [Kaufrechte mit zwei Clients](docs/evidence/WM02G.md) |
+| WM-02C | Studio | [Fahrten, Bergung und überspringbarer Ladebildschirm](docs/evidence/WM02C-F.md) | Zeiten je Hof, belegte Buchten, Kaltstart |
+| WM-02D | Gameplay | [Begehbarer Baumarkt und Kasse](docs/design/HANDEL.md) | Zwei normale Pakete oder ein großes in der Hand, Übergabe ans geparkte Fahrzeug |
+| WM-02E | Studio | Bedienbares Sektionaltor und durchsichtige Fenster | Freie Sicht, Kollision geschlossen, Hindernis stoppt Schließen |
+| WM-02F | Blender und QA | [Geometrieprüfung](assets/wm02/audit/) | Sichtbare Überschneidungen prüfen und betroffene Modelle ersetzen |
+| WM-02G | Studio und QA | [Mehrspieler und Wegführung](docs/evidence/WM02G.md) | Zwei Clients, Hofrechte, Buchtwechsel, Fahrtrichtung und Restweg |
+| WM-02H | Studio und QA | [Quad und Einparken](docs/evidence/WM02H.md) | Fahrzeitvergleich je Hof, Kurvenstabilität, Bremshinweis und belegte Buchten |
+| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand und Paketübergaben geprüft](docs/evidence/SYS01.md), Regalfach und reale Altprofilkopien offen |
 | R0-01 | Gameplay | Einkauf, Transport, animierter Zuschnitt, Zwischenverkauf | Eine vollständige erste Runde ohne Hilfsbefehle, T04 |
 | R0-02 | Gameplay | Fünf Stationen, Baufortschritt, Tutorial, Firmenidentität | Vom Erstbeitritt bis zum verkauften Hocker einschließlich Überspringen, T05 |
 | R0-03 | Gameplay | Zweite Linie, Stuhl, Mitarbeiter, sichtbare Regale, Pickup und Van | T06, Lagerbestand nach Wiedereinstieg unverändert |
@@ -21,6 +28,7 @@
 | R4-01 | Gameplay | Vierte Halle, Möbelmarkt, Lieferungen, Fuhrpark und Fahrer | T11, Wareneingang und Kundenbetrieb parallel |
 | R5-01 | Gameplay | Nachbestellung, Luxusprogramm, Prestige und Ranglisten | T12, Endausbau ohne weiteren Pflichtreset spielbar |
 | QA-01 | QA | Vollständigen Durchlauf, Geräte, Sprachen und Mehrspielerbetrieb prüfen | [Testmatrix](docs/qa/ABNAHME.md) mit Belegen, Restfehlern und Freigabeentscheidung |
+| OPT-01 | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |
 
 ## So wird eine Phase ausführbar
 

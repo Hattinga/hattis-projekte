@@ -1,0 +1,27 @@
+{
+ "source": "art-study/06-campus/Campus.blend",
+ "meshes": 283,
+ "triangles": 79596,
+ "findings": [
+  {
+   "pair": [
+    "IndustrialLand_Concrete",
+    "IndustrialLand_Panel"
+   ],
+   "area": 0.108682,
+   "pairs": 5,
+   "sample": [
+    [
+     156.03280639648438,
+     -29.524700164794922,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  }
+ ]
+}

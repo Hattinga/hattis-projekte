@@ -1,0 +1,516 @@
+{
+ "asset": "OP_PlotBase",
+ "sha256": "4293975af542fe2644059fd2d59516001014df307ef1437952f510253767c6d7",
+ "frame": "plot",
+ "objects": {
+  "Grass_5F8A3C": {
+   "center": [
+    -0.07597,
+    -0.28725,
+    0.18962
+   ],
+   "size": [
+    98.82027,
+    87.88202,
+    0.37924
+   ],
+   "color": [
+    95,
+    138,
+    60
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 216
+  },
+  "Grass_8BAC56": {
+   "center": [
+    0.0,
+    0.0,
+    0.01
+   ],
+   "size": [
+    99.8,
+    89.8,
+    0.0
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 458
+  },
+  "Ground_A58E6B": {
+   "center": [
+    0.01465,
+    0.00528,
+    0.013
+   ],
+   "size": [
+    95.50215,
+    85.76995,
+    0.006
+   ],
+   "color": [
+    165,
+    142,
+    107
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 413
+  },
+  "Ground_BBA887": {
+   "center": [
+    0.10054,
+    -0.87207,
+    0.01
+   ],
+   "size": [
+    95.84724,
+    88.05586,
+    0.0
+   ],
+   "color": [
+    187,
+    168,
+    135
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1060
+  },
+  "Ground_C6C9C3": {
+   "center": [
+    -10.765,
+    0.0,
+    -1.235
+   ],
+   "size": [
+    78.43,
+    89.9,
+    2.53
+   ],
+   "color": [
+    198,
+    201,
+    195
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 56
+  },
+  "Ground_CDBF9F": {
+   "center": [
+    -0.09781,
+    -0.51808,
+    0.01
+   ],
+   "size": [
+    93.45963,
+    84.52294,
+    0.0
+   ],
+   "color": [
+    205,
+    191,
+    159
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 476
+  },
+  "Site_185ACE": {
+   "center": [
+    33.6,
+    -41.725,
+    2.03
+   ],
+   "size": [
+    3.28,
+    0.03,
+    1.82
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "Site_5F8A3C": {
+   "center": [
+    1.59675,
+    0.219,
+    0.30718
+   ],
+   "size": [
+    86.1154,
+    68.16033,
+    0.61435
+   ],
+   "color": [
+    95,
+    138,
+    60
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 270
+  },
+  "Site_8E9AA0": {
+   "center": [
+    -1.44799,
+    37.54799,
+    1.085
+   ],
+   "size": [
+    87.15598,
+    9.35598,
+    1.93
+   ],
+   "color": [
+    142,
+    154,
+    160
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 520
+  },
+  "Site_94754F": {
+   "center": [
+    -1.94469,
+    39.89877,
+    0.425
+   ],
+   "size": [
+    72.97033,
+    4.15982,
+    0.85
+   ],
+   "color": [
+    148,
+    117,
+    79
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 86
+  },
+  "Site_A9A392": {
+   "center": [
+    9.06276,
+    -2.7347,
+    0.06697
+   ],
+   "size": [
+    72.18921,
+    75.99114,
+    0.13393
+   ],
+   "color": [
+    169,
+    163,
+    146
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 338
+  },
+  "Site_B7BBB6": {
+   "center": [
+    -1.355,
+    37.455,
+    0.245
+   ],
+   "size": [
+    87.55,
+    9.75,
+    0.49
+   ],
+   "color": [
+    183,
+    187,
+    182
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 248
+  },
+  "Site_C9CDC6": {
+   "center": [
+    33.03,
+    -41.7225,
+    1.765
+   ],
+   "size": [
+    1.9,
+    0.025,
+    0.95
+   ],
+   "color": [
+    201,
+    205,
+    198
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 54
+  },
+  "Site_CDBF9F": {
+   "center": [
+    36.52622,
+    38.28955,
+    0.625
+   ],
+   "size": [
+    5.34715,
+    5.19385,
+    1.25
+   ],
+   "color": [
+    205,
+    191,
+    159
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 43
+  },
+  "Site_CFA36A": {
+   "center": [
+    -0.0774,
+    -0.575,
+    1.55
+   ],
+   "size": [
+    88.2452,
+    82.15,
+    3.1
+   ],
+   "color": [
+    207,
+    163,
+    106
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 598
+  },
+  "Site_E2B983": {
+   "center": [
+    43.2,
+    39.82,
+    0.34
+   ],
+   "size": [
+    1.1,
+    0.8,
+    0.16
+   ],
+   "color": [
+    226,
+    185,
+    131
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120
+  },
+  "Site_F4F1E4": {
+   "center": [
+    33.6,
+    -41.7,
+    2.0
+   ],
+   "size": [
+    3.4,
+    0.12,
+    2.0
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 54
+  },
+  "Survey_D9A566": {
+   "center": [
+    -23.0,
+    2.0,
+    0.34
+   ],
+   "size": [
+    31.83,
+    25.81,
+    0.68
+   ],
+   "color": [
+    217,
+    165,
+    102
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 216
+  },
+  "Survey_F0552D": {
+   "center": [
+    -23.0,
+    2.0,
+    0.61
+   ],
+   "size": [
+    31.844,
+    25.824,
+    0.42
+   ],
+   "color": [
+    240,
+    85,
+    45
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 682
+  }
+ },
+ "collision": [
+  {
+   "name": "WestEdge",
+   "center": [
+    -47,
+    0,
+    -1.25
+   ],
+   "size": [
+    6,
+    90,
+    2.5
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Pallet",
+   "center": [
+    -42.6,
+    39.75,
+    0.25
+   ],
+   "size": [
+    3,
+    1.3,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Pallet",
+   "center": [
+    43.2,
+    39.8,
+    0.21
+   ],
+   "size": [
+    1.3,
+    0.9,
+    0.42
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Pallet",
+   "center": [
+    43.6,
+    -39.2,
+    0.07
+   ],
+   "size": [
+    0.9,
+    1.3,
+    0.14
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Pallet",
+   "center": [
+    -43.6,
+    -39.6,
+    0.07
+   ],
+   "size": [
+    1.3,
+    0.9,
+    0.14
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Heap",
+   "center": [
+    36.5,
+    38.2,
+    0.4
+   ],
+   "size": [
+    3.6,
+    3.6,
+    0.8
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SiteFence",
+   "center": [
+    -45,
+    36.4,
+    1.05
+   ],
+   "size": [
+    0.3,
+    7.4,
+    2.1
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SiteFence",
+   "center": [
+    36.8,
+    42.2,
+    1.05
+   ],
+   "size": [
+    11,
+    0.3,
+    2.1
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SiteBoard",
+   "center": [
+    33.6,
+    -41.6,
+    1.5
+   ],
+   "size": [
+    3.4,
+    0.3,
+    3
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": []
+}
