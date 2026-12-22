@@ -90,7 +90,7 @@ local function run()
  check("kept",past.run==1 and past.gems==10 and s.progress.company.color==3 and s.progress.language=="de" and s.profile.revision==revision+1)
  check("second request",select(2,M.rebirth(s,7,0))=="Repeated" and select(2,M.rebirth(s,7,1))=="Missing" and M.legacy(s).gems==10)
  s=reload(s)
- check("after loading",M.legacy(s).run==1 and M.legacy(s).gems==10 and M.restart(s)==nil and not s.started)
+ check("after loading",M.legacy(s).run==1 and M.legacy(s).gems==10 and not M.restart(s).ready and M.restart(s).money==20000 and not s.started)
  act(s,"Starter")
  check("no second tutorial",s.progress.guide==0)
  -- Perks: paid once, effects, limits.

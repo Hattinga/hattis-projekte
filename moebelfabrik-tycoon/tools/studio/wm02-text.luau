@@ -193,6 +193,52 @@ local rows={
  keepText={"Company, gems, permanent perks and language","Firma, Edelsteine, dauerhafte Vorteile und Sprache","Empresa, gemas, ventajas permanentes e idioma","Entreprise, gemmes, avantages permanents et langue","Empresa, gemas, vantagens permanentes e idioma","Azienda, gemme, vantaggi permanenti e lingua","Firmę, klejnoty, stałe ulepszenia i język"},
  cancel={"Cancel","Abbrechen","Cancelar","Annuler","Cancelar","Annulla","Anuluj"},
  failed={"Save unavailable. Nothing changed. Please rejoin.","Spielstand nicht verfügbar. Alles unverändert. Bitte erneut beitreten.","Datos no disponibles. Sin cambios. Vuelve a entrar.","Données indisponibles. Rien de modifié. Reconnecte-toi.","Dados indisponíveis. Nada mudou. Entre novamente.","Dati non disponibili. Nessuna modifica. Rientra.","Brak dostępu do zapisu. Bez zmian. Dołącz ponownie."},
+ TableSaw={"Auto saw","Säge-Automat","Sierra automática","Scie automatique","Serra automática","Sega automatica","Piła automatyczna"},
+ TableSand={"Auto sander","Schleif-Automat","Lijadora automática","Ponceuse automatique","Lixadeira automática","Levigatrice automatica","Szlifierka automatyczna"},
+ TableAssemble={"Assembly robot","Montage-Automat","Robot de montaje","Robot de montage","Robô de montagem","Robot di montaggio","Robot montażowy"},
+ TablePaint={"Paint machine","Lackier-Automat","Pintadora automática","Machine à laquer","Máquina de pintura","Verniciatrice","Lakierka automatyczna"},
+ TablePack={"Packing machine","Pack-Automat","Empaquetadora","Emballeuse","Embaladora","Imballatrice","Pakowarka"},
+ TableLink={"Belt for hand lines","Band für Handlinien","Cinta para puestos manuales","Tapis des postes manuels","Esteira das linhas manuais","Nastro linee manuali","Taśma linii ręcznych"},
+ TablePallet={"Pallet store","Palettenmagazin","Almacén de palés","Réserve de palettes","Estoque de paletes","Deposito pallet","Magazyn palet"},
+ PalletIn={"Pallet place for wood","Palettenplatz Holz","Lugar para palé de madera","Place palette bois","Lugar do palete de madeira","Posto pallet legno","Miejsce na paletę drewna"},
+ PalletOut={"Finished pallet","Fertigpalette","Palé terminado","Palette finie","Palete pronto","Pallet finito","Gotowa paleta"},
+ Feed={"Wood infeed","Holzeinlauf","Entrada de madera","Entrée du bois","Entrada de madeira","Ingresso legno","Podajnik drewna"},
+ Truck={"Small truck","Kleiner Lkw","Camión pequeño","Petit camion","Caminhão pequeno","Camion piccolo","Mała ciężarówka"},
+ Office={"Office","Büro","Oficina","Bureau","Escritório","Ufficio","Biuro"},
+ upgrade={"Upgrade","Ausbau","Mejora","Amélioration","Melhoria","Potenziamento","Ulepszenie"},
+ WoodPallet={"Wood pallet","Holzpalette","Palé de madera","Palette de bois","Palete de madeira","Pallet di legno","Paleta drewna"},
+ Pallet={"Empty pallet","Leerpalette","Palé vacío","Palette vide","Palete vazio","Pallet vuoto","Pusta paleta"},
+ GoodsTableKit={"Table parts","Tischteile","Piezas de mesa","Pièces de table","Peças de mesa","Pezzi di tavolo","Części stołu"},
+ GoodsTableSanded={"Sanded table parts","Geschliffene Tischteile","Piezas de mesa lijadas","Pièces de table poncées","Peças de mesa lixadas","Pezzi di tavolo levigati","Szlifowane części stołu"},
+ GoodsTable={"Raw table","Rohtisch","Mesa cruda","Table brute","Mesa crua","Tavolo grezzo","Surowy stół"},
+ GoodsTablePaint={"Painted table","Lackierter Tisch","Mesa pintada","Table laquée","Mesa pintada","Tavolo laccato","Lakierowany stół"},
+ GoodsTableCarton={"Packed table","Verpackter Tisch","Mesa embalada","Table emballée","Mesa embalada","Tavolo imballato","Stół w kartonie"},
+ ShelfPallet={"Take pallets","Paletten nehmen","Tomar palés","Prendre des palettes","Pegar paletes","Prendi pallet","Weź palety"},
+ lineRun={"Running","Läuft","En marcha","En marche","Funcionando","In funzione","Pracuje"},
+ lineBlocked={"Waiting for space","Wartet auf Platz","Esperando espacio","Attend de la place","Esperando espaço","Attende spazio","Czeka na miejsce"},
+ lineIdle={"Waiting for goods","Wartet auf Ware","Esperando piezas","Attend des pièces","Esperando peças","Attende pezzi","Czeka na towar"},
+ lineOff={"Switched off","Ausgeschaltet","Apagada","Arrêtée","Desligada","Spenta","Wyłączona"},
+ lineIncomplete={"Line not complete","Linie nicht fertig","Línea incompleta","Ligne incomplète","Linha incompleta","Linea incompleta","Linia niegotowa"},
+ lineStop={"Stop line","Linie anhalten","Parar línea","Arrêter la ligne","Parar linha","Ferma linea","Zatrzymaj linię"},
+ lineStart={"Start line","Linie starten","Arrancar línea","Démarrer la ligne","Ligar linha","Avvia linea","Uruchom linię"},
+ lineStopped={"Line stops after the current packages.","Linie stoppt nach den laufenden Paketen.","La línea para tras los paquetes actuales.","La ligne s’arrête après les colis en cours.","A linha para após os pacotes atuais.","La linea si ferma dopo i pacchi in corso.","Linia stanie po bieżących paczkach."},
+ lineStarted={"Line started.","Linie gestartet.","Línea en marcha.","Ligne démarrée.","Linha ligada.","Linea avviata.","Linia uruchomiona."},
+ lineFull={"No space behind this machine.","Dahinter ist kein Platz frei.","No hay espacio detrás de la máquina.","Pas de place après cette machine.","Sem espaço depois da máquina.","Nessuno spazio dopo la macchina.","Brak miejsca za maszyną."},
+ needPallet={"An empty pallet is missing. Buy one at the hardware store.","Es fehlt eine Leerpalette. Gibt es im Baumarkt.","Falta un palé vacío. Cómpralo en la ferretería.","Il manque une palette vide. Achète-la au magasin de bricolage.","Falta um palete vazio. Compre na loja de materiais.","Manca un pallet vuoto. Compralo in ferramenta.","Brakuje pustej palety. Kup ją w markecie."},
+ needTruck={"Come with the small truck.","Komm mit dem kleinen Lkw.","Ven con el camión pequeño.","Viens avec le petit camion.","Venha com o caminhão pequeno.","Vieni con il camion piccolo.","Przyjedź małą ciężarówką."},
+ palletMissing={"Pallet missing","Palette fehlt","Falta un palé","Palette manquante","Falta palete","Manca pallet","Brak palety"},
+ palletEmpty={"Nothing here yet","Noch leer","Aún vacío","Encore vide","Ainda vazio","Ancora vuoto","Jeszcze pusto"},
+ loadPallet={"Load finished goods","Fertigware verladen","Cargar producto terminado","Charger les produits finis","Carregar produtos prontos","Carica prodotti finiti","Załaduj gotowy towar"},
+ insertWood={"Put wood in","Holz einlegen","Colocar madera","Mettre du bois","Colocar madeira","Inserisci legno","Włóż drewno"},
+ openStats={"Show figures","Zahlen ansehen","Ver cifras","Voir les chiffres","Ver números","Vedi i dati","Pokaż dane"},
+ income={"Income","Einnahmen","Ingresos","Recettes","Receitas","Entrate","Przychody"},
+ spent={"Spending","Ausgaben","Gastos","Dépenses","Despesas","Spese","Wydatki"},
+ profit={"Balance","Ergebnis","Resultado","Résultat","Resultado","Risultato","Wynik"},
+ soldCount={"Packages sold","Verkaufte Pakete","Paquetes vendidos","Colis vendus","Pacotes vendidos","Pacchi venduti","Sprzedane paczki"},
+ stockCount={"Finished furniture","Fertige Möbel","Muebles terminados","Meubles finis","Móveis prontos","Mobili finiti","Gotowe meble"},
+ crewCount={"Workers","Mitarbeiter","Empleados","Employés","Funcionários","Addetti","Pracownicy"},
+ thisRun={"This run","Dieser Lauf","Esta partida","Cette partie","Esta rodada","Questa partita","Ten bieg"},
+ tableLine={"Table line","Tischlinie","Línea de mesas","Ligne de tables","Linha de mesas","Linea tavoli","Linia stołów"},
 }
 function L.detect(locale)
  local code=string.lower(string.sub(locale or "",1,2))
@@ -203,6 +249,9 @@ function L.text(code,key)
  if not row and type(key)=="string" then
   -- Names made of two parts: hiring for a station, stations of the chair line, chair goods in the shelf.
   local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
+  local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
+  if better then return L.text(code,"upgrade").." · "..L.text(code,better) end
+  if packed then return L.text(code,"GoodsTableCarton") end
   if hired then return L.text(code,"worker").." · "..L.text(code,if hired=="Saw" then "bench" else hired) end
   if chair then return L.text(code,"chair").." · "..L.text(code,if chair=="Saw" then "bench" else chair) end
   if stored then return L.text(code,({Cut="GoodsChairKit",Sanded="GoodsChairSanded",Raw="GoodsChair",Painted="GoodsChairPaint",Packed="GoodsChairCarton"})[stored] or stored) end

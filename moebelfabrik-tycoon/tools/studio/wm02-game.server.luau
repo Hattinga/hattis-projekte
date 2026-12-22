@@ -47,6 +47,15 @@ for _,id in M.chairs do markers[id]={line[id].x,line[id].y-2.4} end
 for _,id in M.all do markers["Hire"..id]={line[id].x+.9,line[id].y+2.1} end
 markers.Shelf2={-36.4,.5}
 for _,id in {"Pickup","Van"} do markers[id]={V.park[id][1],-33.5} end
+-- Automatic line (R1-01): pads in the aisle between the hiring pads of the chair line. The upgrade uses the same pad.
+for i,id in M.auto do
+ markers[id]={({-12.5,-15.4,-19.4,-27.5,-31.5})[i],6.6}
+ markers[id.."2"]=markers[id]
+end
+markers.PalletIn={-2.6,6.9}
+markers.Truck={-.6,-4.4}
+markers.TableLink={-15.7,0}
+markers.Office={-10.4,1.9}
 local solids={
  Base={{-23,2,32,26,.05,-.025}},
  Left={{-38.88,2,.29,26,5.96}},Right={{-7.12,2,.29,26,5.96}},
@@ -81,6 +90,19 @@ for _,id in M.chairs do
 end
 solids.Shelf2={table.clone(solids.Shelf[1])}
 solids.Shelf2[1][2]+=V.SHELF2
+-- Automatic line, from the collision boxes in assets/opus/auto/manifest.json.
+for i,id in M.auto do
+ local x=-12.5-4.5*(i-1)
+ solids[id]={{x,8.8,2.4,1.94,2.02}}
+ if i>1 then table.insert(solids[id],{x+1.48,8.8,.55,.9,.93}) end
+ if i<5 then table.insert(solids[id],{x-1.98,8.8,1.55,.9,.93}) end
+end
+for _,row in {{-5.13,8.8,3.46,.9,.93},{-9.28,8.8,3.84,.9,.93}} do table.insert(solids.TableSaw,row) end
+for _,row in {{-32.85,8.8,3.2,.9,.93},{-34,10.5,.9,2.5,.93},{-20.9,12.2,27.1,.9,.93},{-6.39,12.2,.98,.9,.93},{-4.7,14.4,1.42,1.27,1.1}} do table.insert(solids.TablePack,row) end
+solids.PalletIn={{-4.8,6.9,1.48,1.28,.3},{-5.78,7.25,.34,.32,1.22}}
+solids.Office={{-7.79,1.9,.66,1.7,.78},{-8.52,1.9,.5,.5,1.05}}
+solids.TableLink={{-17.37,-5.2,.66,.56,.8},{-17.63,-5.2,.08,.5,3.2},{-15.87,4.8,.66,.56,.8},{-16.13,4.8,.08,.5,3.2}}
+for _,y in {-5.85,-3.2,-.5,2.3,5.75,7.45,10.25} do for _,x in {-15.53,-14.87} do table.insert(solids.TableLink,{x,y,.06,.06,2.5}) end end
 local function pos(plot,x,y,z)
  return plot:GetPivot()*CFrame.new(x/.28,z/.28,-y/.28)
 end
@@ -105,6 +127,7 @@ local function say(p,key,arg,bonus)
  p:SetAttribute("WMHint",msg)
  p:SetAttribute("WMNotice",(p:GetAttribute("WMNotice") or 0)+1)
 end
+local art=V.art
 -- Touch and desktop prompts share a server handler, including all range and ownership checks.
 local actions=setmetatable({},{__mode="k"})
 local function bind(pr,fn)
@@ -252,7 +275,7 @@ local construct
 function construct(s,id)
  local station=id:match("^Hire(%a+)$")
  if station then Crew.hire(s,station) return end
- if id=="Pickup" or id=="Van" then
+ if V.park[id] then
   s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
   brand(s,s.rigs[id])
   return
@@ -281,7 +304,7 @@ function construct(s,id)
   local at=line[id]
   local shift=if at and at.base then CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28) elseif id=="Shelf2" then CFrame.new(0,0,-V.SHELF2/.28) else CFrame.identity
   for _,o in kit:GetDescendants() do
-   if o:IsA("MeshPart") and o.Name:match(if at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") then
+   if o:IsA("MeshPart") and o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") then
     local mesh=o:Clone()
     mesh.CFrame=s.plot:GetPivot()*shift*o.CFrame
     mesh.Parent=group
@@ -289,6 +312,7 @@ function construct(s,id)
   end
  end
  if id=="Gate" then setupGate(s,group) end
+ if id=="TablePack" then construct(s,"TablePallet") end
  brand(s,group)
  if id=="Starter" then brand(s,s.rig) signboard(s) end
  group.Parent=s.folder
@@ -302,7 +326,7 @@ function construct(s,id)
   construct(s,"Interior")
  end
 end
-local outside={Pickup=true,Van=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
+local outside={Pickup=true,Van=true,Truck=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
 local function showButton(s,id,pr,enabled)
  local anchor=pr.Parent
  pr.Enabled=enabled
@@ -313,7 +337,7 @@ local function showButton(s,id,pr,enabled)
  end
  if pad then return end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and not art[id] then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local t=markers[id]
@@ -388,6 +412,16 @@ local function plan(s)
    if r.source=="Hand" then carried=carried or id end
   elseif r.state=="NeedSupply" then need=need or id end
  end
+ -- The automatic line comes first, it earns the most.
+ if d.built.TablePack then
+  for _,id in V.lineOrder do
+   local r=M.station(d,id,time())
+   if not r then continue end
+   if r.state=="Fill" then fill=id
+   elseif r.state=="NeedSupply" then need=id
+   elseif id=="PalletOut" and r.state=="NeedPallet" then need="TablePallet" end
+  end
+ end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
  local full=space<=0
@@ -398,15 +432,16 @@ local function plan(s)
  if forCrew(d) then return "toShelf",M.stage((forCrew(d))),s.shelf.Parent.Position,home end
  local till=world.Market.Checkout.Position
  if need then
-  local kind=M.stations[need].supply
+  local kind=M.fills[need].supply
   if d.profile.money>=M.supplies[kind].price[1] then return "buySupply",M.supplies[kind].stage,till,"Market" end
  end
  local sale=M.sale(d)
  if sale then return "toDealer",M.stage(sale),world.Dealer:GetAttribute("Bay2"),"Dealer" end
  if M.used(d,"Hand")>0 then return if d.vehicle=="Quad" then "stow" else "stowVehicle",d.vehicle,s.rig.Chassis.Position,home end
+ if M.used(d,"PalletOut")>0 then return "loadPallet","TischKarton",stationAt(s,"PalletOut"),home end
  local _,_,stored=M.shelf(d)
  for _,id in stored do
-  if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" and not wanted(d,M.takes[id]) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
+  if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" and id~="ShelfPallet" and not wanted(d,M.takes[id]) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
  end
  -- Restock before the next wood, so the line does not stop halfway.
  for _,id in M.all do
@@ -437,7 +472,7 @@ local function syncRestart(s)
  for _,goal in r.goals do table.insert(goals,goal.stage..":"..(if goal.done then 1 else 0)) end
  p:SetAttribute("WMRestart",r.money.."|"..r.gems.."|"..table.concat(goals,","))
  local missing={}
- for id in M.prices do if not d.built[id] then table.insert(missing,id) end end
+ for id in M.prices do if not d.built[id] and M.unlocked(d,id) then table.insert(missing,id) end end
  table.sort(missing,function(a,b)
   if M.prices[a]~=M.prices[b] then return M.prices[a]<M.prices[b] end
   return a<b
@@ -445,13 +480,39 @@ local function syncRestart(s)
  for i,id in missing do missing[i]=id..":"..M.prices[id] end
  p:SetAttribute("WMMissing",table.concat(missing,","))
 end
+-- Lamps and turning parts of the machines follow the attribute State on every client.
+local function syncLine(s)
+ if not s.data.built.TableSaw then return end
+ local now=time()
+ for _,id in M.auto do
+  local state=M.machine(s.data,id,now)
+  for _,name in {id,id.."2"} do
+   local group=s.folder:FindFirstChild(name)
+   if group and group:GetAttribute("State")~=state then group:SetAttribute("State",state) end
+  end
+ end
+ for _,id in V.lineOrder do
+  local r=M.station(s.data,id,now)
+  s.player:SetAttribute("WMSt"..id,if r then r.state.."|"..r.stock.."|"..(r.limit or 0) else nil)
+ end
+end
+-- Totals of this run for the office desk.
+local function syncOffice(s)
+ local d=s.data
+ if not d.built.Office then s.player:SetAttribute("WMOffice",nil) return end
+ local stats=d.progress.stats or {}
+ local goods,crew=0,0
+ for _,b in d.profile.batches do if M.stage(b):find("[Kk]arton$") then goods+=M.units(b) end end
+ for _,id in M.all do if M.hired(d,id) then crew+=1 end end
+ s.player:SetAttribute("WMOffice",("%d|%d|%d|%d|%d"):format(stats.income or 0,stats.spent or 0,stats.sold or 0,goods,crew))
+end
 local function sync(s)
  local p=s.player
  local profile=s.data.profile
  local load=M.load(s.data)
  p:SetAttribute("WMPlot",s.plot.Name)
  p:SetAttribute("WMMoney",profile.money)
- p:SetAttribute("WMTotal",M.total)
+ p:SetAttribute("WMTotal",M.totalOf(s.data))
  p:SetAttribute("WMCount",s.data.count)
  p:SetAttribute("WMStarter",s.data.started)
  local guide=s.data.progress.guide
@@ -473,7 +534,7 @@ local function sync(s)
  p:SetAttribute("WMRackItems",items(s.data,"Rack"))
  for id,pr in s.buttons do showButton(s,id,pr,M.available(s.data,id)) end
  for id,pr in s.stations do
-  local r=M.station(s.data,id)
+  local r=M.station(s.data,id,time())
   pr.Enabled=r~=nil
   p:SetAttribute("WMSt"..id,if r then r.state.."|"..r.stock.."|"..(r.limit or 0) else nil)
   local group=s.folder:FindFirstChild(id)
@@ -490,6 +551,7 @@ local function sync(s)
  p:SetAttribute("WMShelfMain",main)
  p:SetAttribute("WMShelfList",table.concat(stored,","))
  s.shelf.Enabled=s.data.built.Shelf==true
+ s.desk.Enabled=s.data.built.Office==true
  local sale,price=M.sale(s.data)
  p:SetAttribute("WMSale",price or 0)
  p:SetAttribute("WMSaleStage",if sale then M.stage(sale) else nil)
@@ -503,6 +565,8 @@ local function sync(s)
  p:SetAttribute("WMTarget",target)
  p:SetAttribute("WMDestination",destination)
  syncRestart(s)
+ syncLine(s)
+ syncOffice(s)
  if s.rig then V.display(s) end
  s.last=load
 end
@@ -544,7 +608,7 @@ local function awaitWork(s)
 end
 local refusals={
  Reserve="reserve",Cash="cash",NeedCut="needCut",ShelfFull="shelfFull",Full="noRoom",
- Busy="busy",Crew="crewWorks",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked"
+ Busy="busy",Crew="crewWorks",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked",NeedTruck="needTruck"
 }
 local function transact(s,id)
  if sessions[s.player]~=s or os.clock()<(s.cooldown or 0) then return end
@@ -569,23 +633,33 @@ local function transact(s,id)
   if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,"sold",payout,bonus) end
  elseif id=="Stow" then say(s.player,"loaded")
  elseif id=="ShelfPut" then say(s.player,"stored")
- elseif id:match("Fill$") then say(s.player,"filled")
+ elseif id=="LineSwitch" then say(s.player,if s.data.off then "lineStopped" else "lineStarted")
+ elseif id=="PalletLoad" then say(s.player,"loaded")
+ elseif id:match("Fill$") or id=="FeedPut" or id=="Unload" then say(s.player,"filled")
  elseif M.orders[id] then say(s.player,"bought")
  else say(s.player,"taken") end
  sync(s)
 end
 -- E at a station: does what M.station offers, as long as goods from the ATV are close enough.
 local function operate(s,id)
- local r=M.station(s.data,id)
+ local r=M.station(s.data,id,time())
  if not r or r.state=="Busy" then return end
  local p=s.player
+ -- The tail lift of the vehicles reaches a little further at the line.
+ local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 else 14)/.28
+ if far and r.source=="Rack" and r.other then transact(s,r.other) return end
+ if not r.action and r.other then transact(s,r.other) return end
+ if not r.action and not line[id] then
+  local text=({NeedSupply="needSupply",NeedWood="bring",NeedPallet="needPallet",Blocked="lineFull",Ready="noRoom"})[r.state]
+  if text then say(p,text) end
+  return
+ end
  if not r.action then
   say(p,if r.state=="Crew" then "crewWorks" elseif r.state=="NeedSupply" then "needSupply" elseif id=="Saw" then "bring" else "needInput")
   return
  end
- local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>7/.28
  if far and r.source=="Rack" then say(p,"near") return end
- if far and r.state=="Ready" then
+ if far and r.state=="Ready" and line[id] then
   local b=M.at(s.data,M.stations[id].out)
   if b and M.used(s.data,"Hand")+M.units(b)>2 then say(p,"freeHands") return end
  end
@@ -649,7 +723,7 @@ end)
 companyRemote.Parent=game.ReplicatedStorage
 -- New run: the plot becomes the empty site again, the prompts stay.
 local function clearPlot(s)
- local keep={[s.shelf.Parent]=true}
+ local keep={[s.shelf.Parent]=true,[s.desk.Parent]=true}
  for _,list in {s.buttons,s.stations} do for _,pr in list do keep[pr.Parent]=true end end
  for _,o in s.folder:GetChildren() do if not keep[o] then o:Destroy() end end
  for id in s.crew do s.player:SetAttribute("WMCrew"..id,nil) end
@@ -745,6 +819,20 @@ local function join(p)
    if owner==p and near(p,pr) and s.rig then operate(s,id) end
   end)
  end
+ for id,at in V.auto do
+  local pr=prompt(folder,"Work"..id,pos(plot,at[1],at[2],1.2),tr(s,id),"",10)
+  pr.Enabled=false
+  pr:SetAttribute("WMOwner",p.UserId)
+  pr:SetAttribute("WMStation",id)
+  s.stations[id]=pr
+  bind(pr,function(owner)
+   if owner==p and near(p,pr) and s.rig then operate(s,id) end
+  end)
+ end
+ -- The desk only shows numbers, the HUD opens the page by itself.
+ s.desk=prompt(folder,"Desk",pos(plot,-9.2,1.9,1.2),tr(s,"Office"),"",9)
+ s.desk.Enabled=false
+ s.desk:SetAttribute("WMOwner",p.UserId)
  s.shelf=prompt(folder,"Store",pos(plot,-37.7,-1.5,1.2),tr(s,"Shelf"),"",10)
  s.shelf:SetAttribute("WMOwner",p.UserId)
  bind(s.shelf,function(owner)
@@ -819,6 +907,15 @@ bind(checkout,function(p)
   local supply=M.supplies[kind]
   table.insert(goods,{id=kind,icon=if kind=="Paint" then "Lacquer" else kind,price=supply.price,uses=supply.uses,open=M.open(s.data,kind)~=nil,station=({Screws="Assemble",Paint="Paint",Wrap="Pack"})[kind]})
  end
+ local built=s.data.built
+ if built.Truck then
+  local order=M.orders.WoodPallet
+  table.insert(goods,2,{id="WoodPallet",icon="WoodPallet",price={0,order.price},uses={0,order.count*2},open=true,single=true})
+ end
+ if built.TableSaw then
+  local supply=M.supplies.Pallet
+  table.insert(goods,{id="Pallet",icon="Pallet",price=supply.price,uses=supply.uses,open=built.TablePack==true,station="TablePack"})
+ end
  shopRemote:FireClient(p,s.ticket,parked(s),goods)
 end)
 shopRemote.OnServerEvent:Connect(function(p,id,ticket)
@@ -879,7 +976,7 @@ recover.OnServerEvent:Connect(function(p)
  local distance,best=math.huge,nil
  for _,cf in world.RoadCandidates:GetAttributes() do
   local dist=(cf.Position-here).Magnitude
-  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,0),(if s.data.vehicle=="Quad" then Vector3.new(6,7,10) else Vector3.new(8,8,18)),params)==0 then
+  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,0),(if s.data.vehicle=="Quad" then Vector3.new(6,7,10) elseif s.data.vehicle=="Truck" then Vector3.new(9,10,24) else Vector3.new(8,8,18)),params)==0 then
    distance,best=dist,cf
   end
  end
@@ -914,7 +1011,9 @@ for _,p in players:GetPlayers() do task.spawn(join,p) end
 task.spawn(function()
  while task.wait(.15) do
   for _,s in sessions do
-   if next(s.crew) and Crew.step(s,time()) then sync(s) end
+   local moved=next(s.crew) and Crew.step(s,time())
+   moved=M.line(s.data,time()) or moved
+   if moved then sync(s) else syncLine(s) end
   end
  end
 end)

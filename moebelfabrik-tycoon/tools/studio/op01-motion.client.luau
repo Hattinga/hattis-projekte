@@ -116,6 +116,33 @@ local function dust(st,def)
  return {part=a,emitter=e,sound=if def.sound then sound(a,9114769852,.45,true) else nil}
 end
 
+-- Travel on the automatic line in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
+local slide={TableBelt1=5.5,TableBelt2=5.5,TableLink=5.5}
+local corners={TableBelt1={Vector3.new(-34,.984,-8.8),Vector3.new(-34,.984,-12.2)}}
+local lifts={
+ {Vector3.new(-17.3,.984,5.2),Vector3.new(-17.3,2.684,5.2),Vector3.new(-15.2,2.684,5.2)},
+ {Vector3.new(-15.8,.984,-4.8),Vector3.new(-15.8,2.684,-4.8),Vector3.new(-15.2,2.684,-4.8)}
+}
+local function travel(st,slot,from)
+ if not slot then return nil end
+ local seconds=slide[slot] or (slot:match("^Table%a+Work$") or slot:match("^Table%a+Out$")) and 1.3 or slot:match("^Feed") and .9
+ if not seconds then return nil end
+ local via=corners[slot]
+ if slot=="TableLink" then via=lifts[if st.pivot:PointToObjectSpace(from.Position).Z>0 then 1 else 2] end
+ return seconds,via
+end
+-- Point at share a of the way along the corners, at constant speed.
+local function along(points,a)
+ local total=0
+ for i=2,#points do total+=(points[i]-points[i-1]).Magnitude end
+ local way=a*total
+ for i=2,#points do
+  local d=(points[i]-points[i-1]).Magnitude
+  if way<=d or i==#points then return points[i-1]:Lerp(points[i],if d>0 then math.min(way/d,1) else 1) end
+  way-=d
+ end
+ return points[1]
+end
 -- A package that moved is rebuilt. Fly a ghost from its last pose.
 local flights={}
 local function watchBatch(st,model)
@@ -129,14 +156,23 @@ local function watchBatch(st,model)
   for _,o in model:GetChildren() do if o:IsA("BasePart") then table.insert(list,o) end end
   if not model.Parent or #list==0 then return end
   local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
-  local id=model.Name
+  -- The name changes with the goods, the number stays.
+  local id=model.Name:match("%d+$") or model.Name
   local from=st.last[id]
   local to=list[1].Position
   st.live[id]=list[1]
   -- Long trips happened while out of view.
-  if not from or (from.Position-to).Magnitude<.7 or (from.Position-to).Magnitude>45 then return end
+  local seconds,via
+  if from then seconds,via=travel(st,model:GetAttribute("Slot"),from) end
+  if not from or (from.Position-to).Magnitude<.7 or (from.Position-to).Magnitude>(if seconds then 140 else 45) then return end
   if not root or (root.Position-to).Magnitude>REACH then return end
-  local flight={t=0,parts={},origin=from,lead=list[1]}
+  local flight={t=0,parts={},origin=from,lead=list[1],seconds=seconds}
+  if via then
+   -- Corners are floor points of the package, so keep its height above them.
+   flight.points={from.Position}
+   for _,p in via do table.insert(flight.points,st.pivot*(p/M)) end
+   table.insert(flight.points,to)
+  end
   for _,o in list do
    local ghost=o:Clone()
    for _,c in ghost:GetChildren() do c:Destroy() end
@@ -155,7 +191,7 @@ end
 
 -- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
 local rises={}
-local skip={Goods=true,Quad=true,Pickup=true,Van=true,Gate=true}
+local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,Gate=true}
 local function watchBuild(st,group)
  if skip[group.Name] or not group:IsA("Model") or os.clock()-st.born<4 then return end
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
@@ -176,6 +212,7 @@ end
 local bars={
  Quad={mesh="_ATVBar_",base=Vector3.new(0,.17,-.42)/M,axis=Vector3.new(0,.245,.105).Unit,turn=.8},
  Pickup={mesh="PickupBar_",base=Vector3.new(-.19,.425,-.33)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
+ Truck={mesh="TruckBar_",base=Vector3.new(-.3,.965,-2.115)/M,axis=Vector3.new(0,.73847,.67429),turn=2.6},
  Van={mesh="VanBar_",base=Vector3.new(-.22,.64,-.37)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
 }
 local function watchQuad(st,rig)
@@ -309,13 +346,49 @@ world.ChildAdded:Connect(function(c)
  if c.Name=="West" or c.Name=="Heide" or c.Name=="Hang" or c.Name=="Au" or c.Name=="Muehle" or c.Name=="Sued" then watchPlot(c) end
 end)
 
+-- Automatic line: the signal tower shows the state by lamp position and colour, tools turn while it works.
+local lit={Run="G",Blocked="Y",NeedSupply="R",NeedWood="R"}
+local machines={}
+local lampColor={G=Color3.fromHex("10B673"),Y=Color3.fromHex("FFBF50"),R=Color3.fromHex("E5484D")}
+local function lamps(group)
+ local m=machines[group]
+ if not m then
+  m={spins={}}
+  machines[group]=m
+  group.Destroying:Once(function() machines[group]=nil end)
+ end
+ local on=lit[group:GetAttribute("State")]
+ m.run=group:GetAttribute("State")=="Run"
+ for _,o in group:GetChildren() do
+  local lamp=o.Name:match("Lamp(%u)_")
+  if lamp then
+   o.Material=if lamp==on then Enum.Material.Neon else Enum.Material.SmoothPlastic
+   o.Color=if lamp==on then lampColor[lamp] else lampColor[lamp]:Lerp(Color3.new(),.65)
+  elseif o.Name:find("Spin") and not m.spins[o] then
+   -- A round part has two equal sides, the third one is its axis.
+   local x,y,z=o.Size.X,o.Size.Y,o.Size.Z
+   local dx,dy,dz=math.abs(y-z),math.abs(x-z),math.abs(x-y)
+   m.spins[o]={o.CFrame,if dx<=dy and dx<=dz then Vector3.xAxis elseif dy<=dz then Vector3.yAxis else Vector3.zAxis}
+  end
+ end
+end
+task.spawn(function()
+ while task.wait(.4) do
+  for _,st in plots do
+   local f=st.plot:FindFirstChild("Business")
+   for _,group in if f then f:GetChildren() else {} do
+    if group:GetAttribute("State") then lamps(group) end
+   end
+  end
+ end
+end)
 local function finishFlight(f,i)
  for _,row in f.parts do
   row[1]:Destroy()
   if row[2].Parent then row[2].LocalTransparencyModifier=0 end
  end
  table.remove(flights,i)
- if f.lead.Parent then
+ if f.lead.Parent and not f.seconds then
   local s=sound(f.lead,9113466745,.3,false)
   s.PlayOnRemove=false s:Play()
   s.Ended:Once(function() s:Destroy() end)
@@ -393,13 +466,26 @@ run.RenderStepped:Connect(function(dt)
    end
   end
  end
+ local angle=os.clock()*9%(2*math.pi)
+ for group,m in machines do
+  if not m.run or not group.Parent then continue end
+  for o,row in m.spins do
+   if not o.Parent then m.spins[o]=nil
+   elseif (row[1].Position-eye).Magnitude<REACH then o.CFrame=row[1]*CFrame.fromAxisAngle(row[2],angle) end
+  end
+ end
  for i=#flights,1,-1 do
   local f=flights[i]
-  f.t+=dt/.45
+  f.t+=dt/(f.seconds or .45)
   if f.t>=1 or not f.lead.Parent then finishFlight(f,i) continue end
-  local a=ease(f.t)
   local goal=f.lead.CFrame
-  local cf=f.origin:Lerp(goal,a)+Vector3.new(0,math.sin(a*math.pi)*1.3,0)
+  local cf
+  if f.points then cf=goal.Rotation+along(f.points,f.t)
+  elseif f.seconds then cf=goal.Rotation+f.origin.Position:Lerp(goal.Position,f.t)
+  else
+   local a=ease(f.t)
+   cf=f.origin:Lerp(goal,a)+Vector3.new(0,math.sin(a*math.pi)*1.3,0)
+  end
   for _,row in f.parts do row[1].CFrame=cf*row[3] end
  end
  for i=#rises,1,-1 do

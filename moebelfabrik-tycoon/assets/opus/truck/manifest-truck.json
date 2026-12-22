@@ -1,0 +1,1013 @@
+{
+ "asset": "OP_Truck",
+ "sha256": "79b13ff026b44dd13a245e63eb01889ec965137c7fe400e802da3ce415ba6d0b",
+ "frame": "local",
+ "triangles": 10812,
+ "forward": [
+  0,
+  -1,
+  0
+ ],
+ "bounds": {
+  "min": [
+   -1.095,
+   -2.806,
+   0.0002
+  ],
+  "max": [
+   1.095,
+   3.3,
+   2.45
+  ],
+  "size": [
+   2.19,
+   6.106,
+   2.4498
+  ]
+ },
+ "objects": {
+  "TruckBar_1D2126": {
+   "center": [
+    0.3,
+    -2.115,
+    1.605
+   ],
+   "size": [
+    0.359,
+    0.24893,
+    0.26891
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 244
+  },
+  "TruckLBack_22252A": {
+   "center": [
+    0.86,
+    1.7,
+    0.42
+   ],
+   "size": [
+    0.22,
+    0.8395,
+    0.8395
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 476
+  },
+  "TruckLBack_B1BFC5": {
+   "center": [
+    0.86,
+    1.7,
+    0.42
+   ],
+   "size": [
+    0.209,
+    0.516,
+    0.516
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 244
+  },
+  "TruckLFront_22252A": {
+   "center": [
+    0.86,
+    -1.7,
+    0.42
+   ],
+   "size": [
+    0.22,
+    0.8395,
+    0.8395
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 476
+  },
+  "TruckLFront_B1BFC5": {
+   "center": [
+    0.86,
+    -1.7,
+    0.42
+   ],
+   "size": [
+    0.209,
+    0.516,
+    0.516
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 244
+  },
+  "TruckPallet_C8905B": {
+   "center": [
+    0.0,
+    1.65,
+    1.0225
+   ],
+   "size": [
+    0.8,
+    1.2,
+    0.1
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 72
+  },
+  "TruckPallet_E8BF8C": {
+   "center": [
+    0.0,
+    1.65,
+    1.034
+   ],
+   "size": [
+    0.8,
+    1.2,
+    0.123
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108
+  },
+  "TruckPallet_F0CFA0": {
+   "center": [
+    0.0,
+    1.65,
+    1.023
+   ],
+   "size": [
+    0.8,
+    1.2,
+    0.145
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "TruckRBack_22252A": {
+   "center": [
+    -0.86,
+    1.7,
+    0.42
+   ],
+   "size": [
+    0.22,
+    0.8395,
+    0.8395
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 476
+  },
+  "TruckRBack_B1BFC5": {
+   "center": [
+    -0.86,
+    1.7,
+    0.42
+   ],
+   "size": [
+    0.209,
+    0.516,
+    0.516
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 244
+  },
+  "TruckRFront_22252A": {
+   "center": [
+    -0.86,
+    -1.7,
+    0.42
+   ],
+   "size": [
+    0.22,
+    0.8395,
+    0.8395
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 476
+  },
+  "TruckRFront_B1BFC5": {
+   "center": [
+    -0.86,
+    -1.7,
+    0.42
+   ],
+   "size": [
+    0.209,
+    0.516,
+    0.516
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 244
+  },
+  "Truck_1D2126": {
+   "center": [
+    0.0,
+    0.25631,
+    1.22865
+   ],
+   "size": [
+    2.19,
+    6.08738,
+    2.05729
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3438
+  },
+  "Truck_22252A": {
+   "center": [
+    -0.0,
+    -0.17848,
+    1.04
+   ],
+   "size": [
+    0.47,
+    1.07304,
+    0.18
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Truck_343A41": {
+   "center": [
+    0.7575,
+    -0.26,
+    0.64
+   ],
+   "size": [
+    0.395,
+    0.72,
+    0.36
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "Truck_3855FA": {
+   "center": [
+    0.0,
+    0.16556,
+    1.445
+   ],
+   "size": [
+    1.97,
+    5.78689,
+    2.01
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1708
+  },
+  "Truck_83B4CB": {
+   "center": [
+    0.0,
+    -1.85851,
+    1.78767
+   ],
+   "size": [
+    1.84888,
+    1.56501,
+    0.81101
+   ],
+   "color": [
+    131,
+    180,
+    203
+   ],
+   "transparency": 0.75,
+   "material": "Glass",
+   "triangles": 116
+  },
+  "Truck_B1BFC5": {
+   "center": [
+    0.0,
+    0.2445,
+    1.20275
+   ],
+   "size": [
+    2.166,
+    6.101,
+    1.6505
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 852
+  },
+  "Truck_CDB78E": {
+   "center": [
+    0.0,
+    0.19431,
+    1.336
+   ],
+   "size": [
+    1.977,
+    5.85139,
+    0.808
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 554
+  },
+  "Truck_F4F8FF": {
+   "center": [
+    0.0,
+    0.20792,
+    0.8925
+   ],
+   "size": [
+    1.92,
+    5.96216,
+    0.875
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 220
+  },
+  "Truck_FCB739": {
+   "center": [
+    0.0,
+    0.25659,
+    1.53375
+   ],
+   "size": [
+    1.92,
+    5.86482,
+    1.8175
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 280
+  },
+  "Truck_FF3738": {
+   "center": [
+    0.0,
+    1.195,
+    1.29225
+   ],
+   "size": [
+    1.92,
+    4.196,
+    1.0195
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 76
+  }
+ },
+ "wheels": {
+  "TruckLFront": {
+   "center": [
+    0.86,
+    -1.7,
+    0.42
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.42,
+   "width": 0.22
+  },
+  "TruckRFront": {
+   "center": [
+    -0.86,
+    -1.7,
+    0.42
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.42,
+   "width": 0.22
+  },
+  "TruckLBack": {
+   "center": [
+    0.86,
+    1.7,
+    0.42
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.42,
+   "width": 0.22
+  },
+  "TruckRBack": {
+   "center": [
+    -0.86,
+    1.7,
+    0.42
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.42,
+   "width": 0.22
+  }
+ },
+ "recolor": [
+  "Truck_3855FA"
+ ],
+ "seat": {
+  "point": [
+   0.3,
+   -1.62,
+   1.27
+  ],
+  "forward": [
+   0,
+   -1,
+   0
+  ],
+  "note": "Oberkante Sitz unter der H\u00fcfte; Platz f\u00fcr 1,12 m Armbreite und 0,95 m bis Scheitel"
+ },
+ "steering": {
+  "pivot": [
+   0.3,
+   -2.115,
+   1.605
+  ],
+  "axis": [
+   0.0,
+   0.73847,
+   0.67429
+  ],
+  "radius": 0.165,
+  "range": [
+   -110,
+   110
+  ],
+  "note": "Achse zeigt zum Fahrer"
+ },
+ "slots": [
+  {
+   "point": [
+    -0.67,
+    1.04,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    1.04,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    1.04,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    1.04,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.67,
+    1.65,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    1.65,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    1.65,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    1.65,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.67,
+    2.26,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    2.26,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    2.26,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    2.26,
+    1.098
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.67,
+    1.04,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    1.04,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    1.04,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    1.04,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.67,
+    1.65,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    1.65,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    1.65,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    1.65,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.67,
+    2.26,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    -0.23,
+    2.26,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.23,
+    2.26,
+    1.708
+   ],
+   "yaw": 0
+  },
+  {
+   "point": [
+    0.67,
+    2.26,
+    1.708
+   ],
+   "yaw": 0
+  }
+ ],
+ "pairs": [
+  {
+   "point": [
+    -0.45,
+    1.04,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    1.04,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "point": [
+    -0.45,
+    1.65,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    5,
+    6
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    1.65,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    7,
+    8
+   ]
+  },
+  {
+   "point": [
+    -0.45,
+    2.26,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    9,
+    10
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    2.26,
+    1.098
+   ],
+   "yaw": 0,
+   "slots": [
+    11,
+    12
+   ]
+  },
+  {
+   "point": [
+    -0.45,
+    1.04,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    13,
+    14
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    1.04,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    15,
+    16
+   ]
+  },
+  {
+   "point": [
+    -0.45,
+    1.65,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    17,
+    18
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    1.65,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    19,
+    20
+   ]
+  },
+  {
+   "point": [
+    -0.45,
+    2.26,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    21,
+    22
+   ]
+  },
+  {
+   "point": [
+    0.45,
+    2.26,
+    1.708
+   ],
+   "yaw": 0,
+   "slots": [
+    23,
+    24
+   ]
+  }
+ ],
+ "door": [
+  1.58,
+  -1.8,
+  0
+ ],
+ "rear": [
+  0,
+  4.05,
+  0
+ ],
+ "collision": [
+  {
+   "name": "Base",
+   "center": [
+    0.0,
+    0.24,
+    0.675
+   ],
+   "size": [
+    1.04,
+    5.92,
+    0.45
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Cab",
+   "center": [
+    0.0,
+    -1.9,
+    1.685
+   ],
+   "size": [
+    1.86,
+    1.72,
+    1.51
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Deck",
+   "center": [
+    0.0,
+    1.095,
+    0.925
+   ],
+   "size": [
+    2.0,
+    4.09,
+    0.05
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Head",
+   "center": [
+    0.0,
+    -0.92,
+    1.475
+   ],
+   "size": [
+    1.9,
+    0.06,
+    1.05
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "BoardL",
+   "center": [
+    0.97,
+    1.095,
+    1.105
+   ],
+   "size": [
+    0.06,
+    4.09,
+    0.31
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "BoardR",
+   "center": [
+    -0.97,
+    1.095,
+    1.105
+   ],
+   "size": [
+    0.06,
+    4.09,
+    0.31
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Lift",
+   "center": [
+    0.0,
+    3.255,
+    0.9
+   ],
+   "size": [
+    1.56,
+    0.09,
+    0.7
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": []
+}

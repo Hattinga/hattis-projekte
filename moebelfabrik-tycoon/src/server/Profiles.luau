@@ -10,7 +10,8 @@ export type BeltPermit = {revision: number, price: number, sourceId: string, tar
 export type Progress = {version: number, selectedRecipeId: string, selectedRecipeVersion: number,
 	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?,
 	guide: number?, company: {first: number, second: number, color: number}?,
-	rebirth: {run: number, gems: number, perks: {[string]: number}, goals: {[string]: boolean}}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	rebirth: {run: number, gems: number, perks: {[string]: number}, goals: {[string]: boolean}}?,
+	stats: {[string]: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -21,12 +22,13 @@ Profiles.PROGRESS_VERSION = 1
 local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
-	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true}
+	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true, stats=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
+local STATS_FIELDS = {income=true, spent=true, sold=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
@@ -104,6 +106,11 @@ local function validate(data: any, ownerUserId: number): string?
 		for id, done in rebirth.goals do
 			if type(id)~="string" or #id==0 or #id>32 or done~=true then return "INVALID_PROGRESS" end
 		end
+	end
+	-- R1-01: totals of the current run for the office.
+	if progress.stats~=nil then
+		if not record(progress.stats, STATS_FIELDS) then return "INVALID_PROGRESS" end
+		for _, n in progress.stats do if not positiveInteger(n) then return "INVALID_PROGRESS" end end
 	end
 	local yard=progress.yard
 	if yard~=nil then
