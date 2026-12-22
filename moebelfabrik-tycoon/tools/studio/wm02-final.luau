@@ -57,13 +57,16 @@ return function(M,h)
   end
   return done
  end
- -- Voluntary targets of the last run. Progress is the growth of the totals since the start of the period.
+ -- Voluntary targets from the first restart on. Progress is the growth of the totals since the start of the period.
  M.targetKeys=table.freeze({"sold","produced","revenue"})
- M.targets=table.freeze({Day={gems=1,goals={100,500,150000}},Week={gems=5,goals={500,2500,750000}}})
+ -- Goals of a day per run, about half an hour of work. A week asks for five times as much.
+ -- Before the last run a week brings fewer gems, because the restarts pay gems as well.
+ M.targets=table.freeze({{10,20,2000},{20,50,5000},{30,100,12000},{60,200,30000},{100,500,150000}})
+ M.targetGems=table.freeze({Day={1,1,1,1,1},Week={2,2,2,2,5}})
  local field={Day="d",Week="w"}
  -- New day or week in UTC, weeks start on Monday. True when a period began.
  function M.targetStep(s,unix)
-  if M.legacy(s).run<5 then return false end
+  if M.legacy(s).run<1 then return false end
   local day=unix//86400
   local week=(day+3)//7
   local old=s.progress.targets
@@ -84,11 +87,12 @@ return function(M,h)
  end
  function M.target(s,span,i)
   local t=s.progress.targets
-  if not t then return nil end
+  local run=M.legacy(s).run
+  if not t or run<1 then return nil end
   local f=field[span]
-  local want=M.targets[span].goals[i]
+  local want=M.targets[run][i]*(if span=="Week" then 5 else 1)
   local have=((s.progress.life or {})[M.targetKeys[i]] or 0)-(t[f..i] or 0)
-  return {have=math.min(have,want),want=want,done=bit32.btest(t[f.."Done"] or 0,2^(i-1)),gems=M.targets[span].gems}
+  return {have=math.min(have,want),want=want,done=bit32.btest(t[f.."Done"] or 0,2^(i-1)),gems=M.targetGems[span][run]}
  end
  -- Figures for the rankings.
  function M.wealth(s)
@@ -111,7 +115,7 @@ return function(M,h)
    return true,nil,function() s.auto[goods]=if level>0 then level else nil end
   end
   local span,i=id:match("^Claim(%u%l+)([1-3])$")
-  if not span or not M.targets[span] then return false end
+  if not span or not M.targetGems[span] then return false end
   i=tonumber(i)
   local r=M.target(s,span,i)
   if not r then return true,"Locked" end

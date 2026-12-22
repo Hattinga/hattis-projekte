@@ -138,7 +138,13 @@ s.progress.life={sold=139,produced=9,revenue=1000} act("ClaimDay1","Wait") s.pro
 act("ClaimDay2",true) act("ClaimWeek2",true) act("ClaimWeek2","Repeated") act("ClaimWeek1","Wait") check("seven gems",M.legacy(s).gems==7)
 check("clock back",not M.targetStep(s,day-90000)) check("next day",M.targetStep(s,day+86400)) check("day new, week kept",not M.target(s,"Day",1).done and M.target(s,"Day",1).have==0 and M.target(s,"Week",2).done) reload()
 local monday=0 for d=1,8 do if M.targetStep(s,day+86400*(d+1)) and not M.target(s,"Week",2).done and monday==0 then monday=(day//86400+d+1+3)%7 check("week starts on Monday",monday==0) monday=1 end end check("a new week",monday==1)
-full(4) check("only in the last run",not M.targetStep(s,day) and M.target(s,"Day",1)==nil) act("ClaimDay1","Locked")
+full(0) check("not in the first run",not M.targetStep(s,day) and M.target(s,"Day",1)==nil) act("ClaimDay1","Locked")
+local last={0,0,0} for run=1,5 do
+ full(run) s.progress.life={sold=5,produced=5,revenue=5} s.progress.targets=nil check("targets of run "..run,M.targetStep(s,day))
+ for i=1,3 do local d,w=M.target(s,"Day",i),M.target(s,"Week",i) check("goal grows",d.want>last[i] and w.want==d.want*5 and d.gems==1 and w.gems==(if run==5 then 5 else 2)) last[i]=d.want end
+ if run<5 then s.progress.life={sold=5+last[1],produced=5,revenue=5} local gems=M.legacy(s).gems act("ClaimDay1",true) act("ClaimDay1","Repeated") act("ClaimWeek1","Wait") check("gem in run "..run,M.legacy(s).gems==gems+1) end
+ reload()
+end
 full(5) M.targetStep(s,day) check("bad bits",broken(function(d) d.progress.targets.dDone=8 end)) check("bad field",broken(function(d) d.progress.targets.x=1 end)) check("bad life",broken(function(d) d.progress.life={sold=-1} end)) check("half a period",broken(function(d) d.progress.targets.w=nil end))
 -- Ranking figures survive a restart where they should.
 local w=M.scores(s) check("wealth",w.Wealth==50000000) full(4) s.progress.life={revenue=77,produced=5,sold=2} s.progress.rebirth.goals={BettKarton=true,KommodeKarton=true,MarketSale=true} s.profile.batches={}

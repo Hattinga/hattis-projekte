@@ -30,6 +30,7 @@
 | [QA-01](docs/evidence/QA01.md) | QA | Vollständigen Durchlauf, Geräte, Sprachen und Mehrspielerbetrieb prüfen | [Testmatrix](docs/qa/ABNAHME.md) mit Belegen, Restfehlern und Freigabeentscheidung |
 | [OPT-01](docs/evidence/OPT01.md) | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |
 | [X-01](docs/evidence/X01.md) | Gameplay | Seltene Meisterstücke mit Sammelseite | Rechentests und Verkauf im Spiel bestanden |
+| [X-02](docs/evidence/X02.md) | Gameplay | Tages- und Wochenziele ab Stufe 1 | Rechentests und Abholen im Spiel bestanden |
 
 ## So wird eine Phase ausführbar
 
