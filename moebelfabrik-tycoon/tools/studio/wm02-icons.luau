@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -76,12 +76,27 @@ local cells={
  TablePaint={"D",256,768,256},
  TableCarton={"D",512,768,256},
  Pallet={"D",768,768,256},
+ TruckBig={"E",0,0,256},
+ Lift={"E",256,0,256},
+ ClosetKit={"E",512,0,256},
+ ClosetSanded={"E",768,0,256},
+ Closet={"E",0,256,256},
+ ClosetPaint={"E",256,256,256},
+ ClosetCarton={"E",512,256,256},
+ WoodPallets={"E",768,256,256},
+ Hall2={"E",0,512,256},
+ HallShelf={"E",256,512,256},
+ PalletRack={"E",512,512,256},
+ Jack={"E",768,512,256},
+ JackE={"E",0,768,256},
+ Office2={"E",256,768,256},
 }
 -- Icon and text key per goods stage.
 I.stage=table.freeze({
  Holzpaket="Wood",Bausatz="Boards",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",
  StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton",
  TischBausatz="TableKit",TischGeschliffen="TableSanded",Rohtisch="Table",TischFertig="TablePaint",TischKarton="TableCarton",Leerpalette="Pallet",
+ SchrankBausatz="ClosetKit",SchrankGeschliffen="ClosetSanded",Rohschrank="Closet",SchrankFertig="ClosetPaint",SchrankKarton="ClosetCarton",
  Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
 })
 function I.apply(label,id)

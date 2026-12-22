@@ -1,15 +1,28 @@
--- R0-03 crew: one hired figure per station. The economy decides every step, this module only walks the
+-- R0-03 crew: one hired figure per station, and the supply worker of the second hall with a pallet jack (R2-01). The economy decides every step, this module only walks the
 -- figure there and carries the step out on arrival. Clients animate the walk (OP01Motion).
 local players=game:GetService("Players")
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
+local templates=game.ServerStorage.WM02Templates
 local C={}
 local SPEED=3.4 -- metres per second
+-- Pallet jacks from assets/opus/hall2: how far the driver stands behind the load and the origin, height of the load and
+-- of the platform, both grips, metres. The jack points away from the driver.
+local jacks={
+ {name="Jack0",speed=2.8,load={1.84,.095},origin=1.42,ride=0,grips={.13,.8863,1.0404}},
+ {name="Jack1",speed=5.5,load={1.35,.1},origin=.8,ride=.147,grips={.155,.49,1.12}}
+}
+local function jackOf(s) return jacks[if s.data.built.PorterJack then 2 else 1] end
 local FLOOR=.025
 local previous={}
 for _,list in {M.order,M.chairs} do for i,id in list do previous[id]=list[i-1] end end
 -- Where a crew member stands for a place: plot metres and facing (shelf means west).
 local function target(id,spot)
+ if id=="Porter" then
+  local station=M.stationOf(spot)
+  if station then return {x=V.auto[station][1],y=28.4} end
+  return {x=7.6,y=if (tonumber(spot:match("^HallShelf(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
+ end
  local n=tonumber(spot:match("^Shelf(%d+)_"))
  if n then return {x=-37.3,y=if n>8 then .3 else -1.5,shelf=true} end
  local own=V.line[id]
@@ -20,6 +33,10 @@ end
 local function same(a,b) return a.x==b.x and a.y==b.y end
 -- Along the aisle in front of the own line, so nobody walks through a station.
 local function route(id,a,b)
+ if id=="Porter" then
+  if a.x==b.x then return {a,b} end
+  return {a,{x=a.x,y=27},{x=b.x,y=27},b}
+ end
  local row=V.line[id].y
  local lane,side=row-1.6,if row<0 then -37.7 else -37.2
  if a.shelf and b.shelf then return {a,b} end
@@ -44,6 +61,7 @@ local function neutral()
  d.TorsoColor=shirt d.LeftLegColor=trousers d.RightLegColor=trousers
  return players:CreateHumanoidModelFromDescription(d,Enum.HumanoidRigType.R15)
 end
+-- An avatar without scripts and collisions. nil when Roblox does not answer.
 local function figure(list,index)
  local ok,model
  if #list>0 then
@@ -55,13 +73,51 @@ local function figure(list,index)
  if not ok or not model then ok,model=pcall(neutral) end
  return if ok then model else nil
 end
-local function dress(s,c,model)
+-- The jack is welded to the driver, both hands hold it.
+local function jack(s,c)
+ local kind=jackOf(s)
+ local old=c.model:FindFirstChild("Jack")
+ if old then old:Destroy() end
+ c.speed=kind.speed
+ c.rise=c.stand+kind.ride/.28
+ c.model:SetAttribute("Rise",FLOOR/.28+c.rise)
+ c.model:SetAttribute("Ride",kind.ride>0)
+ c.bed=CFrame.new(0,kind.load[2]/.28-c.rise,-kind.load[1]/.28)
+ local group=Instance.new("Model")
+ group.Name="Jack"
+ local at=CFrame.new(0,-c.rise,-kind.origin/.28)
+ for _,src in templates[kind.name]:GetChildren() do
+  local p=src:Clone()
+  p.Anchored=false p.CanCollide=false p.CanTouch=false p.CanQuery=false p.Massless=true
+  p.CFrame=c.root.CFrame*at*src.CFrame
+  local w=Instance.new("Weld")
+  w.Part0=c.root w.Part1=p w.C0=at*src.CFrame w.Parent=p
+  p.Parent=group
+ end
+ local hum=c.model:FindFirstChildOfClass("Humanoid")
+ for _,side in {"Right","Left"} do
+  local hand,arm=c.model:FindFirstChild(side.."Hand"),c.model:FindFirstChild(side.."UpperArm")
+  if not hand or not arm then continue end
+  local goal=Instance.new("Attachment")
+  goal.Name="Grip"..side
+  goal.Position=(at*CFrame.new(Vector3.new(if side=="Right" then kind.grips[1] else -kind.grips[1],kind.grips[3],kind.grips[2])/.28)).Position
+  goal.Parent=c.root
+  local k=hum:FindFirstChild("Jack"..side) or Instance.new("IKControl")
+  if k.Target then k.Target:Destroy() end
+  k.Name="Jack"..side k.Type=Enum.IKControlType.Position
+  k.ChainRoot=arm k.EndEffector=hand k.Target=goal k.SmoothTime=0
+  k.Parent=hum
+ end
+ group.Parent=c.model
+end
+-- Shared with the forklift driver.
+function C.clean(model,anchored)
  local root=model:FindFirstChild("HumanoidRootPart")
  local hum=model:FindFirstChildOfClass("Humanoid")
  for _,o in model:GetDescendants() do
   if o:IsA("BaseScript") then o:Destroy()
   elseif o:IsA("BasePart") then
-   o.CanCollide=false o.CanTouch=false o.CanQuery=false o.Massless=true o.Anchored=o==root
+   o.CanCollide=false o.CanTouch=false o.CanQuery=false o.Massless=true o.Anchored=anchored and o==root
   end
  end
  hum.EvaluateStateMachine=false
@@ -69,13 +125,19 @@ local function dress(s,c,model)
  hum.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
  hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff
  if not hum:FindFirstChildOfClass("Animator") then Instance.new("Animator",hum) end
+ return root,hum
+end
+local function dress(s,c,model)
+ local root,hum=C.clean(model,true)
  model.Name="Crew"..c.id
  model:SetAttribute("Station",c.id)
  model.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
  model.PrimaryPart=root
  c.rise=hum.HipHeight+root.Size.Y*.5
+ c.stand=c.rise
  model:SetAttribute("Rise",FLOOR/.28+c.rise)
  c.model=model c.root=root
+ if c.id=="Porter" then jack(s,c) end
  pose(s,c,c.at)
  model.Parent=s.folder
 end
@@ -91,7 +153,7 @@ local function load(s)
    for id,c in s.crew do
     if c.root then continue end
     waiting=true
-    local model=figure(s.friends,table.find(M.all,id)+s.owner)
+    local model=figure(s.friends,(table.find(M.all,id) or #M.all+1)+s.owner)
     if not s.folder.Parent then if model then model:Destroy() end return end
     -- A restart may have dismissed the crew in the meantime.
     if s.crew[id]~=c then if model then model:Destroy() end break end
@@ -102,9 +164,27 @@ local function load(s)
   s.crewLoading=nil
  end)
 end
+-- Where a crew member waits.
+local function post(id) return if id=="Porter" then "HallShelf1_1" else M.stations[id].work end
 function C.hire(s,id)
- s.crew[id]={id=id,at=target(id,M.stations[id].work)}
+ s.crew[id]={id=id,at=target(id,post(id))}
  load(s)
+end
+-- The electric jack replaces the hand jack.
+function C.jack(s)
+ local c=s.crew.Porter
+ if not c or not c.root then return end
+ jack(s,c)
+ pose(s,c,c.at)
+ V.display(s,true)
+end
+-- The figure of the forklift driver, loaded in the background.
+function C.driver(s,done)
+ task.spawn(function()
+  s.friends=s.friends or friends(s.player)
+  local model=figure(s.friends,#M.all+2+s.owner)
+  if model then done(model) end
+ end)
 end
 local function go(s,c,plan,now)
  local to=target(c.id,plan.spot)
@@ -117,8 +197,9 @@ local function go(s,c,plan,now)
   if i>1 then length+=math.sqrt((p.x-points[i-1].x)^2+(p.y-points[i-1].y)^2) end
  end
  c.at=to
- c.arrive=now+length/SPEED
- c.model:SetAttribute("Walk",("%.3f;%.2f;"):format(workspace:GetServerTimeNow(),SPEED)..table.concat(text,";"))
+ local speed=c.speed or SPEED
+ c.arrive=now+length/speed
+ c.model:SetAttribute("Walk",("%.3f;%.2f;"):format(workspace:GetServerTimeNow(),speed)..table.concat(text,";"))
 end
 -- One tick for all crew members of an owner. True when goods, stock or work changed.
 function C.step(s,now)
@@ -133,13 +214,13 @@ function C.step(s,now)
    local plan=c.plan
    c.plan=nil
    if plan.batch then
-    if M.crewAct(s.data,id,plan,now) then changed=true end
+    if (if id=="Porter" then M.porterAct(s.data,plan) else M.crewAct(s.data,id,plan,now)) then changed=true end
     c.pause=now+.35
    end
   end
   if now<(c.pause or 0) then continue end
-  local plan=M.crewPlan(s.data,id)
-  local home=same(c.at,target(id,M.stations[id].work))
+  local plan=if id=="Porter" then M.porterPlan(s.data) else M.crewPlan(s.data,id)
+  local home=same(c.at,target(id,post(id)))
   local working=plan.action=="Work" and home
   if c.model:GetAttribute("Working")~=working then c.model:SetAttribute("Working",working) end
   local reason=plan.reason or "working"

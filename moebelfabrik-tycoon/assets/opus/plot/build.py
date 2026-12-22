@@ -391,18 +391,26 @@ R=random.Random(9)
 for s in(-1,1):
     for j in range(5):
         y=-34+17*j; X=lambda v:s*v
-        for a,b,c,d in((45.6,45.75,y-8,y+8),(49.25,49.4,y-8,y+8),(45.75,49.25,y-8,y-7.85),(45.75,49.25,y+7.85,y+8)): bx('Plants',CON,*sorted((X(a),X(b))),c,d,0,.26)
-        bx('Plants',SOI,*sorted((X(45.74),X(49.26))),y-7.86,y+7.86,0,.18)
+        def bed(u,lo,hi):
+            for a,b,c,d in((u,u+.15,lo,hi),(49.25,49.4,lo,hi),(u+.15,49.25,lo,lo+.15),(u+.15,49.25,hi-.15,hi)): bx('Plants',CON,*sorted((X(a),X(b))),c,d,0,.26)
+            bx('Plants',SOI,*sorted((X(u+.14),X(49.26))),lo+.14,hi-.14,0,.18)
+        # On the right side y 17.45 to 28 is a bay: the big truck stands there beside the pallet rack (R2-01).
+        lo,hi=y-8,y+8
+        if s==1 and j==3: bx('Plants','CBCCC5',45.52,47,17.45,28,0,.024)   # paving, the yard ends at the kerb
+        if s==1 and j==3: hi=17.45; bed(47,hi,y+8)
+        if s==1 and j==4: lo=28; bed(47,y-8,lo)
+        bed(45.6,lo,hi)
         n=6; rr=[]
         for i in range(n+1):
             v=y-7.7+15.4*i/n; e=.10 if i in(0,n) else 0; w=.66-e+R.uniform(-.05,.03); h=1.2-e+R.uniform(-.09,.05)
             rr.append([(X(48.5-w*.9),v,.15),(X(48.5-w*.9),v,h-.18),(X(48.5-w*.5),v,h),(X(48.5+w*.5),v,h),(X(48.5+w*.9),v,h-.18),(X(48.5+w*.9),v,.15)])
         loft('Plants',H1,rr)
         for v in(-6.4,-3.2,3.0,6.3):   # low shrubs in front, clear of the lamp post
-            v+=R.uniform(-.35,.35); r=R.uniform(.32,.5); u=46.75+R.uniform(-.1,.15); lathe('Plants',H2,X(u),y+v,[(r*.75,.12),(r,.18+r*.35),(r*.82,.18+r*.8),(r*.3,.18+r*1.15)],5,R.random())
+            v+=R.uniform(-.35,.35); r=R.uniform(.32,.5); u=46.75+R.uniform(-.1,.15); q=R.random()
+            if lo+.3<y+v<hi-.3: lathe('Plants',H2,X(u),y+v,[(r*.75,.12),(r,.18+r*.35),(r*.82,.18+r*.8),(r*.3,.18+r*1.15)],5,q)
         for v in(-4.8,4.6):
             u=46.25+R.uniform(-.1,.2)
-            for k in range(3): a,b=u+R.uniform(-.25,.25),y+v+R.uniform(-.6,.6); lathe('Plants',FL,X(a),b,[(.15,.15),(.06,.33)],5)
+            for k in range(3): a,b=u+R.uniform(-.25,.25),y+v+R.uniform(-.6,.6); lo+.2<b<hi-.2 and lathe('Plants',FL,X(a),b,[(.15,.15),(.06,.33)],5)
 # ---------- Interior ----------
 I=lambda c,*a: bx('Interior',c,*a)
 OAK='E8BF8C'; PEG=OAK

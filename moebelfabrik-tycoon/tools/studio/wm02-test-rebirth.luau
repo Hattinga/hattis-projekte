@@ -62,17 +62,25 @@ local function run()
    end
    act(s,"Stow") act(s,"Dealer")
   end
-  for id in M.prices do if id:sub(1,4)=="Hire" then act(s,id) end end
+  for id in M.prices do if id:sub(1,4)=="Hire" and M.available(s,id) then act(s,id) end end
   return reload(s)
  end
  local s=finished()
  check("all conditions",M.restart(s).ready and s.count==M.total)
+ -- Key order in JSON is not fixed, so compare the contents.
+ local function same(a,b)
+  if type(a)~="table" or type(b)~="table" then return a==b end
+  for k,v in a do if not same(v,b[k]) then return false end end
+  for k in b do if a[k]==nil then return false end end
+  return true
+ end
+ local function snapshot(c) return http:JSONDecode(http:JSONEncode(M.pack(c))) end
  -- Each condition alone blocks the restart and nothing changes.
  local function blocked(name,change)
   local c=finished() change(c)
-  local before=http:JSONEncode(M.pack(c))
+  local before=snapshot(c)
   local ok,why=M.rebirth(c,7,0)
-  check("blocked without "..name,not ok and why=="Missing" and http:JSONEncode(M.pack(c))==before)
+  check("blocked without "..name,not ok and why=="Missing" and same(snapshot(c),before))
  end
  blocked("money",function(c) c.profile.money=2499 end)
  blocked("one purchase",function(c) c.built.Van=nil c.count-=1 end)

@@ -117,15 +117,16 @@ local function dust(st,def)
 end
 
 -- Travel on the automatic line in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
-local slide={TableBelt1=5.5,TableBelt2=5.5,TableLink=5.5}
-local corners={TableBelt1={Vector3.new(-34,.984,-8.8),Vector3.new(-34,.984,-12.2)}}
+local slide={TableBelt1=5.5,TableBelt2=5.5,TableLink=5.5,ClosetBelt1=5.5,ClosetBelt2=5.5}
+local corners={TableBelt1={Vector3.new(-34,.984,-8.8),Vector3.new(-34,.984,-12.2)},ClosetBelt1={Vector3.new(9,.984,-32),Vector3.new(9,.984,-35.4)}}
 local lifts={
  {Vector3.new(-17.3,.984,5.2),Vector3.new(-17.3,2.684,5.2),Vector3.new(-15.2,2.684,5.2)},
  {Vector3.new(-15.8,.984,-4.8),Vector3.new(-15.8,2.684,-4.8),Vector3.new(-15.2,2.684,-4.8)}
 }
 local function travel(st,slot,from)
  if not slot then return nil end
- local seconds=slide[slot] or (slot:match("^Table%a+Work$") or slot:match("^Table%a+Out$")) and 1.3 or slot:match("^Feed") and .9
+ local seconds=slide[slot] or (slot:match("^Table%a+Work$") or slot:match("^Table%a+Out$") or slot:match("^Closet%a+Work$") or slot:match("^Closet%a+Out$")) and 1.3
+  or (slot:match("^Feed") or slot:match("^ClosetFeed")) and .9
  if not seconds then return nil end
  local via=corners[slot]
  if slot=="TableLink" then via=lifts[if st.pivot:PointToObjectSpace(from.Position).Z>0 then 1 else 2] end
@@ -146,6 +147,8 @@ end
 -- A package that moved is rebuilt. Fly a ghost from its last pose.
 local flights={}
 local function watchBatch(st,model)
+ -- The pallet on the forklift only appears and disappears.
+ if model.Name=="Fork" then return end
  task.defer(function()
   local count,since=0,os.clock()
   repeat
@@ -191,7 +194,7 @@ end
 
 -- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
 local rises={}
-local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,Gate=true}
+local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Gate=true}
 local function watchBuild(st,group)
  if skip[group.Name] or not group:IsA("Model") or os.clock()-st.born<4 then return end
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
@@ -213,6 +216,7 @@ local bars={
  Quad={mesh="_ATVBar_",base=Vector3.new(0,.17,-.42)/M,axis=Vector3.new(0,.245,.105).Unit,turn=.8},
  Pickup={mesh="PickupBar_",base=Vector3.new(-.19,.425,-.33)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
  Truck={mesh="TruckBar_",base=Vector3.new(-.3,.965,-2.115)/M,axis=Vector3.new(0,.73847,.67429),turn=2.6},
+ TruckBig={mesh="TruckBar_",base=Vector3.new(-.46,1.135,-3.445)/M,axis=Vector3.new(0,.73847,.67429),turn=2.6},
  Van={mesh="VanBar_",base=Vector3.new(-.22,.64,-.37)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
 }
 local function watchQuad(st,rig)
@@ -309,7 +313,62 @@ local function walk(st,entry,dt)
   if look.Magnitude<.05 then look=ahead.Unit end
   entry.root.CFrame=CFrame.lookAt(world,world+Vector3.new(look.X,0,look.Z))
  end
- play(entry,"walk")
+ -- On the electric jack the worker stands.
+ play(entry,if entry.model:GetAttribute("Ride") then "idle" else "walk")
+end
+-- Forklift: rows of time, x, y, heading, fork height and pallet turn. The server sends the timetable once.
+local lifts2={}
+local function watchLift(st,model)
+ local root=model:WaitForChild("Root",20)
+ local fork,holder=model:WaitForChild("Fork",20),model:WaitForChild("Holder",20)
+ local lift,hold=fork and fork:WaitForChild("Joint",20),holder and holder:WaitForChild("Joint",20)
+ if not root or not lift or not hold then return end
+ local entry={model=model,pivot=st.pivot,root=root,lift=lift,hold=hold,rest=CFrame.new(hold.C0.Position)}
+ local function read()
+  local text=model:GetAttribute("Path")
+  if not text then return end
+  local rows=string.split(text,";")
+  local path={start=tonumber(rows[1]),rows={}}
+  for i=2,#rows do
+   local row=string.split(rows[i],",")
+   for k,v in row do row[k]=tonumber(v) end
+   table.insert(path.rows,row)
+  end
+  entry.path=path
+ end
+ model:GetAttributeChangedSignal("Path"):Connect(read)
+ read()
+ lifts2[model]=entry
+ model.Destroying:Once(function() lifts2[model]=nil end)
+ local function sit(figure)
+  if figure.Name~="Driver" then return end
+  local hum=figure:WaitForChild("Humanoid",20)
+  local animator=hum and hum:WaitForChild("Animator",20)
+  if not animator then return end
+  local a=Instance.new("Animation")
+  a.AnimationId="rbxassetid://2506281703"
+  local ok,track=pcall(animator.LoadAnimation,animator,a)
+  if ok then track.Looped=true track.Priority=Enum.AnimationPriority.Action track:Play(0) end
+ end
+ model.ChildAdded:Connect(sit)
+ for _,c in model:GetChildren() do task.spawn(sit,c) end
+end
+local function driveLift(e,eye)
+ local path=e.path
+ if not path then return end
+ local now=workspace:GetServerTimeNow()-path.start
+ local rows=path.rows
+ local last=rows[#rows]
+ local a,b,t=last,last,1
+ for i=2,#rows do
+  if now<rows[i][1] then a,b=rows[i-1],rows[i] t=ease((now-a[1])/math.max(b[1]-a[1],.01)) break end
+ end
+ if a==last then e.path=nil end
+ if e.path and (e.root.Position-eye).Magnitude>REACH*2 then return end
+ local function at(k) return a[k]+(b[k]-a[k])*t end
+ e.root.CFrame=e.pivot*CFrame.new(at(2)/M,.02/M,-at(3)/M)*CFrame.Angles(0,at(4),0)
+ e.lift.C0=CFrame.new(0,at(5)/M,0)
+ e.hold.C0=e.rest*CFrame.Angles(0,at(6),0)
 end
 
 local function watchPlot(plot)
@@ -323,6 +382,7 @@ local function watchPlot(plot)
    if c.Name=="Goods" then watchGoods(st,c)
    elseif bars[c.Name] then task.spawn(watchQuad,st,c)
    elseif c.Name:sub(1,4)=="Crew" then task.spawn(watchCrew,st,c)
+   elseif c.Name=="Lift" then task.spawn(watchLift,st,c)
    else watchBuild(st,c) end
   end
   f.ChildAdded:Connect(child)
@@ -466,6 +526,7 @@ run.RenderStepped:Connect(function(dt)
    end
   end
  end
+ for model,e in lifts2 do if model.Parent then driveLift(e,eye) end end
  local angle=os.clock()*9%(2*math.pi)
  for group,m in machines do
   if not m.run or not group.Parent then continue end

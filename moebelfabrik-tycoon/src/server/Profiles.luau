@@ -28,7 +28,8 @@ local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=t
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
-local STATS_FIELDS = {income=true, spent=true, sold=true}
+local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=true, Chair=true, ChairSold=true,
+	Table=true, TableSold=true, Closet=true, ClosetSold=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",

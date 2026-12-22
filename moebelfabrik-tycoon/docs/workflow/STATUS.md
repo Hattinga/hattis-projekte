@@ -10,7 +10,9 @@
 
 **[RB-01](../evidence/RB01.md) spielbar** (Version 236). Neustart nach vollem Ausbau, 2.500 $ und zwei verkauften Möbeln, 10 Edelsteine und vier dauerhafte Vorteile. T07 mit einem Client bestanden.
 
-**[R1-01](../evidence/R101.md) spielbar** (Version 245). Automatische Tischlinie, Paletten, kleiner Lkw, Hochband und Büro I. T08 mit einem Client bestanden, 33 gespeicherte Profile laden. **In Arbeit: [R2-01](../design/R201.md)** mit zweiter Halle, Schranklinie, Stapler und großem Lkw.
+**[R1-01](../evidence/R101.md) spielbar** (Version 245). Automatische Tischlinie, Paletten, kleiner Lkw, Hochband und Büro I. T08 mit einem Client bestanden, 33 gespeicherte Profile laden.
+
+**[R2-01](../evidence/R201.md) spielbar** (Version 253). Zweite Halle, Schranklinie, Versorger mit Hubwagen, Stapler, großer Lkw und Büro II. T09 mit einem Client bestanden. Nächster Auftrag: R3-01.
 
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.

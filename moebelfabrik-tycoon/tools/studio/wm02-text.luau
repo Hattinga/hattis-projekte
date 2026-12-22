@@ -239,6 +239,28 @@ local rows={
  crewCount={"Workers","Mitarbeiter","Empleados","Employés","Funcionários","Addetti","Pracownicy"},
  thisRun={"This run","Dieser Lauf","Esta partida","Cette partie","Esta rodada","Questa partita","Ten bieg"},
  tableLine={"Table line","Tischlinie","Línea de mesas","Ligne de tables","Linha de mesas","Linea tavoli","Linia stołów"},
+ hall2={"Hall 2","Halle 2","Nave 2","Hall 2","Galpão 2","Capannone 2","Hala 2"},
+ closet={"Wardrobe","Schrank","Armario","Armoire","Armário","Armadio","Szafa"},
+ closetLine={"Wardrobe line","Schranklinie","Línea de armarios","Ligne d’armoires","Linha de armários","Linea armadi","Linia szaf"},
+ furniture={"Income by furniture","Umsatz je Möbel","Ingresos por mueble","Recettes par meuble","Receita por móvel","Entrate per mobile","Przychód wg mebli"},
+ allWork={"Everybody is working","Alle arbeiten","Todos trabajan","Tout le monde travaille","Todos trabalham","Tutti al lavoro","Wszyscy pracują"},
+ HallShelf={"Supply shelf","Materialregal","Estante de material","Étagère de matériel","Estante de material","Scaffale materiali","Regał na materiały"},
+ Porter={"Supply worker","Versorger","Abastecedor","Approvisionneur","Abastecedor","Rifornitore","Zaopatrzeniowiec"},
+ PorterJack={"Electric pallet jack","Elektrischer Hubwagen","Transpaleta eléctrica","Transpalette électrique","Paleteira elétrica","Transpallet elettrico","Elektryczny wózek paletowy"},
+ WoodRack={"Pallet rack","Palettenregal","Estantería de palés","Rack à palettes","Porta-paletes","Scaffale pallet","Regał paletowy"},
+ Lift={"Forklift","Stapler","Carretilla elevadora","Chariot élévateur","Empilhadeira","Muletto","Wózek widłowy"},
+ TruckBig={"Big truck","Großer Lkw","Camión grande","Grand camion","Caminhão grande","Camion grande","Duża ciężarówka"},
+ Office2={"Office II","Büro II","Oficina II","Bureau II","Escritório II","Ufficio II","Biuro II"},
+ WoodPallets={"Three wood pallets","Drei Holzpaletten","Tres palés de madera","Trois palettes de bois","Três paletes de madeira","Tre pallet di legno","Trzy palety drewna"},
+ GoodsClosetKit={"Wardrobe parts","Schrankteile","Piezas de armario","Pièces d’armoire","Peças de armário","Pezzi di armadio","Części szafy"},
+ GoodsClosetSanded={"Sanded wardrobe parts","Geschliffene Schrankteile","Piezas de armario lijadas","Pièces d’armoire poncées","Peças de armário lixadas","Pezzi di armadio levigati","Szlifowane części szafy"},
+ GoodsCloset={"Raw wardrobe","Rohschrank","Armario crudo","Armoire brute","Armário cru","Armadio grezzo","Surowa szafa"},
+ GoodsClosetPaint={"Painted wardrobe","Lackierter Schrank","Armario pintado","Armoire laquée","Armário pintado","Armadio laccato","Lakierowana szafa"},
+ GoodsClosetCarton={"Packed wardrobe","Verpackter Schrank","Armario embalado","Armoire emballée","Armário embalado","Armadio imballato","Szafa w kartonie"},
+ takeSupply={"Take supplies","Material nehmen","Tomar material","Prendre du matériel","Pegar material","Prendi materiale","Weź materiał"},
+ needTruckBig={"Come with the big truck.","Komm mit dem großen Lkw.","Ven con el camión grande.","Viens avec le grand camion.","Venha com o caminhão grande.","Vieni con il camion grande.","Przyjedź dużą ciężarówką."},
+ parkBig={"Park beside the pallet rack","Neben dem Palettenregal parken","Aparca junto a la estantería de palés","Gare-toi près du rack à palettes","Estacione ao lado do porta-paletes","Parcheggia accanto allo scaffale pallet","Zaparkuj obok regału paletowego"},
+ liftWorks={"The forklift is unloading","Der Stapler lädt ab","La carretilla está descargando","Le chariot décharge","A empilhadeira está descarregando","Il muletto sta scaricando","Wózek widłowy rozładowuje"},
 }
 function L.detect(locale)
  local code=string.lower(string.sub(locale or "",1,2))
@@ -249,6 +271,14 @@ function L.text(code,key)
  if not row and type(key)=="string" then
   -- Names made of two parts: hiring for a station, stations of the chair line, chair goods in the shelf.
   local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
+  -- The second hall: parts of the building, and the closet line with the machines of the table line.
+  local wall,closet=key:match("^H2(%a+)$"),key:match("^Closet(%a+2?)$")
+  if wall then return L.text(code,"hall2").." · "..L.text(code,wall) end
+  if closet then
+   local same=({In="PalletIn",Out="PalletOut",Feed="Feed",Pallet="TablePallet"})[closet]
+   return L.text(code,"closet").." · "..L.text(code,same or "Table"..closet)
+  end
+  if key=="ShelfClosetPacked" then return L.text(code,"GoodsClosetCarton") end
   local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
   if better then return L.text(code,"upgrade").." · "..L.text(code,better) end
   if packed then return L.text(code,"GoodsTableCarton") end
