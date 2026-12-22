@@ -16,6 +16,7 @@ local remote=storage:WaitForChild("WMShop")
 local actionEvent=storage:WaitForChild("WMAction")
 local skipRemote=storage:WaitForChild("WMSkipGuide")
 local companyRemote=storage:WaitForChild("WMCompany")
+local restartRemote=storage:WaitForChild("WMRestart")
 local lang=player:GetAttribute("WMLanguage") or L.detect(player.LocaleId)
 local function t(key) return L.text(lang,key) end
 local function attr(key) return player:GetAttribute("WM"..key) end
@@ -149,7 +150,7 @@ local function fillCells(cells,x,list)
  end
 end
 
-local tools=block(gui,"Tools",0,0,146,44,ink,12)
+local tools=block(gui,"Tools",0,0,196,44,ink,12)
 tools.BackgroundTransparency=1
 local recover=block(tools,"Recover",0,0,44,44,ink,12,"TextButton")
 outline(recover,line)
@@ -164,6 +165,10 @@ local firm=block(tools,"Company",100,0,44,44,ink,12,"TextButton")
 outline(firm,line)
 local firmMark=block(firm,"Mark",7,10,30,16,blue,3)
 for _,x in {11,30} do block(firm,"Post",x,26,3,9,ivory,1) end
+local again=block(tools,"Restart",150,0,44,44,ink,12,"TextButton")
+local againEdge=outline(again,line)
+icon(again,"Gem",9,3,26,"Gem")
+local gemCount=label(again,"Count",2,29,40,13,11,ivory,center)
 
 -- Tutorial: which first sale comes next and its bonus
 local guide=block(gui,"Guide",0,0,340,40,ink,12)
@@ -224,6 +229,9 @@ local function update()
  local teaching=step~=nil and step>=1 and step<=5
  guide.Visible=teaching and panel.Visible
  firm.Visible=attr("Starter")==true and not teaching
+ again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
+ againEdge.Color=if attr("RestartReady") then amber else line
+ gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
  if teaching then
   Icons.apply(guideIcon,Icons.stage[sales[step]])
@@ -246,7 +254,7 @@ local function update()
  count.Text=built.." / "..total
  TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company"} do
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 update()
@@ -797,6 +805,158 @@ local function offerFirm()
 end
 player:GetAttributeChangedSignal("WMGuide"):Connect(offerFirm)
 task.spawn(offerFirm)
+-- New start: conditions on the left, permanent perks on the right, a second page asks before the reset.
+local redo=block(gui,"RestartDialog",0,0,624,334,ink,18)
+redo.AnchorPoint=Vector2.one*.5
+redo.Position=UDim2.fromScale(.5,.5)
+redo.Visible=false
+redo.Active=true
+table.insert(dialogs,redo)
+outline(redo,line,2)
+local redoScale=Instance.new("UIScale",redo)
+local drawRestart
+do -- keeps the names below out of the limit of 200 locals
+local redoTitle=label(redo,"Title",20,13,330,30,22,ivory)
+icon(redo,"Gem",460,13,30,"Gem")
+local redoGems=label(redo,"Gems",494,14,66,28,20,ivory)
+closer(redo,568,9).Activated:Connect(function() redo.Visible=false end)
+local page=block(redo,"Page",0,56,624,278,ink,18)
+page.BackgroundTransparency=1
+local needTitle=label(page,"Need",20,0,200,20,14,mute)
+local needCount=label(page,"Count",226,0,80,20,14,mute,right)
+local perkTitle=label(page,"Perks",322,0,286,20,14,mute)
+local list=Instance.new("ScrollingFrame")
+list.Name="List"
+list.Position=UDim2.fromOffset(16,24)
+list.Size=UDim2.fromOffset(294,184)
+list.BackgroundTransparency=1
+list.BorderSizePixel=0
+list.ScrollBarThickness=4
+list.ScrollBarImageColor3=mute
+list.ScrollingDirection=Enum.ScrollingDirection.Y
+list.Parent=page
+local go=block(page,"Go",16,216,592,48,blue,12,"TextButton")
+local goText=label(go,"Text",16,8,400,32,18,ivory)
+icon(go,"Gem",520,10,28,"Gem")
+local goGems=label(go,"Gain",440,10,74,28,18,ivory,right)
+local last=label(page,"Last",30,76,262,80,17,mute,center)
+last.TextWrapped=true
+local sure=block(redo,"Sure",0,56,624,278,ink,18)
+sure.BackgroundTransparency=1
+sure.Visible=false
+local warn={}
+for i,id in {"lose","keep"} do
+ local card=block(sure,id,16+(i-1)*302,4,290,186,deep,13)
+ icon(card,"Icon",14,14,24,if i==1 then "Close" else "Check").ImageColor3=if i==1 then red else green
+ local body=label(card,"Text",16,50,258,122,17,ivory)
+ body.TextWrapped=true
+ body.TextYAlignment=Enum.TextYAlignment.Top
+ warn[id]={label(card,"Title",48,11,228,30,18,if i==1 then red else green),body}
+end
+local back=block(sure,"Back",16,206,290,54,blue,12,"TextButton")
+local backText=label(back,"Text",10,11,270,32,18,ivory,center)
+local really=block(sure,"Really",318,206,290,54,deep,12,"TextButton")
+outline(really,red,2)
+local reallyText=label(really,"Text",10,11,270,32,18,red,center)
+local function row(index,picture,text,value,done)
+ local r=block(list,"Row"..index,0,(index-1)*44,284,40,deep,10)
+ icon(r,"Icon",6,4,32,picture)
+ label(r,"Name",46,7,134,26,14,ivory).Text=text
+ label(r,"Value",182,7,66,26,14,if done then green else amber,right).Text=value
+ if done then icon(r,"Done",256,10,20,"Check").ImageColor3=green end
+end
+local perkRows={}
+local perkIcon={Start="Coin",Sale="Dealer",Hands="Hand",Crew="Worker"}
+for i,id in {"Start","Sale","Hands","Crew"} do
+ local r=block(page,"Perk"..id,318,24+(i-1)*47,290,43,deep,10)
+ icon(r,"Icon",6,6,31,perkIcon[id])
+ local p={name=label(r,"Name",46,3,140,21,14,ivory),effect=label(r,"Effect",46,23,70,17,13,green),pips={},level=0}
+ for n=1,3 do p.pips[n]=block(r,"Pip"..n,120+(n-1)*18,29,14,6,line,3) end
+ p.buy=block(r,"Buy",208,1,80,41,blue,9,"TextButton")
+ p.gem=icon(p.buy,"Gem",44,9,22,"Gem")
+ p.cost=label(p.buy,"Cost",6,8,34,24,16,ivory,right)
+ p.max=icon(p.buy,"Max",29,10,22,"Check")
+ p.max.ImageColor3=green
+ p.buy.Activated:Connect(function()
+  if p.price and p.price<=(attr("Gems") or 0) then restartRemote:FireServer("Perk",id,p.level+1) end
+ end)
+ perkRows[id]=p
+end
+function drawRestart()
+ if not redo.Visible then return end
+ local run=attr("Run") or 0
+ redoTitle.Text=t("restart").." "..run+1
+ redoGems.Text=tostring(attr("Gems") or 0)
+ needTitle.Text=t("conditions") perkTitle.Text=t("perks")
+ needCount.Text=(attr("Count") or 0).." / "..(attr("Total") or 0)
+ for id,level,most,step,cost in string.gmatch(attr("Perks") or "","(%a+):(%d+):(%d+):(%d+):(%d+)") do
+  local p=perkRows[id]
+  level,most,step,cost=tonumber(level),tonumber(most),tonumber(step),tonumber(cost)
+  p.level=level
+  p.name.Text=t("perk"..id)
+  local total=level*step
+  -- Shorter work time is shown as speed.
+  p.effect.Text=if id=="Start" then "+$ "..total elseif id=="Sale" then "+"..total.." %" else "+"..math.floor(100*total/(100-total)+.5).." %"
+  p.effect.TextColor3=if level>0 then green else mute
+  for n,pip in p.pips do pip.Visible=n<=most pip.BackgroundColor3=if n<=level then green else line end
+  p.price=if cost>0 then cost else nil
+  local able=p.price~=nil and p.price<=(attr("Gems") or 0)
+  p.buy.BackgroundColor3=if able then blue else ink
+  p.buy.AutoButtonColor=able
+  p.cost.Text=tostring(cost)
+  p.cost.TextColor3=if able then ivory else mute
+  p.cost.Visible=p.price~=nil p.gem.Visible=p.price~=nil p.max.Visible=p.price==nil
+ end
+ list:ClearAllChildren()
+ local need,gain,goals=(attr("Restart") or ""):match("^(%d+)|(%d+)|(.*)$")
+ local ready=attr("RestartReady")==true
+ go.Visible=need~=nil
+ last.Visible=need==nil
+ needTitle.Visible=need~=nil
+ needCount.Visible=need~=nil
+ last.Text=t("restartLast")
+ if not ready then sure.Visible=false end
+ page.Visible=not sure.Visible
+ for key,o in warn do o[1].Text=t(key.."Title") o[2].Text=t(key.."Text") end
+ backText.Text=t("cancel") reallyText.Text=t("restartNow")
+ if not need then redoTitle.Text=t("restart") list.CanvasSize=UDim2.new() return end
+ goText.Text=t("restart") goGems.Text="+"..gain
+ go.BackgroundColor3=if ready then blue else deep
+ go.AutoButtonColor=ready
+ goText.TextColor3=if ready then ivory else mute
+ local n=1
+ local balance=attr("Money") or 0
+ row(n,"Coin","$ "..need,"$ "..math.min(balance,tonumber(need)),balance>=tonumber(need))
+ for stage,done in string.gmatch(goals,"(%a+):(%d)") do
+  n+=1
+  row(n,Icons.stage[stage],t(names[stage]),if done=="1" then "1 / 1" else "0 / 1",done=="1")
+ end
+ for id,price in string.gmatch(attr("Missing") or "","(%w+):(%d+)") do
+  n+=1
+  row(n,pictureOf(id),t(id),"$ "..price,false)
+ end
+ list.CanvasSize=UDim2.fromOffset(0,n*44-4)
+end
+go.Activated:Connect(function()
+ if attr("RestartReady")~=true then return end
+ sure.Visible=true
+ drawRestart()
+end)
+back.Activated:Connect(function() sure.Visible=false drawRestart() end)
+really.Activated:Connect(function()
+ redo.Visible=false
+ restartRemote:FireServer("Restart",attr("Run"))
+end)
+again.Activated:Connect(function()
+ if modal() then return end
+ sure.Visible=false
+ redo.Visible=true
+ drawRestart()
+end)
+for _,key in {"Run","Gems","Perks","Restart","RestartReady","Missing","Money"} do
+ player:GetAttributeChangedSignal("WM"..key):Connect(drawRestart)
+end
+end
 local selected=lang
 local choices={}
 local function fitDialogs()
@@ -805,6 +965,7 @@ local function fitDialogs()
  fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/312)
  askScale.Scale=math.min(1,(size.X-18)/360)
  firmScale.Scale=math.min(1,(size.X-18)/392,(size.Y-10)/330)
+ redoScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/334)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()
@@ -827,6 +988,7 @@ local function refreshLanguage()
  moves.Take.Text=t("take")
  shop.Visible=false
  update()
+ drawRestart()
  preview(lang)
 end
 local function firstJoin()

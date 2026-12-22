@@ -256,7 +256,7 @@ for _,id in M.chairs do for _,verb in {"Collect","Fill"} do table.insert(free,id
 for _,id in ids do if id:sub(1,5)=="Shelf" and id~="Shelf" and id~="Shelf2" and id~="ShelfPut" then table.insert(free,id) end end
 local function goods(p) local n=0 for _,b in p.batches do if M.quote(b) then n+=1 end end return n end
 local function liquidate(from)
- local c=table.clone(from) c.built=table.clone(from.built) c.due=table.clone(from.due)
+ local c=table.clone(from) c.progress=table.clone(from.progress) c.built=table.clone(from.built) c.due=table.clone(from.due)
  for _=1,1500 do
   if not next(c.profile.batches) then break end
   local moved=false
@@ -274,7 +274,13 @@ local random=Random.new(20261222)
 local steps,done,low,rescues,packed,crewed=0,0,math.huge,0,0,0
 local http=game:GetService("HttpService")
 for run=1,240 do
- s=M.new(123) M.act(s,123,"Starter",0)
+ s=M.new(123)
+ -- Every third run has permanent perks from an earlier restart.
+ if run%3==0 then
+  local perks={} for id in M.perks do perks[id]=random:NextInteger(1,3) end
+  s.progress.rebirth={run=1,gems=0,perks=perks,goals={}}
+ end
+ M.act(s,123,"Starter",0)
  -- Every second run starts with all stations and little or much money left.
  if run%2==0 then
   s.profile.money=5000

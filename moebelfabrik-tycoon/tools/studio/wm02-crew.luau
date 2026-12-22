@@ -93,6 +93,8 @@ local function load(s)
     waiting=true
     local model=figure(s.friends,table.find(M.all,id)+s.owner)
     if not s.folder.Parent then if model then model:Destroy() end return end
+    -- A restart may have dismissed the crew in the meantime.
+    if s.crew[id]~=c then if model then model:Destroy() end break end
     if model then dress(s,c,model) V.display(s) else task.wait(5) end
     break
    end

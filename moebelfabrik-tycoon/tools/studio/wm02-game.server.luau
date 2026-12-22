@@ -366,6 +366,8 @@ local function plan(s)
  local home=s.plot.Name
  local busy=M.running(d)
  if busy then return "working",busy,stationAt(s,busy),home end
+ local next=M.restart(d)
+ if next and next.ready then return "restartReady","Gem",s.buttons.Starter.Parent.Position,home end
  -- In the tutorial the next station is bought as soon as the last sale has paid for it.
  local step=d.progress.guide
  local nextStation=if step and step>=2 and step<=5 then M.order[step] else nil
@@ -414,6 +416,34 @@ local function plan(s)
   end
  end
  return "toMarket","Holzpaket",till,"Market"
+end
+-- Restart and perks for the dialog of the HUD: conditions with their state, missing purchases with prices.
+local function syncRestart(s)
+ local p,d=s.player,s.data
+ local past=M.legacy(d)
+ p:SetAttribute("WMRun",past.run)
+ p:SetAttribute("WMGems",past.gems)
+ local perks={}
+ for _,id in M.perkOrder do
+  local perk=M.perks[id]
+  local level=past.perks[id] or 0
+  table.insert(perks,("%s:%d:%d:%d:%d"):format(id,level,#perk.cost,perk.step,perk.cost[level+1] or 0))
+ end
+ p:SetAttribute("WMPerks",table.concat(perks,","))
+ local r=M.restart(d)
+ p:SetAttribute("WMRestartReady",r~=nil and r.ready)
+ if not r then p:SetAttribute("WMRestart",nil) p:SetAttribute("WMMissing",nil) return end
+ local goals={}
+ for _,goal in r.goals do table.insert(goals,goal.stage..":"..(if goal.done then 1 else 0)) end
+ p:SetAttribute("WMRestart",r.money.."|"..r.gems.."|"..table.concat(goals,","))
+ local missing={}
+ for id in M.prices do if not d.built[id] then table.insert(missing,id) end end
+ table.sort(missing,function(a,b)
+  if M.prices[a]~=M.prices[b] then return M.prices[a]<M.prices[b] end
+  return a<b
+ end)
+ for i,id in missing do missing[i]=id..":"..M.prices[id] end
+ p:SetAttribute("WMMissing",table.concat(missing,","))
 end
 local function sync(s)
  local p=s.player
@@ -472,6 +502,7 @@ local function sync(s)
  p:SetAttribute("WMGoalIcon",icon)
  p:SetAttribute("WMTarget",target)
  p:SetAttribute("WMDestination",destination)
+ syncRestart(s)
  if s.rig then V.display(s) end
  s.last=load
 end
@@ -616,6 +647,41 @@ companyRemote.OnServerEvent:Connect(function(p,first,second,color)
  say(p,"companySaved")
 end)
 companyRemote.Parent=game.ReplicatedStorage
+-- New run: the plot becomes the empty site again, the prompts stay.
+local function clearPlot(s)
+ local keep={[s.shelf.Parent]=true}
+ for _,list in {s.buttons,s.stations} do for _,pr in list do keep[pr.Parent]=true end end
+ for _,o in s.folder:GetChildren() do if not keep[o] then o:Destroy() end end
+ for id in s.crew do s.player:SetAttribute("WMCrew"..id,nil) end
+ s.rig=nil s.rigs={} s.crew={} s.shown={} s.ticket=nil
+ if s.site then s.site.Parent=s.plot s.site=nil end
+end
+local restartRemote=Instance.new("RemoteEvent")
+restartRemote.Name="WMRestart"
+restartRemote.OnServerEvent:Connect(function(p,what,a,b)
+ local s=sessions[p]
+ if not s or os.clock()<(s.cooldown or 0) then return end
+ s.cooldown=os.clock()+.4
+ if what=="Perk" then
+  if M.perk(s.data,s.owner,a,b) then say(p,"perkBought") sync(s) end
+  return
+ end
+ if what~="Restart" then return end
+ local ok,reason=M.rebirth(s.data,s.owner,a)
+ if not ok then
+  if reason=="Busy" then say(p,"busy") end
+  return
+ end
+ local c=p.Character
+ local hum=c and c:FindFirstChildOfClass("Humanoid")
+ if hum then hum.Sit=false end
+ clearPlot(s)
+ sync(s)
+ say(p,"restarted")
+ task.wait(.1)
+ if sessions[p]==s and c and c==p.Character then c:PivotTo(pos(s.plot,-13.6,-16,1.2)) end
+end)
+restartRemote.Parent=game.ReplicatedStorage
 local function join(p)
  if sessions[p] or joining[p] then return end
  local plot=claim(p)

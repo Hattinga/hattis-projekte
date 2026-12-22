@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://128349736451653",C="rbxassetid://86632154400005"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -59,6 +59,7 @@ local cells={
  Tap={"B",640,384,128},
  Trim={"B",768,384,128},
  Yard={"B",896,384,128},
+ Gem={"B",0,512,128},
 }
 -- Icon and text key per goods stage.
 I.stage=table.freeze({

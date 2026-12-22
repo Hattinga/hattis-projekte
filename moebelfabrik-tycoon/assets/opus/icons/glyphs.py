@@ -30,3 +30,8 @@ d.arc((300,110,724,640),180,360,fill=W,width=90); d.rounded_rectangle((210,440,8
 im,d=new()                                          # tap
 d.ellipse((150,150,874,874),outline=W,width=70); d.ellipse((350,350,674,674),fill=W); save(im,'Tap')
 im,d=new(); d.polygon([(512,90),(880,890),(512,700),(144,890)],fill=W); save(im,'Arrow')
+# gem (coloured)
+im,d=new(); top=[(270,190),(754,190),(944,430),(80,430)]
+d.polygon(top,fill='#7DEBE0'); d.polygon([(80,430),(944,430),(512,900)],fill='#22B8B0')
+d.polygon([(330,430),(694,430),(512,900)],fill='#4FD8CC'); d.polygon([(270,190),(330,430),(80,430)],fill='#4FD8CC'); d.polygon([(754,190),(944,430),(694,430)],fill='#4FD8CC')
+d.polygon([(512,190),(694,430),(330,430)],fill='#CFFBF5'); save(im,'Gem')

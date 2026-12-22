@@ -17,9 +17,9 @@ Zeiten sind Ziele fürs Balancing. Freiwillige Tages- und Wochenziele erst im En
 
 Der Rebirth erfordert gleichzeitig die Geldschwelle, alle Meilensteine des Laufs und den vollständigen aktuell möglichen Ausbau. Vor Bestätigung zeigt eine Liste fehlende Käufe und die Folgen. Nach R5 gibt es keinen weiteren Pflichtübergang.
 
-Grundstücksausbau, Waren, Geld, Personal, Fahrzeuge und Maschinen werden zurückgesetzt. Der neue Lauf beginnt mit der [Startausstattung](CORE.md). Rebirth-Stufe, freigeschaltete Möglichkeiten, Gems, permanente Gem-Vorteile und Sprachwahl bleiben erhalten. Gems sind dauerhafte Belohnungen. Sortiment, Mengen und Preise bleiben offen.
+Grundstücksausbau, Waren, Geld, Personal, Fahrzeuge und Maschinen werden zurückgesetzt. Der neue Lauf beginnt mit der [Startausstattung](CORE.md). Rebirth-Stufe, freigeschaltete Möglichkeiten, Gems, permanente Gem-Vorteile und Sprachwahl bleiben erhalten. Gems sind dauerhafte Belohnungen.
 
-**Vorschlag für RB-01.** Eine endliche Liste je Lauf nennt Pflichtplätze und maximale verfügbare Stufen. Pro Linienplatz genügt eine zulässige voll ausgebaute Variante. Verbrauchsgüter und wechselseitig ausschließende Rezepte zählen nicht mehrfach. Vor Umsetzung mit dem tatsächlichen Katalog abgleichen.
+Eine endliche Liste je Lauf nennt die Pflichtkäufe. Verbrauchsgüter und einander ausschließende Rezepte zählen nicht mehrfach. Werte für R0 und die dauerhaften Vorteile: [RB-01](RB01.md).
 
 ## Büro
 

@@ -55,6 +55,14 @@ end
 M.prices=table.freeze(prices)
 M.total=0
 for id in M.prices do assert(needs[id]) M.total+=1 end
+-- Restart (RB-01): cash, first sales and every purchase of the run. A run without an entry is the last one so far.
+M.runs=table.freeze({[0]=table.freeze({money=2500,gems=10,goals=table.freeze({"Karton","StuhlKarton"})})})
+-- Permanent perks. step is dollars for Start and percent for the others.
+M.perks=table.freeze({Start={cost={2,4,6},step=100},Sale={cost={3,5,8},step=5},Hands={cost={2,4,6},step=10},Crew={cost={3,5,8},step=10}})
+M.perkOrder=table.freeze({"Start","Sale","Hands","Crew"})
+local fresh=table.freeze({run=0,gems=0,perks=table.freeze({}),goals=table.freeze({})})
+function M.legacy(s) return s.progress.rebirth or fresh end
+local function gain(s,id) return (M.legacy(s).perks[id] or 0)*M.perks[id].step end
 -- Dealer value per stage for a normal and a large package.
 local values={
  Bausatz={42,85},Geschliffen={50,100},Rohhocker={62,125},Fertig={80,160},Karton={97,195},
@@ -148,10 +156,14 @@ local function same(a,b)
  for i,v in a do if b[i]~=v then return false end end
  return true
 end
-function M.new(owner)
+local function blank(owner,money)
  local p=State.newProfile(owner)
- p.money=100
+ p.money=money
  for id in places do p.locations[id]=location(id) end
+ return p
+end
+function M.new(owner)
+ local p=blank(owner,100)
  assert(State.validate(p))
  return {profile=p,started=false,built={},stock={},due={},count=0,vehicle="Quad",
   progress={version=1,selectedRecipeId="Hocker01",selectedRecipeVersion=1}}
@@ -173,6 +185,9 @@ local function at(p,slot)
 end
 function M.at(s,slot) return at(s.profile,slot) end
 function M.hired(s,id) return s.built["Hire"..id]==true end
+function M.seconds(s,id)
+ return M.stations[id].seconds*(100-gain(s,if M.hired(s,id) then "Crew" else "Hands"))/100
+end
 -- The station the owner works at. Hired stations run on their own.
 function M.running(s)
  for _,id in M.all do
@@ -210,6 +225,11 @@ function M.unpack(data,now)
    s.count+=1
   else return nil end
  end
+ local past=data.progress.rebirth
+ if past then
+  for id,level in past.perks do if not M.perks[id] or level>#M.perks[id].cost then return nil end end
+  for stage in past.goals do if not ranks[stage] then return nil end end
+ end
  for id in s.built do
   for _,part in needs[id] do if not s.built[part] then return nil end end
  end
@@ -234,7 +254,7 @@ function M.unpack(data,now)
  end
  if busy>1 then return nil end
  -- Interrupted work starts again. The package is still on the station, its supplies are paid.
- for id,st in M.stations do if at(p,st.work) then s.due[id]=now+st.seconds end end
+ for id,st in M.stations do if at(p,st.work) then s.due[id]=now+M.seconds(s,id) end end
  return s
 end
 function M.units(b)
@@ -242,7 +262,8 @@ function M.units(b)
 end
 -- What the package costs, what the finished steps add and what the dealer pays. Wood shows the
 -- value it will have after the cut. Supplies have no quote, the dealer does not take them.
-function M.quote(b)
+-- With a session the price perk is included.
+function M.quote(b,s)
  local units,stage=M.units(b),M.stage(b)
  if not ranks[stage] then return nil end
  local material=30*units
@@ -252,6 +273,7 @@ function M.quote(b)
   if supply then material+=supply.price[1]*st.uses*units/supply.uses[1] end
  end
  local value=(values[stage] or values.Bausatz)[units]
+ if s then value=math.floor(value*(100+gain(s,"Sale"))/100+.5) end
  return {material=material,work=value-material,value=value}
 end
 local function filled(p,pair)
@@ -309,7 +331,7 @@ function M.info(s)
   end
  end
  b=b or best(s,"Hand") or M.find(s,"Rack","Holzpaket")
- if b then return M.stage(b),M.quote(b) end
+ if b then return M.stage(b),M.quote(b,s) end
 end
 -- State of the first bench. Cut stands for any goods the dealer takes.
 function M.load(s)
@@ -357,7 +379,7 @@ function M.sale(s)
  local p=s.profile
  local b=best(s,"Rack")
  if not b then return nil end
- if M.stage(b)~="Holzpaket" then return b,M.quote(b).value end
+ if M.stage(b)~="Holzpaket" then return b,M.quote(b,s).value end
  if at(p,"Bench") or at(p,"Output") or M.hired(s,"Saw") then return b,M.quote(b).material end
 end
 M.orders={}
@@ -548,7 +570,7 @@ function M.crewAct(s,id,plan,now)
  elseif plan.action=="Place" then
   if st.supply then c.stock[id]-=st.uses*units end
   b.locationId=st.work
-  due=now+st.seconds
+  due=now+M.seconds(s,id)
  elseif plan.action=="Fill" then
   p.batches[b.id]=nil
   pour(c,id,M.supplies[st.supply].uses[units])
@@ -570,6 +592,7 @@ function M.act(s,owner,id,now)
  local order,job=M.orders[id],jobs[id]
  local payout,due,bonus
  local guide=s.progress.guide
+ local goal
  -- Without goods the money for a large wood package stays untouched.
  local function pay(price)
   if p.money<price then return "Cash" end
@@ -578,7 +601,8 @@ function M.act(s,owner,id,now)
  end
  if id=="Starter" then
   if s.started then return false,"Owned" end
-  guide=1
+  -- The tutorial and its bonuses belong to the first run.
+  if M.legacy(s).run==0 then guide=1 end
  elseif id=="SkipGuide" then
   if not guide or guide<1 or guide>5 then return false,"Invalid" end
   guide=0
@@ -637,7 +661,7 @@ function M.act(s,owner,id,now)
    -- Supplies are used in the same step that puts the package on the station. Nothing aborts work.
    if supply then c.stock[station]=have-st.uses*M.units(b) end
    b.locationId=st.work
-   due=now+st.seconds
+   due=now+M.seconds(s,station)
   elseif job[2]=="Collect" then
    local b=at(p,st.out)
    if not b then return false,"Wait" end
@@ -657,6 +681,7 @@ function M.act(s,owner,id,now)
   if not sold then return false,"NeedCut" end
   p.batches[sold.id]=nil
   payout=value
+  goal=M.stage(sold)
   -- A sale further down the line completes the sales before it. Their bonuses are not paid.
   local n=ranks[M.stage(sold)]-1
   if guide and guide>=1 and n>=guide then
@@ -667,9 +692,65 @@ function M.act(s,owner,id,now)
  else return false,"Invalid" end
  commit(s,c)
  s.progress.guide=guide
+ local past=M.legacy(s)
+ local wanted=M.runs[past.run]
+ if goal and wanted and table.find(wanted.goals,goal) and not past.goals[goal] then
+  past=table.clone(past)
+  past.goals=table.clone(past.goals)
+  past.goals[goal]=true
+  s.progress.rebirth=past
+ end
  if due then s.due[due[1]]=due[2] end
  if id=="Starter" then s.started=true end
  if M.prices[id] then s.built[id]=true s.count+=1 end
  return true,id,payout,bonus
+end
+-- Everything the next run asks for. nil after the last run.
+function M.restart(s)
+ local past=M.legacy(s)
+ local need=M.runs[past.run]
+ if not need then return nil end
+ local r={run=past.run,money=need.money,gems=need.gems,goals={},ready=s.started and s.profile.money>=need.money and s.count==M.total}
+ for i,stage in need.goals do
+  local done=past.goals[stage]==true
+  r.goals[i]={stage=stage,done=done}
+  r.ready=r.ready and done
+ end
+ return r
+end
+-- run is the run the owner saw when asking. A repeated or late request finds another one and changes nothing.
+-- Reset and gems are one change of the session and are saved in one write.
+function M.rebirth(s,owner,run)
+ if owner~=s.profile.ownerUserId then return false,"Owner" end
+ local past=M.legacy(s)
+ if run~=past.run then return false,"Repeated" end
+ local r=M.restart(s)
+ if not r or not r.ready then return false,"Missing" end
+ if M.running(s) then return false,"Busy" end
+ local p=blank(owner,100+gain(s,"Start"))
+ p.revision=s.profile.revision+1
+ local ok,reason=State.validate(p)
+ assert(ok,reason)
+ s.progress.rebirth={run=run+1,gems=past.gems+r.gems,perks=table.clone(past.perks),goals={}}
+ s.profile=p
+ s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad"
+ return true
+end
+-- level is the level the owner wants to reach, so a double click pays once.
+function M.perk(s,owner,id,level)
+ if owner~=s.profile.ownerUserId then return false,"Owner" end
+ local perk=type(id)=="string" and M.perks[id]
+ local past=M.legacy(s)
+ if not perk or level~=(past.perks[id] or 0)+1 or not perk.cost[level] then return false,"Invalid" end
+ if past.gems<perk.cost[level] then return false,"Gems" end
+ past=table.clone(past)
+ past.perks=table.clone(past.perks)
+ past.gems-=perk.cost[level]
+ past.perks[id]=level
+ s.progress.rebirth=past
+ s.profile.revision+=1
+ -- Starting money also pays out at once.
+ if id=="Start" then s.profile.money+=perk.step end
+ return true
 end
 return table.freeze(M)

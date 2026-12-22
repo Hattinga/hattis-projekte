@@ -9,7 +9,8 @@ export type WorkerHire = {revision: number, price: number, assigned: boolean?, r
 export type BeltPermit = {revision: number, price: number, sourceId: string, targetId: string, stopped: boolean?}
 export type Progress = {version: number, selectedRecipeId: string, selectedRecipeVersion: number,
 	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?,
-	guide: number?, company: {first: number, second: number, color: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	guide: number?, company: {first: number, second: number, color: number}?,
+	rebirth: {run: number, gems: number, perks: {[string]: number}, goals: {[string]: boolean}}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -20,12 +21,13 @@ Profiles.PROGRESS_VERSION = 1
 local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
-	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true}
+	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
+local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
 	INITIALIZED="Fehlendes Profil bestätigt und Startmuster erstellt; noch nicht gespeichert oder freigegeben.",
@@ -88,6 +90,19 @@ local function validate(data: any, ownerUserId: number): string?
 		if not record(company, COMPANY_FIELDS) then return "INVALID_PROGRESS" end
 		for key in COMPANY_FIELDS do
 			if not positiveInteger(company[key]) or company[key]>99 then return "INVALID_PROGRESS" end
+		end
+	end
+	-- RB-01: absent before the first milestone sale. The economy checks the names.
+	local rebirth=progress.rebirth
+	if rebirth~=nil then
+		if not record(rebirth, REBIRTH_FIELDS) or not plain(rebirth.perks) or not plain(rebirth.goals)
+			or (rebirth.run~=0 and (not positiveInteger(rebirth.run) or rebirth.run>5))
+			or (rebirth.gems~=0 and not positiveInteger(rebirth.gems)) then return "INVALID_PROGRESS" end
+		for id, level in rebirth.perks do
+			if type(id)~="string" or #id==0 or #id>32 or not positiveInteger(level) or level>99 then return "INVALID_PROGRESS" end
+		end
+		for id, done in rebirth.goals do
+			if type(id)~="string" or #id==0 or #id>32 or done~=true then return "INVALID_PROGRESS" end
 		end
 	end
 	local yard=progress.yard
