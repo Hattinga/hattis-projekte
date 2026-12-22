@@ -1,4 +1,4 @@
--- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01), third hall and central storage (R3-01). One Factory.State profile per owner.
+-- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01), third hall and central storage (R3-01), fourth hall (R4-01). One Factory.State profile per owner.
 local State=require(game.ServerScriptService.Factory.State)
 local M={}
 local prices={
@@ -19,13 +19,18 @@ local prices={
  SofaSaw=3000,SofaSand=2600,SofaAssemble=3800,SofaPaint=4000,SofaPack=4400,SofaIn=1500,
  VitrineSaw=2400,VitrineSand=2200,VitrineAssemble=3200,VitrinePaint=3400,VitrinePack=3800,VitrineIn=1500,
  HallShelfB=800,HirePorterB=2200,PorterJackB=2800,
- ZBase=2500,ZWalls=3000,ZRoof=2500,ZLights=800,ZRack=2000,Dock1=2500,Dock2=3500,Lift2=5000,Palletizer=6000
+ ZBase=2500,ZWalls=3000,ZRoof=2500,ZLights=800,ZRack=2000,Dock1=2500,Dock2=3500,Lift2=5000,Palletizer=6000,
+ H4Base=5000,H4Left=2500,H4Right=2500,H4Front=2500,H4Back=2500,H4Roof=5500,H4Gate=2500,H4Lights=2000,
+ BedSaw=7500,BedSand=6500,BedAssemble=9500,BedPaint=10000,BedPack=11000,BedIn=3500,
+ DresserSaw=6000,DresserSand=5500,DresserAssemble=8000,DresserPaint=8500,DresserPack=9500,DresserIn=3500,
+ HallShelfC=2000,HirePorterC=5500,PorterJackC=7000
 }
 -- Purchases that open after a restart, with the run they need.
 local since={PalletIn=1,Truck=1,TableLink=1,Office=1}
 for _,id in {"H2Base","H2Left","H2Right","H2Front","H2Back","H2Roof","H2Gate","H2Lights","ClosetIn","HallShelf","HirePorter","PorterJack","WoodRack","Lift","TruckBig","Office2"} do since[id]=2 end
 for _,id in {"H3Base","H3Left","H3Right","H3Front","H3Back","H3Roof","H3Gate","H3Lights","SofaIn","VitrineIn","HallShelfB","HirePorterB","PorterJackB",
  "ZBase","ZWalls","ZRoof","ZLights","ZRack","Dock1","Dock2","Lift2","Palletizer"} do since[id]=3 end
+for _,id in {"H4Base","H4Left","H4Right","H4Front","H4Back","H4Roof","H4Gate","H4Lights","BedIn","DresserIn","HallShelfC","HirePorterC","PorterJackC"} do since[id]=4 end
 local needs={
  Base={},Fence={},Yard={},Left={"Base"},Right={"Base"},Front={"Base"},Back={"Base"},
  Roof={"Left","Right","Front","Back"},LeftGlass={"Left"},RightGlass={"Right"},
@@ -46,14 +51,17 @@ local needs={
  H3Roof={"H3Left","H3Right","H3Front","H3Back"},H3Gate={"H3Roof"},H3Lights={"H3Roof"},
  SofaIn={"SofaSaw"},VitrineIn={"VitrineSaw"},HallShelfB={"H3Base"},HirePorterB={"HallShelfB","SofaAssemble"},PorterJackB={"HirePorterB"},
  ZBase={"TruckBig"},ZWalls={"ZBase"},ZRoof={"ZWalls"},ZLights={"ZRoof"},ZRack={"ZRoof"},Dock1={"ZRack"},Dock2={"Dock1"},
- Lift2={"Dock1","SofaIn"},Palletizer={"SofaPack","VitrinePack"}
+ Lift2={"Dock1","SofaIn"},Palletizer={"SofaPack","VitrinePack"},
+ H4Base={"H3Roof"},H4Left={"H4Base"},H4Right={"H4Base"},H4Front={"H4Base"},H4Back={"H4Base"},
+ H4Roof={"H4Left","H4Right","H4Front","H4Back"},H4Gate={"H4Roof"},H4Lights={"H4Roof"},
+ BedIn={"BedSaw"},DresserIn={"DresserSaw"},HallShelfC={"H4Base"},HirePorterC={"HallShelfC","BedAssemble"},PorterJackC={"HirePorterC"}
 }
-for _,name in {"Sofa","Vitrine"} do
- local last="H3Roof"
+for name,row in {Sofa={"H3Roof",1800},Vitrine={"H3Roof",1500},Bed={"H4Roof",4500},Dresser={"H4Roof",3800}} do
+ local last=row[1]
  for _,part in {"Saw","Sand","Assemble","Paint","Pack"} do
   local id=name..part
   needs[id]={last} last=id
-  prices[id.."2"]=if name=="Sofa" then 1800 else 1500
+  prices[id.."2"]=row[2]
  end
 end
 M.RESERVE=60
@@ -71,7 +79,9 @@ M.auto=table.freeze({"TableSaw","TableSand","TableAssemble","TablePaint","TableP
 M.closet=table.freeze({"ClosetSaw","ClosetSand","ClosetAssemble","ClosetPaint","ClosetPack"})
 M.sofa=table.freeze({"SofaSaw","SofaSand","SofaAssemble","SofaPaint","SofaPack"})
 M.vitrine=table.freeze({"VitrineSaw","VitrineSand","VitrineAssemble","VitrinePaint","VitrinePack"})
-for list,run in {[M.auto]=1,[M.closet]=2,[M.sofa]=3,[M.vitrine]=3} do for _,id in list do needs[id.."2"]={list[5]} since[id]=run since[id.."2"]=run end end
+M.bed=table.freeze({"BedSaw","BedSand","BedAssemble","BedPaint","BedPack"})
+M.dresser=table.freeze({"DresserSaw","DresserSand","DresserAssemble","DresserPaint","DresserPack"})
+for list,run in {[M.auto]=1,[M.closet]=2,[M.sofa]=3,[M.vitrine]=3,[M.bed]=4,[M.dresser]=4} do for _,id in list do needs[id.."2"]={list[5]} since[id]=run since[id.."2"]=run end end
 M.all={}
 for _,list in {M.order,M.chairs} do for _,id in list do table.insert(M.all,id) end end
 table.freeze(M.all)
@@ -108,13 +118,24 @@ M.stations=table.freeze({
  VitrineSand={auto=true,work="VitrineSandWork",out="VitrineSandOut",from="VitrineBausatz",to="VitrineGeschliffen",seconds=10,fast=6},
  VitrineAssemble={auto=true,work="VitrineAssembleWork",out="VitrineAssembleOut",from="VitrineGeschliffen",to="Rohvitrine",seconds=18,fast=10,supply="Screws",uses=6},
  VitrinePaint={auto=true,work="VitrinePaintWork",out="VitrinePaintOut",from="Rohvitrine",to="VitrineFertig",seconds=12,fast=7,supply="Paint",uses=6},
- VitrinePack={auto=true,work="VitrinePackWork",out="VitrinePackOut",from="VitrineFertig",to="VitrineKarton",seconds=10,fast=6,supply="Wrap",uses=6}
+ VitrinePack={auto=true,work="VitrinePackWork",out="VitrinePackOut",from="VitrineFertig",to="VitrineKarton",seconds=10,fast=6,supply="Wrap",uses=6},
+ BedSaw={auto=true,work="BedSawWork",out="BedSawOut",from="Holzpaket",to="BettBausatz",seconds=13,fast=8},
+ BedSand={auto=true,work="BedSandWork",out="BedSandOut",from="BettBausatz",to="BettGeschliffen",seconds=13,fast=8},
+ BedAssemble={auto=true,work="BedAssembleWork",out="BedAssembleOut",from="BettGeschliffen",to="Rohbett",seconds=24,fast=13,supply="Screws",uses=8},
+ BedPaint={auto=true,work="BedPaintWork",out="BedPaintOut",from="Rohbett",to="BettFertig",seconds=15,fast=9,supply="Paint",uses=8},
+ BedPack={auto=true,work="BedPackWork",out="BedPackOut",from="BettFertig",to="BettKarton",seconds=13,fast=8,supply="Wrap",uses=8},
+ DresserSaw={auto=true,work="DresserSawWork",out="DresserSawOut",from="Holzpaket",to="KommodeBausatz",seconds=11,fast=7},
+ DresserSand={auto=true,work="DresserSandWork",out="DresserSandOut",from="KommodeBausatz",to="KommodeGeschliffen",seconds=11,fast=7},
+ DresserAssemble={auto=true,work="DresserAssembleWork",out="DresserAssembleOut",from="KommodeGeschliffen",to="Rohkommode",seconds=19,fast=11,supply="Screws",uses=6},
+ DresserPaint={auto=true,work="DresserPaintWork",out="DresserPaintOut",from="Rohkommode",to="KommodeFertig",seconds=13,fast=8,supply="Paint",uses=6},
+ DresserPack={auto=true,work="DresserPackWork",out="DresserPackOut",from="KommodeFertig",to="KommodeKarton",seconds=11,fast=7,supply="Wrap",uses=6}
 })
 -- Everything that takes supplies: limit is its stock, part the purchase it belongs to.
 M.fills={TablePallet={supply="Pallet",limit=10,part="TablePack"},ClosetPallet={supply="Pallet",limit=10,part="ClosetPack"},
- SofaPallet={supply="Pallet",limit=10,part="SofaPack"},VitrinePallet={supply="Pallet",limit=10,part="VitrinePack"}}
+ SofaPallet={supply="Pallet",limit=10,part="SofaPack"},VitrinePallet={supply="Pallet",limit=10,part="VitrinePack"},
+ BedPallet={supply="Pallet",limit=10,part="BedPack"},DresserPallet={supply="Pallet",limit=10,part="DresserPack"}}
 M.fillers={}
-local every={M.order,M.chairs,M.auto,M.closet,M.sofa,M.vitrine}
+local every={M.order,M.chairs,M.auto,M.closet,M.sofa,M.vitrine,M.bed,M.dresser}
 for _,list in every do
  for _,id in list do
   local kind=M.stations[id].supply
@@ -124,7 +145,7 @@ for _,list in every do
   end
  end
 end
-for _,id in {"TablePallet","ClosetPallet","SofaPallet","VitrinePallet"} do table.insert(M.fillers,id) end
+for _,id in {"TablePallet","ClosetPallet","SofaPallet","VitrinePallet","BedPallet","DresserPallet"} do table.insert(M.fillers,id) end
 for i,id in M.all do
  local hire="Hire"..id
  prices[hire]=({50,60,80,100,120,90,100,120,140,160})[i]
@@ -146,7 +167,8 @@ end
 M.runs=table.freeze({[0]=table.freeze({money=2500,gems=10,goals=table.freeze({"Karton","StuhlKarton"})}),
  [1]=table.freeze({money=20000,gems=15,goals=table.freeze({"TischKarton"})}),
  [2]=table.freeze({money=100000,gems=20,goals=table.freeze({"SchrankKarton"})}),
- [3]=table.freeze({money=400000,gems=25,goals=table.freeze({"SofaKarton","VitrineKarton"})})})
+ [3]=table.freeze({money=400000,gems=25,goals=table.freeze({"SofaKarton","VitrineKarton"})}),
+ [4]=table.freeze({money=1500000,gems=50,goals=table.freeze({"BettKarton","KommodeKarton"})})})
 -- Permanent perks. step is dollars for Start and percent for the others.
 M.perks=table.freeze({Start={cost={2,4,6},step=100},Sale={cost={3,5,8},step=5},Hands={cost={2,4,6},step=10},Crew={cost={3,5,8},step=10}})
 M.perkOrder=table.freeze({"Start","Sale","Hands","Crew"})
@@ -160,7 +182,9 @@ local values={
  TischBausatz={60,120},TischGeschliffen={75,150},Rohtisch={100,200},TischFertig={135,270},TischKarton={168,336},
  SchrankBausatz={75,150},SchrankGeschliffen={95,190},Rohschrank={130,260},SchrankFertig={180,360},SchrankKarton={230,460},
  SofaBausatz={110,220},SofaGeschliffen={140,280},Rohsofa={190,380},SofaFertig={265,530},SofaKarton={340,680},
- VitrineBausatz={90,180},VitrineGeschliffen={115,230},Rohvitrine={155,310},VitrineFertig={215,430},VitrineKarton={275,550}
+ VitrineBausatz={90,180},VitrineGeschliffen={115,230},Rohvitrine={155,310},VitrineFertig={215,430},VitrineKarton={275,550},
+ BettBausatz={150,300},BettGeschliffen={190,380},Rohbett={255,510},BettFertig={350,700},BettKarton={450,900},
+ KommodeBausatz={120,240},KommodeGeschliffen={155,310},Rohkommode={210,420},KommodeFertig={285,570},KommodeKarton={365,730}
 }
 -- One-time help for the first sale of each stage in the tutorial. It pays for the next station as long as nothing else is bought.
 M.bonus=table.freeze({10,15,40,35,50})
@@ -187,16 +211,20 @@ local others={
  Table={Bausatz="TischBausatz",Rohhocker="Rohtisch",Fertig="TischFertig",Karton="TischKarton"},
  Closet={Bausatz="SchrankBausatz",Rohhocker="Rohschrank",Fertig="SchrankFertig",Karton="SchrankKarton"},
  Sofa={Bausatz="SofaBausatz",Rohhocker="Rohsofa",Fertig="SofaFertig",Karton="SofaKarton"},
- Vitrine={Bausatz="VitrineBausatz",Rohhocker="Rohvitrine",Fertig="VitrineFertig",Karton="VitrineKarton"}
+ Vitrine={Bausatz="VitrineBausatz",Rohhocker="Rohvitrine",Fertig="VitrineFertig",Karton="VitrineKarton"},
+ Bed={Bausatz="BettBausatz",Rohhocker="Rohbett",Fertig="BettFertig",Karton="BettKarton"},
+ Dresser={Bausatz="KommodeBausatz",Rohhocker="Rohkommode",Fertig="KommodeFertig",Karton="KommodeKarton"}
 }
 others.Chairsanded=table.clone(others.Chair) others.Chairsanded.Bausatz="StuhlGeschliffen"
 others.Tablesanded=table.clone(others.Table) others.Tablesanded.Bausatz="TischGeschliffen"
 others.Closetsanded=table.clone(others.Closet) others.Closetsanded.Bausatz="SchrankGeschliffen"
 others.Sofasanded=table.clone(others.Sofa) others.Sofasanded.Bausatz="SofaGeschliffen"
 others.Vitrinesanded=table.clone(others.Vitrine) others.Vitrinesanded.Bausatz="VitrineGeschliffen"
+others.Bedsanded=table.clone(others.Bed) others.Bedsanded.Bausatz="BettGeschliffen"
+others.Dressersanded=table.clone(others.Dresser) others.Dressersanded.Bausatz="KommodeGeschliffen"
 -- Kind of furniture per stage, for the statistics.
 local kinds={}
-for _,kind in {"Chair","Table","Closet","Sofa","Vitrine"} do for _,name in {kind,kind.."sanded"} do for _,stage in others[name] do kinds[stage]=kind end end end
+for _,kind in {"Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do for _,name in {kind,kind.."sanded"} do for _,stage in others[name] do kinds[stage]=kind end end end
 local function kindOf(b) return b.id:match("^%u%l+(%u%l+)%d+$") end
 function M.stage(b)
  local kind=kindOf(b)
@@ -250,7 +278,8 @@ places.CrewPorter={"Carrier",all}
 -- Third hall and central storage. The gate holds the next carton of the palletizer.
 store("Store","RawStore",rows("Store",144))
 store("HallShelfB","RawStore",rows("HallShelfB",16))
-for _,name in {"Sofa","Vitrine"} do
+store("HallShelfC","RawStore",rows("HallShelfC",16))
+for _,name in {"Sofa","Vitrine","Bed","Dresser"} do
  local list={}
  for i=1,4 do list[i]={name.."Feed"..i} end
  store(name.."Feed","RawStore",list)
@@ -261,15 +290,19 @@ end
 store("MixOut","FinishedStore",rows("MixOut",12))
 store("MixGate","Band",{{"MixGate"}})
 places.CrewPorterB={"Carrier",all}
+places.CrewPorterC={"Carrier",all}
 local parts={Pickup="Pickup",Van="Van",Truck="Truck",Feed="TableSaw",PalletIn="PalletIn",PalletOut="TablePack",TableBelt="TablePack",TableLink="TableLink",
  TruckBig="TruckBig",WoodRack="WoodRack",HallShelf="HallShelf",ClosetFeed="ClosetSaw",ClosetIn="ClosetIn",ClosetOut="ClosetPack",ClosetBelt="ClosetPack",
  Store="Lift2",HallShelfB="HallShelfB",SofaFeed="SofaSaw",SofaIn="SofaIn",SofaOut="SofaPack",SofaBelt="SofaPack",
- VitrineFeed="VitrineSaw",VitrineIn="VitrineIn",VitrineOut="VitrinePack",VitrineBelt="VitrinePack",MixOut="Palletizer",MixGate="Palletizer"}
-local woodOnly={Feed=true,PalletIn=true,ClosetFeed=true,ClosetIn=true,WoodRack=true,SofaFeed=true,SofaIn=true,VitrineFeed=true,VitrineIn=true}
+ VitrineFeed="VitrineSaw",VitrineIn="VitrineIn",VitrineOut="VitrinePack",VitrineBelt="VitrinePack",MixOut="Palletizer",MixGate="Palletizer",
+ HallShelfC="HallShelfC"}
+for _,name in {"Bed","Dresser"} do parts[name.."Feed"]=name.."Saw" parts[name.."In"]=name.."In" parts[name.."Out"]=name.."Pack" parts[name.."Belt"]=name.."Pack" end
+local woodOnly={Feed=true,PalletIn=true,ClosetFeed=true,ClosetIn=true,WoodRack=true,SofaFeed=true,SofaIn=true,VitrineFeed=true,VitrineIn=true,BedFeed=true,BedIn=true,DresserFeed=true,DresserIn=true}
 -- Goods here cannot be sold right now.
 local inside={}
 for _,name in {"Feed","PalletIn","TableBelt","TableLink","ClosetFeed","ClosetIn","ClosetBelt","WoodRack",
- "SofaFeed","SofaIn","SofaBelt","VitrineFeed","VitrineIn","VitrineBelt","MixGate"} do for _,pair in slots[name] do for _,id in pair do inside[id]=true end end end
+ "SofaFeed","SofaIn","SofaBelt","VitrineFeed","VitrineIn","VitrineBelt","MixGate",
+ "BedFeed","BedIn","BedBelt","DresserFeed","DresserIn","DresserBelt"} do for _,pair in slots[name] do for _,id in pair do inside[id]=true end end end
 for _,st in M.stations do if st.auto then inside[st.work]=true inside[st.out]=true end end
 M.vehicles=table.freeze({"Quad","Pickup","Van","Truck","TruckBig"})
 local spots={}
@@ -408,7 +441,7 @@ function M.unpack(data,now)
   local name=place:match("^%a+")
   if not spot and parts[name] and not s.built[parts[name]] then return nil end
   if woodOnly[name] and M.stage(b)~="Holzpaket" then return nil end
-  if (name=="HallShelf" or name=="HallShelfB" or crew=="Porter" or crew=="PorterB") and not M.supplies[kindOf(b)] then return nil end
+  if (name and name:match("^HallShelf") or crew and crew:match("^Porter")) and not M.supplies[kindOf(b)] then return nil end
   if M.supplies[kindOf(b)] and not M.open(s,kindOf(b)) then return nil end
  end
  if busy>1 then return nil end
@@ -504,11 +537,11 @@ end
 local takes={ShelfWood="Holzpaket",ShelfCut="Bausatz",ShelfSanded="Geschliffen",ShelfRaw="Rohhocker",
  ShelfPainted="Fertig",ShelfPacked="Karton",ShelfChairCut="StuhlBausatz",ShelfChairSanded="StuhlGeschliffen",
  ShelfChairRaw="Rohstuhl",ShelfChairPainted="StuhlFertig",ShelfChairPacked="StuhlKarton",
- ShelfTablePacked="TischKarton",ShelfClosetPacked="SchrankKarton",ShelfSofaPacked="SofaKarton",ShelfVitrinePacked="VitrineKarton",ShelfPallet="Leerpalette",
+ ShelfTablePacked="TischKarton",ShelfClosetPacked="SchrankKarton",ShelfSofaPacked="SofaKarton",ShelfVitrinePacked="VitrineKarton",ShelfBedPacked="BettKarton",ShelfDresserPacked="KommodeKarton",ShelfPallet="Leerpalette",
  ShelfScrews="Schrauben",ShelfPaint="Lack",ShelfWrap="Verpackung"}
 M.takes=table.freeze(takes)
 local shelfOrder={"ShelfWood","ShelfCut","ShelfSanded","ShelfRaw","ShelfPainted","ShelfPacked",
- "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfSofaPacked","ShelfVitrinePacked","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
+ "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfSofaPacked","ShelfVitrinePacked","ShelfBedPacked","ShelfDresserPacked","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
 -- First and second action at the shelf, then every possible removal.
 -- Full hands store, a free hand can still take what fits.
 function M.shelf(s)
@@ -664,7 +697,8 @@ end
 local function convert(p,b,st)
  local size,number=b.id:match("^(%u%l+)%u?%l*(%d+)$")
  local kind=({Geschliffen="Sanded",StuhlBausatz="Chair",StuhlGeschliffen="Chairsanded",TischBausatz="Table",TischGeschliffen="Tablesanded",SchrankBausatz="Closet",SchrankGeschliffen="Closetsanded",
-  SofaBausatz="Sofa",SofaGeschliffen="Sofasanded",VitrineBausatz="Vitrine",VitrineGeschliffen="Vitrinesanded"})[st.to]
+  SofaBausatz="Sofa",SofaGeschliffen="Sofasanded",VitrineBausatz="Vitrine",VitrineGeschliffen="Vitrinesanded",
+  BettBausatz="Bed",BettGeschliffen="Bedsanded",KommodeBausatz="Dresser",KommodeGeschliffen="Dressersanded"})[st.to]
  if kind then
   p.batches[b.id]=nil
   b.id=size..kind..number

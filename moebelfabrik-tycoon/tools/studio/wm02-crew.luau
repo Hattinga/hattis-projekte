@@ -1,4 +1,4 @@
--- R0-03 crew: one hired figure per station, and a supply worker with a pallet jack in the second (R2-01) and third hall (R3-01). The economy decides every step, this module only walks the
+-- R0-03 crew: one hired figure per station, and a supply worker with a pallet jack in the halls behind (R2-01 to R4-01). The economy decides every step, this module only walks the
 -- figure there and carries the step out on arrival. Clients animate the walk (OP01Motion).
 local players=game:GetService("Players")
 local M=require(script.Parent.Economy)
@@ -12,24 +12,27 @@ local jacks={
  {name="Jack0",speed=2.8,load={1.84,.095},origin=1.42,ride=0,grips={.13,.8863,1.0404}},
  {name="Jack1",speed=5.5,load={1.35,.1},origin=.8,ride=.147,grips={.155,.49,1.12}}
 }
-local function jackOf(s,id) return jacks[if s.data.built[if id=="Porter" then "PorterJack" else "PorterJackB"] then 2 else 1] end
+local function jackOf(s,id) return jacks[if s.data.built["PorterJack"..id:sub(7)] then 2 else 1] end
 local FLOOR=.025
 local previous={}
 for _,list in {M.order,M.chairs} do for i,id in list do previous[id]=list[i-1] end end
 -- Where a crew member stands for a place: plot metres and facing (shelf means west).
+-- PorterC does in the fourth hall what PorterB does in the third.
+local away={PorterB={0,0},PorterC=V.hall4}
 local function target(id,spot)
  if id=="Porter" then
   local station=M.stationOf(spot)
   if station then return {x=V.auto[station][1],y=28.4} end
   return {x=7.6,y=if (tonumber(spot:match("^HallShelf(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
  end
- if id=="PorterB" then
+ local by=away[id]
+ if by then
   local station=M.stationOf(spot)
   if station then
    local at=V.auto[station]
-   return {x=at[1],y=if at[2]>26 then 28.4 else 19.75}
+   return {x=at[1],y=(if at[2]-by[2]>26 then 28.4 else 19.75)+by[2]}
   end
-  return {x=7.6+V.halls,y=if (tonumber(spot:match("^HallShelfB(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
+  return {x=7.6+V.halls+by[1],y=(if (tonumber(spot:match("^HallShelf%u(%d+)_")) or 1)>8 then 25.9 else 24.1)+by[2],shelf=true}
  end
  local n=tonumber(spot:match("^Shelf(%d+)_"))
  if n then return {x=-37.3,y=if n>8 then .3 else -1.5,shelf=true} end
@@ -45,11 +48,12 @@ local function route(id,a,b)
   if a.x==b.x then return {a,b} end
   return {a,{x=a.x,y=27},{x=b.x,y=27},b}
  end
- if id=="PorterB" then
+ local by=away[id]
+ if by then
   if a.x==b.x and (a.shelf and b.shelf) then return {a,b} end
   -- One lane in front of each line, joined by the aisle beside the shelf.
-  local side=-35.6
-  local function lane(p) return if p.shelf then nil elseif p.y>26 then 28.1 else 20.6 end
+  local side=by[1]-35.6
+  local function lane(p) return if p.shelf then nil else (if p.y-by[2]>26 then 28.1 else 20.6)+by[2] end
   local la,lb=lane(a),lane(b)
   if la and la==lb then return {a,{x=a.x,y=la},{x=b.x,y=la},b} end
   local points={a}

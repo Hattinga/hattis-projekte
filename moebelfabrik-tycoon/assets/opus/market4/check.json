@@ -1,0 +1,11003 @@
+{
+"sha256": "d246bedaa7735f3da3a690fc97b84865924b957986413f37a729528d9731085a",
+"errors": 0,
+"checks": 2731,
+"info": {
+"lichte Hoehe unter Lampen": 4.315,
+"lichte Hoehe unter Bindern": 4.6,
+"Abstand Podeste": [
+0.65,
+1.6,
+0.65
+],
+"Theken Abstand": 1.39,
+"KOrder Masse": [
+0.54,
+0.84,
+1.362
+],
+"KOrder Lage": [
+[
+-7.91,
+-0.32,
+0.021
+],
+[
+-7.37,
+0.52,
+1.383
+]
+],
+"KOrder Luft zu Plot Interior": [
+0.33,
+null
+],
+"KOrder Luft zu Halle1 TOffice0": [
+null,
+0.46
+],
+"KOrder Luft zu Halle1b TOffice1": [
+-0.47,
+-0.22
+],
+"kleinster Abstand Standplaetze": 0.66,
+"Abstand Kasse zur Ausgabe": 1.5,
+"Abstand Ausgabe hinaus": 1.1,
+"Abstand Ankunft": 1.12,
+"Weglaenge geprueft": 402,
+"Umgebung West": {
+"Meshes": 1,
+"Treffer_Kontrollfeld": 728
+},
+"Umgebung Heide": {
+"Meshes": 1,
+"Treffer_Kontrollfeld": 1129
+},
+"Umgebung Hang": {
+"Meshes": 2,
+"Treffer_Kontrollfeld": 1288
+},
+"Umgebung Au": {
+"Meshes": 1,
+"Treffer_Kontrollfeld": 1058
+},
+"Umgebung Muehle": {
+"Meshes": 2,
+"Treffer_Kontrollfeld": 539
+},
+"Umgebung Sued": {
+"Meshes": 3,
+"Treffer_Kontrollfeld": 607
+},
+"Dreiecke": 11645,
+"KWalls+KRoof": 3618,
+"Kollisionsquader": 32,
+"Einzelteile": 793
+},
+"results": [
+{
+"check": "KShow2 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow2 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow2 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow2 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow2 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow5 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow5 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow5 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow5 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KPath / Plot Base",
+"hits": 0
+},
+{
+"check": "KPath / Plot Lines",
+"hits": 0
+},
+{
+"check": "KPath / Plot Front",
+"hits": 0
+},
+{
+"check": "KPath / Plot Posts",
+"hits": 0
+},
+{
+"check": "KPath / Plot Roof",
+"hits": 0
+},
+{
+"check": "KPath / Plot Fence",
+"hits": 0
+},
+{
+"check": "KPath / Plot Back",
+"hits": 0
+},
+{
+"check": "KPath / Plot Lights",
+"hits": 0
+},
+{
+"check": "KPath / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KPath / Plot Trim",
+"hits": 0
+},
+{
+"check": "KPath / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KPath / Plot Plants",
+"hits": 0
+},
+{
+"check": "KPath / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KPath / Plot Interior",
+"hits": 0
+},
+{
+"check": "KPath / Plot Left",
+"hits": 0
+},
+{
+"check": "KPath / Plot Right",
+"hits": 0
+},
+{
+"check": "KPath / Plot Gate",
+"hits": 0
+},
+{
+"check": "KPath / Plot Fans",
+"hits": 0
+},
+{
+"check": "KPath / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KPath / Plot Safety",
+"hits": 0
+},
+{
+"check": "KPath / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KPath / Basis Grass",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KPath / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KPath / Firmenschild",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KPath / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KPath / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Van Van",
+"hits": 0
+},
+{
+"check": "KPath / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KPath / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KPath / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Base",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Lines",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Front",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Posts",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Roof",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Fence",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Back",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Lights",
+"hits": 0
+},
+{
+"check": "KRoof / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Trim",
+"hits": 0
+},
+{
+"check": "KRoof / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Plants",
+"hits": 0
+},
+{
+"check": "KRoof / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Interior",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Left",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Right",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Gate",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Fans",
+"hits": 0
+},
+{
+"check": "KRoof / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Safety",
+"hits": 0
+},
+{
+"check": "KRoof / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KRoof / Basis Grass",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KRoof / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Firmenschild",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KRoof / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van Van",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KRoof / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Base",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Front",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Back",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShelf / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShelf / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShelf / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Left",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Right",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShelf / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShelf / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShelf / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShelf / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShelf / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShelf / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Base",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Lines",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Front",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Posts",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Roof",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Fence",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Back",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Lights",
+"hits": 0
+},
+{
+"check": "KWalls / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Trim",
+"hits": 0
+},
+{
+"check": "KWalls / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Plants",
+"hits": 0
+},
+{
+"check": "KWalls / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Interior",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Left",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Right",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Gate",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Fans",
+"hits": 0
+},
+{
+"check": "KWalls / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Safety",
+"hits": 0
+},
+{
+"check": "KWalls / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KWalls / Basis Grass",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KWalls / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Firmenschild",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KWalls / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van Van",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KWalls / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KBase / Plot Base",
+"hits": 0
+},
+{
+"check": "KBase / Plot Lines",
+"hits": 0
+},
+{
+"check": "KBase / Plot Front",
+"hits": 0
+},
+{
+"check": "KBase / Plot Posts",
+"hits": 0
+},
+{
+"check": "KBase / Plot Roof",
+"hits": 0
+},
+{
+"check": "KBase / Plot Fence",
+"hits": 0
+},
+{
+"check": "KBase / Plot Back",
+"hits": 0
+},
+{
+"check": "KBase / Plot Lights",
+"hits": 0
+},
+{
+"check": "KBase / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KBase / Plot Trim",
+"hits": 0
+},
+{
+"check": "KBase / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KBase / Plot Plants",
+"hits": 0
+},
+{
+"check": "KBase / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KBase / Plot Interior",
+"hits": 0
+},
+{
+"check": "KBase / Plot Left",
+"hits": 0
+},
+{
+"check": "KBase / Plot Right",
+"hits": 0
+},
+{
+"check": "KBase / Plot Gate",
+"hits": 0
+},
+{
+"check": "KBase / Plot Fans",
+"hits": 0
+},
+{
+"check": "KBase / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KBase / Plot Safety",
+"hits": 0
+},
+{
+"check": "KBase / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KBase / Basis Grass",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KBase / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KBase / Firmenschild",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KBase / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KBase / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Van Van",
+"hits": 0
+},
+{
+"check": "KBase / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KBase / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KBase / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow7 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow7 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow7 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow7 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KTill / Plot Base",
+"hits": 0
+},
+{
+"check": "KTill / Plot Lines",
+"hits": 0
+},
+{
+"check": "KTill / Plot Front",
+"hits": 0
+},
+{
+"check": "KTill / Plot Posts",
+"hits": 0
+},
+{
+"check": "KTill / Plot Roof",
+"hits": 0
+},
+{
+"check": "KTill / Plot Fence",
+"hits": 0
+},
+{
+"check": "KTill / Plot Back",
+"hits": 0
+},
+{
+"check": "KTill / Plot Lights",
+"hits": 0
+},
+{
+"check": "KTill / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KTill / Plot Trim",
+"hits": 0
+},
+{
+"check": "KTill / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KTill / Plot Plants",
+"hits": 0
+},
+{
+"check": "KTill / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KTill / Plot Interior",
+"hits": 0
+},
+{
+"check": "KTill / Plot Left",
+"hits": 0
+},
+{
+"check": "KTill / Plot Right",
+"hits": 0
+},
+{
+"check": "KTill / Plot Gate",
+"hits": 0
+},
+{
+"check": "KTill / Plot Fans",
+"hits": 0
+},
+{
+"check": "KTill / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KTill / Plot Safety",
+"hits": 0
+},
+{
+"check": "KTill / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KTill / Basis Grass",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KTill / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KTill / Firmenschild",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KTill / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KTill / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Van Van",
+"hits": 0
+},
+{
+"check": "KTill / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KTill / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KTill / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Base",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Lines",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Front",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Posts",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Roof",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Fence",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Back",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Lights",
+"hits": 0
+},
+{
+"check": "KDesk / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Trim",
+"hits": 0
+},
+{
+"check": "KDesk / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Plants",
+"hits": 0
+},
+{
+"check": "KDesk / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Interior",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Left",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Right",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Gate",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Fans",
+"hits": 0
+},
+{
+"check": "KDesk / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Safety",
+"hits": 0
+},
+{
+"check": "KDesk / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KDesk / Basis Grass",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KDesk / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Firmenschild",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KDesk / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van Van",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KDesk / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow1 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow1 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow1 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow1 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KLights / Plot Base",
+"hits": 0
+},
+{
+"check": "KLights / Plot Lines",
+"hits": 0
+},
+{
+"check": "KLights / Plot Front",
+"hits": 0
+},
+{
+"check": "KLights / Plot Posts",
+"hits": 0
+},
+{
+"check": "KLights / Plot Roof",
+"hits": 0
+},
+{
+"check": "KLights / Plot Fence",
+"hits": 0
+},
+{
+"check": "KLights / Plot Back",
+"hits": 0
+},
+{
+"check": "KLights / Plot Yard",
+"hits": 0
+},
+{
+"check": "KLights / Plot Lights",
+"hits": 0
+},
+{
+"check": "KLights / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KLights / Plot Trim",
+"hits": 0
+},
+{
+"check": "KLights / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KLights / Plot Plants",
+"hits": 0
+},
+{
+"check": "KLights / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KLights / Plot Interior",
+"hits": 0
+},
+{
+"check": "KLights / Plot Left",
+"hits": 0
+},
+{
+"check": "KLights / Plot Right",
+"hits": 0
+},
+{
+"check": "KLights / Plot Gate",
+"hits": 0
+},
+{
+"check": "KLights / Plot Fans",
+"hits": 0
+},
+{
+"check": "KLights / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KLights / Plot Safety",
+"hits": 0
+},
+{
+"check": "KLights / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KLights / Basis Grass",
+"hits": 0
+},
+{
+"check": "KLights / Basis Ground",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KLights / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KLights / Firmenschild",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KLights / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KLights / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Van Van",
+"hits": 0
+},
+{
+"check": "KLights / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KLights / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KLights / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Lines",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Front",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Posts",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Roof",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Fence",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Back",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Lights",
+"hits": 0
+},
+{
+"check": "KOrder / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Trim",
+"hits": 0
+},
+{
+"check": "KOrder / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Plants",
+"hits": 0
+},
+{
+"check": "KOrder / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Interior",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Left",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Right",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Gate",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Fans",
+"hits": 0
+},
+{
+"check": "KOrder / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Safety",
+"hits": 0
+},
+{
+"check": "KOrder / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KOrder / Basis Grass",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KOrder / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Firmenschild",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KOrder / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van Van",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KOrder / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow3 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow3 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow3 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow3 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow4 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow4 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow4 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow4 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow6 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow6 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow6 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow6 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Base",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Lines",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Front",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Posts",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Roof",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Fence",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Back",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Lights",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot LeftGlass",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Trim",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot BackGlass",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Plants",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot FrontGlass",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Interior",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Left",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Right",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Gate",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Fans",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot RightGlass",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Safety",
+"hits": 0
+},
+{
+"check": "KShow8 / Plot Skylights",
+"hits": 0
+},
+{
+"check": "KShow8 / Basis Grass",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock2",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZBase",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock1LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZWalls",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock1",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZLights",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock1LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZRoof",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZRack",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock2LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / H3 ZDock2LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Firmenschild",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw1",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0Supply",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint1",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0Supply",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0Supply",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand1",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0LampY",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0LampY",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TOffice0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand1SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TIn0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm1",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPallet0Supply",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0LampY",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack1",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TAsm0LampY",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TLink0",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack1SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPaint0LampG",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand1SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSand0SpinB",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TPack0LampY",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1 TSaw0LampR",
+"hits": 0
+},
+{
+"check": "KShow8 / Halle1b TOffice1",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup Pickup",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup PickupLBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup PickupBar",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup PickupLFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup PickupRFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Pickup PickupRBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van Van",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van VanRFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van VanBar",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van VanRBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van VanLBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Van VanLFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATVLFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATVBar",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATV",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATVRBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATVLBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Quad ATVRFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 Truck",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckRBack",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckPallet1",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckRFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckBar",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckLFront",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckPallet3",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckPallet2",
+"hits": 0
+},
+{
+"check": "KShow8 / Park Dock1 TruckLBack",
+"hits": 0
+},
+{
+"check": "Standhoehe KBase",
+"hits": 0
+},
+{
+"check": "Standhoehe KWalls",
+"hits": 0
+},
+{
+"check": "Standhoehe KPath",
+"hits": 0
+},
+{
+"check": "Standhoehe KOrder",
+"hits": 0
+},
+{
+"check": "Standhoehe KTill",
+"hits": 0
+},
+{
+"check": "Standhoehe KDesk",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow1",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow2",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow3",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow4",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow5",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow6",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow7",
+"hits": 0
+},
+{
+"check": "Standhoehe KShow8",
+"hits": 0
+},
+{
+"check": "Standhoehe KShelf",
+"hits": 0
+},
+{
+"check": "Boden ueber Belag und Linien",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow5",
+"hits": 0
+},
+{
+"check": "KShow2 / KPath",
+"hits": 0
+},
+{
+"check": "KShow2 / KRoof",
+"hits": 0
+},
+{
+"check": "KShow2 / KShelf",
+"hits": 0
+},
+{
+"check": "KShow2 / KWalls",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow7",
+"hits": 0
+},
+{
+"check": "KShow2 / KTill",
+"hits": 0
+},
+{
+"check": "KShow2 / KDesk",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow1",
+"hits": 0
+},
+{
+"check": "KShow2 / KLights",
+"hits": 0
+},
+{
+"check": "KShow2 / KOrder",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow3",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow4",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow2 / KShow8",
+"hits": 0
+},
+{
+"check": "KShow5 / KPath",
+"hits": 0
+},
+{
+"check": "KShow5 / KRoof",
+"hits": 0
+},
+{
+"check": "KShow5 / KShelf",
+"hits": 0
+},
+{
+"check": "KShow5 / KWalls",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow7",
+"hits": 0
+},
+{
+"check": "KShow5 / KTill",
+"hits": 0
+},
+{
+"check": "KShow5 / KDesk",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow1",
+"hits": 0
+},
+{
+"check": "KShow5 / KLights",
+"hits": 0
+},
+{
+"check": "KShow5 / KOrder",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow3",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow4",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow5 / KShow8",
+"hits": 0
+},
+{
+"check": "KPath / KShelf",
+"hits": 0
+},
+{
+"check": "KPath / KShow7",
+"hits": 0
+},
+{
+"check": "KPath / KTill",
+"hits": 0
+},
+{
+"check": "KPath / KDesk",
+"hits": 0
+},
+{
+"check": "KPath / KShow1",
+"hits": 0
+},
+{
+"check": "KPath / KLights",
+"hits": 0
+},
+{
+"check": "KPath / KOrder",
+"hits": 0
+},
+{
+"check": "KPath / KShow3",
+"hits": 0
+},
+{
+"check": "KPath / KShow4",
+"hits": 0
+},
+{
+"check": "KPath / KShow6",
+"hits": 0
+},
+{
+"check": "KPath / KShow8",
+"hits": 0
+},
+{
+"check": "KRoof / KShelf",
+"hits": 0
+},
+{
+"check": "KRoof / KShow7",
+"hits": 0
+},
+{
+"check": "KRoof / KTill",
+"hits": 0
+},
+{
+"check": "KRoof / KDesk",
+"hits": 0
+},
+{
+"check": "KRoof / KShow1",
+"hits": 0
+},
+{
+"check": "KRoof / KOrder",
+"hits": 0
+},
+{
+"check": "KRoof / KShow3",
+"hits": 0
+},
+{
+"check": "KRoof / KShow4",
+"hits": 0
+},
+{
+"check": "KRoof / KShow6",
+"hits": 0
+},
+{
+"check": "KRoof / KShow8",
+"hits": 0
+},
+{
+"check": "KShelf / KWalls",
+"hits": 0
+},
+{
+"check": "KShelf / KShow7",
+"hits": 0
+},
+{
+"check": "KShelf / KTill",
+"hits": 0
+},
+{
+"check": "KShelf / KDesk",
+"hits": 0
+},
+{
+"check": "KShelf / KShow1",
+"hits": 0
+},
+{
+"check": "KShelf / KLights",
+"hits": 0
+},
+{
+"check": "KShelf / KOrder",
+"hits": 0
+},
+{
+"check": "KShelf / KShow3",
+"hits": 0
+},
+{
+"check": "KShelf / KShow4",
+"hits": 0
+},
+{
+"check": "KShelf / KShow6",
+"hits": 0
+},
+{
+"check": "KShelf / KShow8",
+"hits": 0
+},
+{
+"check": "KWalls / KShow7",
+"hits": 0
+},
+{
+"check": "KWalls / KTill",
+"hits": 0
+},
+{
+"check": "KWalls / KDesk",
+"hits": 0
+},
+{
+"check": "KWalls / KShow1",
+"hits": 0
+},
+{
+"check": "KWalls / KOrder",
+"hits": 0
+},
+{
+"check": "KWalls / KShow3",
+"hits": 0
+},
+{
+"check": "KWalls / KShow4",
+"hits": 0
+},
+{
+"check": "KWalls / KShow6",
+"hits": 0
+},
+{
+"check": "KWalls / KShow8",
+"hits": 0
+},
+{
+"check": "KShow7 / KTill",
+"hits": 0
+},
+{
+"check": "KShow7 / KDesk",
+"hits": 0
+},
+{
+"check": "KShow7 / KShow1",
+"hits": 0
+},
+{
+"check": "KShow7 / KLights",
+"hits": 0
+},
+{
+"check": "KShow7 / KOrder",
+"hits": 0
+},
+{
+"check": "KShow7 / KShow3",
+"hits": 0
+},
+{
+"check": "KShow7 / KShow4",
+"hits": 0
+},
+{
+"check": "KShow7 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow7 / KShow8",
+"hits": 0
+},
+{
+"check": "KTill / KDesk",
+"hits": 0
+},
+{
+"check": "KTill / KShow1",
+"hits": 0
+},
+{
+"check": "KTill / KLights",
+"hits": 0
+},
+{
+"check": "KTill / KOrder",
+"hits": 0
+},
+{
+"check": "KTill / KShow3",
+"hits": 0
+},
+{
+"check": "KTill / KShow4",
+"hits": 0
+},
+{
+"check": "KTill / KShow6",
+"hits": 0
+},
+{
+"check": "KTill / KShow8",
+"hits": 0
+},
+{
+"check": "KDesk / KShow1",
+"hits": 0
+},
+{
+"check": "KDesk / KLights",
+"hits": 0
+},
+{
+"check": "KDesk / KOrder",
+"hits": 0
+},
+{
+"check": "KDesk / KShow3",
+"hits": 0
+},
+{
+"check": "KDesk / KShow4",
+"hits": 0
+},
+{
+"check": "KDesk / KShow6",
+"hits": 0
+},
+{
+"check": "KDesk / KShow8",
+"hits": 0
+},
+{
+"check": "KShow1 / KLights",
+"hits": 0
+},
+{
+"check": "KShow1 / KOrder",
+"hits": 0
+},
+{
+"check": "KShow1 / KShow3",
+"hits": 0
+},
+{
+"check": "KShow1 / KShow4",
+"hits": 0
+},
+{
+"check": "KShow1 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow1 / KShow8",
+"hits": 0
+},
+{
+"check": "KLights / KOrder",
+"hits": 0
+},
+{
+"check": "KLights / KShow3",
+"hits": 0
+},
+{
+"check": "KLights / KShow4",
+"hits": 0
+},
+{
+"check": "KLights / KShow6",
+"hits": 0
+},
+{
+"check": "KLights / KShow8",
+"hits": 0
+},
+{
+"check": "KOrder / KShow3",
+"hits": 0
+},
+{
+"check": "KOrder / KShow4",
+"hits": 0
+},
+{
+"check": "KOrder / KShow6",
+"hits": 0
+},
+{
+"check": "KOrder / KShow8",
+"hits": 0
+},
+{
+"check": "KShow3 / KShow4",
+"hits": 0
+},
+{
+"check": "KShow3 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow3 / KShow8",
+"hits": 0
+},
+{
+"check": "KShow4 / KShow6",
+"hits": 0
+},
+{
+"check": "KShow4 / KShow8",
+"hits": 0
+},
+{
+"check": "KShow6 / KShow8",
+"hits": 0
+},
+{
+"check": "Bauflaeche frei",
+"hits": 0
+},
+{
+"check": "Dock-Zufahrt ab x 6",
+"hits": 0
+},
+{
+"check": "Einfahrt",
+"hits": 0
+},
+{
+"check": "Hofweg vor Halle 1",
+"hits": 0
+},
+{
+"check": "Parkplaetze",
+"hits": 0
+},
+{
+"check": "Schild am Zaun bleibt lesbar",
+"hits": 0
+},
+{
+"check": "Tuer 2,4 m",
+"hits": 0
+},
+{
+"check": "Liefertor 3,0 m",
+"hits": 0
+},
+{
+"check": "Lichte Hoehe 4,3 m",
+"hits": 0
+},
+{
+"check": "Mittelgang 2,75 m",
+"hits": 0
+},
+{
+"check": "Gang zur Kasse 3,4 m",
+"hits": 0
+},
+{
+"check": "Quergang 1,6 m",
+"hits": 0
+},
+{
+"check": "Gang vor dem Regal 1,7 m",
+"hits": 0
+},
+{
+"check": "Auflage Platz 1",
+"hits": 0
+},
+{
+"check": "Karton 1.1",
+"hits": 0
+},
+{
+"check": "Einlegen 1.1",
+"hits": 0
+},
+{
+"check": "Karton 1.2",
+"hits": 0
+},
+{
+"check": "Einlegen 1.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 2",
+"hits": 0
+},
+{
+"check": "Karton 2.1",
+"hits": 0
+},
+{
+"check": "Einlegen 2.1",
+"hits": 0
+},
+{
+"check": "Karton 2.2",
+"hits": 0
+},
+{
+"check": "Einlegen 2.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 3",
+"hits": 0
+},
+{
+"check": "Karton 3.1",
+"hits": 0
+},
+{
+"check": "Einlegen 3.1",
+"hits": 0
+},
+{
+"check": "Karton 3.2",
+"hits": 0
+},
+{
+"check": "Einlegen 3.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 4",
+"hits": 0
+},
+{
+"check": "Karton 4.1",
+"hits": 0
+},
+{
+"check": "Einlegen 4.1",
+"hits": 0
+},
+{
+"check": "Karton 4.2",
+"hits": 0
+},
+{
+"check": "Einlegen 4.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 5",
+"hits": 0
+},
+{
+"check": "Karton 5.1",
+"hits": 0
+},
+{
+"check": "Einlegen 5.1",
+"hits": 0
+},
+{
+"check": "Karton 5.2",
+"hits": 0
+},
+{
+"check": "Einlegen 5.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 6",
+"hits": 0
+},
+{
+"check": "Karton 6.1",
+"hits": 0
+},
+{
+"check": "Einlegen 6.1",
+"hits": 0
+},
+{
+"check": "Karton 6.2",
+"hits": 0
+},
+{
+"check": "Einlegen 6.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 7",
+"hits": 0
+},
+{
+"check": "Karton 7.1",
+"hits": 0
+},
+{
+"check": "Einlegen 7.1",
+"hits": 0
+},
+{
+"check": "Karton 7.2",
+"hits": 0
+},
+{
+"check": "Einlegen 7.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 8",
+"hits": 0
+},
+{
+"check": "Karton 8.1",
+"hits": 0
+},
+{
+"check": "Einlegen 8.1",
+"hits": 0
+},
+{
+"check": "Karton 8.2",
+"hits": 0
+},
+{
+"check": "Einlegen 8.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 9",
+"hits": 0
+},
+{
+"check": "Karton 9.1",
+"hits": 0
+},
+{
+"check": "Einlegen 9.1",
+"hits": 0
+},
+{
+"check": "Karton 9.2",
+"hits": 0
+},
+{
+"check": "Einlegen 9.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 10",
+"hits": 0
+},
+{
+"check": "Karton 10.1",
+"hits": 0
+},
+{
+"check": "Einlegen 10.1",
+"hits": 0
+},
+{
+"check": "Karton 10.2",
+"hits": 0
+},
+{
+"check": "Einlegen 10.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 11",
+"hits": 0
+},
+{
+"check": "Karton 11.1",
+"hits": 0
+},
+{
+"check": "Einlegen 11.1",
+"hits": 0
+},
+{
+"check": "Karton 11.2",
+"hits": 0
+},
+{
+"check": "Einlegen 11.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 12",
+"hits": 0
+},
+{
+"check": "Karton 12.1",
+"hits": 0
+},
+{
+"check": "Einlegen 12.1",
+"hits": 0
+},
+{
+"check": "Karton 12.2",
+"hits": 0
+},
+{
+"check": "Einlegen 12.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 13",
+"hits": 0
+},
+{
+"check": "Karton 13.1",
+"hits": 0
+},
+{
+"check": "Einlegen 13.1",
+"hits": 0
+},
+{
+"check": "Karton 13.2",
+"hits": 0
+},
+{
+"check": "Einlegen 13.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 14",
+"hits": 0
+},
+{
+"check": "Karton 14.1",
+"hits": 0
+},
+{
+"check": "Einlegen 14.1",
+"hits": 0
+},
+{
+"check": "Karton 14.2",
+"hits": 0
+},
+{
+"check": "Einlegen 14.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 15",
+"hits": 0
+},
+{
+"check": "Karton 15.1",
+"hits": 0
+},
+{
+"check": "Einlegen 15.1",
+"hits": 0
+},
+{
+"check": "Karton 15.2",
+"hits": 0
+},
+{
+"check": "Einlegen 15.2",
+"hits": 0
+},
+{
+"check": "Auflage Platz 16",
+"hits": 0
+},
+{
+"check": "Karton 16.1",
+"hits": 0
+},
+{
+"check": "Einlegen 16.1",
+"hits": 0
+},
+{
+"check": "Karton 16.2",
+"hits": 0
+},
+{
+"check": "Einlegen 16.2",
+"hits": 0
+},
+{
+"check": "16 Plaetze, 32 Pakete",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow1",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow1",
+"hits": 0
+},
+{
+"check": "Preisschild KShow1",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow2",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow2",
+"hits": 0
+},
+{
+"check": "Preisschild KShow2",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow3",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow3",
+"hits": 0
+},
+{
+"check": "Preisschild KShow3",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow4",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow4",
+"hits": 0
+},
+{
+"check": "Preisschild KShow4",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow5",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow5",
+"hits": 0
+},
+{
+"check": "Preisschild KShow5",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow6",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow6",
+"hits": 0
+},
+{
+"check": "Preisschild KShow6",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow7",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow7",
+"hits": 0
+},
+{
+"check": "Preisschild KShow7",
+"hits": 0
+},
+{
+"check": "Musterplatz KShow8",
+"hits": 0
+},
+{
+"check": "Podest 1,0 x 1,3 KShow8",
+"hits": 0
+},
+{
+"check": "Preisschild KShow8",
+"hits": 0
+},
+{
+"check": "Ladenschild",
+"hits": 0
+},
+{
+"check": "Bildschirm",
+"hits": 0
+},
+{
+"check": "KOrder Groesse",
+"hits": 0
+},
+{
+"check": "KOrder Bedienplatz",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [20.35, -45.3] [20.35, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [20.35, -42.95]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [20.35, -42.95] [18.9, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [20.35, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [18.9, -42.95]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [18.9, -42.95] [-6.6, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [18.9, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -42.95]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -42.95] [-6.6, -42.1]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -42.95]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -42.1]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -42.1] [-6.6, -41.3]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -42.1]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -41.3]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -41.3] [-6.6, -36.3]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -41.3]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -36.3]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -36.3] [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -36.3]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -34.6] [-6.6, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -34.2]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 1 [-6.6, -34.2] [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-6.6, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 1 [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-7.9, -34.2] [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-6.0, -34.2] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 1 hinaus [-7.9, -34.2] [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Muster 1 hinaus [-6.0, -34.2] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-6.0, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 1 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 1 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 1.1 [-7.9, -34.2] [-7.9, -34.53]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 1.1 [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 1.1 [-7.9, -34.53]",
+"hits": 0
+},
+{
+"check": "Betrachter 1.2 [-7.9, -34.2] [-7.9, -33.87]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 1.2 [-7.9, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 1.2 [-7.9, -33.87]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 2 [-6.6, -34.6] [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 2 [-6.6, -30.8] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 2 [-10.9, -30.8] [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 2 [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-11.65, -34.2] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-6.0, -30.8] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 hinaus [-11.65, -34.2] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 hinaus [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 2 hinaus [-6.0, -30.8] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 2 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 2 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 2.1 [-11.65, -34.2] [-11.65, -34.53]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 2.1 [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 2.1 [-11.65, -34.53]",
+"hits": 0
+},
+{
+"check": "Betrachter 2.2 [-11.65, -34.2] [-11.65, -33.87]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 2.2 [-11.65, -34.2]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 2.2 [-11.65, -33.87]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 3 [-6.6, -34.6] [-6.6, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 3 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 3 [-6.6, -32.25]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 3 [-6.6, -32.25] [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 3 [-6.6, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 3 [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-7.9, -32.25] [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-6.0, -32.25] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 3 hinaus [-7.9, -32.25] [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Muster 3 hinaus [-6.0, -32.25] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-6.0, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 3 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 3 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 3.1 [-7.9, -32.25] [-7.9, -32.58]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 3.1 [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 3.1 [-7.9, -32.58]",
+"hits": 0
+},
+{
+"check": "Betrachter 3.2 [-7.9, -32.25] [-7.9, -31.92]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 3.2 [-7.9, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 3.2 [-7.9, -31.92]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 4 [-6.6, -34.6] [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 4 [-6.6, -30.8] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 4 [-10.9, -30.8] [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 4 [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-11.65, -32.25] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-6.0, -30.8] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 hinaus [-11.65, -32.25] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 hinaus [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 4 hinaus [-6.0, -30.8] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 4 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 4 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 4.1 [-11.65, -32.25] [-11.65, -32.58]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 4.1 [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 4.1 [-11.65, -32.58]",
+"hits": 0
+},
+{
+"check": "Betrachter 4.2 [-11.65, -32.25] [-11.65, -31.92]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 4.2 [-11.65, -32.25]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 4.2 [-11.65, -31.92]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 5 [-6.6, -34.6] [-6.6, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 5 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 5 [-6.6, -29.35]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 5 [-6.6, -29.35] [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 5 [-6.6, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 5 [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-7.9, -29.35] [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-6.0, -29.35] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 5 hinaus [-7.9, -29.35] [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Muster 5 hinaus [-6.0, -29.35] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-6.0, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 5 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 5 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 5.1 [-7.9, -29.35] [-7.9, -29.68]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 5.1 [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 5.1 [-7.9, -29.68]",
+"hits": 0
+},
+{
+"check": "Betrachter 5.2 [-7.9, -29.35] [-7.9, -29.02]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 5.2 [-7.9, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 5.2 [-7.9, -29.02]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 6 [-6.6, -34.6] [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 6 [-6.6, -30.8] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 6 [-10.9, -30.8] [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 6 [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-11.65, -29.35] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-6.0, -30.8] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 hinaus [-11.65, -29.35] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 hinaus [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 6 hinaus [-6.0, -30.8] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 6 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 6 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 6.1 [-11.65, -29.35] [-11.65, -29.68]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 6.1 [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 6.1 [-11.65, -29.68]",
+"hits": 0
+},
+{
+"check": "Betrachter 6.2 [-11.65, -29.35] [-11.65, -29.02]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 6.2 [-11.65, -29.35]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 6.2 [-11.65, -29.02]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 7 [-6.6, -34.6] [-6.6, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 7 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 7 [-6.6, -27.4]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 7 [-6.6, -27.4] [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 7 [-6.6, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 7 [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-7.9, -27.4] [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-6.0, -27.4] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 7 hinaus [-7.9, -27.4] [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Muster 7 hinaus [-6.0, -27.4] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-6.0, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 7 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 7 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 7.1 [-7.9, -27.4] [-7.9, -27.73]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 7.1 [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 7.1 [-7.9, -27.73]",
+"hits": 0
+},
+{
+"check": "Betrachter 7.2 [-7.9, -27.4] [-7.9, -27.07]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 7.2 [-7.9, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 7.2 [-7.9, -27.07]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 8 [-6.6, -34.6] [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-6.6, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 8 [-6.6, -30.8] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-6.6, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Ankunft Muster 8 [-10.9, -30.8] [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Ankunft Muster 8 [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-11.65, -27.4] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-6.0, -30.8] [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-6.0, -33.8] [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-6.0, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-4.45, -33.8] [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-4.45, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-3.55, -33.8] [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-3.55, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-2.65, -33.8] [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-2.65, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 Kasse [-1.75, -33.8] [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-1.75, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 Kasse [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 hinaus [-11.65, -27.4] [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 hinaus [-10.9, -30.8] [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-10.9, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Muster 8 hinaus [-6.0, -30.8] [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-6.0, -30.8]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Muster 8 hinaus [-6.0, -33.9] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-6.0, -33.9]",
+"hits": 0
+},
+{
+"check": "Boden Muster 8 hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Betrachter 8.1 [-11.65, -27.4] [-11.65, -27.73]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 8.1 [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 8.1 [-11.65, -27.73]",
+"hits": 0
+},
+{
+"check": "Betrachter 8.2 [-11.65, -27.4] [-11.65, -27.07]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 8.2 [-11.65, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Betrachter 8.2 [-11.65, -27.07]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-0.85, -33.8] [-0.85, -32.3]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-0.85, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-0.85, -32.3]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-0.85, -32.3] [-4.45, -32.3]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-0.85, -32.3]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-4.45, -32.3]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-4.45, -32.3] [-4.45, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-4.45, -32.3]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-4.45, -29.9]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-4.45, -29.9] [-3.55, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-4.45, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-3.55, -29.9]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-3.55, -29.9] [-2.65, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-3.55, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-2.65, -29.9]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-2.65, -29.9] [-1.75, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-2.65, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-1.75, -29.9]",
+"hits": 0
+},
+{
+"check": "Kasse Ausgabe [-1.75, -29.9] [-0.85, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-1.75, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Kasse Ausgabe [-0.85, -29.9]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-0.85, -29.9] [-0.85, -31.0]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-0.85, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-0.85, -31.0]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-0.85, -31.0] [-4.6, -31.0]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-0.85, -31.0]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-4.6, -31.0]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-4.6, -31.0] [-5.4, -32.2]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-4.6, -31.0]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -32.2]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -32.2] [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -32.2]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -34.6] [-5.4, -36.3]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -34.6]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -36.3]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -36.3] [-5.4, -41.3]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -36.3]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -41.3]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -41.3] [-5.4, -42.1]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -41.3]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -42.1]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -42.1] [-5.4, -42.48]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -42.1]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -42.48]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [-5.4, -42.48] [18.9, -42.48]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [-5.4, -42.48]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [18.9, -42.48]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [18.9, -42.48] [20.95, -42.48]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [18.9, -42.48]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [20.95, -42.48]",
+"hits": 0
+},
+{
+"check": "Ausgabe hinaus [20.95, -42.48] [20.95, -45.6]",
+"hits": 0
+},
+{
+"check": "Boden Ausgabe hinaus [20.95, -42.48]",
+"hits": 0
+},
+{
+"check": "Theken [-1, -24.2] [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Theken [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Theken [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Theken [-1, -27.4] [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Boden Theken [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Theken [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Theken [0.84, -27.9] [0.84, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Theken [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Boden Theken [0.84, -29.9]",
+"hits": 0
+},
+{
+"check": "Theken [0.84, -29.9] [0.84, -33.8]",
+"hits": 0
+},
+{
+"check": "Boden Theken [0.84, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Theken [0.84, -33.8]",
+"hits": 0
+},
+{
+"check": "Regal [-1, -24.2] [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Regal [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Regal [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Regal [-1, -25.78] [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Regal [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Regal [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Helfer Ausgabe [-3.0, -26.0] [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [-3.0, -26.0]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Helfer Ausgabe [-1, -27.4] [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [-1, -27.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Helfer Ausgabe [0.84, -27.9] [0.84, -29.9]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [0.84, -27.9]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Ausgabe [0.84, -29.9]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [14.05, -15.5] [14.05, -12.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [14.05, -15.5]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [14.05, -12.4]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [14.05, -12.4] [9.0, -12.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [14.05, -12.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [9.0, -12.4]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [9.0, -12.4] [-1, -20.5]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [9.0, -12.4]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -20.5]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [-1, -20.5] [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -20.5]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [-1, -24.2] [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [-1, -24.2] [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -24.2]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Helfer Lager [-1, -25.78] [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-1, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Lager [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-11.26, -25.78] [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-11.26, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-10.28, -25.78] [-10.28, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-10.28, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-10.28, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-9.3, -25.78] [-9.3, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-9.3, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-9.3, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-8.32, -25.78] [-8.32, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-8.32, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-8.32, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-7.34, -25.78] [-7.34, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-7.34, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-7.34, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-6.36, -25.78] [-6.36, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-6.36, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-6.36, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-5.38, -25.78] [-5.38, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-5.38, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-5.38, -25.78]",
+"hits": 0
+},
+{
+"check": "Stand vor dem Regal [-4.4, -25.78] [-4.4, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-4.4, -25.78]",
+"hits": 0
+},
+{
+"check": "Boden Stand vor dem Regal [-4.4, -25.78]",
+"hits": 0
+},
+{
+"check": "Helfer Platz [-3.0, -26.0] [-3.0, -26.0]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Platz [-3.0, -26.0]",
+"hits": 0
+},
+{
+"check": "Boden Helfer Platz [-3.0, -26.0]",
+"hits": 0
+},
+{
+"check": "Standplaetze ueberlappen",
+"hits": 0
+},
+{
+"check": "Laufweg an Wartenden vorbei: Kasse zur Ausgabe",
+"hits": 0
+},
+{
+"check": "Laufweg an Wartenden vorbei: Ausgabe hinaus",
+"hits": 0
+},
+{
+"check": "Laufweg an Wartenden vorbei: Ankunft",
+"hits": 0
+},
+{
+"check": "Kollision Ankunft",
+"hits": 0
+},
+{
+"check": "Kollision Ausgabe",
+"hits": 0
+},
+{
+"check": "Kollision Hinaus",
+"hits": 0
+},
+{
+"check": "Kollision Theken",
+"hits": 0
+},
+{
+"check": "Kollision Regal",
+"hits": 0
+},
+{
+"check": "Kollision Muster 1",
+"hits": 0
+},
+{
+"check": "Kollision Muster 2",
+"hits": 0
+},
+{
+"check": "Kollision Muster 3",
+"hits": 0
+},
+{
+"check": "Kollision Muster 4",
+"hits": 0
+},
+{
+"check": "Kollision Muster 5",
+"hits": 0
+},
+{
+"check": "Kollision Muster 6",
+"hits": 0
+},
+{
+"check": "Kollision Muster 7",
+"hits": 0
+},
+{
+"check": "Kollision Muster 8",
+"hits": 0
+},
+{
+"check": "Kollision Muster 1 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 2 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 3 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 4 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 5 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 6 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 7 Kasse",
+"hits": 0
+},
+{
+"check": "Kollision Muster 8 Kasse",
+"hits": 0
+},
+{
+"check": "Gehweg West: Hindernisse",
+"hits": 0
+},
+{
+"check": "Gehweg Heide: Hindernisse",
+"hits": 0
+},
+{
+"check": "Gehweg Hang: Hindernisse",
+"hits": 0
+},
+{
+"check": "Gehweg Au: Hindernisse",
+"hits": 0
+},
+{
+"check": "Gehweg Muehle: Hindernisse",
+"hits": 0
+},
+{
+"check": "Gehweg Sued: Hindernisse",
+"hits": 0
+},
+{
+"check": "Flackern",
+"hits": 0
+},
+{
+"check": "Budget",
+"hits": 0
+},
+{
+"check": "Farben aus dem Bestand",
+"hits": 0
+},
+{
+"check": "Ein Material je Mesh",
+"hits": 0
+},
+{
+"check": "Kollision fehlt",
+"hits": 0
+},
+{
+"check": "Schwebt KShow2",
+"hits": 0
+},
+{
+"check": "Schwebt KDesk",
+"hits": 0
+},
+{
+"check": "Schwebt KRoof",
+"hits": 0
+},
+{
+"check": "Schwebt KShelf",
+"hits": 0
+},
+{
+"check": "Schwebt KWalls",
+"hits": 0
+},
+{
+"check": "Schwebt KShow7",
+"hits": 0
+},
+{
+"check": "Schwebt KTill",
+"hits": 0
+},
+{
+"check": "Schwebt KBase",
+"hits": 0
+},
+{
+"check": "Schwebt KLights",
+"hits": 0
+},
+{
+"check": "Schwebt KOrder",
+"hits": 0
+},
+{
+"check": "Schwebt KPath",
+"hits": 0
+},
+{
+"check": "Schwebt KShow1",
+"hits": 0
+},
+{
+"check": "Schwebt KShow3",
+"hits": 0
+},
+{
+"check": "Schwebt KShow4",
+"hits": 0
+},
+{
+"check": "Schwebt KShow6",
+"hits": 0
+},
+{
+"check": "Schwebt KShow5",
+"hits": 0
+},
+{
+"check": "Schwebt KShow8",
+"hits": 0
+}
+]
+}

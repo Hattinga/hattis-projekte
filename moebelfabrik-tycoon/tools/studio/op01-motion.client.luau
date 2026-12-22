@@ -120,7 +120,7 @@ end
 local slide={TableLink=5.5,MixGate=5.5}
 local corners={}
 -- Way of each line from the table line, in metres.
-for name,by in {Table={0,0},Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4}} do
+for name,by in {Table={0,0},Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4},Bed={43,-3.8},Dresser={43,-12.6}} do
  slide[name.."Belt1"]=5.5 slide[name.."Belt2"]=5.5
  corners[name.."Belt1"]={Vector3.new(-34+by[1],.984,-8.8-by[2]),Vector3.new(-34+by[1],.984,-12.2-by[2])}
 end

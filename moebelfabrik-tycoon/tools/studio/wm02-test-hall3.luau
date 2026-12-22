@@ -121,7 +121,7 @@ setup(2,first) do local d=http:JSONDecode(http:JSONEncode(M.pack(s))) for id in 
 -- Restart 3 to 4.
 setup(3,{})
 repeat local bought=false for id in M.prices do if M.available(s,id) then s.profile.money=90000 if M.act(s,123,id,now) then bought=true end end end until not bought
-check("every purchase",s.count==M.totalOf(s)) local sum=0 for id,price in M.prices do sum+=price end table.insert(out,"purchases in the fourth run "..s.count..", $"..sum)
+check("every purchase",s.count==M.totalOf(s)) local sum=0 for id,price in M.prices do if s.built[id] then sum+=price end end table.insert(out,"purchases in the fourth run "..s.count..", $"..sum)
 s.profile.money=400000 s.progress.rebirth.goals.SofaKarton=true check("cabinet missing",not M.restart(s).ready) s.progress.rebirth.goals.VitrineKarton=true s.off4=true
 check("run 4",M.restart(s).ready and M.rebirth(s,123,3) and M.legacy(s).run==4 and M.legacy(s).gems==25 and s.off4==nil and next(s.profile.batches)==nil) reload()
 -- Cost with a full storage.

@@ -64,7 +64,13 @@ for id,at in {H2Base={20,17},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2B
 for id,at in {H3Base={-23,17},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
  SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,25},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
  ZBase={20,-12.2},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
-for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6} do
+-- Fourth hall (R4-01): the third one moved by V.hall4.
+for from,to in {SofaIn="BedIn",VitrineIn="DresserIn",HallShelfB="HallShelfC",HirePorterB="HirePorterC",PorterJackB="PorterJackC"} do markers[to]=markers[from] end
+for _,part in {"Base","Left","Right","Front","Back","Roof","Gate","Lights"} do markers["H4"..part]=markers["H3"..part] end
+for _,id in {"BedIn","DresserIn","HallShelfC","HirePorterC","PorterJackC","H4Base","H4Left","H4Right","H4Front","H4Back","H4Roof","H4Gate","H4Lights"} do
+ markers[id]={markers[id][1]+V.hall4[1],markers[id][2]+V.hall4[2]}
+end
+for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6,[M.bed]=29.3+V.hall4[2],[M.dresser]=20.6+V.hall4[2]} do
  for _,id in list do
   markers[id]={V.auto[id][1],y}
   markers[id.."2"]=markers[id]
@@ -156,6 +162,8 @@ local function moved(from,x,y)
 end
 for _,part in {"Base","Left","Back","Roof","Gate"} do solids["H3"..part]=moved("H2"..part,V.halls,0) end
 solids.HallShelfB=moved("HallShelf",V.halls,0)
+for _,part in {"Base","Left","Right","Front","Back","Roof","Gate"} do solids["H4"..part]=moved("H3"..part,V.hall4[1],V.hall4[2]) end
+solids.HallShelfC=moved("HallShelf",0,V.hall4[2])
 for _,L in M.lines do
  local by=V.lines[L.name]
  if by then
@@ -356,7 +364,7 @@ local construct
 function construct(s,id)
  local station=id:match("^Hire(%a+)$")
  if station then Crew.hire(s,station) return end
- if id=="PorterJack" or id=="PorterJackB" then Crew.jack(s,if id=="PorterJack" then "Porter" else "PorterB") return end
+ if id:match("^PorterJack") then Crew.jack(s,"Porter"..id:sub(11)) return end
  if id=="Lift" or id=="Lift2" then brand(s,Lift.hire(s,id).model) return end
  if V.park[id] then
   s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
@@ -402,7 +410,7 @@ function construct(s,id)
  if id=="Starter" then brand(s,s.rig) signboard(s) end
  group.Parent=s.folder
  -- Site litter makes room for the paved yard and returns when the owner leaves.
- if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="ZBase") and not s.site then
+ if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="H4Base" or id=="ZBase") and not s.site then
   s.site=s.plot:FindFirstChild("OPSite")
   if s.site then s.site.Parent=nil end
  end
@@ -422,7 +430,7 @@ local function showButton(s,id,pr,enabled)
  end
  if pad then return end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H3")) then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local t=markers[id]
@@ -498,7 +506,8 @@ local function plan(s)
   elseif r.state=="NeedSupply" then need=need or id end
  end
  -- The automatic lines come first, they earn the most.
- local porters={nil,M.hired(d,"Porter") and "HallShelf",M.hired(d,"PorterB") and "HallShelfB",M.hired(d,"PorterB") and "HallShelfB"}
+ local porters={}
+ for who,row in M.porters do if M.hired(d,who) then for i,L in M.lines do if table.find(row.ids,L.first) then porters[i]=row.shelf end end end end
  for i,L in M.lines do
   if not d.built[L.last] then continue end
   local porter=porters[i]
@@ -507,15 +516,15 @@ local function plan(s)
    if not r then continue end
    -- The supply worker fills the machines, the owner only the shelf.
    -- Wood on the big truck is up to the forklift of the hall.
-   local lifted=d.vehicle=="TruckBig" and not M.stations[id] and not M.fills[id] and (L.mix and s.lift2 or L.name=="Closet" and s.lift)
+   local lifted=d.vehicle=="TruckBig" and not M.stations[id] and not M.fills[id] and (L.store and s.lift2 or L.name=="Closet" and s.lift)
    if r.state=="Fill" then if not lifted and not (porter and M.stations[id]) then fill=id end
    elseif r.state=="NeedSupply" then if not (porter and M.used(d,porter)>0) then need=id end
    elseif id==L.out and r.state=="NeedPallet" and not (L.mix and d.built.Palletizer) then need=L.pallet end
   end
  end
  if d.built.Palletizer and M.station(d,"MixOut",time()).state=="NeedPallet" then need="SofaPallet" end
- for _,shelf in {"HallShelf","HallShelfB"} do
-  if M.hired(d,if shelf=="HallShelf" then "Porter" else "PorterB") and M.station(d,shelf).state=="Fill" then fill=shelf end
+ for who,row in M.porters do
+  if M.hired(d,who) and M.station(d,row.shelf).state=="Fill" then fill=row.shelf end
  end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
@@ -558,7 +567,7 @@ local function plan(s)
  if M.used(d,"PalletOut")>0 then return "loadPallet","TischKarton",stationAt(s,"PalletOut"),home end
  if M.used(d,"ClosetOut")>0 and not s.lift then return "loadPallet","SchrankKarton",stationAt(s,"ClosetOut"),home end
  if not s.lift2 then
-  for place,stage in {SofaOut="SofaKarton",VitrineOut="VitrineKarton",MixOut="SofaKarton"} do
+  for place,stage in {SofaOut="SofaKarton",VitrineOut="VitrineKarton",MixOut="SofaKarton",BedOut="BettKarton",DresserOut="KommodeKarton"} do
    if M.used(d,place)>0 then return "loadPallet",stage,stationAt(s,place),home end
   end
  end
@@ -639,7 +648,7 @@ local function syncOffice(s)
  for id in M.porters do if M.hired(d,id) then crew+=1 end end
  for _,name in {"lift","lift2"} do if s[name] then crew+=1 end end
  local kinds={}
- for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine"} do kinds[i]=(stats[id] or 0)..":"..(stats[id.."Sold"] or 0) end
+ for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do kinds[i]=(stats[id] or 0)..":"..(stats[id.."Sold"] or 0) end
  s.player:SetAttribute("WMOffice2",if d.built.Office2 then table.concat(kinds,",") else nil)
  s.player:SetAttribute("WMOffice",("%d|%d|%d|%d|%d"):format(stats.income or 0,stats.spent or 0,stats.sold or 0,goods,crew))
 end
@@ -772,7 +781,7 @@ local function transact(s,id)
  elseif id=="ShelfPut" then say(s.player,"stored")
  elseif id:match("LineSwitch$") then say(s.player,if s.data[M.switchOf(id)] then "lineStopped" else "lineStarted")
  elseif id:match("PalletLoad$") then say(s.player,"loaded")
- elseif id=="HallPut" or id=="HallUnload" or id=="HallBPut" or id=="HallBUnload" then say(s.player,"stored")
+ elseif id:match("^Hall%u?Put$") or id:match("^Hall%u?Unload$") then say(s.player,"stored")
  elseif id:match("Fill$") or id:match("FeedPut$") or id:match("Unload$") then say(s.player,"filled")
  elseif M.orders[id] then say(s.player,"bought")
  else say(s.player,"taken") end
@@ -784,7 +793,7 @@ local function operate(s,id)
  if not r or r.state=="Busy" then return end
  local p=s.player
  -- The tail lift of the vehicles reaches a little further at the line. The big truck stays beside the pallet rack.
- local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 elseif id=="HallShelf" and M.hired(s.data,"Porter") or id=="HallShelfB" and M.hired(s.data,"PorterB") then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
+ local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 elseif id:match("^HallShelf") and M.hired(s.data,"Porter"..id:sub(10)) then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
  if far and r.source=="Rack" and r.other then transact(s,r.other) return end
  if not r.action and r.other then transact(s,r.other) return end
  if not r.action and not line[id] then

@@ -1,4 +1,4 @@
--- R1-01, R2-01 and R3-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
+-- R1-01 to R4-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
 -- private helpers. Every place holds one package. A machine that cannot pass its package on keeps it, so a jam
 -- grows backwards. Both lines run the same rules with their own places, stocks and switch.
 return function(M,h)
@@ -10,9 +10,11 @@ return function(M,h)
  M.lines=table.freeze({
   {name="",ids=M.auto,feed="Feed",inn="PalletIn",out="PalletOut",belt="TableBelt",pallet="TablePallet",off="off",saved="Line.Off",link=true},
   {name="Closet",ids=M.closet,feed="ClosetFeed",inn="ClosetIn",out="ClosetOut",belt="ClosetBelt",pallet="ClosetPallet",off="off2",saved="Line2.Off",rack="WoodRack"},
-  -- mix: with the palletizer the cartons leave the line there.
-  {name="Sofa",ids=M.sofa,feed="SofaFeed",inn="SofaIn",out="SofaOut",belt="SofaBelt",pallet="SofaPallet",off="off3",saved="Line3.Off",mix=true},
-  {name="Vitrine",ids=M.vitrine,feed="VitrineFeed",inn="VitrineIn",out="VitrineOut",belt="VitrineBelt",pallet="VitrinePallet",off="off4",saved="Line4.Off",mix=true}
+  -- store: the second forklift serves the line. mix: with the palletizer the cartons leave the line there.
+  {name="Sofa",ids=M.sofa,feed="SofaFeed",inn="SofaIn",out="SofaOut",belt="SofaBelt",pallet="SofaPallet",off="off3",saved="Line3.Off",store=true,mix=true},
+  {name="Vitrine",ids=M.vitrine,feed="VitrineFeed",inn="VitrineIn",out="VitrineOut",belt="VitrineBelt",pallet="VitrinePallet",off="off4",saved="Line4.Off",store=true,mix=true},
+  {name="Bed",ids=M.bed,feed="BedFeed",inn="BedIn",out="BedOut",belt="BedBelt",pallet="BedPallet",off="off5",saved="Line5.Off",store=true},
+  {name="Dresser",ids=M.dresser,feed="DresserFeed",inn="DresserIn",out="DresserOut",belt="DresserBelt",pallet="DresserPallet",off="off6",saved="Line6.Off",store=true}
  })
  M.switches={}
  for _,L in M.lines do M.switches[L.saved]=L.off end
@@ -23,7 +25,9 @@ return function(M,h)
  -- The palletizer has a finished pallet like a line and uses the magazines of both lines.
  local mixer={name="Mix",out="MixOut",pallet="SofaPallet",last="Palletizer"}
  local lineOf,acts={},{}
- M.lineIds={HallShelf=true,HallShelfB=true,Store=true}
+ M.lineIds={Store=true}
+ local shelves={HallShelf="Hall",HallShelfB="HallB",HallShelfC="HallC"}
+ for shelf in shelves do M.lineIds[shelf]=true end
  for _,L in M.lines do
   L.first,L.last=L.ids[1],L.ids[5]
   for _,id in L.ids do lineOf[id]=L end
@@ -33,8 +37,7 @@ return function(M,h)
  lineOf.MixOut=mixer M.lineIds.MixOut=true
  for _,verb in {"PalletLoad","PalletTake"} do acts["Mix"..verb]={verb,"Palletizer",mixer} end
  for _,verb in {"Put","Unload","Take"} do
-  acts["Hall"..verb]={"Hall"..verb,"HallShelf",nil,"HallShelf"}
-  acts["HallB"..verb]={"Hall"..verb,"HallShelfB",nil,"HallShelfB"}
+  for shelf,name in shelves do acts[name..verb]={"Hall"..verb,shelf,nil,shelf} end
  end
  -- The package that machine number i takes next.
  local function source(L,i) return if i==1 then L.feed.."1" else M.stations[L.ids[i-1]].out end
@@ -255,9 +258,9 @@ return function(M,h)
    if b then r.state="Ready" if free(s,"Hand",M.units(b)) then r.action="StoreTake" end end
    return r
   end
-  if id=="HallShelf" or id=="HallShelfB" then
+  if shelves[id] then
    if not s.built[id] then return nil end
-   local verb=if id=="HallShelf" then "Hall" else "HallB"
+   local verb=shelves[id]
    local r={state="Idle",stock=M.used(s,id),limit=M.capacity(s,id)}
    local b=supplies(s,"Hand")
    if b and free(s,id,M.units(b)) then r.state,r.action,r.source="Fill",verb.."Put","Hand" return r end
@@ -410,7 +413,7 @@ return function(M,h)
   carry(s,plan)
   return true
  end
- -- Second forklift (R3-01): central storage, docks and both infeeds of the third hall. dock is the number of the dock with
+ -- Second forklift (R3-01): central storage, docks and the infeeds of the third and fourth hall. dock is the number of the dock with
  -- the parked big truck. Dock 1 unloads wood, dock 2 loads finished goods.
  -- Wood and finished goods both keep room in the storage, so neither can lock out the other.
  local PLACES,MOST_WOOD,MOST_GOODS=12,8,10
@@ -428,7 +431,7 @@ return function(M,h)
    -- The line with the least on it comes first, so that both keep running.
    local least,to
    for _,L in M.lines do
-    if L.mix and s.built[L.inn] and empty(s,L.inn) then
+    if L.store and s.built[L.inn] and empty(s,L.inn) then
      local units=0
      for _,b in s.profile.batches do if b.locationId:sub(1,#L.name)==L.name then units+=M.units(b) end end
      if not least or units<least then least,to=units,L.inn end
@@ -440,7 +443,7 @@ return function(M,h)
    if s.built.Palletizer and M.mixClosed(s) then return plan("MixOut",1,"Store",gap) end
    -- With the palletizer the old pallets of the lines leave as they are.
    for _,L in M.lines do
-    if L.mix and M.used(s,L.out)>=(if s.built.Palletizer then 1 else 24) then return plan(L.out,1,"Store",gap) end
+    if L.store and M.used(s,L.out)>=(if L.mix and s.built.Palletizer then 1 else 24) then return plan(L.out,1,"Store",gap) end
    end
   end
   if not s.built.TruckBig then return nil end
@@ -465,9 +468,10 @@ return function(M,h)
   carry(s,plan)
   return true
  end
- -- Supply worker of a hall: from the hall shelf to the machine with the lowest stock. PorterB serves both lines of the third.
- local both=table.move(M.vitrine,1,5,6,table.clone(M.sofa))
- M.porters=table.freeze({Porter={shelf="HallShelf",ids=closet.ids},PorterB={shelf="HallShelfB",ids=both}})
+ -- Supply worker of a hall: from the hall shelf to the machine with the lowest stock. PorterB and PorterC serve both lines of theirs.
+ local function both(a,b) return table.move(b,1,5,6,table.clone(a)) end
+ M.porters=table.freeze({Porter={shelf="HallShelf",ids=closet.ids},PorterB={shelf="HallShelfB",ids=both(M.sofa,M.vitrine)},
+  PorterC={shelf="HallShelfC",ids=both(M.bed,M.dresser)}})
  function M.porterPlan(s,who)
   who=who or "Porter"
   if not M.hired(s,who) then return nil end

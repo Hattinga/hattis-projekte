@@ -8,18 +8,24 @@ local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Ca
  SchrankBausatz="ClosetKit",SchrankGeschliffen="ClosetSanded",Rohschrank="Closet",SchrankFertig="ClosetPaint",SchrankKarton="ClosetCarton",
  SofaBausatz="SofaKit",SofaGeschliffen="SofaSanded",Rohsofa="Sofa",SofaFertig="SofaPaint",SofaKarton="SofaCarton",
  VitrineBausatz="VitrineKit",VitrineGeschliffen="VitrineSanded",Rohvitrine="Vitrine",VitrineFertig="VitrinePaint",VitrineKarton="VitrineCarton",
+ BettBausatz="BedKit",BettGeschliffen="BedSanded",Rohbett="Bed",BettFertig="BedPaint",BettKarton="BedCarton",
+ KommodeBausatz="DresserKit",KommodeGeschliffen="DresserSanded",Rohkommode="Dresser",KommodeFertig="DresserPaint",KommodeKarton="DresserCarton",
  StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton"}
-local flat={Sanded=true,ChairKit=true,ChairSanded=true,TableKit=true,TableSanded=true,ClosetKit=true,ClosetSanded=true,SofaKit=true,SofaSanded=true,VitrineKit=true,VitrineSanded=true}
+local flat={Sanded=true,ChairKit=true,ChairSanded=true,TableKit=true,TableSanded=true,ClosetKit=true,ClosetSanded=true,SofaKit=true,SofaSanded=true,VitrineKit=true,VitrineSanded=true,
+ BedKit=true,BedSanded=true,DresserKit=true,DresserSanded=true}
 -- Hand stations: mesh prefix, centre and where the figure stands (assets/opus/line-a, line-b).
 -- The chair line uses the same stations, moved by shift.
 V.shift={1.5,10}
 -- Top of the frames under both pallets.
 V.PALLET_IN,V.PALLET_OUT=.302,.022
--- The other lines are the table line with the same meshes, moved into the second and third hall. halls moves the building.
-V.lines={Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4}}
+-- The other lines are the table line with the same meshes, moved into the other halls. halls moves the building,
+-- hall4 is the way from the third to the fourth hall.
+V.lines={Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4},Bed={43,-3.8},Dresser={43,-12.6}}
 V.halls=-43
+V.hall4={43,-27}
 local parts={PalletIn="PalletIn",PalletOut="TablePack",ClosetIn="ClosetIn",ClosetOut="ClosetPack",WoodRack="WoodRack",
- SofaIn="SofaIn",SofaOut="SofaPack",VitrineIn="VitrineIn",VitrineOut="VitrinePack",MixOut="Palletizer",Store="ZRack"}
+ SofaIn="SofaIn",SofaOut="SofaPack",VitrineIn="VitrineIn",VitrineOut="VitrinePack",MixOut="Palletizer",Store="ZRack",
+ BedIn="BedIn",BedOut="BedPack",DresserIn="DresserIn",DresserOut="DresserPack"}
 V.line={
  Saw={x=-36,y=-6,stand={-36.88,-6.7}},
  Sand={art="Sand0",x=-31.95,y=-6,stand={-31.81,-6.6}},
@@ -40,13 +46,13 @@ end
 V.art={TableSaw="TSaw0",TableSand="TSand0",TableAssemble="TAsm0",TablePaint="TPaint0",TablePack="TPack0",TablePallet="TPallet0",
  TableSaw2="TSaw1",TableSand2="TSand1",TableAssemble2="TAsm1",TablePaint2="TPaint1",TablePack2="TPack1",
  PalletIn="TIn0",TableLink="TLink0",Office="TOffice0",HallShelf="H2Shelf",WoodRack="H2Rack",Office2="TOffice1",
- HallShelfB="H2Shelf",Dock1="ZDock1",Dock2="ZDock2",Palletizer="R3Pal"}
+ HallShelfB="H2Shelf",HallShelfC="H2Shelf",Dock1="ZDock1",Dock2="ZDock2",Palletizer="R3Pal"}
 -- A second group of meshes of the same purchase.
 V.extra={Palletizer="R3Link"}
 -- Purchases whose meshes are drawn somewhere else, with the way in metres.
-V.moved={HallShelfB={V.halls,0}}
-for _,part in {"Base","Left","Back","Roof","Gate","Lights"} do V.art["H3"..part]="H2"..part V.moved["H3"..part]={V.halls,0} end
-V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},MixOut={-3.1,33.5},Store={24,-20.5}}
+V.moved={HallShelfB={V.halls,0},HallShelfC={0,V.hall4[2]}}
+for _,part in {"Base","Left","Back","Roof","Gate","Lights"} do V.art["H3"..part]="H2"..part V.moved["H3"..part]={V.halls,0} V.art["H4"..part]="H2"..part V.moved["H4"..part]={0,V.hall4[2]} end
+V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},HallShelfC={5.35,-2},MixOut={-3.1,33.5},Store={24,-20.5}}
 -- Per line of M.lines, from the finished goods back to the wood.
 V.lineOrder={{"PalletOut","TablePallet","TablePack","TablePaint","TableAssemble","TableSand","TableSaw","Feed"}}
 local BELT=.984
@@ -135,7 +141,7 @@ for _,y in V.bigPallets do
 end
 -- Hall shelf against the left wall, front towards the hall. Waist height fills first.
 local rack2=CFrame.new(4.75/.28,.03/.28,-24.1/.28)*CFrame.Angles(0,math.pi/2,0)
-local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2}
+local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2,HallShelfC=CFrame.new(0,0,-V.hall4[2]/.28)*rack2}
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
 racks.Shelf=rack
 local levels={1,2,0,3}

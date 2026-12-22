@@ -286,6 +286,21 @@ local rows={
  GoodsVitrineCarton={"Packed glass cabinet","Verpackte Vitrine","Vitrina embalada","Vitrine emballée","Cristaleira embalada","Vetrina imballata","Witryna w kartonie"},
  parkDock1={"Park the big truck at dock 1","Den großen Lkw an Tor 1 parken","Aparca el camión grande en el muelle 1","Gare le grand camion au quai 1","Estacione o caminhão grande na doca 1","Parcheggia il camion grande alla porta 1","Zaparkuj dużą ciężarówkę przy bramie 1"},
  parkDock2={"Park the empty big truck at dock 2","Den leeren großen Lkw an Tor 2 parken","Aparca el camión grande vacío en el muelle 2","Gare le grand camion vide au quai 2","Estacione o caminhão grande vazio na doca 2","Parcheggia il camion grande vuoto alla porta 2","Zaparkuj pustą dużą ciężarówkę przy bramie 2"},
+ hall4={"Hall 4","Halle 4","Nave 4","Hall 4","Galpão 4","Capannone 4","Hala 4"},
+ bed={"Bed","Bett","Cama","Lit","Cama","Letto","Łóżko"},
+ dresser={"Dresser","Kommode","Cómoda","Commode","Cômoda","Comò","Komoda"},
+ bedLine={"Bed line","Bettenlinie","Línea de camas","Ligne de lits","Linha de camas","Linea letti","Linia łóżek"},
+ dresserLine={"Dresser line","Kommodenlinie","Línea de cómodas","Ligne de commodes","Linha de cômodas","Linea comò","Linia komód"},
+ GoodsBedKit={"Bed parts","Bettteile","Piezas de cama","Pièces de lit","Peças de cama","Pezzi di letto","Części łóżka"},
+ GoodsBedSanded={"Sanded bed parts","Geschliffene Bettteile","Piezas de cama lijadas","Pièces de lit poncées","Peças de cama lixadas","Pezzi di letto levigati","Szlifowane części łóżka"},
+ GoodsBed={"Raw bed","Rohbett","Cama cruda","Lit brut","Cama crua","Letto grezzo","Surowe łóżko"},
+ GoodsBedPaint={"Finished bed","Fertiges Bett","Cama terminada","Lit fini","Cama pronta","Letto finito","Gotowe łóżko"},
+ GoodsBedCarton={"Packed bed","Verpacktes Bett","Cama embalada","Lit emballé","Cama embalada","Letto imballato","Łóżko w kartonie"},
+ GoodsDresserKit={"Dresser parts","Kommodenteile","Piezas de cómoda","Pièces de commode","Peças de cômoda","Pezzi di comò","Części komody"},
+ GoodsDresserSanded={"Sanded dresser parts","Geschliffene Kommodenteile","Piezas de cómoda lijadas","Pièces de commode poncées","Peças de cômoda lixadas","Pezzi di comò levigati","Szlifowane części komody"},
+ GoodsDresser={"Raw dresser","Rohkommode","Cómoda cruda","Commode brute","Cômoda crua","Comò grezzo","Surowa komoda"},
+ GoodsDresserPaint={"Painted dresser","Lackierte Kommode","Cómoda pintada","Commode laquée","Cômoda pintada","Comò laccato","Lakierowana komoda"},
+ GoodsDresserCarton={"Packed dresser","Verpackte Kommode","Cómoda embalada","Commode emballée","Cômoda embalada","Comò imballato","Komoda w kartonie"},
  takeStored={"Take one package","Ein Paket nehmen","Tomar un paquete","Prendre un colis","Pegar um pacote","Prendi un pacco","Weź jedną paczkę"},
 }
 function L.detect(locale)
@@ -299,9 +314,9 @@ function L.text(code,key)
   local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
   -- Second and third hall and the storage: parts of the building, and lines with the machines of the table line.
   local hall,wall=key:match("^([HZ]%d?)(%u%a+)$")
-  local place=({H2="hall2",H3="hall3",Z="storage"})[hall]
+  local place=({H2="hall2",H3="hall3",H4="hall4",Z="storage"})[hall]
   if place then return L.text(code,place).." · "..L.text(code,wall) end
-  for name,own in {Closet="closet",Sofa="sofa",Vitrine="vitrine"} do
+  for name,own in {Closet="closet",Sofa="sofa",Vitrine="vitrine",Bed="bed",Dresser="dresser"} do
    local part=key:match("^"..name.."(%a+2?)$")
    if part then
     local same=({In="PalletIn",Out="PalletOut",Feed="Feed",Pallet="TablePallet"})[part]
@@ -310,7 +325,7 @@ function L.text(code,key)
    if key=="Shelf"..name.."Packed" then return L.text(code,"Goods"..name.."Carton") end
   end
   -- The second worker, jack, shelf and forklift share the name of the first.
-  local twin=({HallShelfB="HallShelf",PorterB="Porter",PorterJackB="PorterJack",Lift2="Lift"})[key]
+  local twin=({HallShelfB="HallShelf",PorterB="Porter",PorterJackB="PorterJack",Lift2="Lift",HallShelfC="HallShelf",PorterC="Porter",PorterJackC="PorterJack"})[key]
   if twin then return L.text(code,twin) end
   local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
   if better then return L.text(code,"upgrade").." · "..L.text(code,better) end
