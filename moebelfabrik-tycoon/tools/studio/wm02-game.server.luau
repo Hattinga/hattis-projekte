@@ -262,12 +262,35 @@ local function sync(s)
  if s.rig then V.display(s) end
  s.last=load
 end
+-- The owner stands at the bench until the cut is done. OP01Motion puts the hands on the saw.
+local function hold(s)
+ local c=s.player.Character
+ local root=c and c:FindFirstChild("HumanoidRootPart")
+ local hum=c and c:FindFirstChildOfClass("Humanoid")
+ if not root or not hum or hum.Health<=0 then return end
+ hum.Sit=false
+ local since=os.clock()
+ while hum.SeatPart and os.clock()-since<1 do task.wait() end
+ if hum.SeatPart or s.player.Character~=c or sessions[s.player]~=s or M.load(s.data)~="Busy" then return end
+ local ray=RaycastParams.new()
+ ray.FilterDescendantsInstances={c,s.rig}
+ local spot=pos(s.plot,-36.88,-6.7,1.5)
+ local hit=workspace:Raycast(spot.Position,Vector3.new(0,-10,0),ray)
+ local floor=if hit then hit.Position.Y else pos(s.plot,-36.88,-6.7,0).Y
+ root.Anchored=true
+ root.CFrame=spot-Vector3.yAxis*(spot.Y-floor-hum.HipHeight-root.Size.Y*.5)
+ s.held=root
+end
+local function release(s)
+ if s.held then s.held.Anchored=false s.held=nil end
+end
 local function awaitSaw(s)
+ task.spawn(hold,s)
  local function finish()
   if sessions[s.player]~=s or M.load(s.data)~="Busy" then return end
   if time()<s.data.due then task.delay(.1,finish) return end
   M.act(s.data,s.owner,"Finish",time())
-  sync(s) say(s.player,"done")
+  release(s) sync(s) say(s.player,"done")
  end
  task.delay(math.max(0,s.data.due-time()),finish)
 end
@@ -355,6 +378,7 @@ local function join(p)
   local body=c:WaitForChild("HumanoidRootPart",10)
   if body and sessions[p]==s and c==p.Character then
    c:PivotTo(pos(plot,-13.6,-16,1.2))
+   if M.load(data)=="Busy" then hold(s) end
    if s.rig then V.display(s) end
   end
  end

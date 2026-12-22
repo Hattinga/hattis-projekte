@@ -17,6 +17,40 @@ local function sound(parent,id,volume,looped)
 end
 local plots={}
 
+-- The owner's right hand follows the saw handle, the left one holds the board down.
+local function grip(st,owner)
+ local c=owner and owner.Character
+ local hum=c and c:FindFirstChildOfClass("Humanoid")
+ if st.body==c and st.ik then return end
+ for _,o in st.ik or {} do o:Destroy() end
+ st.ik=nil st.body=nil
+ if not hum or hum.RigType~=Enum.HumanoidRigType.R15 then return end
+ local handle
+ for o in st.tool do if o.Name:find("3855FA") then handle=o end end
+ if not handle or not c:FindFirstChild("RightHand") or not c:FindFirstChild("LeftHand") then return end
+ local ik={}
+ for side,place in {Right=handle.CFrame,Left=st.pivot*CFrame.new(-36.95/M,.93/M,6.3/M)} do
+  local goal=Instance.new("Attachment")
+  goal.Name="Saw"..side
+  goal.Parent=handle
+  goal.WorldCFrame=place
+  local k=Instance.new("IKControl")
+  k.Name="Saw"..side k.Type=Enum.IKControlType.Position
+  k.ChainRoot=c[side.."UpperArm"]
+  k.EndEffector=c[side.."Hand"]:FindFirstChild(side.."GripAttachment") or c[side.."Hand"]
+  local elbow=Instance.new("Attachment")
+  elbow.Name="Elbow"..side
+  elbow.Position=Vector3.new(if side=="Right" then 3 else -3,-4,1)
+  elbow.Parent=c.HumanoidRootPart
+  k.Pole=elbow
+  k.Target=goal k.Weight=0 k.SmoothTime=.05
+  k.Parent=hum
+  table.insert(ik,goal) table.insert(ik,elbow) table.insert(ik,k)
+  if side=="Left" then st.rest=goal st.restAt=place end
+ end
+ st.ik=ik st.body=c
+end
+
 -- Hand saw: 12 cm stroke along the blade while the plot owner's cargo is being cut.
 local STROKE=Vector3.new(0,-.11971,-.99281)*.06/M
 local function addTool(st,o)
@@ -180,7 +214,7 @@ run.RenderStepped:Connect(function(dt)
  local eye=camera.CFrame.Position
  local busy={}
  for _,p in players:GetPlayers() do
-  if p:GetAttribute("WMCargo")=="Busy" then busy[p:GetAttribute("WMPlot") or ""]=true end
+  if p:GetAttribute("WMCargo")=="Busy" then busy[p:GetAttribute("WMPlot") or ""]=p end
  end
  for plot,st in plots do
   local close=(st.pivot.Position-eye).Magnitude<REACH*2
@@ -191,12 +225,19 @@ run.RenderStepped:Connect(function(dt)
    st.emitter.Enabled=on or false
    if on and not st.sound.Playing then st.sound:Play() elseif not on and st.sound.Playing then st.sound:Stop() end
   end
+  if on then grip(st,busy[plot.Name]) end
   if st.blend>0 or st.moving then
    st.phase+=dt*2*math.pi*1.7
    st.moving=st.blend>0
    local shift=st.pivot:VectorToWorldSpace(STROKE)*math.sin(st.phase)*st.blend
    for o,rest in st.tool do
     if o.Parent then o.CFrame=rest+shift else st.tool[o]=nil end
+   end
+   for _,o in st.ik or {} do if o:IsA("IKControl") then o.Weight=ease(st.blend) end end
+   if st.rest and st.rest.Parent then st.rest.WorldCFrame=st.restAt end
+   if st.blend==0 then
+    for _,o in st.ik or {} do o:Destroy() end
+    st.ik=nil st.body=nil st.rest=nil
    end
   end
   for id,o in st.live do
