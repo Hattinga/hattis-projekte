@@ -108,7 +108,14 @@ function V.display(s)
  for id,b in s.data.profile.batches do
   local small=id:sub(1,6)=="Normal"
   local kind=if small then "Small" else "Large"
-  local root=templates.Cargo[kind.."_Oak"]
+  local origin=templates.Cargo[kind.."_Oak"].Position
+  -- Sawn goods use the board stack. A normal package holds boards of half the length.
+  local length=1
+  if b.stage=="Bausatz" then
+   kind="Boards" origin=templates.Cargo:GetAttribute("Boards")
+   if small then length=.48 end
+  end
+  local scale=Vector3.new(length,1,1)
   local slot=b.locationId
   local offset=if small then (if slot:sub(-1)=="2" then .16 else -.16) else 0
   local anchor,cf
@@ -129,7 +136,8 @@ function V.display(s)
    if src.Name:match("^"..kind.."_") then
     local p=src:Clone()
     p:SetAttribute("Batch",id)
-    p.CFrame=cf*CFrame.new(src.Position-root.Position)*src.CFrame.Rotation
+    p.Size*=scale
+    p.CFrame=cf*CFrame.new((src.Position-origin)*scale)*src.CFrame.Rotation
     if anchor then weld(p,anchor) end
     p.Parent=group
    end
