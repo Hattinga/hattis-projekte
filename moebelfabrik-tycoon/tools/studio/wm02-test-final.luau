@@ -75,6 +75,29 @@ what,stage=M.marketDecide(s,1,0) check("then the normal one",what=="Buy" and sta
 M.marketCall(s,"KTill","SofaLuxusKarton") cash=s.profile.money act("MarketPay",true) check("luxury price",s.profile.money-cash==math.floor(544*1.15+.5) and M.marketStock(s,"SofaLuxusKarton")==0 and M.marketStock(s,"SofaKarton")==1) M.marketCancel(s,"SofaKarton")
 s.profile.batches={} put("Vitrine","Large","Store1_1",true) local plan=M.staffPlan(s,"Stocker") check("helper takes luxury",plan.batch~=nil and M.staffAct(s,plan,"Stocker")) reload()
 s.profile.batches={} put("Sofa","Large","SofaBelt2",true) put("Vitrine","Large","VitrineBelt2",true) fill() for _=1,60 do now+=1 M.line(s,now) end check("palletizer",M.used(s,"MixOut")==4 and select(2,M.mixed(s))==100) reload()
+-- Masterpieces: one in twenty, only when packed, half as much again, counted on sale, a gem for the first of a kind.
+do
+ local rare,first=0,nil
+ for n=1,20000 do if M.master({id="Normal"..n,stage="Karton"}) then rare+=1 first=first or n end end
+ check("one in twenty",rare>850 and rare<1150) table.insert(out,("masterpieces: %d of 20000, first number %d"):format(rare,first))
+ check("only packed",not M.master({id="Normal"..first,stage="Fertig"}) and not M.master({id="Normal"..first,stage="Holzpaket"}))
+ local other=first+1 while M.master({id="Normal"..other,stage="Karton"}) do other+=1 end
+ full(5) s.profile.batches={}
+ local function lay(id,place) s.profile.batches[id]=State.newBatch(id,123,"Karton",place) end
+ local plain=M.quote({id="LargeSofaluxe"..other,stage="Karton"},s).value
+ lay("LargeSofaluxe"..first,"Hand") local gems,cash=M.legacy(s).gems,s.profile.money
+ act("Stow",true) act("Dealer",true) check("dealer pays half more",s.profile.money-cash==math.floor(plain*1.5+.5))
+ check("first one brings a gem",M.legacy(s).gems==gems+1 and s.progress.life.MasterSofa==1 and s.found=="Sofa") s.found=nil reload()
+ check("saved",s.progress.life.MasterSofa==1 and M.legacy(s).gems==gems+1)
+ lay("LargeSofasanded"..first,"KShelf1_1")
+ for i=1,2 do
+  M.marketCall(s,"KTill","SofaKarton") cash=s.profile.money act("MarketPay",true)
+  check("market pays half more",s.profile.money-cash==math.floor(M.marketPrice(s,"Sofa","SofaKarton")*1.5+.5) and s.progress.life.MasterSofa==1+i)
+ end
+ check("no second gem",M.legacy(s).gems==gems+1)
+ lay("LargeSofaluxe"..other,"Hand") act("Stow",true) s.found=nil act("Dealer",true) check("plain one",s.found==nil and s.progress.life.MasterSofa==3)
+ check("bad count",broken(function(d) d.progress.life.MasterNope=1 end)) reload()
+end
 -- Reorders: below the minimum, never twice, nothing without room or money.
 full(5) s.profile.batches={} fill() act("AutoWood7","Invalid") act("AutoSet4","Invalid") act("AutoNope1","Invalid")
 check("off",select(2,M.autoPlan(s,"Wood"))=="Off" and not M.autoStep(s,now)) act("AutoWood2",true) reload() check("saved",s.auto.Wood==2)

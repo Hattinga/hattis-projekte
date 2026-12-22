@@ -485,6 +485,15 @@ function V.display(s,all)
     end
    end
   end
+  if M.master(b) then
+   local glow=Instance.new("ParticleEmitter")
+   glow.Name="Master"
+   glow.Texture="rbxasset://textures/particles/sparkles_main.dds"
+   glow.Color=ColorSequence.new(Color3.fromHex("FFC83D")) glow.LightEmission=.6
+   glow.Size=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(.3,.8),NumberSequenceKeypoint.new(1,0)})
+   glow.Rate=8 glow.ZOffset=1 glow.Lifetime=NumberRange.new(.8,1.4) glow.Speed=NumberRange.new(.5,1.2) glow.SpreadAngle=Vector2.new(180,180)
+   glow.Parent=model:FindFirstChildWhichIsA("BasePart")
+  end
   model.Parent=group
   s.shown[id]={key=key,anchor=anchor,model=model}
  end

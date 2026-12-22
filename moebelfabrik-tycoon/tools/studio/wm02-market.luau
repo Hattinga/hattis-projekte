@@ -150,7 +150,8 @@ return function(M,h)
    if not stage then return true,"NoCustomer" end
    local b=find(c,"KShelf",stage,2)
    if not b then return true,"Empty" end
-   local value=M.marketPrice(s,kinds[stage],stage)
+   local master=M.master(b)
+   local value=math.floor(M.marketPrice(s,kinds[stage],stage)*(if master then M.MASTER else 1)+.5)
    p.batches[b.id]=nil
    if M.units(b)==2 then
     -- One of two pieces leaves, the other one stays under the same number.
@@ -158,7 +159,7 @@ return function(M,h)
     p.batches[b.id]=b
    end
    p.money+=value
-   return true,nil,value,stage,function() s.waiting.KTill=nil reserve(s,stage,-1) end
+   return true,nil,value,stage,function() s.waiting.KTill=nil reserve(s,stage,-1) end,master
   elseif id=="MarketHand" then
    if not s.waiting.KDesk then return true,"NoCustomer" end
    return true,nil,nil,nil,function() s.waiting.KDesk=nil end

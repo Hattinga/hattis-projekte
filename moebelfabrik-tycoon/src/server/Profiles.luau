@@ -33,7 +33,9 @@ local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=
 	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true,
 	Bed=true, BedSold=true, Dresser=true, DresserSold=true,
 	Market=true, MarketSold=true}
-local LIFE_FIELDS = {sold=true, produced=true, revenue=true}
+-- Master<kind> counts the sold masterpieces per kind of furniture.
+local LIFE_FIELDS = {sold=true, produced=true, revenue=true, MasterStool=true, MasterChair=true, MasterTable=true,
+	MasterCloset=true, MasterSofa=true, MasterVitrine=true, MasterBed=true, MasterDresser=true}
 local TARGET_FIELDS = {d=true, d1=true, d2=true, d3=true, dDone=true, w=true, w1=true, w2=true, w3=true, wDone=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {

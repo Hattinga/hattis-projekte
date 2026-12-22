@@ -242,7 +242,7 @@ local function say(p,key,arg,bonus)
  local lang=p:GetAttribute("WMLanguage") or "en"
  local msg=L.text(lang,key)
  if key=="unlocked" then msg..=" · "..L.text(lang,arg)
- elseif key=="sold" then msg..=" · +$ "..arg
+ elseif key=="sold" or key=="masterSold" then msg..=" · +$ "..arg
   if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus end
  end
  p:SetAttribute("WMHint",msg)
@@ -805,6 +805,9 @@ local function syncFinal(s)
   end
  end
  p:SetAttribute("WMTargets",if #list>0 then table.concat(list,",") else nil)
+ list={}
+ for kind in M.cartons do table.insert(list,kind..":"..((d.progress.life or {})["Master"..kind] or 0)) end
+ p:SetAttribute("WMMasters",table.concat(list,","))
  local r=M.scores(d)
  p:SetAttribute("WMScores",("%d|%d|%d"):format(r.Wealth,r.Revenue,r.Produced))
 end
@@ -861,6 +864,7 @@ local function sync(s)
  p:SetAttribute("WMQuoteMaterial",if quote then quote.material else nil)
  p:SetAttribute("WMQuoteWork",if quote then quote.work else nil)
  p:SetAttribute("WMQuoteStage",stage)
+ p:SetAttribute("WMQuoteMaster",quote and quote.master or nil)
  local goal,icon,target,destination=plan(s)
  p:SetAttribute("WMGoal",goal)
  p:SetAttribute("WMGoalIcon",icon)
@@ -905,7 +909,9 @@ local function awaitWork(s)
   if sessions[s.player]~=s or not id then return end
   if time()<s.data.due[id] then task.delay(.1,finish) return end
   M.act(s.data,s.owner,"Finish",time())
-  release(s) sync(s) say(s.player,if line[id].base then "doneChair" else "done"..id)
+  release(s) sync(s) 
+  local made=M.packed(s.data,id)
+  say(s.player,if made and M.master(made) then "masterMade" elseif line[id].base then "doneChair" else "done"..id)
  end
  local id=M.running(s.data)
  task.delay(math.max(0,(s.data.due[id] or 0)-time()),finish)
@@ -939,8 +945,9 @@ local function transact(s,id)
  elseif M.running(s.data) and (id=="Saw" or id:match("Work$")) then awaitWork(s)
  elseif id=="SkipGuide" then say(s.player,"skipped")
  elseif id=="Dealer" then
-  if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,"sold",payout,bonus) end
- elseif id=="MarketPay" then say(s.player,"sold",payout)
+  if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,if s.data.found then "masterSold" else "sold",payout,bonus) end
+  s.data.found=nil
+ elseif id=="MarketPay" then say(s.player,if s.data.found then "masterSold" else "sold",payout) s.data.found=nil
  elseif id=="MarketHand" then say(s.player,"handedOut")
  elseif id:match("^Price%u") then say(s.player,"priceSet")
  elseif id:match("^Order%u") then say(s.player,"ordered")

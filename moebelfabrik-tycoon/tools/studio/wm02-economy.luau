@@ -520,6 +520,13 @@ end
 function M.units(b)
  return if b.id:sub(1,6)=="Normal" then 1 else 2
 end
+-- One packed piece in twenty is a masterpiece and sells for half as much again. The number of the package decides,
+-- so nothing extra is saved and the result stays the same after a new join.
+M.MASTER=1.5
+function M.master(b)
+ local number=tonumber(b.id:match("%d+$"))
+ return M.cartonKind[M.stage(b)]~=nil and number~=nil and Random.new(number):NextInteger(1,20)==1
+end
 -- What the package costs, what the finished steps add and what the dealer pays. Wood shows the
 -- value it will have after the cut. Supplies have no quote, the dealer does not take them.
 -- With a session the price perk is included.
@@ -534,7 +541,8 @@ function M.quote(b,s)
  end
  local value=(values[stage] or values.Bausatz)[units]
  if s then value=math.floor(value*(100+gain(s,"Sale"))/100+.5) end
- return {material=material,work=value-material,value=value}
+ if M.master(b) then value=math.floor(value*M.MASTER+.5) end
+ return {material=material,work=value-material,value=value,master=M.master(b)}
 end
 local function filled(p,pair)
  local used=0
@@ -800,6 +808,8 @@ function M.finish(s,id,now)
  if id=="Pack" or id=="ChairPack" then life(s,"produced",M.units(at(s.profile,st.out))) end
  return true
 end
+-- What the owner just packed at a hand station.
+function M.packed(s,id) return (id=="Pack" or id=="ChairPack") and at(s.profile,M.stations[id].out) or nil end
 -- Next step of a crew member: Take (from), Place, Fill, Store, Return, Work or Wait with a reason.
 -- spot is the place to walk to. Only this crew member starts work here, so carried goods always fit.
 function M.crewPlan(s,id)
@@ -873,7 +883,7 @@ function M.act(s,owner,id,now)
  end
  local c,p=copy(s)
  local order,job=M.orders[id],jobs[id]
- local payout,due,bonus
+ local payout,due,bonus,master
  local guide=s.progress.guide
  local goal,switch,after
  -- Without goods the money for a large wood package stays untouched.
@@ -978,6 +988,7 @@ function M.act(s,owner,id,now)
   p.batches[sold.id]=nil
   payout=value
   goal=M.stage(sold)
+  master=M.master(sold)
   -- A sale further down the line completes the sales before it. Their bonuses are not paid.
   local n=ranks[M.stage(sold)]-1
   if guide and guide>=1 and n>=guide then
@@ -988,7 +999,7 @@ function M.act(s,owner,id,now)
  else
   local mine,reason,key=M.lineAct(s,c,id)
   switch=key
-  if not mine then mine,reason,payout,goal,after=M.marketAct(s,c,id,pay,now) end
+  if not mine then mine,reason,payout,goal,after,master=M.marketAct(s,c,id,pay,now) end
   if not mine then mine,reason,after=M.finalAct(s,id) end
   if not mine then return false,"Invalid" end
   if reason then return false,reason end
@@ -1006,6 +1017,17 @@ function M.act(s,owner,id,now)
   if id=="Dealer" or id=="MarketPay" then
    stats.sold=(stats.sold or 0)+1
    life(s,"sold",1) life(s,"revenue",payout)
+   if master then
+    -- The first one of a kind brings a gem. found tells the game script what to announce.
+    local kind=M.cartonKind[goal]
+    life(s,"Master"..kind,1)
+    s.found=kind
+    if s.progress.life["Master"..kind]==1 then
+     local with=table.clone(M.legacy(s))
+     with.gems+=1
+     s.progress.rebirth=with
+    end
+   end
    -- Income and packages per kind of furniture for the second office.
    if id=="MarketPay" then stats.Market=(stats.Market or 0)+payout stats.MarketSold=(stats.MarketSold or 0)+1 end
    if goal~="Holzpaket" then

@@ -776,7 +776,8 @@ RunService.PreRender:Connect(function()
  -- Below the player list on a monitor, under the other panels on a narrow phone.
  value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then 4 else 170)
  Icons.apply(valueIcon,Icons.stage[stage])
- valueTitle.Text=if stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t(names[stage])
+ valueTitle.TextColor3=if attr("QuoteMaster") then amber else ivory
+ valueTitle.Text=if attr("QuoteMaster") then t("masterpiece") elseif stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t(names[stage])
  rows.material[1].Text=t("material") rows.material[2].Text="$ "..material
  rows.work[1].Text=t("refine") rows.work[2].Text="+$ "..work
  rows.value[1].Text=t("value") rows.value[2].Text="$ "..material+work
@@ -1339,6 +1340,19 @@ for k,span in {"Day","Week"} do
  end
  spans[span]=o
 end
+-- Masterpieces share the left side with the targets.
+local page
+local star=block(aims,"TabMasters",336,9,50,42,deep,11,"TextButton")
+local starEdge=outline(star,line,2)
+icon(star,"Icon",8,4,34,"Trophy")
+local help=label(aims,"Help",20,54,286,36,13,mute)
+help.TextWrapped=true
+local pieces={}
+for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do
+ local r=block(aims,"Piece"..id,16+(i-1)%2*147,94+(i-1)//2*57,143,52,deep,10)
+ pieces[id]={row=r,edge=outline(r,line,2),picture=icon(r,"Icon",6,6,40,({Stool="StoolPaint",Chair="ChairPaint"})[id] or id.."Paint"),
+  name=label(r,"Name",50,7,90,18,12,ivory),count=label(r,"Count",50,27,60,17,13,amber),gem=icon(r,"Gem",112,26,20,"Gem")}
+end
 local kinds={"Wealth","Revenue","Produced"}
 local kind=1
 local kindTabs={}
@@ -1376,9 +1390,20 @@ local function draw()
  end
  cupEdge.Color=if ready then amber else line
  if not aims.Visible then return end
- local open=attr("Targets")~=nil
- head.Text=t(if open then "targets" else "ranks")
- later.Visible=not open later.Text=t("targetsLater")
+ local masters=page=="Masters"
+ local open=attr("Targets")~=nil and not masters
+ head.Text=t(if masters then "masterpieces" else "targets")
+ later.Visible=not open and not masters later.Text=t("targetsLater")
+ star.BackgroundColor3=if masters then line else deep starEdge.Color=if masters then amber else line
+ help.Visible=masters help.Text=t("masterHelp")
+ for id,n in string.gmatch(attr("Masters") or "","(%a+):(%d+)") do
+  local o=pieces[id]
+  o.name.Text=t(id:lower()) o.count.Text="× "..n
+  o.edge.Color=if n=="0" then line else amber
+  o.picture.ImageTransparency=if n=="0" then .6 else 0
+  o.gem.Visible=n=="0"
+ end
+ for _,o in pieces do o.row.Visible=masters end
  for span,o in spans do
   o.head.Visible=open o.head.Text=t("target"..span)
   for _,a in o.rows do a.row.Visible=open end
@@ -1407,13 +1432,15 @@ local function draw()
  list[11][2].Text=if place then tostring(place) else "–"
  list[11][3].Text=t("rankYou") list[11][4].Text=sign..short(tonumber(mine) or 0)
 end
+star.Activated:Connect(function() page=if page=="Masters" then "Targets" else "Masters" draw() end)
 for i,tab in kindTabs do tab[1].Activated:Connect(function() kind=i draw() end) end
 cup.Activated:Connect(function()
  if modal() then return end
+ page=page or if attr("Targets") then "Targets" else "Masters"
  aims.Visible=true
  draw()
 end)
-for _,id in {"Targets","Scores","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
+for _,id in {"Targets","Masters","Scores","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
 ranks.AttributeChanged:Connect(draw)
 draw()
 end

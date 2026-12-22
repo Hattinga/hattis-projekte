@@ -29,6 +29,7 @@
 | [R5-01](docs/evidence/R501.md) | Gameplay | Nachbestellung, Luxusprogramm, Prestige und Ranglisten | T12, Endausbau ohne weiteren Pflichtreset spielbar |
 | [QA-01](docs/evidence/QA01.md) | QA | Vollständigen Durchlauf, Geräte, Sprachen und Mehrspielerbetrieb prüfen | [Testmatrix](docs/qa/ABNAHME.md) mit Belegen, Restfehlern und Freigabeentscheidung |
 | [OPT-01](docs/evidence/OPT01.md) | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |
+| [X-01](docs/evidence/X01.md) | Gameplay | Seltene Meisterstücke mit Sammelseite | Rechentests und Verkauf im Spiel bestanden |
 
 ## So wird eine Phase ausführbar
 

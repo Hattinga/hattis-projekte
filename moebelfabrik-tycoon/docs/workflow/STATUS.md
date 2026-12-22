@@ -22,6 +22,8 @@
 
 **[QA-01](../evidence/QA01.md) und [OPT-01](../evidence/OPT01.md) teilweise geprüft** (Version 286). Zwei volle Fabriken laufen gleichzeitig, Schatten im Inneren sind aus, alle Stationen und Fahrzeuge haben Töne. Offen: echtes Handy, sechs Spieler, ganzer Lauf ohne Testgeld.
 
+**[X-01](../evidence/X01.md) spielbar** (Version 290). Seltene Meisterstücke mit höherem Preis und Sammelseite, erste Ergänzung nach dem Vollausbau.
+
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
 - [IN-01 abgenommen](../evidence/IN01.md) im privaten Place 79033653140107, Version 160. R15-Griff, Regal, Quad, Maß, Kollision, Kamera und Geräteprofil geprüft. Kein Publish.
