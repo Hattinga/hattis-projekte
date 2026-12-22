@@ -8,7 +8,8 @@ local GAP=7 -- Roblox allows one write per key every six seconds.
 local backend
 local function connect()
  if not backend then
-  local scope=workspace:GetAttribute("WMSaveScope") or "Studio"
+  -- Testers on a live server never share saves with Studio sessions.
+  local scope=workspace:GetAttribute("WMSaveScope") or (if game:GetService("RunService"):IsStudio() then "Studio" else "Friends1")
   backend=Persistence.dataStore(game:GetService("DataStoreService"):GetDataStore("Werkstueck_Test",scope))
  end
  return backend

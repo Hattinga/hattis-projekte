@@ -3,6 +3,11 @@ assert(game:GetService("RunService"):IsStudio() and not game:GetService("RunServ
 local M=require(game.ServerScriptService.WM02Game.Economy)
 local s=M.new(123)
 local count=0
+-- The price panel must add up to the payout for both sizes.
+for id,value in {Normal1=42,Large1=85} do
+ local q=M.quote({id=id})
+ assert(q.material+q.work==q.value and q.value==value)
+end
 local function act(id,expected,now,owner)
  local previous=s.profile
  local ok,reason=M.act(s,owner or 123,id,now or 0)
@@ -10,7 +15,7 @@ local function act(id,expected,now,owner)
  if not ok then assert(previous==s.profile) end
  count+=1
 end
-assert(s.profile.money==100 and not s.started)
+assert(s.profile.money==100 and not s.started and M.info(s.profile)==nil)
 act("Base",false)
 act("Starter",true)
 act("Starter",false)
@@ -36,9 +41,10 @@ for i=1,8 do
  act("Finish",false,5)
  act("Finish",true,6)
  act("Collect",true,7)
- assert(s.profile.batches[key].locationId=="Hand")
+ assert(s.profile.batches[key].locationId=="Hand" and M.info(s.profile)=="Bausatz")
  act("Stow",true)
  assert(s.profile.batches[key].locationId=="Rack")
+ assert(M.info(s.profile)==nil)
  act("Dealer",true,8)
  act("Dealer",false,9)
  assert(next(s.profile.batches)==nil)

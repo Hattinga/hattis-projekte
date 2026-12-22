@@ -1,6 +1,6 @@
 -- WM-02C. Only local essentials gate entry. The city streams independently.
 local run=game:GetService("RunService")
-if not run:IsStudio() or game.PlaceId~=79033653140107 then return end
+if game.PlaceId~=79033653140107 then return end
 local first=game:GetService("ReplicatedFirst")
 local player=game:GetService("Players").LocalPlayer
 local pg=player:WaitForChild("PlayerGui")

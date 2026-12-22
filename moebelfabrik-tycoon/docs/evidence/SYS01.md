@@ -39,6 +39,8 @@ Abbruch während des Zuschnitts und Wiedereinstieg mit 40 Dollar, Normal4 und No
 
 Für den Test wurde die Figur versetzt, nicht gelaufen. Nicht geprüft: zwei Clients am Regal, Handy. Liegen normale und große Holzpakete im Regal, bestimmt die Fachreihenfolge, welches zuerst kommt.
 
-Offen bleiben reale Altprofilkopien, Sprachübernahme beim späteren Rebirth und Geräteprüfung. Die Tests verwendeten isolierte Testprofile und simulierte Altstände. Keine Veröffentlichung.
+**Echte Altprofile.** 22.12.2026: 22 gespeicherte Profile aus 17 Bereichen nur lesend geladen, auch solche aus der Zeit vor dem Regal. `M.unpack` nimmt alle an.
+
+Offen bleiben Sprachübernahme beim späteren Rebirth und Geräteprüfung. Die Tests verwendeten isolierte Testprofile und simulierte Altstände. Keine Veröffentlichung.
 
 Neuer Spielstand zum Testen: Attribut `WMSaveScope` am Workspace auf einen neuen Namen setzen.

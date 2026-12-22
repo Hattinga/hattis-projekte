@@ -101,6 +101,10 @@ local rows={
  save={"Loading your save","Spielstand wird geladen","Cargando partida","Chargement des données","Carregando dados","Caricamento dati","Wczytywanie zapisu"},
  lot={"Loading player and lot","Spieler und Hof werden geladen","Cargando jugador y lote","Chargement du terrain","Carregando jogador e lote","Caricamento lotto","Wczytywanie działki"},
  controls={"Preparing controls","Bedienung wird vorbereitet","Preparando controles","Préparation des commandes","Preparando controles","Preparazione comandi","Przygotowanie sterowania"},
+ material={"Material","Material","Material","Matériau","Material","Materiale","Materiał"},
+ cutting={"Sawing","Zuschnitt","Corte","Sciage","Corte","Taglio","Cięcie"},
+ value={"Sale value","Verkaufswert","Valor de venta","Prix de vente","Valor de venda","Valore di vendita","Cena sprzedaży"},
+ serverFull={"All six lots are taken. Please try another server.","Alle sechs Höfe sind belegt. Bitte versuche einen anderen Server.","Los seis lotes están ocupados. Prueba otro servidor.","Les six terrains sont pris. Essaie un autre serveur.","Os seis lotes estão ocupados. Tente outro servidor.","Tutti e sei i lotti sono occupati. Prova un altro server.","Wszystkie sześć działek jest zajętych. Spróbuj innego serwera."},
  failed={"Save unavailable. Nothing changed. Please rejoin.","Spielstand nicht verfügbar. Alles unverändert. Bitte erneut beitreten.","Datos no disponibles. Sin cambios. Vuelve a entrar.","Données indisponibles. Rien de modifié. Reconnecte-toi.","Dados indisponíveis. Nada mudou. Entre novamente.","Dati non disponibili. Nessuna modifica. Rientra.","Brak dostępu do zapisu. Bez zmian. Dołącz ponownie."},
 }
 function L.detect(locale)

@@ -1,6 +1,6 @@
 -- WM-02: the server owns all prices, locations, actions and balances.
 local RunService = game:GetService("RunService")
-if not RunService:IsStudio() or game.PlaceId ~= 79033653140107 then return end
+if game.PlaceId ~= 79033653140107 then return end
 if workspace:GetAttribute("WM02Active") ~= true then return end
 
 local player = game:GetService("Players").LocalPlayer
@@ -413,6 +413,37 @@ RunService.Heartbeat:Connect(function()
   transferId=if hand>0 then "Stow" else "Take"
   transfer.Text=if hand>0 then (t("stow")) else (t("take"))
  end
+end)
+
+-- What the current package is worth. Server figures, shown at the bench and with boards in hand.
+local info=block(gui,"Value",0,0,190,104,ink,12)
+info.AnchorPoint=Vector2.new(1,0)
+info.Visible=false
+local infoTitle=label(info,"Title",12,7,166,22,16,ivory)
+local infoRows={}
+for i,id in {"material","cutting","value"} do
+ local color=if id=="value" then amber else ivory
+ local y=if id=="value" then 78 else 12+i*20
+ local name=label(info,id.."Label",12,y,112,18,14,color)
+ local sum=label(info,id,126,y,52,18,14,color)
+ sum.TextXAlignment=Enum.TextXAlignment.Right
+ infoRows[id]={name,sum}
+end
+block(info,"Rule",12,74,166,2,blue,1)
+RunService.PreRender:Connect(function()
+ local stage,material,work=attr("QuoteStage"),attr("QuoteMaterial"),attr("QuoteWork")
+ local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+ local atBench=active~=nil and active.Parent.Name=="Work"
+ local carrying=stage=="Bausatz" and attr("Cargo")=="Cut" and (attr("Hand") or 0)>0
+ info.Visible=stage~=nil and material~=nil and work~=nil and (atBench or carrying) and not (hum and hum.SeatPart) and not shop.Visible
+ if not info.Visible then return end
+ local size=gui.AbsoluteSize
+ -- Below the player list on a monitor, below the language button on a narrow phone.
+ info.Position=UDim2.new(1,-12,0,if size.X<620 then (if notice.Visible then 204 else 152) elseif size.Y<380 then 10 else 170)
+ infoTitle.Text=if stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t("Cut")
+ infoRows.material[1].Text=t("material") infoRows.material[2].Text="$ "..material
+ infoRows.cutting[1].Text=t("cutting") infoRows.cutting[2].Text="+$ "..work
+ infoRows.value[1].Text=t("value") infoRows.value[2].Text="$ "..material+work
 end)
 
 -- Explicit confirmation on first join, reachable again during play.

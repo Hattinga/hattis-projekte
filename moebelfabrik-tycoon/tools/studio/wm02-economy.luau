@@ -71,6 +71,13 @@ end
 function M.units(b)
  return if b.id:sub(1,6)=="Normal" then 1 else 2
 end
+-- What the package costs, what the finished steps add and what the dealer pays. Wood shows the
+-- value it will have after the cut, because the dealer does not take it uncut yet.
+function M.quote(b)
+ local small=M.units(b)==1
+ local material,work=if small then 30 else 60,if small then 12 else 25
+ return {material=material,work=work,value=material+work}
+end
 local function filled(p,pair)
  local used=0
  for _,slot in pair do
@@ -97,6 +104,11 @@ function M.find(p,place,stage,limit)
    if b and (not stage or b.stage==stage) and M.units(b)<=(limit or 2) then return b end
   end
  end
+end
+-- The package the owner is dealing with: on the bench, sawn in the hand, or wood for the next cut.
+function M.info(p)
+ local b=at(p,"Bench") or at(p,"Output") or M.find(p,"Hand","Bausatz") or M.find(p,"Hand","Holzpaket") or M.find(p,"Rack","Holzpaket")
+ if b then return b.stage,M.quote(b) end
 end
 function M.load(s)
  local p=s.profile
@@ -184,7 +196,7 @@ function M.act(s,owner,id,now)
   local b=M.find(p,"Rack","Bausatz")
   if not b then return false,"NeedCut" end
   p.batches[b.id]=nil
-  payout=if M.units(b)==1 then 42 else 85
+  payout=M.quote(b).value
   p.money+=payout
  else return false,"Invalid" end
  p.revision+=1

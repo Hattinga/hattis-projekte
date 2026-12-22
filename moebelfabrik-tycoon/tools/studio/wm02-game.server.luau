@@ -1,6 +1,6 @@
 -- WM-02 Studio integration. Progress is saved to a separate test store (SYS-01).
 local run=game:GetService("RunService")
-if not run:IsStudio() or game.PlaceId~=79033653140107 or not workspace:GetAttribute("WM02Active") then return end
+if game.PlaceId~=79033653140107 or not workspace:GetAttribute("WM02Active") then return end
 local players=game:GetService("Players")
 local world=workspace.WerkstueckWM02
 local templates=game.ServerStorage.WM02Templates
@@ -256,7 +256,11 @@ local function sync(s)
  s.shelf.Enabled=s.data.built.Shelf==true
  s.shelf.ActionText=tr(s,main or "ShelfEmpty")
  local sale=M.find(s.data.profile,"Rack","Bausatz")
- p:SetAttribute("WMSale",if sale then (if M.units(sale)==1 then 42 else 85) else 0)
+ p:SetAttribute("WMSale",if sale then M.quote(sale).value else 0)
+ local stage,quote=M.info(s.data.profile)
+ p:SetAttribute("WMQuoteMaterial",if quote then quote.material else nil)
+ p:SetAttribute("WMQuoteWork",if quote then quote.work else nil)
+ p:SetAttribute("WMQuoteStage",stage)
  local target=if not s.data.started then s.buttons.Starter.Parent.Position elseif load=="Empty" and stock>0 then s.shelf.Parent.Position elseif load=="Empty" then world.Market.Checkout.Position elseif load=="Cut" and not sale and M.find(s.data.profile,"Hand") then s.rig.Chassis.Position elseif load=="Cut" then world.Dealer:GetAttribute("Bay2") else s.saw.Parent.Position
  p:SetAttribute("WMTarget",target)
  if s.rig then V.display(s) end
@@ -349,7 +353,7 @@ language.Parent=game.ReplicatedStorage
 local function join(p)
  if sessions[p] or joining[p] then return end
  local plot=claim(p)
- if not plot then return end
+ if not plot then p:Kick(L.text(L.detect(p.LocaleId),"serverFull")) return end
  joining[p]=true
  local id=p.UserId
  if id<=0 then id=900000000-id end
