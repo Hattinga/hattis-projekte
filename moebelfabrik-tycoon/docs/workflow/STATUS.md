@@ -14,7 +14,7 @@
 
 **[R2-01](../evidence/R201.md) spielbar** (Version 253). Zweite Halle, Schranklinie, Versorger mit Hubwagen, Stapler, großer Lkw und Büro II. T09 mit einem Client bestanden.
 
-**[R3-01](../evidence/R301.md) spielbar** (Version 262). Dritte Halle, Sofa- und Vitrinenlinie, Palettierer mit Mischpalette, Zentrallager, zwei Docks und zweiter Stapler. T10 mit einem Client bestanden, 38 gespeicherte Profile laden. **Als Nächstes: R4-01.**
+**[R3-01](../evidence/R301.md) spielbar** (Version 262). Dritte Halle, Sofa- und Vitrinenlinie, Palettierer mit Mischpalette, Zentrallager, zwei Docks und zweiter Stapler. T10 mit einem Client bestanden, 38 gespeicherte Profile laden. **In Arbeit: [R4-01](../design/R401.md)**, Entwurf fertig.
 
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.

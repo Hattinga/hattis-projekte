@@ -26,7 +26,7 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 | O03 | SYS-01 | Profilmigration und Verhalten bei fehlendem Freundesavatar klären. Vorschlag für die Figur ist ein neutrales Ersatzmodell. |
 | O04 | R0-01 | Preise, Verbräuche, Zeit, Belohnungen und Schutz vor Zahlungsunfähigkeit testen. Ziel ist eine spielbare erste Fahrt auch bei übersprungenem Tutorial. |
 | O05 | R1-01 | Restware bei Linienverkauf. Linien sind nicht einzeln verkäuflich, beim Neustart verfällt Ware nach Rückfrage, siehe [RB-01](RB01.md). Vorschlag für umbaubare Linienplätze bleibt ein Verkaufsstopp bis zur Räumung. |
-| O06 | je Lauf | R0 in [RB-01](RB01.md), R1 in [R1-01](R101.md), R2 in [R2-01](R201.md). R3 in [R3-01](R301.md). Offen ist R4. |
+| O06 | je Lauf | R0 in [RB-01](RB01.md), R1 in [R1-01](R101.md), R2 in [R2-01](R201.md). R3 in [R3-01](R301.md). R4 im Entwurf [R4-01](R401.md). |
 | O07 | erledigt | Kleiner Lkw entlädt und lädt mit eigener Ladebordwand, siehe [R1-01](R101.md) und [T08](../evidence/R101.md). Zweite Automatik ab Stufe 2 in Halle 2, siehe [R2-01](R201.md). |
 | O08 | erledigt für R1 | Fertigware sammelt sich auf der Palette und im vorhandenen Regal, eine Logistikkraft ist noch nicht nötig. |
 
