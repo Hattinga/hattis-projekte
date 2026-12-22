@@ -267,6 +267,10 @@ function State.advanceRepayment(balance: number, gross: number, advanced: number
 	return math.clamp(gross - needed, 0, advanced)
 end
 
+-- Locations are created once and shared by every later profile. A location that passed keeps its list of stages here, so a
+-- booking does not read a thousand unchanged lists again. A loaded or cloned location is a new table and is read in full.
+local passed: {[any]: any} = setmetatable({}, {__mode="k"}) :: any
+
 function State.validate(profile: any): (boolean, string?)
 	if not record(profile,PROFILE_FIELDS) then return false,"INVALID_PROFILE_SHAPE" end
 	if profile.schemaVersion~=State.SCHEMA_VERSION then return false,"INVALID_SCHEMA" end
@@ -279,6 +283,11 @@ function State.validate(profile: any): (boolean, string?)
 	end
 	local counts: {[string]: number} = {}
 	for id,location in profile.locations do
+		local stages=passed[location]
+		if stages and stages==location.acceptedStages and location.id==id and location.capacity==1 and KINDS[location.kind] then
+			counts[id]=0
+			continue
+		end
 		if not identifier(id) or not record(location,LOCATION_FIELDS) or location.id~=id or not KINDS[location.kind] then
 			return false,"INVALID_LOCATION"
 		end
@@ -292,6 +301,7 @@ function State.validate(profile: any): (boolean, string?)
 			stageCount+=1
 		end
 		if stageCount~=#location.acceptedStages then return false,"INVALID_ACCEPTED_STAGES" end
+		passed[location]=location.acceptedStages
 		counts[id]=0
 	end
 	for id,batch in profile.batches do

@@ -90,21 +90,40 @@ local function low() return gui.AbsoluteSize.Y<380 end
 local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap",
  TischBausatz="GoodsTableKit",TischGeschliffen="GoodsTableSanded",Rohtisch="GoodsTable",TischFertig="GoodsTablePaint",TischKarton="GoodsTableCarton",Leerpalette="Pallet",
  SchrankBausatz="GoodsClosetKit",SchrankGeschliffen="GoodsClosetSanded",Rohschrank="GoodsCloset",SchrankFertig="GoodsClosetPaint",SchrankKarton="GoodsClosetCarton",
+ SofaBausatz="GoodsSofaKit",SofaGeschliffen="GoodsSofaSanded",Rohsofa="GoodsSofa",SofaFertig="GoodsSofaPaint",SofaKarton="GoodsSofaCarton",
+ VitrineBausatz="GoodsVitrineKit",VitrineGeschliffen="GoodsVitrineSanded",Rohvitrine="GoodsVitrine",VitrineFertig="GoodsVitrinePaint",VitrineKarton="GoodsVitrineCarton",
  StuhlBausatz="GoodsChairKit",StuhlGeschliffen="GoodsChairSanded",Rohstuhl="GoodsChair",StuhlFertig="GoodsChairPaint",StuhlKarton="GoodsChairCarton"}
 local verbs={Saw="saw",Sand="sandVerb",Assemble="assembleVerb",Paint="paintVerb",Pack="packVerb"}
 for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do verbs["Chair"..id]=verbs[id] end
 local function stationName(id) return t(if id=="Saw" then "bench" else id) end
+-- Kind of furniture and part of an automatic line: TableSaw2 is Table and Saw2, Feed and PalletOut belong to the tables.
+local function autoPart(id)
+ if id=="Feed" then return "Table","Feed" elseif id=="PalletOut" then return "Table","Out" end
+ for _,kind in {"Table","Closet","Sofa","Vitrine"} do
+  local part=id:match("^"..kind.."(%u%a+2?)$")
+  if part then return kind,part end
+ end
+end
 -- Picture for goods, stations, purchases and vehicles.
 local function pictureOf(id)
  if Icons.stage[id] then return Icons.stage[id] end
- if id:sub(1,4)=="Hire" then return if id=="HirePorter" then "Jack" else "Worker" end
- if id:match("^H2%u") then return "Hall2" end
+ if id:sub(1,4)=="Hire" then return if id:match("^HirePorter") then "Jack" else "Worker" end
+ if id:match("^H[23]%u") then return "Hall"..id:sub(2,2) end
+ if id:match("^Dock%d$") then return "Dock" end
  id=id:match("^Chair(%a+)$") or id
  local own=({TableLink="Link",TablePallet="Pallet",PalletIn="WoodPallet",Feed="WoodPallet",PalletOut="TableCarton",
-  ClosetPallet="Pallet",ClosetIn="WoodPallet",ClosetFeed="WoodPallet",ClosetOut="ClosetCarton",PorterJack="JackE",WoodRack="PalletRack"})[id]
+  PorterJack="JackE",PorterJackB="JackE",WoodRack="PalletRack",HallShelfB="HallShelf",Lift2="Lift",MixOut="MixedPallet",
+  ZBase="Storage",ZWalls="Storage",ZRoof="Storage",ZLights="Storage",ZRack="StorageRack",Store="StorageRack"})[id]
  if own then return own end
- if id:match("^Table%a+2$") or id:match("^Closet%a+2$") then return "Upgrade" end
- local auto=id:match("^Table(%a+)$") or id:match("^Closet(%a+)$")
+ -- The other automatic lines share the pictures of the table line.
+ local kind,part=autoPart(id)
+ if part then
+  if part=="Out" then return kind.."Carton" end
+  if part=="Pallet" then return "Pallet" end
+  if part=="In" or part=="Feed" then return "WoodPallet" end
+ end
+ if part and part:sub(-1)=="2" then return "Upgrade" end
+ local auto=part
  if auto then return "Auto"..auto end
  return if id=="Saw" then "Starter" elseif id=="Shelf2" then "Shelf" else id
 end
@@ -313,7 +332,7 @@ local function describe(pr)
  local price=pr:GetAttribute("WMPrice")
  if price then
   local id=name:sub(1,-4)
-  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" or id=="Truck" or id=="TruckBig" or id=="Lift" or id=="PorterJack" then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
+  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" or id=="Truck" or id=="TruckBig" or id:match("^Lift") or id:match("^PorterJack") then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
  end
  local station=pr:GetAttribute("WMStation")
  if station then
@@ -321,19 +340,25 @@ local function describe(pr)
   local head=stationName(station)
   if limit and limit~="0" then head..=" · "..stock.."/"..limit end
   local text,ok
-  if station=="HallShelf" then
+  local kind,part=autoPart(station)
+  if station=="MixOut" and stock~="0" then
+   local kg=(attr("MixWeight") or ""):match("^%d+")
+   if kg then head..=" · "..kg.." kg" end
+  end
+  if station=="Store" then text,ok=t(if state=="Ready" then "takeStored" else "ShelfEmpty"),state=="Ready"
+  elseif station=="HallShelf" or station=="HallShelfB" then
    text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then "takeSupply" else "ShelfEmpty"),state~="Idle"
-  elseif station=="Feed" or station=="PalletOut" or station:sub(1,5)=="Table" or station:sub(1,6)=="Closet" then
+  elseif part or station=="MixOut" then
    -- Automatic line: state first, the saw also has the switch.
-   local feed=station=="Feed" or station=="ClosetFeed"
+   local feed=part=="Feed"
    if state=="Fill" then text,ok=t(if feed then "insertWood" else "fill"),true
    elseif state=="Ready" then text,ok=t("loadPallet"),true
-   elseif (station=="TableSaw" or station=="ClosetSaw") and state~="Incomplete" then text,ok=t(if state=="Off" then "lineStart" else "lineStop"),true
+   elseif part=="Saw" and state~="Incomplete" then text,ok=t(if state=="Off" then "lineStart" else "lineStop"),true
    elseif state=="NeedSupply" then text,ok=t("supplyMissing"),false
    elseif state=="NeedWood" then text,ok=t("woodMissing"),false
    elseif state=="NeedPallet" then text,ok=t("palletMissing"),false
-   elseif state=="Idle" and (station=="PalletOut" or station=="ClosetOut") then text=t("palletEmpty")
-   elseif state=="Idle" and (feed or station=="TablePallet" or station=="ClosetPallet") then text=t("lineRun")
+   elseif state=="Idle" and (part=="Out" or station=="MixOut") then text=t("palletEmpty")
+   elseif state=="Idle" and (feed or part=="Pallet") then text=t("lineRun")
    else text=t("line"..(state or "Idle")) end
   elseif state=="Ready" then text,ok=t("collect"),true
   elseif state=="Fill" then text,ok=t("fill"),true
@@ -666,7 +691,7 @@ for i,id in {"Stow","Take"} do
  b.Activated:Connect(function() request(id) end)
 end
 local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",
- ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
+ ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfSofaPacked="SofaCarton",ShelfVitrinePacked="VitrineCarton",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
 local pickButtons={}
 for id,picture in picks do
  local b=block(extras,id,0,0,50,50,ink,12,"TextButton")
@@ -1029,22 +1054,26 @@ for i=1,5 do
  local lamp=block(r,"Lamp",262,14,17,17,line,9)
  machines[i]={label(r,"Name",48,3,150,20,14,ivory),label(r,"State",48,23,208,18,13,mute),lamp,label(r,"Stock",196,3,58,20,13,mute,right),r,picture}
 end
--- The second office switches the right side: both lines, income per furniture, workers that wait.
+-- The second office switches the right side: the lines, income per furniture, workers that wait.
 local views={
  {title="tableLine","TableSaw","TableSand","TableAssemble","TablePaint","TablePack"},
  {title="closetLine","ClosetSaw","ClosetSand","ClosetAssemble","ClosetPaint","ClosetPack"},
+ {title="sofaLine","SofaSaw","SofaSand","SofaAssemble","SofaPaint","SofaPack"},
+ {title="vitrineLine","VitrineSaw","VitrineSand","VitrineAssemble","VitrinePaint","VitrinePack"},
  {title="furniture","Karton","StuhlKarton","TischKarton","SchrankKarton"},
  {title="crewCount"}
 }
 local view=1
 local viewTabs={}
-for i,picture in {"TableCarton","ClosetCarton","Coin","Worker"} do
- local b=block(desk,"View"..i,376+(i-1)*48,8,44,44,deep,10,"TextButton")
+for i,picture in {"TableCarton","ClosetCarton","SofaCarton","VitrineCarton","Coin","Worker"} do
+ local b=block(desk,"View"..i,280+(i-1)*48,8,44,44,deep,10,"TextButton")
  icon(b,"Icon",7,7,30,picture)
  viewTabs[i]={b,outline(b,line)}
  b:SetAttribute("View",i)
 end
-local crewIds={"Saw","Sand","Assemble","Paint","Pack","ChairSaw","ChairSand","ChairAssemble","ChairPaint","ChairPack","Porter"}
+-- Five rows fit. From the fourth run on the stool gives way.
+local furniture={"Karton","StuhlKarton","TischKarton","SchrankKarton","SofaKarton","VitrineKarton"}
+local crewIds={"Saw","Sand","Assemble","Paint","Pack","ChairSaw","ChairSand","ChairAssemble","ChairPaint","ChairPack","Porter","PorterB"}
 local function draw()
  if not desk.Visible then return end
  head.Text=t("Office") left.Text=t("thisRun")
@@ -1052,7 +1081,9 @@ local function draw()
  if not more then view=1 end
  local list=views[view]
  lineHead.Text=t(list.title)
- for i,row in viewTabs do row[1].Visible=more~=nil row[1].BackgroundColor3=if i==view then line else deep end
+ local third=(attr("Run") or 0)>=3
+ if view==5 then list=if third then table.move(furniture,2,6,1,{}) else table.move(furniture,1,4,1,{}) end
+ for i,row in viewTabs do row[1].Visible=more~=nil and (third or i~=3 and i~=4) row[1].BackgroundColor3=if i==view then line else deep end
  local income,spent,sold,goods,crew=(attr("Office") or ""):match("^(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$")
  if not income then desk.Visible=false return end
  local profit=tonumber(income)-tonumber(spent)
@@ -1060,7 +1091,7 @@ local function draw()
   figures[id][1].Text=t(id) figures[id][2].Text=text
  end
  figures.profit[2].TextColor3=if profit<0 then red else green
- if view==4 then
+ if view==6 then
   -- Everybody who waits, with the reason.
   list={}
   for _,id in crewIds do
@@ -1070,18 +1101,18 @@ local function draw()
  end
  for i,m in machines do
   local id=list[i]
-  m[5].Visible=id~=nil or view==4 and i==1
-  m[3].Visible=view~=3 m[4].Text=""
-  if view==4 then
-   Icons.apply(m[6],if id=="Porter" then "Jack" else "Worker")
-   m[1].Text=if id then (if id=="Porter" then t("Porter") else stationName(id)) else t("allWork")
+  m[5].Visible=id~=nil or view==6 and i==1
+  m[3].Visible=view~=5 m[4].Text=""
+  if view==6 then
+   Icons.apply(m[6],if id and id:match("^Porter") then "Jack" else "Worker")
+   m[1].Text=if id then stationName(id) else t("allWork")
    local reason=id and attr("Crew"..id)
    m[2].Text=if id then t(({needWood="woodMissing",needInput="goodsMissing",needSupply="supplyMissing",shelfFull="shelfIsFull"})[reason] or reason) else ""
    m[3].BackgroundColor3=if id then amber else green
-  elseif id and view==3 then
+  elseif id and view==5 then
    local income,count="0","0"
-   local at=0
-   for row in more:gmatch("[^,]+") do at+=1 if at==i then income,count=row:match("^(%d+):(%d+)$") end end
+   local at,place=0,table.find(furniture,id)
+   for row in more:gmatch("[^,]+") do at+=1 if at==place then income,count=row:match("^(%d+):(%d+)$") end end
    Icons.apply(m[6],Icons.stage[id])
    m[1].Text=t(names[id])
    m[2].Text="$ "..income.." · "..count.."×"

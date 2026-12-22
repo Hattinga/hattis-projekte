@@ -18,7 +18,9 @@ for _,id in L.codes do
  data.progress.language=id
  assert(valid(),id)
  assert(L.text(id,"language")~="language")
- for key in M.prices do assert(#L.text(id,key)>0,key) end
+ -- An unknown name comes back as its key, like SofaSaw or Dock1.
+ for key in M.prices do local text=L.text(id,key) assert(#text>0 and not text:find("%l%u") and not text:find("%a%d"),id.." "..key.." "..text) end
+ for key in M.takes do assert(L.text(id,key)~=key,key) end
 end
 data.progress.language="XX"
 assert(not valid())

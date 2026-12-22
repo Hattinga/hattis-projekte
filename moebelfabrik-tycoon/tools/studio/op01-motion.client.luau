@@ -116,20 +116,54 @@ local function dust(st,def)
  return {part=a,emitter=e,sound=if def.sound then sound(a,9114769852,.45,true) else nil}
 end
 
--- Travel on the automatic line in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
-local slide={TableBelt1=5.5,TableBelt2=5.5,TableLink=5.5,ClosetBelt1=5.5,ClosetBelt2=5.5}
-local corners={TableBelt1={Vector3.new(-34,.984,-8.8),Vector3.new(-34,.984,-12.2)},ClosetBelt1={Vector3.new(9,.984,-32),Vector3.new(9,.984,-35.4)}}
+-- Travel on the automatic lines in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
+local slide={TableLink=5.5,MixGate=5.5}
+local corners={}
+-- Way of each line from the table line, in metres.
+for name,by in {Table={0,0},Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4}} do
+ slide[name.."Belt1"]=5.5 slide[name.."Belt2"]=5.5
+ corners[name.."Belt1"]={Vector3.new(-34+by[1],.984,-8.8-by[2]),Vector3.new(-34+by[1],.984,-12.2-by[2])}
+end
+-- Cartons of the glass cabinets take the high belt to the palletizer.
+local high={Vector3.new(-6.39,.984,-26.6),Vector3.new(-6.39,2.814,-26.6),Vector3.new(-6.39,2.814,-32.86),Vector3.new(-6.39,.984,-32.86)}
+-- The gripper of the palletizer carries the carton onto the pallet and slides back. rest is the lower edge of its cups.
+local GRIP=Vector3.new(-4.7,1.85,-33.5)
+local grips={}
+local function gripper(st)
+ local f=st.plot:FindFirstChild("Business")
+ local group=f and f:FindFirstChild("Palletizer")
+ if not group then return nil end
+ local g=grips[group]
+ if not g then
+  g={group=group,pivot=st.pivot,parts={},off=Vector3.zero}
+  grips[group]=g
+  group.Destroying:Once(function() grips[group]=nil end)
+ end
+ for _,o in group:GetChildren() do
+  local kind=o.Name:match("^R3Pal(Grip)_") or o.Name:match("^R3Pal(Beam)_")
+  if kind and not g.parts[o] then g.parts[o]={o.CFrame,kind=="Beam"} end
+ end
+ return g
+end
+local function moveGrip(g,off)
+ off=Vector3.new(math.clamp(off.X,-1.69,.3),math.clamp(off.Y,-1.28,0),if off.X>-.35 then math.clamp(off.Z,-.2,.2) else 0)
+ g.off=off
+ local all,beam=g.pivot:VectorToWorldSpace(off/M),g.pivot:VectorToWorldSpace(Vector3.new(off.X/M,0,0))
+ for o,row in g.parts do o.CFrame=row[1]+(if row[2] then beam else all) end
+end
 local lifts={
  {Vector3.new(-17.3,.984,5.2),Vector3.new(-17.3,2.684,5.2),Vector3.new(-15.2,2.684,5.2)},
  {Vector3.new(-15.8,.984,-4.8),Vector3.new(-15.8,2.684,-4.8),Vector3.new(-15.2,2.684,-4.8)}
 }
 local function travel(st,slot,from)
  if not slot then return nil end
- local seconds=slide[slot] or (slot:match("^Table%a+Work$") or slot:match("^Table%a+Out$") or slot:match("^Closet%a+Work$") or slot:match("^Closet%a+Out$")) and 1.3
-  or (slot:match("^Feed") or slot:match("^ClosetFeed")) and .9
+ local kind,part=slot:match("^(%u%l+)(%u%a+)%d?$")
+ local seconds=slide[slot] or corners[(kind or "").."Belt1"] and (part:match("Work$") or part:match("Out$")) and part~="Out" and 1.3
+  or slot:match("Feed%d$") and .9
  if not seconds then return nil end
  local via=corners[slot]
  if slot=="TableLink" then via=lifts[if st.pivot:PointToObjectSpace(from.Position).Z>0 then 1 else 2] end
+ if slot=="MixGate" and st.pivot:PointToObjectSpace(from.Position).Z*M>-30 then via=high end
  return seconds,via
 end
 -- Point at share a of the way along the corners, at constant speed.
@@ -170,6 +204,16 @@ local function watchBatch(st,model)
   if not from or (from.Position-to).Magnitude<.7 or (from.Position-to).Magnitude>(if seconds then 140 else 45) then return end
   if not root or (root.Position-to).Magnitude>REACH then return end
   local flight={t=0,parts={},origin=from,lead=list[1],seconds=seconds}
+  if (model:GetAttribute("Slot") or ""):match("^MixOut") then
+   -- Up, across and down below the gripper.
+   local up=Vector3.yAxis*(.47/M)
+   flight.seconds=2.6
+   flight.points={from.Position,from.Position+up,Vector3.new(to.X,from.Position.Y+up.Y,to.Z),to}
+   flight.grip=gripper(st)
+   local low,top=Vector3.one*math.huge,-Vector3.one*math.huge
+   for _,o in list do low=low:Min(o.Position-o.Size*.5) top=top:Max(o.Position+o.Size*.5) end
+   flight.top=Vector3.new((low.X+top.X)*.5,top.Y,(low.Z+top.Z)*.5)-to
+  end
   if via then
    -- Corners are floor points of the package, so keep its height above them.
    flight.points={from.Position}
@@ -194,7 +238,7 @@ end
 
 -- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
 local rises={}
-local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Gate=true}
+local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Gate=true}
 local function watchBuild(st,group)
  if skip[group.Name] or not group:IsA("Model") or os.clock()-st.born<4 then return end
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
@@ -382,7 +426,7 @@ local function watchPlot(plot)
    if c.Name=="Goods" then watchGoods(st,c)
    elseif bars[c.Name] then task.spawn(watchQuad,st,c)
    elseif c.Name:sub(1,4)=="Crew" then task.spawn(watchCrew,st,c)
-   elseif c.Name=="Lift" then task.spawn(watchLift,st,c)
+   elseif c.Name=="Lift" or c.Name=="Lift2" then task.spawn(watchLift,st,c)
    else watchBuild(st,c) end
   end
   f.ChildAdded:Connect(child)
@@ -407,7 +451,7 @@ world.ChildAdded:Connect(function(c)
 end)
 
 -- Automatic line: the signal tower shows the state by lamp position and colour, tools turn while it works.
-local lit={Run="G",Blocked="Y",NeedSupply="R",NeedWood="R"}
+local lit={Run="G",Blocked="Y",NeedSupply="R",NeedWood="R",Free="G",Taken="R"}
 local machines={}
 local lampColor={G=Color3.fromHex("10B673"),Y=Color3.fromHex("FFBF50"),R=Color3.fromHex("E5484D")}
 local function lamps(group)
@@ -548,6 +592,12 @@ run.RenderStepped:Connect(function(dt)
    cf=f.origin:Lerp(goal,a)+Vector3.new(0,math.sin(a*math.pi)*1.3,0)
   end
   for _,row in f.parts do row[1].CFrame=cf*row[3] end
+  if f.grip then moveGrip(f.grip,f.grip.pivot:PointToObjectSpace(cf.Position+f.top)*M-GRIP) f.grip.busy=os.clock() end
+ end
+ for _,g in grips do
+  if g.off~=Vector3.zero and os.clock()-(g.busy or 0)>.1 then
+   moveGrip(g,if g.off.Magnitude<.01 then Vector3.zero else Vector3.new(g.off.X,g.off.Y*math.exp(-dt*9),g.off.Z)*math.exp(-dt*3))
+  end
  end
  for i=#rises,1,-1 do
   local r=rises[i]

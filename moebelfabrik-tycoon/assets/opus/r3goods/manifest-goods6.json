@@ -1,0 +1,997 @@
+{
+ "asset": "OP_Goods6",
+ "sha256": "80d58213a22d0e4cc8d5949aefaddc727a3656caa16aa6bb5c044b6bf87ceb3c",
+ "frame": "local",
+ "triangles": 5984,
+ "groups": {
+  "Sofa": 556,
+  "SofaCarton": 584,
+  "SofaKit": 700,
+  "SofaPaint": 624,
+  "SofaSanded": 572,
+  "Vitrine": 608,
+  "VitrineCarton": 540,
+  "VitrineKit": 600,
+  "VitrinePaint": 656,
+  "VitrineSanded": 544
+ },
+ "objects": {
+  "Sofa_E8BF8C": {
+   "center": [
+    -0.35,
+    2.0,
+    0.17
+   ],
+   "size": [
+    0.42,
+    0.296,
+    0.34
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 180
+  },
+  "Sofa_C8905B": {
+   "center": [
+    -0.35,
+    1.9975,
+    0.17
+   ],
+   "size": [
+    0.418,
+    0.295,
+    0.34
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 184
+  },
+  "Sofa_F0CFA0": {
+   "center": [
+    -0.35,
+    1.9945,
+    0.204
+   ],
+   "size": [
+    0.424,
+    0.289,
+    0.16
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192
+  },
+  "SofaCarton_D0A273": {
+   "center": [
+    0.75,
+    2.0,
+    0.297
+   ],
+   "size": [
+    0.43,
+    0.43,
+    0.594
+   ],
+   "color": [
+    208,
+    162,
+    115
+   ],
+   "hex": "D0A273",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "SofaCarton_151C27": {
+   "center": [
+    0.75,
+    2.0,
+    0.4845
+   ],
+   "size": [
+    0.4328,
+    0.1,
+    0.2211
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "SofaCarton_263045": {
+   "center": [
+    0.75,
+    2.0,
+    0.329
+   ],
+   "size": [
+    0.338,
+    0.4338,
+    0.262
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 336
+  },
+  "SofaCarton_F3E6C8": {
+   "center": [
+    0.75,
+    2.0,
+    0.5491
+   ],
+   "size": [
+    0.4326,
+    0.052,
+    0.0943
+   ],
+   "color": [
+    243,
+    230,
+    200
+   ],
+   "hex": "F3E6C8",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "SofaCarton_A83DB2": {
+   "center": [
+    0.75,
+    2.0,
+    0.1005
+   ],
+   "size": [
+    0.4326,
+    0.4342,
+    0.153
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132
+  },
+  "SofaKit_D391DC": {
+   "center": [
+    -1.75,
+    2.0,
+    0.0811
+   ],
+   "size": [
+    0.48,
+    0.0666,
+    0.068
+   ],
+   "color": [
+    211,
+    145,
+    220
+   ],
+   "hex": "D391DC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "SofaKit_E8BF8C": {
+   "center": [
+    -1.75,
+    2.0,
+    0.0363
+   ],
+   "size": [
+    0.569,
+    0.3871,
+    0.0692
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 300
+  },
+  "SofaKit_C8905B": {
+   "center": [
+    -1.75,
+    2.0,
+    0.037
+   ],
+   "size": [
+    0.569,
+    0.3871,
+    0.0647
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84
+  },
+  "SofaKit_F0CFA0": {
+   "center": [
+    -1.75,
+    2.0,
+    0.0355
+   ],
+   "size": [
+    0.53,
+    0.3896,
+    0.0677
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144
+  },
+  "SofaKit_A83DB2": {
+   "center": [
+    -1.75,
+    2.0,
+    0.0589
+   ],
+   "size": [
+    0.306,
+    0.3949,
+    0.1179
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 128
+  },
+  "SofaPaint_D391DC": {
+   "center": [
+    0.2,
+    1.9705,
+    0.213
+   ],
+   "size": [
+    0.278,
+    0.235,
+    0.182
+   ],
+   "color": [
+    211,
+    145,
+    220
+   ],
+   "hex": "D391DC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 432
+  },
+  "SofaPaint_C8905B": {
+   "center": [
+    0.2,
+    2.0,
+    0.018
+   ],
+   "size": [
+    0.39,
+    0.284,
+    0.036
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 48
+  },
+  "SofaPaint_A83DB2": {
+   "center": [
+    0.2,
+    2.0,
+    0.187
+   ],
+   "size": [
+    0.424,
+    0.3,
+    0.306
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144
+  },
+  "SofaSanded_F8E3C4": {
+   "center": [
+    -1.0,
+    2.0,
+    0.0502
+   ],
+   "size": [
+    0.53,
+    0.3478,
+    0.0533
+   ],
+   "color": [
+    248,
+    227,
+    196
+   ],
+   "hex": "F8E3C4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 104
+  },
+  "SofaSanded_F0CFA0": {
+   "center": [
+    -1.0,
+    1.9952,
+    0.0494
+   ],
+   "size": [
+    0.53,
+    0.3323,
+    0.0518
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 356
+  },
+  "SofaSanded_F8FAFC": {
+   "center": [
+    -1.0,
+    2.0,
+    0.0322
+   ],
+   "size": [
+    0.545,
+    0.3719,
+    0.0383
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  },
+  "SofaSanded_A83DB2": {
+   "center": [
+    -1.0,
+    2.0,
+    0.007
+   ],
+   "size": [
+    0.57,
+    0.3961,
+    0.014
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "Vitrine_E8BF8C": {
+   "center": [
+    2.9,
+    2.0,
+    0.295
+   ],
+   "size": [
+    0.424,
+    0.278,
+    0.59
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 246
+  },
+  "Vitrine_C8905B": {
+   "center": [
+    2.9,
+    1.999,
+    0.295
+   ],
+   "size": [
+    0.424,
+    0.286,
+    0.59
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 250
+  },
+  "Vitrine_F0CFA0": {
+   "center": [
+    2.9,
+    1.992,
+    0.2475
+   ],
+   "size": [
+    0.372,
+    0.254,
+    0.355
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 112
+  },
+  "VitrineCarton_D0A273": {
+   "center": [
+    4.0,
+    2.0,
+    0.297
+   ],
+   "size": [
+    0.43,
+    0.43,
+    0.594
+   ],
+   "color": [
+    208,
+    162,
+    115
+   ],
+   "hex": "D0A273",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "VitrineCarton_151C27": {
+   "center": [
+    4.0,
+    2.0,
+    0.4845
+   ],
+   "size": [
+    0.4328,
+    0.1,
+    0.2211
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "VitrineCarton_263045": {
+   "center": [
+    4.0,
+    2.0,
+    0.323
+   ],
+   "size": [
+    0.296,
+    0.4338,
+    0.39
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 280
+  },
+  "VitrineCarton_F3E6C8": {
+   "center": [
+    4.0,
+    2.0,
+    0.5491
+   ],
+   "size": [
+    0.4326,
+    0.052,
+    0.0943
+   ],
+   "color": [
+    243,
+    230,
+    200
+   ],
+   "hex": "F3E6C8",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "VitrineCarton_A83DB2": {
+   "center": [
+    4.0,
+    2.0,
+    0.1005
+   ],
+   "size": [
+    0.4326,
+    0.4342,
+    0.153
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144
+  },
+  "VitrineKit_E8BF8C": {
+   "center": [
+    1.5,
+    2.0,
+    0.0463
+   ],
+   "size": [
+    0.569,
+    0.3871,
+    0.0892
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144
+  },
+  "VitrineKit_C8905B": {
+   "center": [
+    1.5,
+    2.0,
+    0.0478
+   ],
+   "size": [
+    0.569,
+    0.3871,
+    0.0862
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  },
+  "VitrineKit_F0CFA0": {
+   "center": [
+    1.5,
+    2.0,
+    0.0363
+   ],
+   "size": [
+    0.53,
+    0.3896,
+    0.0692
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 240
+  },
+  "VitrineKit_A83DB2": {
+   "center": [
+    1.5,
+    2.0,
+    0.0466
+   ],
+   "size": [
+    0.306,
+    0.3949,
+    0.0933
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 128
+  },
+  "VitrinePaint_83B4CB": {
+   "center": [
+    3.45,
+    1.989,
+    0.3745
+   ],
+   "size": [
+    0.364,
+    0.234,
+    0.322
+   ],
+   "color": [
+    131,
+    180,
+    203
+   ],
+   "hex": "83B4CB",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48
+  },
+  "VitrinePaint_D391DC": {
+   "center": [
+    3.45,
+    1.996,
+    0.304
+   ],
+   "size": [
+    0.336,
+    0.262,
+    0.468
+   ],
+   "color": [
+    211,
+    145,
+    220
+   ],
+   "hex": "D391DC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 100
+  },
+  "VitrinePaint_F0CFA0": {
+   "center": [
+    3.45,
+    1.861,
+    0.271
+   ],
+   "size": [
+    0.2024,
+    0.01,
+    0.252
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 48
+  },
+  "VitrinePaint_A83DB2": {
+   "center": [
+    3.45,
+    2.0,
+    0.295
+   ],
+   "size": [
+    0.424,
+    0.284,
+    0.59
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 460
+  },
+  "VitrineSanded_F8E3C4": {
+   "center": [
+    2.25,
+    2.0,
+    0.0484
+   ],
+   "size": [
+    0.53,
+    0.3478,
+    0.0498
+   ],
+   "color": [
+    248,
+    227,
+    196
+   ],
+   "hex": "F8E3C4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 112
+  },
+  "VitrineSanded_F0CFA0": {
+   "center": [
+    2.25,
+    2.0,
+    0.0494
+   ],
+   "size": [
+    0.53,
+    0.3362,
+    0.0518
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 320
+  },
+  "VitrineSanded_F8FAFC": {
+   "center": [
+    2.25,
+    2.0,
+    0.0322
+   ],
+   "size": [
+    0.545,
+    0.3719,
+    0.0383
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  },
+  "VitrineSanded_A83DB2": {
+   "center": [
+    2.25,
+    2.0,
+    0.007
+   ],
+   "size": [
+    0.57,
+    0.3961,
+    0.014
+   ],
+   "color": [
+    168,
+    61,
+    178
+   ],
+   "hex": "A83DB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  }
+ },
+ "collision": [],
+ "cells": {
+  "SofaKit": {
+   "origin": [
+    -1.75,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.569,
+    0.3949,
+    0.1179
+   ]
+  },
+  "SofaSanded": {
+   "origin": [
+    -1.0,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.57,
+    0.3961,
+    0.0769
+   ]
+  },
+  "Sofa": {
+   "origin": [
+    -0.35,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.424,
+    0.298,
+    0.34
+   ]
+  },
+  "SofaPaint": {
+   "origin": [
+    0.2,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.424,
+    0.3,
+    0.34
+   ]
+  },
+  "SofaCarton": {
+   "origin": [
+    0.75,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.4328,
+    0.4342,
+    0.5963
+   ]
+  },
+  "VitrineKit": {
+   "origin": [
+    1.5,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.569,
+    0.3949,
+    0.0933
+   ]
+  },
+  "VitrineSanded": {
+   "origin": [
+    2.25,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.57,
+    0.3961,
+    0.0753
+   ]
+  },
+  "Vitrine": {
+   "origin": [
+    2.9,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.424,
+    0.286,
+    0.59
+   ]
+  },
+  "VitrinePaint": {
+   "origin": [
+    3.45,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.424,
+    0.286,
+    0.59
+   ]
+  },
+  "VitrineCarton": {
+   "origin": [
+    4.0,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.4328,
+    0.4342,
+    0.5963
+   ]
+  }
+ },
+ "goods": {
+  "note": "Ware mit origin auf Station (0,929 m) oder Ablage (0,769 m) setzen, Vorderseite von Sofa und Vitrine ist -Y"
+ },
+ "replaces": []
+}

@@ -14,7 +14,7 @@ testFolder.Name = "P0403TestCopy_" .. Http:GenerateGUID(false)
 testFolder.Parent = ServerScriptService
 
 local loaded, summary = xpcall(function(): any
-	for _, name in {"State", "Actions", "Transfers"} do
+	for _, name in {"Recipes", "State", "Actions", "Transfers"} do
 		local module = source:FindFirstChild(name)
 		assert(module and module:IsA("ModuleScript"), "Missing ModuleScript " .. name)
 		module:Clone().Parent = testFolder

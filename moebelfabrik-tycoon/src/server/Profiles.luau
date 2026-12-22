@@ -29,7 +29,7 @@ local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
 local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=true, Chair=true, ChairSold=true,
-	Table=true, TableSold=true, Closet=true, ClosetSold=true}
+	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",

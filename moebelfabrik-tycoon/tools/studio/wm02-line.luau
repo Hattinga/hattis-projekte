@@ -1,4 +1,4 @@
--- R1-01 and R2-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
+-- R1-01, R2-01 and R3-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
 -- private helpers. Every place holds one package. A machine that cannot pass its package on keeps it, so a jam
 -- grows backwards. Both lines run the same rules with their own places, stocks and switch.
 return function(M,h)
@@ -9,23 +9,60 @@ return function(M,h)
  -- name starts the action ids, off is the switch in the session, saved its name in the profile.
  M.lines=table.freeze({
   {name="",ids=M.auto,feed="Feed",inn="PalletIn",out="PalletOut",belt="TableBelt",pallet="TablePallet",off="off",saved="Line.Off",link=true},
-  {name="Closet",ids=M.closet,feed="ClosetFeed",inn="ClosetIn",out="ClosetOut",belt="ClosetBelt",pallet="ClosetPallet",off="off2",saved="Line2.Off",rack="WoodRack"}
+  {name="Closet",ids=M.closet,feed="ClosetFeed",inn="ClosetIn",out="ClosetOut",belt="ClosetBelt",pallet="ClosetPallet",off="off2",saved="Line2.Off",rack="WoodRack"},
+  -- mix: with the palletizer the cartons leave the line there.
+  {name="Sofa",ids=M.sofa,feed="SofaFeed",inn="SofaIn",out="SofaOut",belt="SofaBelt",pallet="SofaPallet",off="off3",saved="Line3.Off",mix=true},
+  {name="Vitrine",ids=M.vitrine,feed="VitrineFeed",inn="VitrineIn",out="VitrineOut",belt="VitrineBelt",pallet="VitrinePallet",off="off4",saved="Line4.Off",mix=true}
  })
+ M.switches={}
+ for _,L in M.lines do M.switches[L.saved]=L.off end
+ function M.switchOf(id) for _,L in M.lines do if id==L.name.."LineSwitch" then return L.off end end end
+ -- Mixed pallet: units as everywhere, plus a weight limit in kilograms per unit.
+ M.MIX_UNITS,M.MIX_KG=24,600
+ local weight={SofaKarton=30,VitrineKarton=20}
+ -- The palletizer has a finished pallet like a line and uses the magazines of both lines.
+ local mixer={name="Mix",out="MixOut",pallet="SofaPallet",last="Palletizer"}
  local lineOf,acts={},{}
- M.lineIds={HallShelf=true}
+ M.lineIds={HallShelf=true,HallShelfB=true,Store=true}
  for _,L in M.lines do
   L.first,L.last=L.ids[1],L.ids[5]
   for _,id in L.ids do lineOf[id]=L end
   for _,id in {L.feed,L.out,L.pallet} do lineOf[id]=L M.lineIds[id]=true end
   for verb,part in {FeedPut=L.first,Unload=L.first,PalletLoad=L.last,PalletTake=L.last,LineSwitch=L.last} do acts[L.name..verb]={verb,part,L} end
  end
- for _,verb in {"HallPut","HallUnload","HallTake"} do acts[verb]={verb,"HallShelf"} end
+ lineOf.MixOut=mixer M.lineIds.MixOut=true
+ for _,verb in {"PalletLoad","PalletTake"} do acts["Mix"..verb]={verb,"Palletizer",mixer} end
+ for _,verb in {"Put","Unload","Take"} do
+  acts["Hall"..verb]={"Hall"..verb,"HallShelf",nil,"HallShelf"}
+  acts["HallB"..verb]={"Hall"..verb,"HallShelfB",nil,"HallShelfB"}
+ end
  -- The package that machine number i takes next.
  local function source(L,i) return if i==1 then L.feed.."1" else M.stations[L.ids[i-1]].out end
  local function pallets(c,L,n) c.stock[L.pallet]=math.clamp((c.stock[L.pallet] or 0)+n,0,M.PALLETS) end
  local function empty(s,place) return M.used(s,place)==0 end
+ -- A pallet is a group of twelve pairs. The names of the places never change.
+ local groups={}
+ local function group(s,place,n)
+  local key=place..n
+  local list=groups[key]
+  if not list then
+   list={}
+   for i,slot in M.slots(s,place) do if (i-1)//24+1==n then list[slot]=#list+1 table.insert(list,slot) end end
+   groups[key]=list
+  end
+  return list
+ end
+ local function look(s,place,n)
+  local units,wood=0,true
+  local list=group(s,place,n)
+  for _,b in s.profile.batches do
+   if list[b.locationId] then units+=M.units(b) wood=wood and M.stage(b)==WOOD end
+  end
+  return units,wood
+ end
  -- Both trucks have a tail lift and take whole pallets.
  local function truck(s) return s.vehicle=="Truck" or s.vehicle=="TruckBig" end
+ local mix
  -- One look at the whole line, from the pallet back to the wood. True when something moved.
  local function run(s,L,now)
   if not s.built[L.last] then return false end
@@ -51,7 +88,8 @@ return function(M,h)
    dues[slot]=now+wait
   end
   local belt1,belt2=L.belt.."1",L.belt.."2"
-  local last=ready(belt2)
+  -- With the palletizer the last belt waits for it.
+  local last=not (L.mix and s.built.Palletizer) and ready(belt2)
   local slot=last and free(cur,L.out,M.units(last))
   if slot then
    local fresh=empty(cur,L.out)
@@ -112,10 +150,69 @@ return function(M,h)
   for key,d in dues do s.due[key]=d or nil end
   return true
  end
+ -- Units and kilograms on the mixed pallet.
+ function M.mixed(s)
+  local units,kg=0,0
+  local list=group(s,"MixOut",1)
+  for _,b in s.profile.batches do
+   if list[b.locationId] then units+=M.units(b) kg+=M.units(b)*(weight[M.stage(b)] or 0) end
+  end
+  return units,kg
+ end
+ local function fits(s,b)
+  local units,kg=M.mixed(s)
+  return units+M.units(b)<=M.MIX_UNITS and kg+M.units(b)*weight[M.stage(b)]<=M.MIX_KG and free(s,"MixOut",M.units(b)) or nil
+ end
+ -- Closed when nothing more fits, or the next carton does not. Nothing lighter goes first.
+ function M.mixClosed(s)
+  local units,kg=M.mixed(s)
+  if units==0 then return false end
+  local b=at(s.profile,"MixGate")
+  return units>=M.MIX_UNITS or kg+20>M.MIX_KG or b~=nil and not fits(s,b)
+ end
+ -- The palletizer takes the cartons of both lines in the order of their arrival. An empty pallet comes from
+ -- the magazines of the lines.
+ function mix(s,now)
+  if not s.built.Palletizer then return false end
+  local cur,c,p=s,nil,nil
+  local due={}
+  local function edit() if not c then c,p=h.copy(s) cur=c end end
+  local b=at(s.profile,"MixGate")
+  if b and now>=(s.due.MixGate or 0) then
+   local slot=fits(s,b)
+   local magazine
+   if slot and empty(s,"MixOut") then
+    for _,id in {"SofaPallet","VitrinePallet"} do if (s.stock[id] or 0)>0 then magazine=id break end end
+    if not magazine then slot=nil end
+   end
+   if slot then
+    edit()
+    if magazine then c.stock[magazine]-=1 end
+    p.batches[b.id].locationId=slot
+    due.MixGate=false
+   end
+  end
+  if not at(cur.profile,"MixGate") then
+   local first,time
+   for _,slot in {"SofaBelt2","VitrineBelt2"} do
+    local t=s.due[slot] or 0
+    if now>=t and (not first or t<time) and at(s.profile,slot) then first,time=slot,t end
+   end
+   if first then
+    edit()
+    p.batches[at(s.profile,first).id].locationId="MixGate"
+    due[first]=false due.MixGate=now+BELT
+   end
+  end
+  if not c then return false end
+  h.commit(s,c)
+  for key,d in due do s.due[key]=d or nil end
+  return true
+ end
  function M.line(s,now)
   local moved=false
   for _,L in M.lines do moved=run(s,L,now) or moved end
-  return moved
+  return mix(s,now) or moved
  end
  -- Run, Blocked, NeedSupply, NeedWood, Idle, Off, or Incomplete while machines are missing.
  function M.machine(s,id,now)
@@ -137,17 +234,37 @@ return function(M,h)
    if b then return b end
   end
  end
+ -- What the owner takes out of the central storage: finished goods before wood.
+ local function stored(s)
+  local best,first
+  for _,b in s.profile.batches do
+   local pair,side=b.locationId:match("^Store(%d+)_(%d)")
+   if pair then
+    local n=pair*2+side+(if M.stage(b)==WOOD then 1000 else 0)
+    if not first or n<first then best,first=b,n end
+   end
+  end
+  return best
+ end
  -- What the owner can do at a line: machines, wood infeed, finished pallet and pallet magazine.
  function M.lineStation(s,id,now)
-  if id=="HallShelf" then
-   if not s.built.HallShelf then return nil end
-   local r={state="Idle",stock=M.used(s,"HallShelf"),limit=M.capacity(s,"HallShelf")}
+  if id=="Store" then
+   if not s.built.Lift2 then return nil end
+   local r={state="Idle",stock=M.used(s,"Store"),limit=M.capacity(s,"Store")}
+   local b=stored(s)
+   if b then r.state="Ready" if free(s,"Hand",M.units(b)) then r.action="StoreTake" end end
+   return r
+  end
+  if id=="HallShelf" or id=="HallShelfB" then
+   if not s.built[id] then return nil end
+   local verb=if id=="HallShelf" then "Hall" else "HallB"
+   local r={state="Idle",stock=M.used(s,id),limit=M.capacity(s,id)}
    local b=supplies(s,"Hand")
-   if b and free(s,"HallShelf",M.units(b)) then r.state,r.action,r.source="Fill","HallPut","Hand" return r end
+   if b and free(s,id,M.units(b)) then r.state,r.action,r.source="Fill",verb.."Put","Hand" return r end
    b=supplies(s,"Rack")
-   if b and free(s,"HallShelf",M.units(b)) then r.state,r.action,r.source="Fill","HallUnload","Rack" end
-   if supplies(s,"HallShelf",2-M.used(s,"Hand")) then
-    if r.action then r.other="HallTake" else r.state,r.action="Ready","HallTake" end
+   if b and free(s,id,M.units(b)) then r.state,r.action,r.source="Fill",verb.."Unload","Rack" end
+   if supplies(s,id,2-M.used(s,"Hand")) then
+    if r.action then r.other=verb.."Take" else r.state,r.action="Ready",verb.."Take" end
    end
    return r
   end
@@ -167,12 +284,13 @@ return function(M,h)
   elseif id==L.out then
    if not s.built[L.last] then return nil end
    local r={state="Idle",stock=M.used(s,L.out),limit=24}
+   if L==mixer then r.weight,r.most=select(2,M.mixed(s)),M.MIX_KG end
    local b=M.find(s,L.out)
    if b then
     r.state="Ready"
     if free(s,"Rack",M.units(b)) then r.action,r.source=L.name.."PalletLoad","Rack" end
     if free(s,"Hand",M.units(b)) then r.other=L.name.."PalletTake" end
-   elseif (s.stock[L.pallet] or 0)==0 then r.state="NeedPallet" end
+   elseif (s.stock[L.pallet] or 0)==0 and (L~=mixer or (s.stock.VitrinePallet or 0)==0) then r.state="NeedPallet" end
    return r
   end
   local fill=M.fills[id]
@@ -189,14 +307,25 @@ return function(M,h)
  end
  -- Part of M.act. Returns whether the id belongs here and the reason of a refusal.
  function M.lineAct(s,c,id)
+  if id=="StoreTake" then
+   if not s.built.Lift2 then return true,"Locked" end
+   local b=stored(c)
+   local slot=b and free(c,"Hand",M.units(b))
+   if not slot then return true,if b then "Full" else "Empty" end
+   local n=(tonumber(b.locationId:match("^Store(%d+)_"))-1)//12+1
+   b.locationId=slot
+   -- The empty pallet goes to a magazine.
+   if look(c,"Store",n)==0 then pallets(c,mixer,1) end
+   return true
+  end
   local row=acts[id]
   if not row then return false end
-  local verb,L=row[1],row[3]
+  local verb,L,shelf=row[1],row[3],row[4]
   if not s.built[row[2]] then return true,"Locked" end
   if verb=="LineSwitch" then return true,nil,L.off end
   local hall=L==nil
   local put=verb=="FeedPut" or verb=="Unload" or verb=="HallPut" or verb=="HallUnload"
-  local from=if verb=="FeedPut" or verb=="HallPut" then "Hand" elseif put then "Rack" elseif hall then "HallShelf" else L.out
+  local from=if verb=="FeedPut" or verb=="HallPut" then "Hand" elseif put then "Rack" elseif hall then shelf else L.out
   local function next(limit)
    if hall then return supplies(c,from,limit) end
    return M.find(c,from,if put then WOOD else nil)
@@ -208,7 +337,7 @@ return function(M,h)
    local n=M.units(b)
    local slot
    if not put then slot=free(c,if verb=="PalletLoad" then "Rack" else "Hand",n)
-   elseif hall then slot=free(c,"HallShelf",n)
+   elseif hall then slot=free(c,shelf,n)
    else
     slot=free(c,L.feed,n)
     -- A whole pallet needs the tail lift of a truck.
@@ -228,19 +357,6 @@ return function(M,h)
  end
  -- Forklift (R2-01). A pallet is a group of twelve pairs. It stays booked at its old place until it is set down.
  local closet=M.lines[2]
- local function group(s,place,n)
-  local list={}
-  for i,slot in M.slots(s,place) do if (i-1)//24+1==n then list[slot]=#list+1 table.insert(list,slot) end end
-  return list
- end
- local function look(s,place,n)
-  local units,wood=0,true
-  local list=group(s,place,n)
-  for _,b in s.profile.batches do
-   if list[b.locationId] then units+=M.units(b) wood=wood and M.stage(b)==WOOD end
-  end
-  return units,wood
- end
  -- docked says whether the parked big truck is within reach. Feeding the line comes first, then unloading, then loading.
  function M.liftPlan(s,docked)
   if not s.built.Lift then return nil end
@@ -277,11 +393,7 @@ return function(M,h)
   for id,b in s.profile.batches do if list[b.locationId] then found[id]=list[b.locationId] end end
   return found
  end
- -- Refused when the truck has left, the goods are gone or the target is taken by now.
- function M.liftAct(s,plan,docked)
-  if not s.built.Lift or (plan.from=="TruckBig" or plan.to=="TruckBig") and not (docked and s.built.TruckBig) then return false end
-  local units,wood=look(s,plan.from,plan.a)
-  if units==0 or look(s,plan.to,plan.b)>0 or plan.to~="TruckBig" and not wood then return false end
+ local function carry(s,plan)
   local c,p=h.copy(s)
   local from,to=group(s,plan.from,plan.a),group(s,plan.to,plan.b)
   for _,b in p.batches do
@@ -289,49 +401,118 @@ return function(M,h)
    if n then b.locationId=to[n] end
   end
   h.commit(s,c)
+ end
+ -- Refused when the truck has left, the goods are gone or the target is taken by now.
+ function M.liftAct(s,plan,docked)
+  if not s.built.Lift or (plan.from=="TruckBig" or plan.to=="TruckBig") and not (docked and s.built.TruckBig) then return false end
+  local units,wood=look(s,plan.from,plan.a)
+  if units==0 or look(s,plan.to,plan.b)>0 or plan.to~="TruckBig" and not wood then return false end
+  carry(s,plan)
   return true
  end
- -- Supply worker of the second hall: from the hall shelf to the machine with the lowest stock.
- function M.porterPlan(s)
-  if not M.hired(s,"Porter") then return nil end
-  local function gap(id) return M.fills[id].limit-(s.stock[id] or 0) end
-  local c=at(s.profile,"CrewPorter")
-  if c then
-   for _,id in closet.ids do
-    local supply=M.supplies[M.stations[id].supply]
-    if supply and s.built[id] and supply.stage==M.stage(c) and gap(id)>=supply.uses[M.units(c)] then
-     return {action="Fill",batch=c.id,spot=M.stations[id].work,station=id}
+ -- Second forklift (R3-01): central storage, docks and both infeeds of the third hall. dock is the number of the dock with
+ -- the parked big truck. Dock 1 unloads wood, dock 2 loads finished goods.
+ -- Wood and finished goods both keep room in the storage, so neither can lock out the other.
+ local PLACES,MOST_WOOD,MOST_GOODS=12,8,10
+ function M.storePlan(s,dock)
+  if not s.built.Lift2 then return nil end
+  local gap,wood,goods,woods,stocks=nil,nil,nil,0,0
+  for n=1,PLACES do
+   local units,pure=look(s,"Store",n)
+   if units==0 then gap=gap or n
+   elseif pure then wood=wood or n woods+=1
+   else goods=goods or n stocks+=1 end
+  end
+  local function plan(from,a,to,b) return {from=from,a=a,to=to,b=b} end
+  if wood then
+   -- The line with the least on it comes first, so that both keep running.
+   local least,to
+   for _,L in M.lines do
+    if L.mix and s.built[L.inn] and empty(s,L.inn) then
+     local units=0
+     for _,b in s.profile.batches do if b.locationId:sub(1,#L.name)==L.name then units+=M.units(b) end end
+     if not least or units<least then least,to=units,L.inn end
     end
    end
-   local slot=free(s,"HallShelf",M.units(c))
+   if to then return plan("Store",wood,to,1) end
+  end
+  if gap and stocks<MOST_GOODS then
+   if s.built.Palletizer and M.mixClosed(s) then return plan("MixOut",1,"Store",gap) end
+   -- With the palletizer the old pallets of the lines leave as they are.
+   for _,L in M.lines do
+    if L.mix and M.used(s,L.out)>=(if s.built.Palletizer then 1 else 24) then return plan(L.out,1,"Store",gap) end
+   end
+  end
+  if not s.built.TruckBig then return nil end
+  if dock==1 and gap and woods<MOST_WOOD and s.profile.money>=M.RESERVE then
+   for n=1,3 do
+    local units,pure=look(s,"TruckBig",n)
+    if units>0 and pure then return plan("TruckBig",n,"Store",gap) end
+   end
+  elseif dock==2 and s.built.Dock2 and goods then
+   for n=1,3 do if look(s,"TruckBig",n)==0 then return plan("Store",goods,"TruckBig",n) end end
+  end
+  return nil
+ end
+ -- Refused like M.liftAct when anything has changed on the way.
+ function M.storeAct(s,plan,dock)
+  if not s.built.Lift2 then return false end
+  local units,wood=look(s,plan.from,plan.a)
+  if units==0 or look(s,plan.to,plan.b)>0 then return false end
+  if plan.from=="TruckBig" then if dock~=1 or not wood then return false end
+  elseif plan.to=="TruckBig" then if dock~=2 or not s.built.Dock2 or wood then return false end
+  elseif plan.to~="Store" and not wood then return false end
+  carry(s,plan)
+  return true
+ end
+ -- Supply worker of a hall: from the hall shelf to the machine with the lowest stock. PorterB serves both lines of the third.
+ local both=table.move(M.vitrine,1,5,6,table.clone(M.sofa))
+ M.porters=table.freeze({Porter={shelf="HallShelf",ids=closet.ids},PorterB={shelf="HallShelfB",ids=both}})
+ function M.porterPlan(s,who)
+  who=who or "Porter"
+  if not M.hired(s,who) then return nil end
+  local shelf,ids=M.porters[who].shelf,M.porters[who].ids
+  local function gap(id) return M.fills[id].limit-(s.stock[id] or 0) end
+  local c=at(s.profile,"Crew"..who)
+  local function level(id) return (s.stock[id] or 0)/M.fills[id].limit end
+  if c then
+   -- Two machines may take the same supply. The emptier one gets it.
+   local to
+   for _,id in ids do
+    local supply=M.supplies[M.stations[id].supply]
+    if supply and s.built[id] and supply.stage==M.stage(c) and gap(id)>=supply.uses[M.units(c)] and (not to or level(id)<level(to)) then to=id end
+   end
+   if to then return {action="Fill",batch=c.id,spot=M.stations[to].work,station=to} end
+   local slot=free(s,shelf,M.units(c))
    if slot then return {action="Store",batch=c.id,spot=slot} end
-   return {action="Wait",reason="shelfFull",spot="HallShelf1_1"}
+   return {action="Wait",reason="shelfFull",spot=shelf.."1_1"}
   end
   local list,low={},false
-  for _,id in closet.ids do
+  for _,id in ids do
    if M.stations[id].supply and s.built[id] then
     table.insert(list,id)
     low=low or (s.stock[id] or 0)<M.stations[id].uses*2
    end
   end
   table.sort(list,function(a,b)
-   local x,y=(s.stock[a] or 0)/M.fills[a].limit,(s.stock[b] or 0)/M.fills[b].limit
+   local x,y=level(a),level(b)
    return if x~=y then x<y else a<b
   end)
   for _,id in list do
    local supply=M.supplies[M.stations[id].supply]
-   local b=M.find(s,"HallShelf",supply.stage,if gap(id)>=supply.uses[2] then 2 elseif gap(id)>=supply.uses[1] then 1 else 0)
+   local b=M.find(s,shelf,supply.stage,if gap(id)>=supply.uses[2] then 2 elseif gap(id)>=supply.uses[1] then 1 else 0)
    if b then return {action="Take",batch=b.id,spot=b.locationId} end
   end
-  return {action="Wait",reason=if low then "needSupply" else "waitNext",spot="HallShelf1_1"}
+  return {action="Wait",reason=if low then "needSupply" else "waitNext",spot=shelf.."1_1"}
  end
- function M.porterAct(s,plan)
-  local fresh=M.porterPlan(s)
+ function M.porterAct(s,plan,who)
+  who=who or "Porter"
+  local fresh=M.porterPlan(s,who)
   if not fresh or not plan.batch or fresh.action~=plan.action or fresh.batch~=plan.batch or fresh.station~=plan.station then return false end
   local c,p=h.copy(s)
   local b=p.batches[plan.batch]
-  if plan.action=="Take" then b.locationId="CrewPorter"
-  elseif plan.action=="Store" then b.locationId=free(s,"HallShelf",M.units(b))
+  if plan.action=="Take" then b.locationId="Crew"..who
+  elseif plan.action=="Store" then b.locationId=free(s,M.porters[who].shelf,M.units(b))
   else
    p.batches[b.id]=nil
    c.stock[plan.station]=(c.stock[plan.station] or 0)+M.supplies[M.stations[plan.station].supply].uses[M.units(b)]

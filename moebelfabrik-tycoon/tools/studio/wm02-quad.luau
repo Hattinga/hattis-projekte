@@ -6,17 +6,20 @@ local V={}
 local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap",
  TischBausatz="TableKit",TischGeschliffen="TableSanded",Rohtisch="Table",TischFertig="TablePaint",TischKarton="TableCarton",Leerpalette="Pallet",
  SchrankBausatz="ClosetKit",SchrankGeschliffen="ClosetSanded",Rohschrank="Closet",SchrankFertig="ClosetPaint",SchrankKarton="ClosetCarton",
+ SofaBausatz="SofaKit",SofaGeschliffen="SofaSanded",Rohsofa="Sofa",SofaFertig="SofaPaint",SofaKarton="SofaCarton",
+ VitrineBausatz="VitrineKit",VitrineGeschliffen="VitrineSanded",Rohvitrine="Vitrine",VitrineFertig="VitrinePaint",VitrineKarton="VitrineCarton",
  StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton"}
-local flat={Sanded=true,ChairKit=true,ChairSanded=true,TableKit=true,TableSanded=true,ClosetKit=true,ClosetSanded=true}
+local flat={Sanded=true,ChairKit=true,ChairSanded=true,TableKit=true,TableSanded=true,ClosetKit=true,ClosetSanded=true,SofaKit=true,SofaSanded=true,VitrineKit=true,VitrineSanded=true}
 -- Hand stations: mesh prefix, centre and where the figure stands (assets/opus/line-a, line-b).
 -- The chair line uses the same stations, moved by shift.
 V.shift={1.5,10}
 -- Top of the frames under both pallets.
 V.PALLET_IN,V.PALLET_OUT=.302,.022
--- The closet line is the table line with the same meshes, moved into the second hall.
-V.hall={43,23.2}
-local HX,HY=V.hall[1],V.hall[2]
-local parts={PalletIn="PalletIn",PalletOut="TablePack",ClosetIn="ClosetIn",ClosetOut="ClosetPack",WoodRack="WoodRack"}
+-- The other lines are the table line with the same meshes, moved into the second and third hall. halls moves the building.
+V.lines={Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4}}
+V.halls=-43
+local parts={PalletIn="PalletIn",PalletOut="TablePack",ClosetIn="ClosetIn",ClosetOut="ClosetPack",WoodRack="WoodRack",
+ SofaIn="SofaIn",SofaOut="SofaPack",VitrineIn="VitrineIn",VitrineOut="VitrinePack",MixOut="Palletizer",Store="ZRack"}
 V.line={
  Saw={x=-36,y=-6,stand={-36.88,-6.7}},
  Sand={art="Sand0",x=-31.95,y=-6,stand={-31.81,-6.6}},
@@ -36,13 +39,16 @@ end
 -- Automatic line (assets/opus/auto): mesh prefix of each purchase, prompts and package places in plot metres.
 V.art={TableSaw="TSaw0",TableSand="TSand0",TableAssemble="TAsm0",TablePaint="TPaint0",TablePack="TPack0",TablePallet="TPallet0",
  TableSaw2="TSaw1",TableSand2="TSand1",TableAssemble2="TAsm1",TablePaint2="TPaint1",TablePack2="TPack1",
- PalletIn="TIn0",TableLink="TLink0",Office="TOffice0",ClosetIn="TIn0",HallShelf="H2Shelf",WoodRack="H2Rack",Office2="TOffice1"}
--- Purchases whose meshes are drawn in the first hall and stand in the second one.
-V.moved={ClosetIn=true,ClosetPallet=true}
-V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25}}
+ PalletIn="TIn0",TableLink="TLink0",Office="TOffice0",HallShelf="H2Shelf",WoodRack="H2Rack",Office2="TOffice1",
+ HallShelfB="H2Shelf",Dock1="ZDock1",Dock2="ZDock2",Palletizer="R3Pal"}
+-- A second group of meshes of the same purchase.
+V.extra={Palletizer="R3Link"}
+-- Purchases whose meshes are drawn somewhere else, with the way in metres.
+V.moved={HallShelfB={V.halls,0}}
+for _,part in {"Base","Left","Back","Roof","Gate","Lights"} do V.art["H3"..part]="H2"..part V.moved["H3"..part]={V.halls,0} end
+V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},MixOut={-3.1,33.5},Store={24,-20.5}}
 -- Per line of M.lines, from the finished goods back to the wood.
-V.lineOrder={{"PalletOut","TablePallet","TablePack","TablePaint","TableAssemble","TableSand","TableSaw","Feed"},
- {"ClosetOut","ClosetPallet","ClosetPack","ClosetPaint","ClosetAssemble","ClosetSand","ClosetSaw","ClosetFeed"}}
+V.lineOrder={{"PalletOut","TablePallet","TablePack","TablePaint","TableAssemble","TableSand","TableSaw","Feed"}}
 local BELT=.984
 local floors={TableBelt1={-33,BELT,12.2},TableBelt2={-6.6,BELT,12.2},TableLink={-15.2,2.684,11}}
 for i=1,4 do floors["Feed"..i]={-7.2+i*.8,BELT,8.8} end
@@ -51,26 +57,51 @@ for i,id in M.auto do
  V.auto[id]={x,7.3}
  floors[M.stations[id].work]={x,BELT,8.8}
  floors[M.stations[id].out]={x-(if i==5 then 2.5 else 2.25),BELT,8.8}
- local own=M.closet[i]
- V.art[own]=V.art[id] V.art[own.."2"]=V.art[id.."2"]
- V.moved[own]=true V.moved[own.."2"]=true
- for from,to in {[M.stations[id].work]=M.stations[own].work,[M.stations[id].out]=M.stations[own].out} do
-  floors[to]={floors[from][1]+HX,BELT,8.8+HY}
+end
+-- floors: package places of the table line and their names in the others.
+for n,L in M.lines do
+ local by=V.lines[L.name]
+ if not by then continue end
+ for i,id in M.auto do
+  local own=L.ids[i]
+  V.art[own]=V.art[id] V.art[own.."2"]=V.art[id.."2"]
+  V.moved[own]=by V.moved[own.."2"]=by
+  for _,key in {"work","out"} do
+   local at=floors[M.stations[id][key]]
+   floors[M.stations[own][key]]={at[1]+by[1],at[2],at[3]+by[2]}
+  end
  end
+ V.art[L.pallet]=V.art.TablePallet V.moved[L.pallet]=by
+ V.art[L.inn]=V.art.PalletIn V.moved[L.inn]=by
+ for from,to in {TableBelt1=L.belt.."1",TableBelt2=L.belt.."2",Feed1=L.feed.."1",Feed2=L.feed.."2",Feed3=L.feed.."3",Feed4=L.feed.."4"} do
+  floors[to]={floors[from][1]+by[1],floors[from][2],floors[from][3]+by[2]}
+ end
+ local list={L.out,L.pallet}
+ for i=5,1,-1 do table.insert(list,L.ids[i]) end
+ table.insert(list,L.feed)
+ V.lineOrder[n]=list
+ for i,id in V.lineOrder[1] do V.auto[list[i]]={V.auto[id][1]+by[1],V.auto[id][2]+by[2]} end
 end
-V.art.ClosetPallet=V.art.TablePallet
-for from,to in {TableBelt1="ClosetBelt1",TableBelt2="ClosetBelt2",Feed1="ClosetFeed1",Feed2="ClosetFeed2",Feed3="ClosetFeed3",Feed4="ClosetFeed4"} do
- floors[to]={floors[from][1]+HX,floors[from][2],floors[from][3]+HY}
-end
-for i,id in V.lineOrder[1] do V.auto[V.lineOrder[2][i]]={V.auto[id][1]+HX,V.auto[id][2]+HY} end
+floors.MixGate={-6.39,BELT,33.5}
 -- Pallets: height below the pallet, height of a layer and the centres. Four large packages a layer, twelve pairs a pallet.
 local stacks={PalletIn={z=V.PALLET_IN,layer=.2,at={{-4.8,6.9}}},PalletOut={z=V.PALLET_OUT,layer=.43,at={{-4.7,12.2}}},
- ClosetIn={z=V.PALLET_IN,layer=.2,at={{HX-4.8,HY+6.9}}},ClosetOut={z=V.PALLET_OUT,layer=.41,at={{HX-4.7,HY+12.2}}},
- WoodRack={z=.6,layer=.2,at={{37.2,22.6},{37.2,23.5},{37.2,24.4}}}}
+ WoodRack={z=.6,layer=.2,at={{37.2,22.6},{37.2,23.5},{37.2,24.4}}},MixOut={z=V.PALLET_OUT,layer=.41,at={{-4.7,33.5}}}}
+for _,L in M.lines do
+ local by=V.lines[L.name]
+ if by then
+  stacks[L.inn]={z=V.PALLET_IN,layer=.2,at={{by[1]-4.8,by[2]+6.9}}}
+  stacks[L.out]={z=V.PALLET_OUT,layer=.41,at={{by[1]-4.7,by[2]+12.2}}}
+ end
+end
+-- Central storage (assets/opus/hall3): two rows of three places on two levels. The pallets stand across, y is their long side.
+stacks.Store={layer=.41,yaw=math.pi/2,at={}}
+for _,y in {-15.1,-25.9} do for _,z in {.14,1.9} do for _,x in {23.1,24,24.9} do table.insert(stacks.Store.at,{x,y,z}) end end end
 V.stacks=stacks
 -- Parking places in the yard, plot metres and heading. Package places relative to the vehicle in metres:
 -- across, height above the ground, along (rear is positive), from the manifests in assets/opus/vehicles.
 V.park={Quad={-19,-15,math.pi},Pickup={-30.5,-37.9,0},Van={-24.5,-37.9,0},Truck={-.6,.5,0},TruckBig={45.1,22,0}}
+-- Places of the big truck at the two docks.
+V.docks={{17.5,-34.2,math.pi/2},{30.5,-34.2,math.pi/2}}
 -- Widest package in one truck slot.
 local TRUCK=.43
 -- rows is the number of pairs in one layer of a truck, layers the number of layers, floor the lowest one.
@@ -104,7 +135,9 @@ for _,y in V.bigPallets do
 end
 -- Hall shelf against the left wall, front towards the hall. Waist height fills first.
 local rack2=CFrame.new(4.75/.28,.03/.28,-24.1/.28)*CFrame.Angles(0,math.pi/2,0)
+local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2}
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
+racks.Shelf=rack
 local levels={1,2,0,3}
 V.SHELF2=1.8 -- the second shelf stands this far behind the first
 local function carry(p,root)
@@ -121,8 +154,8 @@ local function weld(p,root)
  w.Part0=root w.Part1=p w.Parent=p
 end
 -- Parking place of a vehicle, for the centre of its chassis.
-function V.place(plot,kind,rig)
- local place=V.park[kind]
+function V.place(plot,kind,rig,place)
+ place=place or V.park[kind]
  return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)
 end
 function V.spawn(player,plot,parent,kind)
@@ -262,7 +295,7 @@ local function pallet(s,name,cf,root)
  return model
 end
 -- Shows every package at its place. Only packages that moved or changed are rebuilt.
--- s.lift.load holds the packages on the fork: they are still booked at their old place.
+-- load of a forklift holds the packages on its fork: they are still booked at their old place.
 function V.display(s,all)
  local group=s.folder:FindFirstChild("Goods")
  if not group then
@@ -275,11 +308,18 @@ function V.display(s,all)
  for id,old in s.shown do
   if all or not s.data.profile.batches[id] then old.model:Destroy() s.shown[id]=nil end
  end
- local fork=s.lift and s.lift.load
+ local fork,forks={},{}
+ for _,name in {"lift","lift2"} do
+  local c=s[name]
+  if c and c.load then
+   forks[name]=c
+   for id,n in c.load do fork[id]={c,n} end
+  end
+ end
  -- Highest package per pair on a truck, and the pallets in use.
  local high,used={},{}
  for id,b in s.data.profile.batches do
-  if fork and fork[id] then continue end
+  if fork[id] then continue end
   local name,pair=b.locationId:match("^(%a+)(%d+)_%d$")
   if not name then continue end
   local bed=beds[name]
@@ -288,7 +328,8 @@ function V.display(s,all)
  end
  for id,b in s.data.profile.batches do
   local slot=b.locationId
-  local lifted=fork and fork[id]
+  local lift=fork[id]
+  local lifted=lift and lift[2]
   -- On the fork the place counts within the pallet.
   if lifted then slot="Fork"..(lifted-1)//2+1 .."_"..(lifted-1)%2+1 end
   local spot=spots[slot]
@@ -296,7 +337,7 @@ function V.display(s,all)
   local bed=beds[vehicle]
   local worker=slot:match("^Crew(%a+)$")
   local anchor
-  if lifted then anchor=s.lift.holder
+  if lifted then anchor=lift[1].holder
   elseif slot:sub(1,4)=="Hand" then anchor=char and char:FindFirstChild("HumanoidRootPart")
   elseif worker then anchor=s.crew[worker] and s.crew[worker].root
   elseif bed then anchor=s.rigs[vehicle] and s.rigs[vehicle].Chassis
@@ -311,7 +352,7 @@ function V.display(s,all)
   if old and old.key==key and old.anchor==anchor then continue end
   if old then old.model:Destroy() s.shown[id]=nil end
   local floor,stack=floors[slot],stacks[vehicle]
-  local placed=spot or floor or stack or vehicle=="Shelf" or vehicle=="HallShelf"
+  local placed=spot or floor or stack or racks[vehicle]
   if not anchor and not placed then continue end
   local small=M.units(b)==1
   local kind=if small then "Small" else "Large"
@@ -347,18 +388,18 @@ function V.display(s,all)
    cf=s.plot:GetPivot()*CFrame.new(floor[1]/.28,floor[2]/.28,-floor[3]/.28)
   elseif stack then
    local n=tonumber(pair)-1
-   local x,z,y=onPallet(n%12,offset,stack.layer)
+   local x,z,y=onPallet(n%12,offset,if M.stage(b)=="Holzpaket" then .2 else stack.layer)
    local at=stack.at[n//12+1]
-   cf=s.plot:GetPivot()*CFrame.new((at[1]+x)/.28,(stack.z+z)/.28,-(at[2]+y)/.28)
+   cf=s.plot:GetPivot()*CFrame.new(at[1]/.28,(at[3] or stack.z)/.28,-at[2]/.28)*CFrame.Angles(0,stack.yaw or 0,0)*CFrame.new(x/.28,z/.28,-y/.28)
   elseif lifted then
    -- The holder looks along the fork, the long side of a pallet lies along it.
    local x,z,y=onPallet(tonumber(pair)-1,offset,if M.stage(b)=="Holzpaket" then .2 else .41)
    cf=anchor.CFrame*CFrame.Angles(0,-math.pi/2,0)*CFrame.new(x/.28,z/.28,-y/.28)
-  elseif vehicle=="Shelf" or vehicle=="HallShelf" then
+  elseif racks[vehicle] then
    local n=tonumber(pair)-1
    local second=n>7
    n%=8
-   cf=s.plot:GetPivot()*(if second then CFrame.new(0,0,-V.SHELF2/.28) else CFrame.identity)*(if vehicle=="Shelf" then rack else rack2)*CFrame.new(((n%2-.5)*.76+offset)/.28,(.243+.53*levels[n//2+1])/.28,0)
+   cf=s.plot:GetPivot()*(if second then CFrame.new(0,0,-V.SHELF2/.28) else CFrame.identity)*racks[vehicle]*CFrame.new(((n%2-.5)*.76+offset)/.28,(.243+.53*levels[n//2+1])/.28,0)
   elseif bed then
    local n=(tonumber(pair)-1)*2+1
    local a,c=bed.slots[n],bed.slots[n+1]
@@ -368,8 +409,8 @@ function V.display(s,all)
     x,y=own[1],own[3]
    end
    cf=anchor.CFrame*CFrame.new(x/.28,((if bed.rows then bed.floor+rise else a[2])-bed.height+.084)/.28,y/.28)*CFrame.Angles(0,bed.yaw or 0,0)
-  elseif worker=="Porter" then
-   cf=anchor.CFrame*s.crew.Porter.bed*CFrame.new(0,.084/.28,0)
+  elseif M.porters[worker] then
+   cf=anchor.CFrame*s.crew[worker].bed*CFrame.new(0,.084/.28,0)
   elseif slot:sub(1,4)=="Rack" then
    cf=anchor.CFrame*CFrame.new(offset/.28,.35/.28,.735/.28)
   else
@@ -401,12 +442,15 @@ function V.display(s,all)
    local on=s.data.built[parts[name]] and used[key]
    local old=s.pallets[key]
    if on and not old then
-    s.pallets[key]=pallet(s,name..("ABC"):sub(i,i),s.plot:GetPivot()*CFrame.new(at[1]/.28,stack.z/.28,-at[2]/.28))
+    s.pallets[key]=pallet(s,name..("ABCDEFGHIJKL"):sub(i,i),s.plot:GetPivot()*CFrame.new(at[1]/.28,(at[3] or stack.z)/.28,-at[2]/.28)*CFrame.Angles(0,stack.yaw or 0,0))
    elseif old and not on then old:Destroy() s.pallets[key]=nil end
   end
  end
- if fork and not s.pallets.Fork then s.pallets.Fork=pallet(s,"Fork",s.lift.holder.CFrame*CFrame.Angles(0,-math.pi/2,0),s.lift.holder)
- elseif not fork and s.pallets.Fork then s.pallets.Fork:Destroy() s.pallets.Fork=nil end
+ for _,name in {"lift","lift2"} do
+  local c,old=forks[name],s.pallets[name]
+  if c and not old then s.pallets[name]=pallet(s,"Fork",c.holder.CFrame*CFrame.Angles(0,-math.pi/2,0),c.holder)
+  elseif old and not c then old:Destroy() s.pallets[name]=nil end
+ end
  -- The pallets of the trucks are part of their models.
  for name,groups in {Truck={"^TruckPallet_"},TruckBig={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"}} do
   local rig=s.rigs[name]

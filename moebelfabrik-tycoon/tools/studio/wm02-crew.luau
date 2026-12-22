@@ -1,4 +1,4 @@
--- R0-03 crew: one hired figure per station, and the supply worker of the second hall with a pallet jack (R2-01). The economy decides every step, this module only walks the
+-- R0-03 crew: one hired figure per station, and a supply worker with a pallet jack in the second (R2-01) and third hall (R3-01). The economy decides every step, this module only walks the
 -- figure there and carries the step out on arrival. Clients animate the walk (OP01Motion).
 local players=game:GetService("Players")
 local M=require(script.Parent.Economy)
@@ -12,7 +12,7 @@ local jacks={
  {name="Jack0",speed=2.8,load={1.84,.095},origin=1.42,ride=0,grips={.13,.8863,1.0404}},
  {name="Jack1",speed=5.5,load={1.35,.1},origin=.8,ride=.147,grips={.155,.49,1.12}}
 }
-local function jackOf(s) return jacks[if s.data.built.PorterJack then 2 else 1] end
+local function jackOf(s,id) return jacks[if s.data.built[if id=="Porter" then "PorterJack" else "PorterJackB"] then 2 else 1] end
 local FLOOR=.025
 local previous={}
 for _,list in {M.order,M.chairs} do for i,id in list do previous[id]=list[i-1] end end
@@ -22,6 +22,14 @@ local function target(id,spot)
   local station=M.stationOf(spot)
   if station then return {x=V.auto[station][1],y=28.4} end
   return {x=7.6,y=if (tonumber(spot:match("^HallShelf(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
+ end
+ if id=="PorterB" then
+  local station=M.stationOf(spot)
+  if station then
+   local at=V.auto[station]
+   return {x=at[1],y=if at[2]>26 then 28.4 else 19.75}
+  end
+  return {x=7.6+V.halls,y=if (tonumber(spot:match("^HallShelfB(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
  end
  local n=tonumber(spot:match("^Shelf(%d+)_"))
  if n then return {x=-37.3,y=if n>8 then .3 else -1.5,shelf=true} end
@@ -36,6 +44,19 @@ local function route(id,a,b)
  if id=="Porter" then
   if a.x==b.x then return {a,b} end
   return {a,{x=a.x,y=27},{x=b.x,y=27},b}
+ end
+ if id=="PorterB" then
+  if a.x==b.x and (a.shelf and b.shelf) then return {a,b} end
+  -- One lane in front of each line, joined by the aisle beside the shelf.
+  local side=-35.6
+  local function lane(p) return if p.shelf then nil elseif p.y>26 then 28.1 else 20.6 end
+  local la,lb=lane(a),lane(b)
+  if la and la==lb then return {a,{x=a.x,y=la},{x=b.x,y=la},b} end
+  local points={a}
+  if la then table.insert(points,{x=a.x,y=la}) table.insert(points,{x=side,y=la}) else table.insert(points,{x=side,y=a.y}) end
+  if lb then table.insert(points,{x=side,y=lb}) table.insert(points,{x=b.x,y=lb}) else table.insert(points,{x=side,y=b.y}) end
+  table.insert(points,b)
+  return points
  end
  local row=V.line[id].y
  local lane,side=row-1.6,if row<0 then -37.7 else -37.2
@@ -75,7 +96,7 @@ local function figure(list,index)
 end
 -- The jack is welded to the driver, both hands hold it.
 local function jack(s,c)
- local kind=jackOf(s)
+ local kind=jackOf(s,c.id)
  local old=c.model:FindFirstChild("Jack")
  if old then old:Destroy() end
  c.speed=kind.speed
@@ -137,7 +158,7 @@ local function dress(s,c,model)
  c.stand=c.rise
  model:SetAttribute("Rise",FLOOR/.28+c.rise)
  c.model=model c.root=root
- if c.id=="Porter" then jack(s,c) end
+ if M.porters[c.id] then jack(s,c) end
  pose(s,c,c.at)
  model.Parent=s.folder
 end
@@ -165,14 +186,14 @@ local function load(s)
  end)
 end
 -- Where a crew member waits.
-local function post(id) return if id=="Porter" then "HallShelf1_1" else M.stations[id].work end
+local function post(id) return if M.porters[id] then M.porters[id].shelf.."1_1" else M.stations[id].work end
 function C.hire(s,id)
  s.crew[id]={id=id,at=target(id,post(id))}
  load(s)
 end
 -- The electric jack replaces the hand jack.
-function C.jack(s)
- local c=s.crew.Porter
+function C.jack(s,id)
+ local c=s.crew[id]
  if not c or not c.root then return end
  jack(s,c)
  pose(s,c,c.at)
@@ -214,12 +235,12 @@ function C.step(s,now)
    local plan=c.plan
    c.plan=nil
    if plan.batch then
-    if (if id=="Porter" then M.porterAct(s.data,plan) else M.crewAct(s.data,id,plan,now)) then changed=true end
+    if (if M.porters[id] then M.porterAct(s.data,plan,id) else M.crewAct(s.data,id,plan,now)) then changed=true end
     c.pause=now+.35
    end
   end
   if now<(c.pause or 0) then continue end
-  local plan=if id=="Porter" then M.porterPlan(s.data) else M.crewPlan(s.data,id)
+  local plan=if M.porters[id] then M.porterPlan(s.data,id) else M.crewPlan(s.data,id)
   local home=same(c.at,target(id,post(id)))
   local working=plan.action=="Work" and home
   if c.model:GetAttribute("Working")~=working then c.model:SetAttribute("Working",working) end

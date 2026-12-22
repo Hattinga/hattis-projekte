@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935",F="rbxassetid://114211539848153"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -90,6 +90,22 @@ local cells={
  Jack={"E",768,512,256},
  JackE={"E",0,768,256},
  Office2={"E",256,768,256},
+ SofaKit={"F",0,0,256},
+ SofaSanded={"F",256,0,256},
+ Sofa={"F",512,0,256},
+ SofaPaint={"F",768,0,256},
+ SofaCarton={"F",0,256,256},
+ VitrineKit={"F",256,256,256},
+ VitrineSanded={"F",512,256,256},
+ Vitrine={"F",768,256,256},
+ VitrinePaint={"F",0,512,256},
+ VitrineCarton={"F",256,512,256},
+ MixedPallet={"F",512,512,256},
+ Hall3={"F",768,512,256},
+ Storage={"F",0,768,256},
+ StorageRack={"F",256,768,256},
+ Dock={"F",512,768,256},
+ Palletizer={"F",768,768,256},
 }
 -- Icon and text key per goods stage.
 I.stage=table.freeze({
@@ -97,6 +113,8 @@ I.stage=table.freeze({
  StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton",
  TischBausatz="TableKit",TischGeschliffen="TableSanded",Rohtisch="Table",TischFertig="TablePaint",TischKarton="TableCarton",Leerpalette="Pallet",
  SchrankBausatz="ClosetKit",SchrankGeschliffen="ClosetSanded",Rohschrank="Closet",SchrankFertig="ClosetPaint",SchrankKarton="ClosetCarton",
+ SofaBausatz="SofaKit",SofaGeschliffen="SofaSanded",Rohsofa="Sofa",SofaFertig="SofaPaint",SofaKarton="SofaCarton",
+ VitrineBausatz="VitrineKit",VitrineGeschliffen="VitrineSanded",Rohvitrine="Vitrine",VitrineFertig="VitrinePaint",VitrineKarton="VitrineCarton",
  Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
 })
 function I.apply(label,id)

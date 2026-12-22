@@ -57,12 +57,18 @@ markers.PalletIn={-2.6,6.9}
 markers.Truck={-.6,-4.4}
 markers.TableLink={-15.7,0}
 markers.Office={-10.4,1.9}
--- Second hall (R2-01). The line in there stands where the table line stands, moved by V.hall.
+-- Second hall (R2-01). The line in there stands where the table line stands, moved by V.lines.
 for id,at in {H2Base={20,17},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2Back={20,36.9},H2Roof={20,27},H2Gate={15.6,21.5},H2Lights={20,23.5},
  ClosetIn={40.4,30.1},HallShelf={6.4,25},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={39.4,23.5},Lift={43.2,34.5},TruckBig={43,15.5},Office2={-10.4,1.9}} do markers[id]=at end
-for i,id in M.closet do
- markers[id]={V.auto[id][1],29.7}
- markers[id.."2"]=markers[id]
+-- Third hall, central storage and docks (R3-01).
+for id,at in {H3Base={-23,17},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
+ SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,25},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
+ ZBase={20,-12.2},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
+for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6} do
+ for _,id in list do
+  markers[id]={V.auto[id][1],y}
+  markers[id.."2"]=markers[id]
+ end
 end
 local solids={
  Base={{-23,2,32,26,.05,-.025}},
@@ -120,12 +126,41 @@ solids.H2Roof={{20,29,32.65,20.72,.24,5.96}}
 solids.HallShelf={{4.75,25,.7,3.5,2.15}}
 solids.WoodRack={{37.2,23.5,1.15,3,.6},{37.2,23.5,1.42,3.24,.4,2.38},{37.2,22.07,1.15,.12,2.4},{37.2,24.93,1.15,.12,2.4},{36.58,23.5,.05,2.8,1.2,.6}}
 solids.Office2={{-7.62,3.49,.62,1.02,1.44}}
-for from,to in {TableSaw="ClosetSaw",TableSand="ClosetSand",TableAssemble="ClosetAssemble",TablePaint="ClosetPaint",TablePack="ClosetPack",PalletIn="ClosetIn"} do
- solids[to]={}
+-- From the collision boxes in assets/opus/hall3/manifest.json.
+solids.H3Front={{-36.13,19.13,5.26,.35,5.96},{-17.87,19.13,21.26,.35,5.96},{-31,18.45,5,2.4,1.31,4.65}}
+solids.H3Right={{-7.12,29,.29,20,5.96}}
+solids.ZBase={{24,-20.5,26,13,.065,-.025}}
+solids.ZWalls={{11.28,-13.38,.29,.29,1.16},{16.85,-13.38,.29,.29,1.16},{11.12,-20.5,.42,13,5.2},{36.88,-20.5,.42,13,5.2},{13,-26.87,4,.42,5.2},{24,-26.87,8,.42,5.2},{35,-26.87,4,.42,5.2},
+ {17.5,-26.87,5,.34,1.3,3.9},{30.5,-26.87,5,.34,1.3,3.9},{26.775,-14.13,20.45,.42,5.2},{11.275,-14.13,.55,.42,5.2},{14.05,-14.23,5,.9,1.56,3.64}}
+solids.ZRoof={{24,-20.5,27,14,.6,5.2}}
+solids.ZRack={}
+for y,back in {[-15.1]=-14.47,[-25.9]=-26.53} do
+ for _,row in {{24,y,3,1.15,.14},{24,y,3,1.15,.12,1.78},{22.57,y,.12,1.15,3.3},{25.43,y,.12,1.15,3.3},{24,back,2.8,.05,3.3}} do table.insert(solids.ZRack,row) end
+end
+for i,x in {17.5,30.5} do
+ solids["Dock"..i]={{x-2.98,-27.98,.29,.29,1.16},{x+2.98,-27.98,.29,.29,1.16},{x-2.73,-27.2,.44,.4,3.9},{x+2.73,-27.2,.44,.4,3.9},{x+3.42,-27.4,.58,.6,1.18,2.26},{x,-27.65,1.9,.3,1.8,4.18}}
+end
+solids.Palletizer={{-6.39,33.718,.66,2.435,.93}}
+for _,y in {32.55,34.45} do
+ for _,row in {{-4,y,.12,.12,3.46},{-5.62,y,.12,.12,3.46},{-4.81,y,1.5,.06,1.81}} do table.insert(solids.Palletizer,row) end
+end
+for _,x in {-6.75,-6.03} do for _,y in {26.06,27.14,32.56,33.16} do table.insert(solids.Palletizer,{x,y,.06,.06,3.45}) end end
+local function moved(from,x,y)
+ local rows={}
  for i,row in solids[from] do
-  local moved=table.clone(row)
-  moved[1]+=V.hall[1] moved[2]+=V.hall[2]
-  solids[to][i]=moved
+  local new=table.clone(row)
+  new[1]+=x new[2]+=y
+  rows[i]=new
+ end
+ return rows
+end
+for _,part in {"Base","Left","Back","Roof","Gate"} do solids["H3"..part]=moved("H2"..part,V.halls,0) end
+solids.HallShelfB=moved("HallShelf",V.halls,0)
+for _,L in M.lines do
+ local by=V.lines[L.name]
+ if by then
+  for i,id in M.auto do solids[L.ids[i]]=moved(id,by[1],by[2]) end
+  solids[L.inn]=moved("PalletIn",by[1],by[2])
  end
 end
 for _,y in {-5.85,-3.2,-.5,2.3,5.75,7.45,10.25} do for _,x in {-15.53,-14.87} do table.insert(solids.TableLink,{x,y,.06,.06,2.5}) end end
@@ -296,13 +331,33 @@ local function signboard(s)
  end
  group.Parent=s.folder
 end
+-- Load of the mixed pallet on the display above the palletizer, numbers only.
+local function display(s,group)
+ local board=part(group,"Board",pos(s.plot,-3.9,33.5,3.05)*CFrame.Angles(0,-math.pi/2,0),Vector3.new(1.28,.58,.02),false)
+ local gui=Instance.new("SurfaceGui")
+ gui.Face=Enum.NormalId.Front
+ gui.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud
+ gui.PixelsPerStud=40 gui.LightInfluence=0 gui.MaxDistance=90 gui.AutoLocalize=false
+ for i,name in {"Units","Weight"} do
+  local l=Instance.new("TextLabel",gui)
+  l.Name=name
+  l.BackgroundTransparency=1
+  l.Size=UDim2.fromScale(.92,.42)
+  l.Position=UDim2.fromScale(.04,.06+(i-1)*.46)
+  l.Font=Enum.Font.GothamBlack
+  l.TextScaled=true
+  l.TextColor3=Color3.fromHex(if i==1 then "FCF6DA" else "FFBF50")
+ end
+ gui.Parent=board
+ return gui
+end
 local indoor={"Base","Left","Right","Back","Front","Roof","Lights"}
 local construct
 function construct(s,id)
  local station=id:match("^Hire(%a+)$")
  if station then Crew.hire(s,station) return end
- if id=="PorterJack" then Crew.jack(s) return end
- if id=="Lift" then Lift.hire(s) brand(s,s.lift.model) return end
+ if id=="PorterJack" or id=="PorterJackB" then Crew.jack(s,if id=="PorterJack" then "Porter" else "PorterB") return end
+ if id=="Lift" or id=="Lift2" then brand(s,Lift.hire(s,id).model) return end
  if V.park[id] then
   s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
   brand(s,s.rigs[id])
@@ -331,9 +386,9 @@ function construct(s,id)
  else
   local at=line[id]
   local shift=if at and at.base then CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28) elseif id=="Shelf2" then CFrame.new(0,0,-V.SHELF2/.28)
-   elseif V.moved[id] then CFrame.new(V.hall[1]/.28,0,-V.hall[2]/.28) else CFrame.identity
+   elseif V.moved[id] then CFrame.new(V.moved[id][1]/.28,0,-V.moved[id][2]/.28) else CFrame.identity
   for _,o in kit:GetDescendants() do
-   if o:IsA("MeshPart") and o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") then
+   if o:IsA("MeshPart") and (o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") or V.extra[id] and o.Name:match("^"..V.extra[id].."_")) then
     local mesh=o:Clone()
     mesh.CFrame=s.plot:GetPivot()*shift*o.CFrame
     mesh.Parent=group
@@ -341,12 +396,13 @@ function construct(s,id)
   end
  end
  if id=="Gate" then setupGate(s,group) end
- if id=="TablePack" or id=="ClosetPack" then construct(s,if id=="TablePack" then "TablePallet" else "ClosetPallet") end
+ if id=="Palletizer" then s.board=display(s,group) end
+ for name,fill in M.fills do if fill.part==id and fill.supply=="Pallet" then construct(s,name) end end
  brand(s,group)
  if id=="Starter" then brand(s,s.rig) signboard(s) end
  group.Parent=s.folder
  -- Site litter makes room for the paved yard and returns when the owner leaves.
- if (id=="Yard" or id=="H2Base") and not s.site then
+ if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="ZBase") and not s.site then
   s.site=s.plot:FindFirstChild("OPSite")
   if s.site then s.site.Parent=nil end
  end
@@ -355,7 +411,7 @@ function construct(s,id)
   construct(s,"Interior")
  end
 end
-local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
+local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
 local function showButton(s,id,pr,enabled)
  local anchor=pr.Parent
  pr.Enabled=enabled
@@ -366,7 +422,7 @@ local function showButton(s,id,pr,enabled)
  end
  if pad then return end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and not art[id] then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H3")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local t=markers[id]
@@ -442,19 +498,25 @@ local function plan(s)
   elseif r.state=="NeedSupply" then need=need or id end
  end
  -- The automatic lines come first, they earn the most.
- local porter=M.hired(d,"Porter")
+ local porters={nil,M.hired(d,"Porter") and "HallShelf",M.hired(d,"PorterB") and "HallShelfB",M.hired(d,"PorterB") and "HallShelfB"}
  for i,L in M.lines do
   if not d.built[L.last] then continue end
+  local porter=porters[i]
   for _,id in V.lineOrder[i] do
    local r=M.station(d,id,time())
    if not r then continue end
    -- The supply worker fills the machines, the owner only the shelf.
-   if r.state=="Fill" then if not (i==2 and porter and M.stations[id]) then fill=id end
-   elseif r.state=="NeedSupply" then if not (i==2 and porter and M.used(d,"HallShelf")>0) then need=id end
-   elseif id==L.out and r.state=="NeedPallet" then need=L.pallet end
+   -- Wood on the big truck is up to the forklift of the hall.
+   local lifted=d.vehicle=="TruckBig" and not M.stations[id] and not M.fills[id] and (L.mix and s.lift2 or L.name=="Closet" and s.lift)
+   if r.state=="Fill" then if not lifted and not (porter and M.stations[id]) then fill=id end
+   elseif r.state=="NeedSupply" then if not (porter and M.used(d,porter)>0) then need=id end
+   elseif id==L.out and r.state=="NeedPallet" and not (L.mix and d.built.Palletizer) then need=L.pallet end
   end
  end
- if porter and M.station(d,"HallShelf").state=="Fill" then fill="HallShelf" end
+ if d.built.Palletizer and M.station(d,"MixOut",time()).state=="NeedPallet" then need="SofaPallet" end
+ for _,shelf in {"HallShelf","HallShelfB"} do
+  if M.hired(d,if shelf=="HallShelf" then "Porter" else "PorterB") and M.station(d,shelf).state=="Fill" then fill=shelf end
+ end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
  local full=space<=0
@@ -463,21 +525,43 @@ local function plan(s)
  if ready and space>0 then return "collect",ready,stationAt(s,ready),home end
  if work then return "process",work,stationAt(s,work),home end
  -- The forklift empties the big truck, but only beside the rack.
- if d.vehicle=="TruckBig" and s.lift and M.find(d,"Rack","Holzpaket") then
-  if not Lift.docked(s) then return "parkBig","Lift",V.place(s.plot,"TruckBig",s.rigs.TruckBig).Position,home end
-  if M.liftPlan(d,true) then return "liftWorks","Lift",s.lift.root.Position,home end
+ if d.vehicle=="TruckBig" and (s.lift or s.lift2) then
+  local at=Lift.dock(s)
+  local wood=M.find(d,"Rack","Holzpaket")
+  local park
+  if s.lift2 and (at==1 and M.storePlan(d,1) or at==2 and M.storePlan(d,2)) then return "liftWorks","Lift",s.lift2.root.Position,home end
+  if wood then
+   -- The storage first, the rack of the second hall when it is full.
+   local plan1=s.lift2 and M.storePlan(d,1)
+   if plan1 and plan1.from=="TruckBig" and not at and not Lift.docked(s) then park=1
+   elseif s.lift then
+    if Lift.docked(s) then if M.liftPlan(d,true) then return "liftWorks","Lift",s.lift.root.Position,home end
+    elseif M.liftPlan(d,true) then return "parkBig","Lift",V.place(s.plot,"TruckBig",s.rigs.TruckBig).Position,home end
+   end
+  elseif s.lift2 and M.used(d,"Rack")==0 and at~=2 then
+   local plan2=M.storePlan(d,2)
+   if plan2 and plan2.to=="TruckBig" then park=2 end
+  end
+  if park then return "parkDock"..park,"Dock",V.place(s.plot,"TruckBig",s.rigs.TruckBig,V.docks[park]).Position,home end
  end
  if forCrew(d) then return "toShelf",M.stage((forCrew(d))),s.shelf.Parent.Position,home end
  local till=world.Market.Checkout.Position
+ local sale=M.sale(d)
+ -- A vehicle that is half full of goods sells them before it fetches material.
+ if sale and M.stage(sale)~="Holzpaket" and M.used(d,"Rack")*2>=M.capacity(d,"Rack") then need=nil end
  if need then
   local kind=M.fills[need].supply
   if d.profile.money>=M.supplies[kind].price[1] then return "buySupply",M.supplies[kind].stage,till,"Market" end
  end
- local sale=M.sale(d)
  if sale then return "toDealer",M.stage(sale),world.Dealer:GetAttribute("Bay2"),"Dealer" end
  if M.used(d,"Hand")>0 then return if d.vehicle=="Quad" then "stow" else "stowVehicle",d.vehicle,s.rig.Chassis.Position,home end
  if M.used(d,"PalletOut")>0 then return "loadPallet","TischKarton",stationAt(s,"PalletOut"),home end
  if M.used(d,"ClosetOut")>0 and not s.lift then return "loadPallet","SchrankKarton",stationAt(s,"ClosetOut"),home end
+ if not s.lift2 then
+  for place,stage in {SofaOut="SofaKarton",VitrineOut="VitrineKarton",MixOut="SofaKarton"} do
+   if M.used(d,place)>0 then return "loadPallet",stage,stationAt(s,place),home end
+  end
+ end
  local _,_,stored=M.shelf(d)
  for _,id in stored do
   if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" and id~="ShelfPallet" and not wanted(d,M.takes[id]) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
@@ -522,6 +606,13 @@ end
 -- Lamps and turning parts of the machines follow the attribute State on every client.
 local function syncLine(s)
  local now=time()
+ if s.data.built.Palletizer then
+  local r=M.station(s.data,"MixOut",now)
+  s.player:SetAttribute("WMStMixOut",r.state.."|"..r.stock.."|"..r.limit)
+  s.player:SetAttribute("WMMixWeight",r.weight.."|"..r.most)
+  s.board.Units.Text=r.stock.." / "..r.limit
+  s.board.Weight.Text=r.weight.." / "..r.most.." kg"
+ end
  for i,L in M.lines do
   if not s.data.built[L.first] then continue end
   for _,id in L.ids do
@@ -545,10 +636,10 @@ local function syncOffice(s)
  local goods,crew=0,0
  for _,b in d.profile.batches do if M.stage(b):find("[Kk]arton$") then goods+=M.units(b) end end
  for _,id in M.all do if M.hired(d,id) then crew+=1 end end
- if M.hired(d,"Porter") then crew+=1 end
- if s.lift then crew+=1 end
+ for id in M.porters do if M.hired(d,id) then crew+=1 end end
+ for _,name in {"lift","lift2"} do if s[name] then crew+=1 end end
  local kinds={}
- for i,id in {"Stool","Chair","Table","Closet"} do kinds[i]=(stats[id] or 0)..":"..(stats[id.."Sold"] or 0) end
+ for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine"} do kinds[i]=(stats[id] or 0)..":"..(stats[id.."Sold"] or 0) end
  s.player:SetAttribute("WMOffice2",if d.built.Office2 then table.concat(kinds,",") else nil)
  s.player:SetAttribute("WMOffice",("%d|%d|%d|%d|%d"):format(stats.income or 0,stats.spent or 0,stats.sold or 0,goods,crew))
 end
@@ -679,9 +770,9 @@ local function transact(s,id)
   if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,"sold",payout,bonus) end
  elseif id=="Stow" then say(s.player,"loaded")
  elseif id=="ShelfPut" then say(s.player,"stored")
- elseif id:match("LineSwitch$") then say(s.player,if s.data[if id=="LineSwitch" then "off" else "off2"] then "lineStopped" else "lineStarted")
+ elseif id:match("LineSwitch$") then say(s.player,if s.data[M.switchOf(id)] then "lineStopped" else "lineStarted")
  elseif id:match("PalletLoad$") then say(s.player,"loaded")
- elseif id=="HallPut" or id=="HallUnload" then say(s.player,"stored")
+ elseif id=="HallPut" or id=="HallUnload" or id=="HallBPut" or id=="HallBUnload" then say(s.player,"stored")
  elseif id:match("Fill$") or id:match("FeedPut$") or id:match("Unload$") then say(s.player,"filled")
  elseif M.orders[id] then say(s.player,"bought")
  else say(s.player,"taken") end
@@ -693,7 +784,7 @@ local function operate(s,id)
  if not r or r.state=="Busy" then return end
  local p=s.player
  -- The tail lift of the vehicles reaches a little further at the line. The big truck stays beside the pallet rack.
- local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 elseif id=="HallShelf" and M.hired(s.data,"Porter") then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
+ local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 elseif id=="HallShelf" and M.hired(s.data,"Porter") or id=="HallShelfB" and M.hired(s.data,"PorterB") then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
  if far and r.source=="Rack" and r.other then transact(s,r.other) return end
  if not r.action and r.other then transact(s,r.other) return end
  if not r.action and not line[id] then
@@ -774,7 +865,7 @@ local function clearPlot(s)
  for _,list in {s.buttons,s.stations} do for _,pr in list do keep[pr.Parent]=true end end
  for _,o in s.folder:GetChildren() do if not keep[o] then o:Destroy() end end
  for id in s.crew do s.player:SetAttribute("WMCrew"..id,nil) end
- s.lift=nil s.player:SetAttribute("WMCrewPorter",nil)
+ s.lift=nil s.lift2=nil
  s.rig=nil s.rigs={} s.crew={} s.shown={} s.ticket=nil
  if s.site then s.site.Parent=s.plot s.site=nil end
 end
@@ -1070,7 +1161,27 @@ task.spawn(function()
   end
  end
 end)
+-- Signal of a dock: red while any vehicle stands in it.
+local function signals()
+ for _,s in sessions do
+  for i,at in V.docks do
+   local group=s.folder:FindFirstChild("Dock"..i)
+   if not group then continue end
+   local spot=pos(s.plot,at[1],at[2],0)
+   local taken=false
+   for _,other in sessions do
+    for _,rig in other.rigs do
+     local rel=spot:PointToObjectSpace(rig.Chassis.Position)*.28
+     if math.abs(rel.X)<5.5 and math.abs(rel.Z)<2.2 then taken=true end
+    end
+   end
+   local state=if taken then "Taken" else "Free"
+   if group:GetAttribute("State")~=state then group:SetAttribute("State",state) end
+  end
+ end
+end
 while task.wait(.3) do
  for p,s in sessions do pickVehicle(p,s) end
+ signals()
  updateBays()
 end

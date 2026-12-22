@@ -1,4 +1,4 @@
--- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01). One Factory.State profile per owner.
+-- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01), third hall and central storage (R3-01). One Factory.State profile per owner.
 local State=require(game.ServerScriptService.Factory.State)
 local M={}
 local prices={
@@ -14,11 +14,18 @@ local prices={
  H2Base=800,H2Left=400,H2Right=400,H2Front=400,H2Back=400,H2Roof=900,H2Gate=400,H2Lights=300,
  ClosetSaw=1200,ClosetSand=1000,ClosetAssemble=1500,ClosetPaint=1600,ClosetPack=1800,
  ClosetSaw2=700,ClosetSand2=700,ClosetAssemble2=1000,ClosetPaint2=900,ClosetPack2=800,
- ClosetIn=600,HallShelf=300,HirePorter=900,PorterJack=1200,WoodRack=700,Lift=2500,TruckBig=6000,Office2=1200
+ ClosetIn=600,HallShelf=300,HirePorter=900,PorterJack=1200,WoodRack=700,Lift=2500,TruckBig=6000,Office2=1200,
+ H3Base=2000,H3Left=1000,H3Right=1000,H3Front=1000,H3Back=1000,H3Roof=2200,H3Gate=1000,H3Lights=800,
+ SofaSaw=3000,SofaSand=2600,SofaAssemble=3800,SofaPaint=4000,SofaPack=4400,SofaIn=1500,
+ VitrineSaw=2400,VitrineSand=2200,VitrineAssemble=3200,VitrinePaint=3400,VitrinePack=3800,VitrineIn=1500,
+ HallShelfB=800,HirePorterB=2200,PorterJackB=2800,
+ ZBase=2500,ZWalls=3000,ZRoof=2500,ZLights=800,ZRack=2000,Dock1=2500,Dock2=3500,Lift2=5000,Palletizer=6000
 }
 -- Purchases that open after a restart, with the run they need.
 local since={PalletIn=1,Truck=1,TableLink=1,Office=1}
 for _,id in {"H2Base","H2Left","H2Right","H2Front","H2Back","H2Roof","H2Gate","H2Lights","ClosetIn","HallShelf","HirePorter","PorterJack","WoodRack","Lift","TruckBig","Office2"} do since[id]=2 end
+for _,id in {"H3Base","H3Left","H3Right","H3Front","H3Back","H3Roof","H3Gate","H3Lights","SofaIn","VitrineIn","HallShelfB","HirePorterB","PorterJackB",
+ "ZBase","ZWalls","ZRoof","ZLights","ZRack","Dock1","Dock2","Lift2","Palletizer"} do since[id]=3 end
 local needs={
  Base={},Fence={},Yard={},Left={"Base"},Right={"Base"},Front={"Base"},Back={"Base"},
  Roof={"Left","Right","Front","Back"},LeftGlass={"Left"},RightGlass={"Right"},
@@ -34,8 +41,21 @@ local needs={
  H2Roof={"H2Left","H2Right","H2Front","H2Back"},H2Gate={"H2Roof"},H2Lights={"H2Roof"},
  ClosetSaw={"H2Roof"},ClosetSand={"ClosetSaw"},ClosetAssemble={"ClosetSand"},ClosetPaint={"ClosetAssemble"},ClosetPack={"ClosetPaint"},
  ClosetIn={"ClosetSaw"},HallShelf={"H2Base"},HirePorter={"HallShelf","ClosetAssemble"},PorterJack={"HirePorter"},
- WoodRack={"ClosetIn"},Lift={"WoodRack"},TruckBig={"Truck","Lift"},Office2={"Office"}
+ WoodRack={"ClosetIn"},Lift={"WoodRack"},TruckBig={"Truck","Lift"},Office2={"Office"},
+ H3Base={"H2Roof"},H3Left={"H3Base"},H3Right={"H3Base"},H3Front={"H3Base"},H3Back={"H3Base"},
+ H3Roof={"H3Left","H3Right","H3Front","H3Back"},H3Gate={"H3Roof"},H3Lights={"H3Roof"},
+ SofaIn={"SofaSaw"},VitrineIn={"VitrineSaw"},HallShelfB={"H3Base"},HirePorterB={"HallShelfB","SofaAssemble"},PorterJackB={"HirePorterB"},
+ ZBase={"TruckBig"},ZWalls={"ZBase"},ZRoof={"ZWalls"},ZLights={"ZRoof"},ZRack={"ZRoof"},Dock1={"ZRack"},Dock2={"Dock1"},
+ Lift2={"Dock1","SofaIn"},Palletizer={"SofaPack","VitrinePack"}
 }
+for _,name in {"Sofa","Vitrine"} do
+ local last="H3Roof"
+ for _,part in {"Saw","Sand","Assemble","Paint","Pack"} do
+  local id=name..part
+  needs[id]={last} last=id
+  prices[id.."2"]=if name=="Sofa" then 1800 else 1500
+ end
+end
 M.RESERVE=60
 -- Supplies: price and uses per normal and large package. limit is per station and covers stock plus unopened packages.
 M.supplies=table.freeze({
@@ -49,7 +69,9 @@ M.order=table.freeze({"Saw","Sand","Assemble","Paint","Pack"})
 M.chairs=table.freeze({"ChairSaw","ChairSand","ChairAssemble","ChairPaint","ChairPack"})
 M.auto=table.freeze({"TableSaw","TableSand","TableAssemble","TablePaint","TablePack"})
 M.closet=table.freeze({"ClosetSaw","ClosetSand","ClosetAssemble","ClosetPaint","ClosetPack"})
-for run,list in {M.auto,M.closet} do for _,id in list do needs[id.."2"]={list[5]} since[id]=run since[id.."2"]=run end end
+M.sofa=table.freeze({"SofaSaw","SofaSand","SofaAssemble","SofaPaint","SofaPack"})
+M.vitrine=table.freeze({"VitrineSaw","VitrineSand","VitrineAssemble","VitrinePaint","VitrinePack"})
+for list,run in {[M.auto]=1,[M.closet]=2,[M.sofa]=3,[M.vitrine]=3} do for _,id in list do needs[id.."2"]={list[5]} since[id]=run since[id.."2"]=run end end
 M.all={}
 for _,list in {M.order,M.chairs} do for _,id in list do table.insert(M.all,id) end end
 table.freeze(M.all)
@@ -76,12 +98,24 @@ M.stations=table.freeze({
  ClosetSand={auto=true,work="ClosetSandWork",out="ClosetSandOut",from="SchrankBausatz",to="SchrankGeschliffen",seconds=10,fast=6},
  ClosetAssemble={auto=true,work="ClosetAssembleWork",out="ClosetAssembleOut",from="SchrankGeschliffen",to="Rohschrank",seconds=18,fast=10,supply="Screws",uses=6},
  ClosetPaint={auto=true,work="ClosetPaintWork",out="ClosetPaintOut",from="Rohschrank",to="SchrankFertig",seconds=12,fast=7,supply="Paint",uses=6},
- ClosetPack={auto=true,work="ClosetPackWork",out="ClosetPackOut",from="SchrankFertig",to="SchrankKarton",seconds=10,fast=6,supply="Wrap",uses=6}
+ ClosetPack={auto=true,work="ClosetPackWork",out="ClosetPackOut",from="SchrankFertig",to="SchrankKarton",seconds=10,fast=6,supply="Wrap",uses=6},
+ SofaSaw={auto=true,work="SofaSawWork",out="SofaSawOut",from="Holzpaket",to="SofaBausatz",seconds=12,fast=7},
+ SofaSand={auto=true,work="SofaSandWork",out="SofaSandOut",from="SofaBausatz",to="SofaGeschliffen",seconds=12,fast=7},
+ SofaAssemble={auto=true,work="SofaAssembleWork",out="SofaAssembleOut",from="SofaGeschliffen",to="Rohsofa",seconds=22,fast=12,supply="Screws",uses=8},
+ SofaPaint={auto=true,work="SofaPaintWork",out="SofaPaintOut",from="Rohsofa",to="SofaFertig",seconds=14,fast=8,supply="Paint",uses=8},
+ SofaPack={auto=true,work="SofaPackWork",out="SofaPackOut",from="SofaFertig",to="SofaKarton",seconds=12,fast=7,supply="Wrap",uses=8},
+ VitrineSaw={auto=true,work="VitrineSawWork",out="VitrineSawOut",from="Holzpaket",to="VitrineBausatz",seconds=10,fast=6},
+ VitrineSand={auto=true,work="VitrineSandWork",out="VitrineSandOut",from="VitrineBausatz",to="VitrineGeschliffen",seconds=10,fast=6},
+ VitrineAssemble={auto=true,work="VitrineAssembleWork",out="VitrineAssembleOut",from="VitrineGeschliffen",to="Rohvitrine",seconds=18,fast=10,supply="Screws",uses=6},
+ VitrinePaint={auto=true,work="VitrinePaintWork",out="VitrinePaintOut",from="Rohvitrine",to="VitrineFertig",seconds=12,fast=7,supply="Paint",uses=6},
+ VitrinePack={auto=true,work="VitrinePackWork",out="VitrinePackOut",from="VitrineFertig",to="VitrineKarton",seconds=10,fast=6,supply="Wrap",uses=6}
 })
 -- Everything that takes supplies: limit is its stock, part the purchase it belongs to.
-M.fills={TablePallet={supply="Pallet",limit=10,part="TablePack"},ClosetPallet={supply="Pallet",limit=10,part="ClosetPack"}}
+M.fills={TablePallet={supply="Pallet",limit=10,part="TablePack"},ClosetPallet={supply="Pallet",limit=10,part="ClosetPack"},
+ SofaPallet={supply="Pallet",limit=10,part="SofaPack"},VitrinePallet={supply="Pallet",limit=10,part="VitrinePack"}}
 M.fillers={}
-for _,list in {M.order,M.chairs,M.auto,M.closet} do
+local every={M.order,M.chairs,M.auto,M.closet,M.sofa,M.vitrine}
+for _,list in every do
  for _,id in list do
   local kind=M.stations[id].supply
   if kind then
@@ -90,7 +124,7 @@ for _,list in {M.order,M.chairs,M.auto,M.closet} do
   end
  end
 end
-table.insert(M.fillers,"TablePallet") table.insert(M.fillers,"ClosetPallet")
+for _,id in {"TablePallet","ClosetPallet","SofaPallet","VitrinePallet"} do table.insert(M.fillers,id) end
 for i,id in M.all do
  local hire="Hire"..id
  prices[hire]=({50,60,80,100,120,90,100,120,140,160})[i]
@@ -111,7 +145,8 @@ end
 -- Restart (RB-01): cash, first sales and every purchase of the run. A run without an entry is the last one so far.
 M.runs=table.freeze({[0]=table.freeze({money=2500,gems=10,goals=table.freeze({"Karton","StuhlKarton"})}),
  [1]=table.freeze({money=20000,gems=15,goals=table.freeze({"TischKarton"})}),
- [2]=table.freeze({money=100000,gems=20,goals=table.freeze({"SchrankKarton"})})})
+ [2]=table.freeze({money=100000,gems=20,goals=table.freeze({"SchrankKarton"})}),
+ [3]=table.freeze({money=400000,gems=25,goals=table.freeze({"SofaKarton","VitrineKarton"})})})
 -- Permanent perks. step is dollars for Start and percent for the others.
 M.perks=table.freeze({Start={cost={2,4,6},step=100},Sale={cost={3,5,8},step=5},Hands={cost={2,4,6},step=10},Crew={cost={3,5,8},step=10}})
 M.perkOrder=table.freeze({"Start","Sale","Hands","Crew"})
@@ -123,7 +158,9 @@ local values={
  Bausatz={42,85},Geschliffen={50,100},Rohhocker={62,125},Fertig={80,160},Karton={97,195},
  StuhlBausatz={46,93},StuhlGeschliffen={58,117},Rohstuhl={78,157},StuhlFertig={104,209},StuhlKarton={130,261},
  TischBausatz={60,120},TischGeschliffen={75,150},Rohtisch={100,200},TischFertig={135,270},TischKarton={168,336},
- SchrankBausatz={75,150},SchrankGeschliffen={95,190},Rohschrank={130,260},SchrankFertig={180,360},SchrankKarton={230,460}
+ SchrankBausatz={75,150},SchrankGeschliffen={95,190},Rohschrank={130,260},SchrankFertig={180,360},SchrankKarton={230,460},
+ SofaBausatz={110,220},SofaGeschliffen={140,280},Rohsofa={190,380},SofaFertig={265,530},SofaKarton={340,680},
+ VitrineBausatz={90,180},VitrineGeschliffen={115,230},Rohvitrine={155,310},VitrineFertig={215,430},VitrineKarton={275,550}
 }
 -- One-time help for the first sale of each stage in the tutorial. It pays for the next station as long as nothing else is bought.
 M.bonus=table.freeze({10,15,40,35,50})
@@ -131,7 +168,7 @@ M.bonus=table.freeze({10,15,40,35,50})
 local ranks,made,raw={Holzpaket=1},{Holzpaket={}},{Holzpaket="Holzpaket"}
 local plain={"Bausatz","Bausatz","Rohhocker","Fertig","Karton"}
 local previous={}
-for _,list in {M.order,M.chairs,M.auto,M.closet} do
+for _,list in every do
  for i,id in list do
   local to=M.stations[id].to
   ranks[to]=i+1
@@ -148,11 +185,18 @@ table.sort(sales,function(a,b) return values[a][1]>values[b][1] end)
 local others={
  Chair={Bausatz="StuhlBausatz",Rohhocker="Rohstuhl",Fertig="StuhlFertig",Karton="StuhlKarton"},
  Table={Bausatz="TischBausatz",Rohhocker="Rohtisch",Fertig="TischFertig",Karton="TischKarton"},
- Closet={Bausatz="SchrankBausatz",Rohhocker="Rohschrank",Fertig="SchrankFertig",Karton="SchrankKarton"}
+ Closet={Bausatz="SchrankBausatz",Rohhocker="Rohschrank",Fertig="SchrankFertig",Karton="SchrankKarton"},
+ Sofa={Bausatz="SofaBausatz",Rohhocker="Rohsofa",Fertig="SofaFertig",Karton="SofaKarton"},
+ Vitrine={Bausatz="VitrineBausatz",Rohhocker="Rohvitrine",Fertig="VitrineFertig",Karton="VitrineKarton"}
 }
 others.Chairsanded=table.clone(others.Chair) others.Chairsanded.Bausatz="StuhlGeschliffen"
 others.Tablesanded=table.clone(others.Table) others.Tablesanded.Bausatz="TischGeschliffen"
 others.Closetsanded=table.clone(others.Closet) others.Closetsanded.Bausatz="SchrankGeschliffen"
+others.Sofasanded=table.clone(others.Sofa) others.Sofasanded.Bausatz="SofaGeschliffen"
+others.Vitrinesanded=table.clone(others.Vitrine) others.Vitrinesanded.Bausatz="VitrineGeschliffen"
+-- Kind of furniture per stage, for the statistics.
+local kinds={}
+for _,kind in {"Chair","Table","Closet","Sofa","Vitrine"} do for _,name in {kind,kind.."sanded"} do for _,stage in others[name] do kinds[stage]=kind end end end
 local function kindOf(b) return b.id:match("^%u%l+(%u%l+)%d+$") end
 function M.stage(b)
  local kind=kindOf(b)
@@ -164,7 +208,7 @@ local function known(b)
  local size,kind=b.id:match("^(%u%l+)(%u?%l*)%d+$")
  if size~="Normal" and size~="Large" or b.recipeId~="Hocker01" then return false end
  if kind=="" then return b.stage=="Holzpaket" or b.stage=="Bausatz" end
- if kind=="Chair" or kind=="Table" or kind=="Closet" then return b.stage=="Bausatz" end
+ if others[kind] and not kind:find("sanded$") then return b.stage=="Bausatz" end
  if kind=="Sanded" or others[kind] then return b.stage~="Holzpaket" end
  return M.supplies[kind]~=nil and b.stage=="Holzpaket"
 end
@@ -203,12 +247,29 @@ store("ClosetIn","RawStore",rows("ClosetIn",12))
 store("ClosetOut","FinishedStore",rows("ClosetOut",12))
 store("ClosetBelt","Band",{{"ClosetBelt1"},{"ClosetBelt2"}})
 places.CrewPorter={"Carrier",all}
+-- Third hall and central storage. The gate holds the next carton of the palletizer.
+store("Store","RawStore",rows("Store",144))
+store("HallShelfB","RawStore",rows("HallShelfB",16))
+for _,name in {"Sofa","Vitrine"} do
+ local list={}
+ for i=1,4 do list[i]={name.."Feed"..i} end
+ store(name.."Feed","RawStore",list)
+ store(name.."In","RawStore",rows(name.."In",12))
+ store(name.."Out","FinishedStore",rows(name.."Out",12))
+ store(name.."Belt","Band",{{name.."Belt1"},{name.."Belt2"}})
+end
+store("MixOut","FinishedStore",rows("MixOut",12))
+store("MixGate","Band",{{"MixGate"}})
+places.CrewPorterB={"Carrier",all}
 local parts={Pickup="Pickup",Van="Van",Truck="Truck",Feed="TableSaw",PalletIn="PalletIn",PalletOut="TablePack",TableBelt="TablePack",TableLink="TableLink",
- TruckBig="TruckBig",WoodRack="WoodRack",HallShelf="HallShelf",ClosetFeed="ClosetSaw",ClosetIn="ClosetIn",ClosetOut="ClosetPack",ClosetBelt="ClosetPack"}
-local woodOnly={Feed=true,PalletIn=true,ClosetFeed=true,ClosetIn=true,WoodRack=true}
+ TruckBig="TruckBig",WoodRack="WoodRack",HallShelf="HallShelf",ClosetFeed="ClosetSaw",ClosetIn="ClosetIn",ClosetOut="ClosetPack",ClosetBelt="ClosetPack",
+ Store="Lift2",HallShelfB="HallShelfB",SofaFeed="SofaSaw",SofaIn="SofaIn",SofaOut="SofaPack",SofaBelt="SofaPack",
+ VitrineFeed="VitrineSaw",VitrineIn="VitrineIn",VitrineOut="VitrinePack",VitrineBelt="VitrinePack",MixOut="Palletizer",MixGate="Palletizer"}
+local woodOnly={Feed=true,PalletIn=true,ClosetFeed=true,ClosetIn=true,WoodRack=true,SofaFeed=true,SofaIn=true,VitrineFeed=true,VitrineIn=true}
 -- Goods here cannot be sold right now.
 local inside={}
-for _,name in {"Feed","PalletIn","TableBelt","TableLink","ClosetFeed","ClosetIn","ClosetBelt","WoodRack"} do for _,pair in slots[name] do for _,id in pair do inside[id]=true end end end
+for _,name in {"Feed","PalletIn","TableBelt","TableLink","ClosetFeed","ClosetIn","ClosetBelt","WoodRack",
+ "SofaFeed","SofaIn","SofaBelt","VitrineFeed","VitrineIn","VitrineBelt","MixGate"} do for _,pair in slots[name] do for _,id in pair do inside[id]=true end end end
 for _,st in M.stations do if st.auto then inside[st.work]=true inside[st.out]=true end end
 M.vehicles=table.freeze({"Quad","Pickup","Van","Truck","TruckBig"})
 local spots={}
@@ -255,6 +316,8 @@ function M.new(owner)
  return {profile=p,started=false,built={},stock={},due={},count=0,vehicle="Quad",
   progress={version=1,selectedRecipeId="Hocker01",selectedRecipeVersion=1}}
 end
+-- Places every save has had from the start.
+local old={Hand=true,Hand2=true,Rack=true,Rack2=true,Bench=true,Output=true}
 -- Saved form for Factory.Profiles. progress.yard exists once the starter kit is collected.
 -- Profiles only allows names in yard.built, so opened supplies are saved there as Stock.Paint.12.
 function M.pack(s)
@@ -266,7 +329,12 @@ function M.pack(s)
   for _,L in M.lines do if s[L.off] then built[L.saved]=true end end
   progress.yard={built=built}
  end
- return {profileVersion=1,state=s.profile,progress=progress}
+ -- Empty places come back by themselves when the profile is loaded. So a save holds the used ones and those M.unpack asks for.
+ local state=table.clone(s.profile)
+ state.locations={}
+ for id in old do state.locations[id]=s.profile.locations[id] end
+ for _,b in s.profile.batches do state.locations[b.locationId]=s.profile.locations[b.locationId] end
+ return {profileVersion=1,state=state,progress=progress}
 end
 local function at(p,slot)
  for _,b in p.batches do if b.locationId==slot then return b end end
@@ -284,7 +352,6 @@ function M.running(s)
  end
 end
 -- Returns nil for anything unknown or without its foundation. The caller must not save then.
-local old={Hand=true,Hand2=true,Rack=true,Rack2=true,Bench=true,Output=true}
 function M.unpack(data,now)
  local p=data.state
  for id in p.locations do if not places[id] then return nil end end
@@ -309,8 +376,7 @@ function M.unpack(data,now)
    n=tonumber(n)
    if not fill or s.stock[station] or n>fill.limit then return nil end
    s.stock[station]=n
-  elseif id=="Line.Off" then s.off=true
-  elseif id=="Line2.Off" then s.off2=true
+  elseif M.switches[id] then s[M.switches[id]]=true
   elseif M.prices[id] and open(s,id) then
    s.built[id]=true
    s.count+=1
@@ -342,7 +408,7 @@ function M.unpack(data,now)
   local name=place:match("^%a+")
   if not spot and parts[name] and not s.built[parts[name]] then return nil end
   if woodOnly[name] and M.stage(b)~="Holzpaket" then return nil end
-  if (name=="HallShelf" or crew=="Porter") and not M.supplies[kindOf(b)] then return nil end
+  if (name=="HallShelf" or name=="HallShelfB" or crew=="Porter" or crew=="PorterB") and not M.supplies[kindOf(b)] then return nil end
   if M.supplies[kindOf(b)] and not M.open(s,kindOf(b)) then return nil end
  end
  if busy>1 then return nil end
@@ -438,11 +504,11 @@ end
 local takes={ShelfWood="Holzpaket",ShelfCut="Bausatz",ShelfSanded="Geschliffen",ShelfRaw="Rohhocker",
  ShelfPainted="Fertig",ShelfPacked="Karton",ShelfChairCut="StuhlBausatz",ShelfChairSanded="StuhlGeschliffen",
  ShelfChairRaw="Rohstuhl",ShelfChairPainted="StuhlFertig",ShelfChairPacked="StuhlKarton",
- ShelfTablePacked="TischKarton",ShelfClosetPacked="SchrankKarton",ShelfPallet="Leerpalette",
+ ShelfTablePacked="TischKarton",ShelfClosetPacked="SchrankKarton",ShelfSofaPacked="SofaKarton",ShelfVitrinePacked="VitrineKarton",ShelfPallet="Leerpalette",
  ShelfScrews="Schrauben",ShelfPaint="Lack",ShelfWrap="Verpackung"}
 M.takes=table.freeze(takes)
 local shelfOrder={"ShelfWood","ShelfCut","ShelfSanded","ShelfRaw","ShelfPainted","ShelfPacked",
- "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
+ "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfSofaPacked","ShelfVitrinePacked","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
 -- First and second action at the shelf, then every possible removal.
 -- Full hands store, a free hand can still take what fits.
 function M.shelf(s)
@@ -597,7 +663,8 @@ end
 -- Sawing for chairs and sanding change the id, size and number stay.
 local function convert(p,b,st)
  local size,number=b.id:match("^(%u%l+)%u?%l*(%d+)$")
- local kind=({Geschliffen="Sanded",StuhlBausatz="Chair",StuhlGeschliffen="Chairsanded",TischBausatz="Table",TischGeschliffen="Tablesanded",SchrankBausatz="Closet",SchrankGeschliffen="Closetsanded"})[st.to]
+ local kind=({Geschliffen="Sanded",StuhlBausatz="Chair",StuhlGeschliffen="Chairsanded",TischBausatz="Table",TischGeschliffen="Tablesanded",SchrankBausatz="Closet",SchrankGeschliffen="Closetsanded",
+  SofaBausatz="Sofa",SofaGeschliffen="Sofasanded",VitrineBausatz="Vitrine",VitrineGeschliffen="Vitrinesanded"})[st.to]
  if kind then
   p.batches[b.id]=nil
   b.id=size..kind..number
@@ -809,7 +876,7 @@ function M.act(s,owner,id,now)
   if reason then return false,reason end
  end
  -- The first empty pallet comes with the last machine. Profiles wants one revision per saved entry.
- if id=="TablePack" or id=="ClosetPack" then c.stock[id=="TablePack" and "TablePallet" or "ClosetPallet"]=1 p.revision+=1 end
+ for name,fill in M.fills do if fill.supply=="Pallet" and fill.part==id then c.stock[name]=1 p.revision+=1 end end
  local change=p.money-s.profile.money
  commit(s,c)
  if switch then s[switch]=not s[switch] or nil end
@@ -821,8 +888,7 @@ function M.act(s,owner,id,now)
    stats.sold=(stats.sold or 0)+1
    -- Income and packages per kind of furniture for the second office.
    if goal~="Holzpaket" then
-    local kind=if goal:find("^Stuhl") or goal=="Rohstuhl" then "Chair" elseif goal:find("^Tisch") or goal=="Rohtisch" then "Table"
-     elseif goal:find("^Schrank") or goal=="Rohschrank" then "Closet" else "Stool"
+    local kind=kinds[goal] or "Stool"
     stats[kind]=(stats[kind] or 0)+payout
     stats[kind.."Sold"]=(stats[kind.."Sold"] or 0)+1
    end
@@ -872,7 +938,8 @@ function M.rebirth(s,owner,run)
  s.progress.rebirth={run=run+1,gems=past.gems+r.gems,perks=table.clone(past.perks),goals={}}
  s.profile=p
  s.progress.stats=nil
- s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad" s.off=nil s.off2=nil
+ s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad"
+ for _,L in M.lines do s[L.off]=nil end
  return true
 end
 -- level is the level the owner wants to reach, so a double click pays once.

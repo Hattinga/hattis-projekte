@@ -260,7 +260,33 @@ local rows={
  takeSupply={"Take supplies","Material nehmen","Tomar material","Prendre du matériel","Pegar material","Prendi materiale","Weź materiał"},
  needTruckBig={"Come with the big truck.","Komm mit dem großen Lkw.","Ven con el camión grande.","Viens avec le grand camion.","Venha com o caminhão grande.","Vieni con il camion grande.","Przyjedź dużą ciężarówką."},
  parkBig={"Park beside the pallet rack","Neben dem Palettenregal parken","Aparca junto a la estantería de palés","Gare-toi près du rack à palettes","Estacione ao lado do porta-paletes","Parcheggia accanto allo scaffale pallet","Zaparkuj obok regału paletowego"},
- liftWorks={"The forklift is unloading","Der Stapler lädt ab","La carretilla está descargando","Le chariot décharge","A empilhadeira está descarregando","Il muletto sta scaricando","Wózek widłowy rozładowuje"},
+ liftWorks={"The forklift is working","Der Stapler arbeitet","La carretilla está trabajando","Le chariot travaille","A empilhadeira está trabalhando","Il muletto sta lavorando","Wózek widłowy pracuje"},
+ hall3={"Hall 3","Halle 3","Nave 3","Hall 3","Galpão 3","Capannone 3","Hala 3"},
+ sofa={"Sofa","Sofa","Sofá","Canapé","Sofá","Divano","Sofa"},
+ vitrine={"Glass cabinet","Vitrine","Vitrina","Vitrine","Cristaleira","Vetrina","Witryna"},
+ sofaLine={"Sofa line","Sofalinie","Línea de sofás","Ligne de canapés","Linha de sofás","Linea divani","Linia sof"},
+ vitrineLine={"Cabinet line","Vitrinenlinie","Línea de vitrinas","Ligne de vitrines","Linha de cristaleiras","Linea vetrine","Linia witryn"},
+ storage={"Storage","Lager","Almacén","Entrepôt","Armazém","Magazzino","Magazyn"},
+ Walls={"Walls","Wände","Paredes","Murs","Paredes","Pareti","Ściany"},
+ Store={"Central storage","Zentrallager","Almacén central","Entrepôt central","Armazém central","Magazzino centrale","Magazyn centralny"},
+ ZRack={"Storage racks","Lagerregale","Estanterías de almacén","Racks de stockage","Prateleiras do armazém","Scaffali del magazzino","Regały magazynowe"},
+ Dock1={"Dock 1 · Deliveries","Tor 1 · Anlieferung","Muelle 1 · Entradas","Quai 1 · Arrivages","Doca 1 · Entradas","Porta 1 · Arrivi","Brama 1 · Dostawy"},
+ Dock2={"Dock 2 · Finished goods","Tor 2 · Fertigware","Muelle 2 · Producto terminado","Quai 2 · Produits finis","Doca 2 · Produtos prontos","Porta 2 · Prodotti finiti","Brama 2 · Gotowe towary"},
+ Palletizer={"Palletizer","Palettierer","Paletizador","Palettiseur","Paletizador","Pallettizzatore","Paletyzator"},
+ MixOut={"Mixed pallet","Mischpalette","Palé mixto","Palette mixte","Palete misto","Pallet misto","Paleta mieszana"},
+ GoodsSofaKit={"Sofa parts","Sofateile","Piezas de sofá","Pièces de canapé","Peças de sofá","Pezzi di divano","Części sofy"},
+ GoodsSofaSanded={"Sanded sofa parts","Geschliffene Sofateile","Piezas de sofá lijadas","Pièces de canapé poncées","Peças de sofá lixadas","Pezzi di divano levigati","Szlifowane części sofy"},
+ GoodsSofa={"Sofa frame","Sofagestell","Armazón de sofá","Structure de canapé","Estrutura de sofá","Telaio di divano","Stelaż sofy"},
+ GoodsSofaPaint={"Finished sofa","Fertiges Sofa","Sofá terminado","Canapé fini","Sofá pronto","Divano finito","Gotowa sofa"},
+ GoodsSofaCarton={"Packed sofa","Verpacktes Sofa","Sofá embalado","Canapé emballé","Sofá embalado","Divano imballato","Sofa w kartonie"},
+ GoodsVitrineKit={"Cabinet parts","Vitrinenteile","Piezas de vitrina","Pièces de vitrine","Peças de cristaleira","Pezzi di vetrina","Części witryny"},
+ GoodsVitrineSanded={"Sanded cabinet parts","Geschliffene Vitrinenteile","Piezas de vitrina lijadas","Pièces de vitrine poncées","Peças de cristaleira lixadas","Pezzi di vetrina levigati","Szlifowane części witryny"},
+ GoodsVitrine={"Raw glass cabinet","Rohvitrine","Vitrina cruda","Vitrine brute","Cristaleira crua","Vetrina grezza","Surowa witryna"},
+ GoodsVitrinePaint={"Painted glass cabinet","Lackierte Vitrine","Vitrina pintada","Vitrine laquée","Cristaleira pintada","Vetrina laccata","Lakierowana witryna"},
+ GoodsVitrineCarton={"Packed glass cabinet","Verpackte Vitrine","Vitrina embalada","Vitrine emballée","Cristaleira embalada","Vetrina imballata","Witryna w kartonie"},
+ parkDock1={"Park the big truck at dock 1","Den großen Lkw an Tor 1 parken","Aparca el camión grande en el muelle 1","Gare le grand camion au quai 1","Estacione o caminhão grande na doca 1","Parcheggia il camion grande alla porta 1","Zaparkuj dużą ciężarówkę przy bramie 1"},
+ parkDock2={"Park the empty big truck at dock 2","Den leeren großen Lkw an Tor 2 parken","Aparca el camión grande vacío en el muelle 2","Gare le grand camion vide au quai 2","Estacione o caminhão grande vazio na doca 2","Parcheggia il camion grande vuoto alla porta 2","Zaparkuj pustą dużą ciężarówkę przy bramie 2"},
+ takeStored={"Take one package","Ein Paket nehmen","Tomar un paquete","Prendre un colis","Pegar um pacote","Prendi un pacco","Weź jedną paczkę"},
 }
 function L.detect(locale)
  local code=string.lower(string.sub(locale or "",1,2))
@@ -271,14 +297,21 @@ function L.text(code,key)
  if not row and type(key)=="string" then
   -- Names made of two parts: hiring for a station, stations of the chair line, chair goods in the shelf.
   local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
-  -- The second hall: parts of the building, and the closet line with the machines of the table line.
-  local wall,closet=key:match("^H2(%a+)$"),key:match("^Closet(%a+2?)$")
-  if wall then return L.text(code,"hall2").." · "..L.text(code,wall) end
-  if closet then
-   local same=({In="PalletIn",Out="PalletOut",Feed="Feed",Pallet="TablePallet"})[closet]
-   return L.text(code,"closet").." · "..L.text(code,same or "Table"..closet)
+  -- Second and third hall and the storage: parts of the building, and lines with the machines of the table line.
+  local hall,wall=key:match("^([HZ]%d?)(%u%a+)$")
+  local place=({H2="hall2",H3="hall3",Z="storage"})[hall]
+  if place then return L.text(code,place).." · "..L.text(code,wall) end
+  for name,own in {Closet="closet",Sofa="sofa",Vitrine="vitrine"} do
+   local part=key:match("^"..name.."(%a+2?)$")
+   if part then
+    local same=({In="PalletIn",Out="PalletOut",Feed="Feed",Pallet="TablePallet"})[part]
+    return L.text(code,own).." · "..L.text(code,same or "Table"..part)
+   end
+   if key=="Shelf"..name.."Packed" then return L.text(code,"Goods"..name.."Carton") end
   end
-  if key=="ShelfClosetPacked" then return L.text(code,"GoodsClosetCarton") end
+  -- The second worker, jack, shelf and forklift share the name of the first.
+  local twin=({HallShelfB="HallShelf",PorterB="Porter",PorterJackB="PorterJack",Lift2="Lift"})[key]
+  if twin then return L.text(code,twin) end
   local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
   if better then return L.text(code,"upgrade").." · "..L.text(code,better) end
   if packed then return L.text(code,"GoodsTableCarton") end

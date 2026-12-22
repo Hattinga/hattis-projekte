@@ -1,0 +1,2931 @@
+{
+ "asset": "OP_Hall3",
+ "sha256": "a36a738143e1b146c41e6856170a3ce5214210e59de4ac4822df0a1cfa4a3834",
+ "frame": "plot",
+ "triangles": 16396,
+ "groups": {
+  "H3Front": 2458,
+  "H3Right": 1842,
+  "R3Link": 892,
+  "R3Pal": 1428,
+  "R3PalBeam": 224,
+  "R3PalGrip": 564,
+  "ZBase": 554,
+  "ZDock1": 1032,
+  "ZDock1LampG": 44,
+  "ZDock1LampR": 44,
+  "ZDock2": 1092,
+  "ZDock2LampG": 44,
+  "ZDock2LampR": 44,
+  "ZLights": 704,
+  "ZRack": 2136,
+  "ZRoof": 1164,
+  "ZWalls": 2130
+ },
+ "objects": {
+  "H3Front_819298": {
+   "center": [
+    -22.985,
+    18.1281,
+    3.74
+   ],
+   "size": [
+    31.47,
+    2.7038,
+    6.76
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 246,
+   "frame": "plot"
+  },
+  "H3Front_9A6238": {
+   "center": [
+    -20.7775,
+    18.6225,
+    3.73
+   ],
+   "size": [
+    25.865,
+    0.875,
+    6.46
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 218,
+   "frame": "plot"
+  },
+  "H3Front_BE8452": {
+   "center": [
+    -26.731,
+    17.85,
+    3.75
+   ],
+   "size": [
+    23.728,
+    2.42,
+    6.5
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 278,
+   "frame": "plot"
+  },
+  "H3Front_3855FA": {
+   "center": [
+    -23.0,
+    17.93,
+    3.85
+   ],
+   "size": [
+    32.2,
+    2.94,
+    6.3
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176,
+   "frame": "plot"
+  },
+  "H3Front_EBECE4": {
+   "center": [
+    -22.9275,
+    18.65,
+    3.51
+   ],
+   "size": [
+    31.335,
+    1.2,
+    6.12
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 488,
+   "frame": "plot"
+  },
+  "H3Front_749DAC": {
+   "center": [
+    -23.1325,
+    19.13,
+    2.8
+   ],
+   "size": [
+    30.335,
+    0.024,
+    3.87
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 52,
+   "frame": "plot"
+  },
+  "H3Front_FCF6DA": {
+   "center": [
+    -22.4288,
+    18.3239,
+    3.3933
+   ],
+   "size": [
+    22.7424,
+    0.2179,
+    4.1866
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 80,
+   "frame": "plot"
+  },
+  "H3Front_263745": {
+   "center": [
+    -23.045,
+    17.97,
+    3.52
+   ],
+   "size": [
+    31.61,
+    2.78,
+    7.04
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 920,
+   "frame": "plot"
+  },
+  "H3Right_819298": {
+   "center": [
+    -6.825,
+    29.0,
+    2.9755
+   ],
+   "size": [
+    0.75,
+    19.68,
+    5.969
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304,
+   "frame": "plot"
+  },
+  "H3Right_BE8452": {
+   "center": [
+    -7.02,
+    29.0,
+    3.625
+   ],
+   "size": [
+    0.06,
+    19.35,
+    2.33
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "H3Right_3855FA": {
+   "center": [
+    -7.01,
+    29.0,
+    2.22
+   ],
+   "size": [
+    0.08,
+    19.3,
+    0.22
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "H3Right_EBECE4": {
+   "center": [
+    -7.115,
+    29.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    19.35,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 400,
+   "frame": "plot"
+  },
+  "H3Right_749DAC": {
+   "center": [
+    -7.12,
+    29.0,
+    3.62
+   ],
+   "size": [
+    0.024,
+    18.69,
+    2.23
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "H3Right_263745": {
+   "center": [
+    -7.02,
+    29.0,
+    2.9925
+   ],
+   "size": [
+    0.64,
+    20.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 890,
+   "frame": "plot"
+  },
+  "R3Link_3855FA": {
+   "center": [
+    -6.39,
+    29.73,
+    2.7225
+   ],
+   "size": [
+    0.63,
+    6.79,
+    0.135
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96,
+   "frame": "plot"
+  },
+  "R3Link_B1BFC5": {
+   "center": [
+    -6.39,
+    29.73,
+    3.055
+   ],
+   "size": [
+    0.604,
+    6.3,
+    0.79
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "R3Link_FF9A1F": {
+   "center": [
+    -6.39,
+    29.61,
+    2.39
+   ],
+   "size": [
+    0.788,
+    7.168,
+    2.58
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 296,
+   "frame": "plot"
+  },
+  "R3Link_151C27": {
+   "center": [
+    -6.39,
+    29.61,
+    1.3715
+   ],
+   "size": [
+    0.83,
+    7.21,
+    2.711
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132,
+   "frame": "plot"
+  },
+  "R3Link_263745": {
+   "center": [
+    -6.4625,
+    29.61,
+    2.065
+   ],
+   "size": [
+    0.925,
+    7.16,
+    4.07
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 320,
+   "frame": "plot"
+  },
+  "R3Pal_3855FA": {
+   "center": [
+    -5.323,
+    33.705,
+    1.748
+   ],
+   "size": [
+    2.786,
+    2.42,
+    3.444
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 156,
+   "frame": "plot"
+  },
+  "R3Pal_749DAC": {
+   "center": [
+    -4.81,
+    33.5,
+    1.335
+   ],
+   "size": [
+    1.51,
+    1.912,
+    0.85
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 24,
+   "frame": "plot"
+  },
+  "R3Pal_B1BFC5": {
+   "center": [
+    -5.41,
+    33.7155,
+    2.2175
+   ],
+   "size": [
+    2.66,
+    2.371,
+    2.755
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 324,
+   "frame": "plot"
+  },
+  "R3Pal_FF9A1F": {
+   "center": [
+    -5.35,
+    33.56,
+    1.845
+   ],
+   "size": [
+    2.85,
+    2.14,
+    3.65
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "R3Pal_F8FAFC": {
+   "center": [
+    -4.755,
+    33.619,
+    0.845
+   ],
+   "size": [
+    1.63,
+    2.162,
+    1.41
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68,
+   "frame": "plot"
+  },
+  "R3Pal_1C3A5C": {
+   "center": [
+    -3.9335,
+    33.77,
+    2.33
+   ],
+   "size": [
+    0.017,
+    1.82,
+    2.02
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "hex": "1C3A5C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 24,
+   "frame": "plot"
+  },
+  "R3Pal_151C27": {
+   "center": [
+    -6.39,
+    33.6675,
+    0.027
+   ],
+   "size": [
+    0.6,
+    2.235,
+    0.022
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 72,
+   "frame": "plot"
+  },
+  "R3Pal_263745": {
+   "center": [
+    -5.3425,
+    33.7055,
+    1.793
+   ],
+   "size": [
+    2.835,
+    2.459,
+    3.554
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 600,
+   "frame": "plot"
+  },
+  "R3PalBeam_3855FA": {
+   "center": [
+    -4.7,
+    33.5,
+    3.69
+   ],
+   "size": [
+    0.356,
+    1.4,
+    0.09
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 24,
+   "frame": "plot"
+  },
+  "R3PalBeam_B1BFC5": {
+   "center": [
+    -4.7,
+    33.5,
+    3.69
+   ],
+   "size": [
+    0.184,
+    0.6,
+    0.07
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 24,
+   "frame": "plot"
+  },
+  "R3PalBeam_FF9A1F": {
+   "center": [
+    -4.7,
+    33.5,
+    3.696
+   ],
+   "size": [
+    0.42,
+    2.05,
+    0.198
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88,
+   "frame": "plot"
+  },
+  "R3PalBeam_263745": {
+   "center": [
+    -4.7,
+    33.5,
+    3.69
+   ],
+   "size": [
+    0.34,
+    2.02,
+    0.16
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88,
+   "frame": "plot"
+  },
+  "R3PalGrip_3855FA": {
+   "center": [
+    -4.7,
+    33.5,
+    1.995
+   ],
+   "size": [
+    0.32,
+    0.26,
+    0.13
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "R3PalGrip_FF9A1F": {
+   "center": [
+    -4.7,
+    33.5,
+    3.5125
+   ],
+   "size": [
+    0.552,
+    0.32,
+    3.235
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68,
+   "frame": "plot"
+  },
+  "R3PalGrip_F8FAFC": {
+   "center": [
+    -4.7,
+    33.5,
+    3.555
+   ],
+   "size": [
+    0.11,
+    0.11,
+    3.07
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "R3PalGrip_151C27": {
+   "center": [
+    -4.7,
+    33.5,
+    1.8725
+   ],
+   "size": [
+    0.51,
+    0.35,
+    0.045
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 168,
+   "frame": "plot"
+  },
+  "R3PalGrip_263745": {
+   "center": [
+    -4.7,
+    33.5,
+    3.45
+   ],
+   "size": [
+    0.54,
+    0.36,
+    3.12
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 240,
+   "frame": "plot"
+  },
+  "ZBase_7E888C": {
+   "center": [
+    24.0,
+    -20.5,
+    0.0075
+   ],
+   "size": [
+    26.0,
+    13.0,
+    0.065
+   ],
+   "color": [
+    126,
+    136,
+    140
+   ],
+   "hex": "7E888C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 118,
+   "frame": "plot"
+  },
+  "ZBase_B9C0C2": {
+   "center": [
+    24.0,
+    -20.5,
+    0.04
+   ],
+   "size": [
+    25.35,
+    12.35,
+    0.0
+   ],
+   "color": [
+    185,
+    192,
+    194
+   ],
+   "hex": "B9C0C2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36,
+   "frame": "plot"
+  },
+  "ZBase_F3B62F": {
+   "center": [
+    23.945,
+    -20.525,
+    0.044
+   ],
+   "size": [
+    17.69,
+    12.15,
+    0.012
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 184,
+   "frame": "plot"
+  },
+  "ZBase_F4F1E4": {
+   "center": [
+    22.9,
+    -18.7,
+    0.044
+   ],
+   "size": [
+    21.8,
+    8.2,
+    0.012
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "hex": "F4F1E4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 216,
+   "frame": "plot"
+  },
+  "ZDock1_3C515D": {
+   "center": [
+    17.9903,
+    -27.005,
+    2.2375
+   ],
+   "size": [
+    6.2406,
+    1.65,
+    4.405
+   ],
+   "color": [
+    60,
+    81,
+    93
+   ],
+   "hex": "3C515D",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132,
+   "frame": "plot"
+  },
+  "ZDock1_9A6238": {
+   "center": [
+    17.5,
+    -27.1625,
+    4.645
+   ],
+   "size": [
+    4.94,
+    0.025,
+    0.79
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60,
+   "frame": "plot"
+  },
+  "ZDock1_BE8452": {
+   "center": [
+    17.5,
+    -27.09,
+    4.645
+   ],
+   "size": [
+    5.84,
+    0.14,
+    0.85
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "ZDock1_3855FA": {
+   "center": [
+    17.5,
+    -27.395,
+    3.39
+   ],
+   "size": [
+    5.84,
+    0.73,
+    4.98
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 62,
+   "frame": "plot"
+  },
+  "ZDock1_CCD4CE": {
+   "center": [
+    17.5,
+    -26.58,
+    3.85
+   ],
+   "size": [
+    5.0,
+    0.06,
+    0.3
+   ],
+   "color": [
+    204,
+    212,
+    206
+   ],
+   "hex": "CCD4CE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 8,
+   "frame": "plot"
+  },
+  "ZDock1_EBECE4": {
+   "center": [
+    18.895,
+    -27.61,
+    4.11
+   ],
+   "size": [
+    4.63,
+    0.38,
+    3.7
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 59,
+   "frame": "plot"
+  },
+  "ZDock1_F3B62F": {
+   "center": [
+    17.5,
+    -29.28,
+    2.1805
+   ],
+   "size": [
+    6.17,
+    6.04,
+    4.319
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 238,
+   "frame": "plot"
+  },
+  "ZDock1_F4F1E4": {
+   "center": [
+    17.5,
+    -34.2,
+    0.0335
+   ],
+   "size": [
+    9.6,
+    3.2,
+    0.025
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "hex": "F4F1E4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 83,
+   "frame": "plot"
+  },
+  "ZDock1_FCF6DA": {
+   "center": [
+    17.5,
+    -27.3675,
+    2.4
+   ],
+   "size": [
+    5.52,
+    0.035,
+    2.4
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 36,
+   "frame": "plot"
+  },
+  "ZDock1_263745": {
+   "center": [
+    17.7725,
+    -27.3325,
+    2.2
+   ],
+   "size": [
+    6.795,
+    1.585,
+    4.4
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 314,
+   "frame": "plot"
+  },
+  "ZDock1LampG_10B673": {
+   "center": [
+    20.92,
+    -27.642,
+    2.59
+   ],
+   "size": [
+    0.3284,
+    0.046,
+    0.3284
+   ],
+   "color": [
+    16,
+    182,
+    115
+   ],
+   "hex": "10B673",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "ZDock1LampR_E5484D": {
+   "center": [
+    20.92,
+    -27.642,
+    3.11
+   ],
+   "size": [
+    0.3284,
+    0.046,
+    0.3284
+   ],
+   "color": [
+    229,
+    72,
+    77
+   ],
+   "hex": "E5484D",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "ZDock2_3C515D": {
+   "center": [
+    30.9903,
+    -27.005,
+    2.2375
+   ],
+   "size": [
+    6.2406,
+    1.65,
+    4.405
+   ],
+   "color": [
+    60,
+    81,
+    93
+   ],
+   "hex": "3C515D",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132,
+   "frame": "plot"
+  },
+  "ZDock2_9A6238": {
+   "center": [
+    30.5,
+    -27.1625,
+    4.645
+   ],
+   "size": [
+    4.94,
+    0.025,
+    0.79
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60,
+   "frame": "plot"
+  },
+  "ZDock2_BE8452": {
+   "center": [
+    30.5,
+    -27.09,
+    4.645
+   ],
+   "size": [
+    5.84,
+    0.14,
+    0.85
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "ZDock2_3855FA": {
+   "center": [
+    30.5,
+    -27.395,
+    3.39
+   ],
+   "size": [
+    5.84,
+    0.73,
+    4.98
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 62,
+   "frame": "plot"
+  },
+  "ZDock2_CCD4CE": {
+   "center": [
+    30.5,
+    -26.58,
+    3.85
+   ],
+   "size": [
+    5.0,
+    0.06,
+    0.3
+   ],
+   "color": [
+    204,
+    212,
+    206
+   ],
+   "hex": "CCD4CE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 8,
+   "frame": "plot"
+  },
+  "ZDock2_EBECE4": {
+   "center": [
+    31.895,
+    -27.61,
+    4.11
+   ],
+   "size": [
+    4.63,
+    0.38,
+    3.7
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 89,
+   "frame": "plot"
+  },
+  "ZDock2_F3B62F": {
+   "center": [
+    30.5,
+    -29.28,
+    2.1805
+   ],
+   "size": [
+    6.17,
+    6.04,
+    4.319
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 238,
+   "frame": "plot"
+  },
+  "ZDock2_F4F1E4": {
+   "center": [
+    30.5,
+    -34.2,
+    0.0335
+   ],
+   "size": [
+    9.6,
+    3.2,
+    0.025
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "hex": "F4F1E4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 113,
+   "frame": "plot"
+  },
+  "ZDock2_FCF6DA": {
+   "center": [
+    30.5,
+    -27.3675,
+    2.4
+   ],
+   "size": [
+    5.52,
+    0.035,
+    2.4
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 36,
+   "frame": "plot"
+  },
+  "ZDock2_263745": {
+   "center": [
+    30.7725,
+    -27.3325,
+    2.2
+   ],
+   "size": [
+    6.795,
+    1.585,
+    4.4
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 314,
+   "frame": "plot"
+  },
+  "ZDock2LampG_10B673": {
+   "center": [
+    33.92,
+    -27.642,
+    2.59
+   ],
+   "size": [
+    0.3284,
+    0.046,
+    0.3284
+   ],
+   "color": [
+    16,
+    182,
+    115
+   ],
+   "hex": "10B673",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "ZDock2LampR_E5484D": {
+   "center": [
+    33.92,
+    -27.642,
+    3.11
+   ],
+   "size": [
+    0.3284,
+    0.046,
+    0.3284
+   ],
+   "color": [
+    229,
+    72,
+    77
+   ],
+   "hex": "E5484D",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44,
+   "frame": "plot"
+  },
+  "ZLights_FCF6DA": {
+   "center": [
+    23.1693,
+    -20.5,
+    4.4585
+   ],
+   "size": [
+    22.3386,
+    14.7172,
+    0.207
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 248,
+   "frame": "plot"
+  },
+  "ZLights_263745": {
+   "center": [
+    23.1424,
+    -20.5,
+    4.795
+   ],
+   "size": [
+    22.4848,
+    14.8096,
+    0.75
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 456,
+   "frame": "plot"
+  },
+  "ZRack_3855FA": {
+   "center": [
+    24.0,
+    -20.5,
+    1.673
+   ],
+   "size": [
+    2.95,
+    11.89,
+    3.254
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96,
+   "frame": "plot"
+  },
+  "ZRack_B1BFC5": {
+   "center": [
+    24.0,
+    -20.5,
+    1.005
+   ],
+   "size": [
+    2.43,
+    11.86,
+    1.79
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 288,
+   "frame": "plot"
+  },
+  "ZRack_FF9A1F": {
+   "center": [
+    24.0,
+    -20.5,
+    0.9635
+   ],
+   "size": [
+    3.01,
+    11.856,
+    1.849
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 576,
+   "frame": "plot"
+  },
+  "ZRack_F8FAFC": {
+   "center": [
+    24.0,
+    -20.5,
+    1.829
+   ],
+   "size": [
+    1.998,
+    9.746,
+    0.048
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144,
+   "frame": "plot"
+  },
+  "ZRack_151C27": {
+   "center": [
+    24.0,
+    -20.5,
+    0.25
+   ],
+   "size": [
+    3.014,
+    9.56,
+    0.22
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96,
+   "frame": "plot"
+  },
+  "ZRack_263745": {
+   "center": [
+    24.0,
+    -20.5,
+    1.638
+   ],
+   "size": [
+    3.04,
+    12.18,
+    3.204
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 936,
+   "frame": "plot"
+  },
+  "ZRoof_819298": {
+   "center": [
+    24.0,
+    -20.5,
+    5.935
+   ],
+   "size": [
+    27.16,
+    14.14,
+    1.07
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 280,
+   "frame": "plot"
+  },
+  "ZRoof_9AA8AE": {
+   "center": [
+    24.0,
+    -20.5,
+    5.31
+   ],
+   "size": [
+    26.8,
+    13.8,
+    0.22
+   ],
+   "color": [
+    154,
+    168,
+    174
+   ],
+   "hex": "9AA8AE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 28,
+   "frame": "plot"
+  },
+  "ZRoof_3855FA": {
+   "center": [
+    24.0,
+    -20.5,
+    5.48
+   ],
+   "size": [
+    26.84,
+    14.12,
+    0.44
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20,
+   "frame": "plot"
+  },
+  "ZRoof_EBECE4": {
+   "center": [
+    24.0,
+    -20.5,
+    5.7825
+   ],
+   "size": [
+    25.4,
+    12.16,
+    1.235
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 212,
+   "frame": "plot"
+  },
+  "ZRoof_749DAC": {
+   "center": [
+    24.0,
+    -20.5,
+    5.995
+   ],
+   "size": [
+    20.0,
+    3.16,
+    0.71
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 20,
+   "frame": "plot"
+  },
+  "ZRoof_263745": {
+   "center": [
+    24.0,
+    -20.5,
+    5.475
+   ],
+   "size": [
+    27.0,
+    14.0,
+    1.75
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 604,
+   "frame": "plot"
+  },
+  "ZWalls_3C515D": {
+   "center": [
+    14.05,
+    -14.505,
+    4.16
+   ],
+   "size": [
+    4.96,
+    0.35,
+    0.48
+   ],
+   "color": [
+    60,
+    81,
+    93
+   ],
+   "hex": "3C515D",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 28,
+   "frame": "plot"
+  },
+  "ZWalls_819298": {
+   "center": [
+    24.0,
+    -20.5,
+    2.78
+   ],
+   "size": [
+    25.92,
+    12.9,
+    4.84
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 146,
+   "frame": "plot"
+  },
+  "ZWalls_9A6238": {
+   "center": [
+    24.2206,
+    -27.05,
+    2.79
+   ],
+   "size": [
+    6.7575,
+    0.16,
+    4.58
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60,
+   "frame": "plot"
+  },
+  "ZWalls_BE8452": {
+   "center": [
+    23.7794,
+    -27.02,
+    2.79
+   ],
+   "size": [
+    6.7575,
+    0.1,
+    4.58
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 100,
+   "frame": "plot"
+  },
+  "ZWalls_3855FA": {
+   "center": [
+    24.0,
+    -20.425,
+    2.685
+   ],
+   "size": [
+    26.06,
+    13.19,
+    3.47
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176,
+   "frame": "plot"
+  },
+  "ZWalls_CCD4CE": {
+   "center": [
+    14.05,
+    -14.375,
+    3.83
+   ],
+   "size": [
+    4.88,
+    0.05,
+    0.26
+   ],
+   "color": [
+    204,
+    212,
+    206
+   ],
+   "hex": "CCD4CE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 8,
+   "frame": "plot"
+  },
+  "ZWalls_EBECE4": {
+   "center": [
+    24.0,
+    -20.5,
+    2.795
+   ],
+   "size": [
+    26.02,
+    13.0,
+    4.69
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 680,
+   "frame": "plot"
+  },
+  "ZWalls_F3B62F": {
+   "center": [
+    14.065,
+    -13.38,
+    0.61
+   ],
+   "size": [
+    5.78,
+    0.21,
+    1.1
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 76,
+   "frame": "plot"
+  },
+  "ZWalls_749DAC": {
+   "center": [
+    24.0,
+    -18.259,
+    3.75
+   ],
+   "size": [
+    25.784,
+    8.282,
+    1.42
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "ZWalls_263745": {
+   "center": [
+    24.0,
+    -20.1575,
+    2.61
+   ],
+   "size": [
+    26.18,
+    13.845,
+    5.22
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 808,
+   "frame": "plot"
+  }
+ },
+ "collisionFormat": "[x,y,width,depth,height,bottom]",
+ "collision": {
+  "H3Front": [
+   [
+    -36.13,
+    19.13,
+    5.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    -17.87,
+    19.13,
+    21.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    -31,
+    18.45,
+    5,
+    2.4,
+    1.31,
+    4.65
+   ]
+  ],
+  "H3Right": [
+   [
+    -7.12,
+    29,
+    0.29,
+    20,
+    5.96,
+    0
+   ]
+  ],
+  "ZBase": [
+   [
+    24,
+    -20.5,
+    26,
+    13,
+    0.065,
+    -0.025
+   ]
+  ],
+  "ZWalls": [
+   [
+    11.28,
+    -13.38,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    16.85,
+    -13.38,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    11.12,
+    -20.5,
+    0.42,
+    13,
+    5.2,
+    0
+   ],
+   [
+    36.88,
+    -20.5,
+    0.42,
+    13,
+    5.2,
+    0
+   ],
+   [
+    13.0,
+    -26.87,
+    4,
+    0.42,
+    5.2,
+    0
+   ],
+   [
+    24.0,
+    -26.87,
+    8,
+    0.42,
+    5.2,
+    0
+   ],
+   [
+    35.0,
+    -26.87,
+    4,
+    0.42,
+    5.2,
+    0
+   ],
+   [
+    17.5,
+    -26.87,
+    5,
+    0.34,
+    1.3,
+    3.9
+   ],
+   [
+    30.5,
+    -26.87,
+    5,
+    0.34,
+    1.3,
+    3.9
+   ],
+   [
+    26.775,
+    -14.13,
+    20.45,
+    0.42,
+    5.2,
+    0
+   ],
+   [
+    11.275,
+    -14.13,
+    0.55,
+    0.42,
+    5.2,
+    0
+   ],
+   [
+    14.05,
+    -14.23,
+    5.0,
+    0.9,
+    1.56,
+    3.64
+   ]
+  ],
+  "ZRoof": [
+   [
+    24,
+    -20.5,
+    27,
+    14,
+    0.6,
+    5.2
+   ]
+  ],
+  "ZDock1": [
+   [
+    14.52,
+    -27.98,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    14.77,
+    -27.2,
+    0.44,
+    0.4,
+    3.9,
+    0
+   ],
+   [
+    20.48,
+    -27.98,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    20.23,
+    -27.2,
+    0.44,
+    0.4,
+    3.9,
+    0
+   ],
+   [
+    20.92,
+    -27.4,
+    0.58,
+    0.6,
+    1.18,
+    2.26
+   ],
+   [
+    17.5,
+    -27.65,
+    1.9,
+    0.3,
+    1.8,
+    4.18
+   ]
+  ],
+  "ZDock2": [
+   [
+    27.52,
+    -27.98,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    27.77,
+    -27.2,
+    0.44,
+    0.4,
+    3.9,
+    0
+   ],
+   [
+    33.48,
+    -27.98,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    33.23,
+    -27.2,
+    0.44,
+    0.4,
+    3.9,
+    0
+   ],
+   [
+    33.92,
+    -27.4,
+    0.58,
+    0.6,
+    1.18,
+    2.26
+   ],
+   [
+    30.5,
+    -27.65,
+    1.9,
+    0.3,
+    1.8,
+    4.18
+   ]
+  ],
+  "ZRack": [
+   [
+    24,
+    -15.1,
+    3.0,
+    1.15,
+    0.14,
+    0
+   ],
+   [
+    24,
+    -15.1,
+    3.0,
+    1.15,
+    0.12,
+    1.78
+   ],
+   [
+    22.57,
+    -15.1,
+    0.12,
+    1.15,
+    3.3,
+    0
+   ],
+   [
+    25.43,
+    -15.1,
+    0.12,
+    1.15,
+    3.3,
+    0
+   ],
+   [
+    24,
+    -14.47,
+    2.8,
+    0.05,
+    3.3,
+    0
+   ],
+   [
+    24,
+    -25.9,
+    3.0,
+    1.15,
+    0.14,
+    0
+   ],
+   [
+    24,
+    -25.9,
+    3.0,
+    1.15,
+    0.12,
+    1.78
+   ],
+   [
+    22.57,
+    -25.9,
+    0.12,
+    1.15,
+    3.3,
+    0
+   ],
+   [
+    25.43,
+    -25.9,
+    0.12,
+    1.15,
+    3.3,
+    0
+   ],
+   [
+    24,
+    -26.53,
+    2.8,
+    0.05,
+    3.3,
+    0
+   ]
+  ],
+  "R3Link": [
+   [
+    -6.75,
+    26.06,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.75,
+    27.14,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.03,
+    26.06,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.03,
+    27.14,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.75,
+    32.56,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.75,
+    33.16,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.03,
+    32.56,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ],
+   [
+    -6.03,
+    33.16,
+    0.06,
+    0.06,
+    3.45,
+    0
+   ]
+  ],
+  "R3Pal": [
+   [
+    -6.39,
+    33.718,
+    0.66,
+    2.435,
+    0.93,
+    0
+   ],
+   [
+    -4.0,
+    32.55,
+    0.12,
+    0.12,
+    3.46,
+    0
+   ],
+   [
+    -5.62,
+    32.55,
+    0.12,
+    0.12,
+    3.46,
+    0
+   ],
+   [
+    -4.81,
+    32.55,
+    1.5,
+    0.06,
+    1.81,
+    0
+   ],
+   [
+    -4.0,
+    34.45,
+    0.12,
+    0.12,
+    3.46,
+    0
+   ],
+   [
+    -5.62,
+    34.45,
+    0.12,
+    0.12,
+    3.46,
+    0
+   ],
+   [
+    -4.81,
+    34.45,
+    1.5,
+    0.06,
+    1.81,
+    0
+   ]
+  ]
+ },
+ "anchors": {
+  "H3Front": {
+   "opening": [
+    -31,
+    19.4,
+    0.025,
+    5.0,
+    4.48
+   ]
+  },
+  "H3Right": {
+   "hatches": [
+    [
+     -7.119999999999997,
+     23.200000000000003,
+     0.9
+    ],
+    [
+     -7.119999999999997,
+     26.6,
+     0.9
+    ],
+    [
+     -7.119999999999997,
+     32.0,
+     0.9
+    ],
+    [
+     -7.119999999999997,
+     35.4,
+     0.9
+    ]
+   ],
+   "hatchSize": [
+    0.8,
+    0.7
+   ],
+   "lines": [
+    "Vitrine ein",
+    "Vitrine aus",
+    "Sofa ein",
+    "Sofa aus"
+   ],
+   "note": "Luke = Rahmen in der Wand, Flaeche bleibt geschlossen. Blende und Streifen gehoeren zu TSaw0 und TPack0"
+  },
+  "ZWalls": {
+   "gates": {
+    "front1": [
+     17.5,
+     -26.87,
+     0.04,
+     5.0,
+     3.9
+    ],
+    "front2": [
+     30.5,
+     -26.87,
+     0.04,
+     5.0,
+     3.9
+    ],
+    "rear": [
+     14.05,
+     -14.13,
+     0.04,
+     5.0,
+     3.6399999999999997
+    ]
+   },
+   "gateFormat": "[x,y,Boden,Breite,lichte Hoehe]"
+  },
+  "ZDock1": {
+   "truck": [
+    17.5,
+    -34.2,
+    0.022
+   ],
+   "truckAxis": "x",
+   "truckStand": [
+    9.6,
+    3.2
+   ],
+   "truckSides": "beide Richtungen",
+   "gate": [
+    17.5,
+    -26.87,
+    0.04,
+    5.0,
+    3.63
+   ],
+   "lift": [
+    17.5,
+    -29.8,
+    0.022
+   ],
+   "loadFrom": "+y",
+   "liftAtTruck": -32.13,
+   "sign": [
+    17.5,
+    -27.8,
+    5.07
+   ],
+   "lamps": {
+    "red": {
+     "group": "ZDock1LampR",
+     "center": [
+      20.92,
+      -27.642,
+      3.11
+     ]
+    },
+    "green": {
+     "group": "ZDock1LampG",
+     "center": [
+      20.92,
+      -27.642,
+      2.59
+     ]
+    }
+   },
+   "bollards": [
+    [
+     14.52,
+     -27.98
+    ],
+    [
+     20.48,
+     -27.98
+    ]
+   ]
+  },
+  "ZDock2": {
+   "truck": [
+    30.5,
+    -34.2,
+    0.022
+   ],
+   "truckAxis": "x",
+   "truckStand": [
+    9.6,
+    3.2
+   ],
+   "truckSides": "beide Richtungen",
+   "gate": [
+    30.5,
+    -26.87,
+    0.04,
+    5.0,
+    3.63
+   ],
+   "lift": [
+    30.5,
+    -29.8,
+    0.022
+   ],
+   "loadFrom": "+y",
+   "liftAtTruck": -32.13,
+   "sign": [
+    30.5,
+    -27.8,
+    5.07
+   ],
+   "lamps": {
+    "red": {
+     "group": "ZDock2LampR",
+     "center": [
+      33.92,
+      -27.642,
+      3.11
+     ]
+    },
+    "green": {
+     "group": "ZDock2LampG",
+     "center": [
+      33.92,
+      -27.642,
+      2.59
+     ]
+    }
+   },
+   "bollards": [
+    [
+     27.52,
+     -27.98
+    ],
+    [
+     33.48,
+     -27.98
+    ]
+   ]
+  },
+  "ZRack": {
+   "pallets": [
+    {
+     "point": [
+      23.1,
+      -15.1,
+      0.14
+     ],
+     "row": 1,
+     "level": 1,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      24.0,
+      -15.1,
+      0.14
+     ],
+     "row": 1,
+     "level": 1,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      24.9,
+      -15.1,
+      0.14
+     ],
+     "row": 1,
+     "level": 1,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      23.1,
+      -15.1,
+      1.9
+     ],
+     "row": 1,
+     "level": 2,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      24.0,
+      -15.1,
+      1.9
+     ],
+     "row": 1,
+     "level": 2,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      24.9,
+      -15.1,
+      1.9
+     ],
+     "row": 1,
+     "level": 2,
+     "insert": "+y"
+    },
+    {
+     "point": [
+      24.9,
+      -25.9,
+      0.14
+     ],
+     "row": 2,
+     "level": 1,
+     "insert": "-y"
+    },
+    {
+     "point": [
+      24.0,
+      -25.9,
+      0.14
+     ],
+     "row": 2,
+     "level": 1,
+     "insert": "-y"
+    },
+    {
+     "point": [
+      23.1,
+      -25.9,
+      0.14
+     ],
+     "row": 2,
+     "level": 1,
+     "insert": "-y"
+    },
+    {
+     "point": [
+      24.9,
+      -25.9,
+      1.9
+     ],
+     "row": 2,
+     "level": 2,
+     "insert": "-y"
+    },
+    {
+     "point": [
+      24.0,
+      -25.9,
+      1.9
+     ],
+     "row": 2,
+     "level": 2,
+     "insert": "-y"
+    },
+    {
+     "point": [
+      23.1,
+      -25.9,
+      1.9
+     ],
+     "row": 2,
+     "level": 2,
+     "insert": "-y"
+    }
+   ],
+   "palletSize": [
+    0.8,
+    1.2,
+    0.144
+   ],
+   "loadHeight": [
+    1.48,
+    1.5
+   ],
+   "aisle": 9.6,
+   "note": "Mitte der Palettenunterseite, lange Seite entlang y. loadHeight = groesste Hoehe ueber Palettenunterkante je Ebene beim Einfahren mit 0,12 m Hub"
+  },
+  "R3Link": {
+   "belt": [
+    [
+     -6.39,
+     26.6,
+     0.9
+    ],
+    [
+     -6.39,
+     26.6,
+     2.73
+    ],
+    [
+     -6.39,
+     32.86,
+     2.73
+    ],
+    [
+     -6.39,
+     32.86,
+     0.9
+    ],
+    [
+     -6.39,
+     33.5,
+     0.9
+    ]
+   ],
+   "top": 2.73,
+   "lowerEdge": 2.605,
+   "maxCarton": 0.5,
+   "note": "Weg der Vitrinenkartons. Letztes Stueck laeuft auf dem Rollengang von R3Pal"
+  },
+  "R3Pal": {
+   "pallet": [
+    -4.7,
+    33.5,
+    0.022
+   ],
+   "palletSize": [
+    1.2,
+    0.8,
+    0.144
+   ],
+   "insert": "-x",
+   "liftAt": [
+    -2.63,
+    33.5
+   ],
+   "magazines": [
+    [
+     -4.7,
+     28.8
+    ],
+    [
+     -4.7,
+     37.6
+    ]
+   ],
+   "pick": [
+    -6.39,
+    33.5,
+    0.902
+   ],
+   "sofaBelt": [
+    [
+     -6.39,
+     35.4,
+     0.9
+    ],
+    [
+     -6.39,
+     33.5,
+     0.902
+    ]
+   ],
+   "display": [
+    -3.923,
+    33.5,
+    3.05
+   ],
+   "displaySize": [
+    1.28,
+    0.58
+   ],
+   "displayFacing": "+x",
+   "maxLoad": 1.4,
+   "note": "Kartons auf Rollengang hoechstens 0,50 m breit"
+  },
+  "R3PalGrip": {
+   "rest": [
+    -4.7,
+    33.5,
+    1.85
+   ],
+   "contact": "Unterkante der Sauger = Oberkante Karton"
+  }
+ },
+ "move": {
+  "R3PalBeam": {
+   "axes": [
+    "x"
+   ],
+   "travel": {
+    "x": [
+     -1.69,
+     0.3
+    ]
+   }
+  },
+  "R3PalGrip": {
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "travel": {
+    "x": [
+     -1.69,
+     0.3
+    ],
+    "y": [
+     -0.2,
+     0.2
+    ],
+    "z": [
+     -1.28,
+     0
+    ]
+   },
+   "note": "Schieben, nicht drehen. y nur ueber der Palette (x ab -0,35), am Hubgeruest y = 0. x laeuft gemeinsam mit R3PalBeam. Zum Fahren in x Karton-Unterkante ueber der Ladung halten"
+  }
+ },
+ "hall2Shift": [
+  -43,
+  0
+ ],
+ "hall2Reuse": [
+  "H2Base",
+  "H2Left",
+  "H2Back",
+  "H2Roof",
+  "H2Gate",
+  "H2Lights",
+  "H2Shelf"
+ ],
+ "lineShift": {
+  "Sofa": [
+   0,
+   23.2
+  ],
+  "Vitrine": [
+   0,
+   14.4
+  ]
+ },
+ "replaces": [
+  "H2Front (nur Halle 3)",
+  "H2Right (nur Halle 3)"
+ ],
+ "frames": {
+  "H3Front": "plot",
+  "H3Right": "plot",
+  "R3Link": "plot",
+  "R3Pal": "plot",
+  "R3PalBeam": "plot",
+  "R3PalGrip": "plot",
+  "ZBase": "plot",
+  "ZDock1": "plot",
+  "ZDock1LampG": "plot",
+  "ZDock1LampR": "plot",
+  "ZDock2": "plot",
+  "ZDock2LampG": "plot",
+  "ZDock2LampR": "plot",
+  "ZLights": "plot",
+  "ZRack": "plot",
+  "ZRoof": "plot",
+  "ZWalls": "plot"
+ }
+}

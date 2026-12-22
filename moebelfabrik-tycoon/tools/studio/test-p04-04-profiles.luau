@@ -12,7 +12,7 @@ folder.Name="P0404TestCopy_" .. Http:GenerateGUID(false)
 folder.Parent=ServerScriptService
 
 local loaded, summary=xpcall(function(): any
-	for _,name in {"State", "Actions", "Transfers", "Profiles"} do
+	for _,name in {"Recipes", "Equipment", "State", "Actions", "Transfers", "Profiles"} do
 		local module=source:FindFirstChild(name)
 		assert(module and module:IsA("ModuleScript"), "Missing ModuleScript " .. name)
 		module:Clone().Parent=folder
