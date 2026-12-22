@@ -94,6 +94,7 @@ local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stoo
  VitrineBausatz="GoodsVitrineKit",VitrineGeschliffen="GoodsVitrineSanded",Rohvitrine="GoodsVitrine",VitrineFertig="GoodsVitrinePaint",VitrineKarton="GoodsVitrineCarton",
  BettBausatz="GoodsBedKit",BettGeschliffen="GoodsBedSanded",Rohbett="GoodsBed",BettFertig="GoodsBedPaint",BettKarton="GoodsBedCarton",
  KommodeBausatz="GoodsDresserKit",KommodeGeschliffen="GoodsDresserSanded",Rohkommode="GoodsDresser",KommodeFertig="GoodsDresserPaint",KommodeKarton="GoodsDresserCarton",MarketSale="MarketSale",
+ TischLuxusKarton="GoodsTableLux",SchrankLuxusKarton="GoodsClosetLux",SofaLuxusKarton="GoodsSofaLux",VitrineLuxusKarton="GoodsVitrineLux",BettLuxusKarton="GoodsBedLux",KommodeLuxusKarton="GoodsDresserLux",
  StuhlBausatz="GoodsChairKit",StuhlGeschliffen="GoodsChairSanded",Rohstuhl="GoodsChair",StuhlFertig="GoodsChairPaint",StuhlKarton="GoodsChairCarton"}
 local verbs={Saw="saw",Sand="sandVerb",Assemble="assembleVerb",Paint="paintVerb",Pack="packVerb"}
 for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do verbs["Chair"..id]=verbs[id] end
@@ -113,6 +114,9 @@ local function pictureOf(id)
  if id:match("^H[234]%u") then return "Hall"..id:sub(2,2) end
  if id:match("^Dock%d$") then return "Dock" end
  if id:match("^KShow") then return "Show" end
+ if id=="VBase" or id=="VHouse" then return "Villa" end
+ local step=id:match("^%u%l+(%u%a%a)$")
+ if step=="Max" then return "MaxBadge" elseif step=="Lux" then return "LuxModule" end
  id=id:match("^Chair(%a+)$") or id
  local own=({TableLink="Link",TablePallet="Pallet",PalletIn="WoodPallet",Feed="WoodPallet",PalletOut="TableCarton",
   PorterJack="JackE",PorterJackB="JackE",PorterJackC="JackE",HallShelfC="HallShelf",WoodRack="PalletRack",HallShelfB="HallShelf",Lift2="Lift",MixOut="MixedPallet",
@@ -182,7 +186,7 @@ local function fillCells(cells,x,list)
  end
 end
 
-local tools=block(gui,"Tools",0,0,196,44,ink,12)
+local tools=block(gui,"Tools",0,0,246,44,ink,12)
 tools.BackgroundTransparency=1
 local recover=block(tools,"Recover",0,0,44,44,ink,12,"TextButton")
 outline(recover,line)
@@ -201,6 +205,10 @@ local again=block(tools,"Restart",150,0,44,44,ink,12,"TextButton")
 local againEdge=outline(again,line)
 icon(again,"Gem",9,3,26,"Gem")
 local gemCount=label(again,"Count",2,29,40,13,11,ivory,center)
+
+local cup=block(tools,"Goals",0,50,44,44,ink,12,"TextButton")
+local cupEdge=outline(cup,line)
+icon(cup,"Trophy",6,6,32,"Trophy")
 
 -- Tutorial: which first sale comes next and its bonus
 local guide=block(gui,"Guide",0,0,340,40,ink,12)
@@ -227,6 +235,7 @@ local function layout()
  local w,h=340*scale.Scale,92*scale.Scale
  panel.Position=UDim2.fromOffset(8,top)
  tools.Position=if narrow() then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
+ cup.Position=if narrow() then UDim2.fromOffset(200,0) else UDim2.fromOffset(0,50)
  local below=top+h+(if narrow() then 56 else 6)
  guideScale.Scale=scale.Scale
  guide.Position=UDim2.fromOffset(8,below)
@@ -262,6 +271,7 @@ local function update()
  guide.Visible=teaching and panel.Visible
  firm.Visible=attr("Starter")==true and not teaching
  again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
+ cup.Visible=firm.Visible
  againEdge.Color=if attr("RestartReady") then amber else line
  gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
@@ -515,7 +525,7 @@ local function guidance(root,camera,target)
  local now=os.clock()
  if now>=nextGuide then
   nextGuide=now+.2
-  compass.Position=if narrow() then UDim2.new(1,-186,0,panel.AbsolutePosition.Y+panel.AbsoluteSize.Y+6) else UDim2.new(.5,math.max(-89,464-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
+  compass.Position=if narrow() then UDim2.new(1,-186,0,panel.AbsolutePosition.Y+panel.AbsoluteSize.Y+6) else UDim2.new(.5,math.max(-89,tools.AbsolutePosition.X+200-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
   destinationLabel.Text=if destination=="Market" then t("market") elseif destination=="Dealer" then t("dealer") else t("plot").." "..destination
   local metres
   local store=map:FindFirstChild(destination)
@@ -704,7 +714,7 @@ for i,id in {"Stow","Take"} do
  b.Activated:Connect(function() request(id) end)
 end
 local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",
- ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfSofaPacked="SofaCarton",ShelfVitrinePacked="VitrineCarton",ShelfBedPacked="BedCarton",ShelfDresserPacked="DresserCarton",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
+ ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfSofaPacked="SofaCarton",ShelfVitrinePacked="VitrineCarton",ShelfBedPacked="BedCarton",ShelfDresserPacked="DresserCarton",ShelfTableLux="TableLux",ShelfClosetLux="ClosetLux",ShelfSofaLux="SofaLux",ShelfVitrineLux="VitrineLux",ShelfBedLux="BedLux",ShelfDresserLux="DresserLux",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
 local pickButtons={}
 for id,picture in picks do
  local b=block(extras,id,0,0,50,50,ink,12,"TextButton")
@@ -953,7 +963,7 @@ for i,id in {"Start","Sale","Hands","Crew"} do
  local r=block(page,"Perk"..id,318,24+(i-1)*47,290,43,deep,10)
  icon(r,"Icon",6,6,31,perkIcon[id])
  local p={name=label(r,"Name",46,3,140,21,14,ivory),effect=label(r,"Effect",46,23,70,17,13,green),pips={},level=0}
- for n=1,3 do p.pips[n]=block(r,"Pip"..n,120+(n-1)*18,29,14,6,line,3) end
+ for n=1,5 do p.pips[n]=block(r,"Pip"..n,120+(n-1)*15,29,12,6,line,3) end
  p.buy=block(r,"Buy",208,1,80,41,blue,9,"TextButton")
  p.gem=icon(p.buy,"Gem",44,9,22,"Gem")
  p.cost=label(p.buy,"Cost",6,8,34,24,16,ivory,right)
@@ -1171,7 +1181,7 @@ table.insert(dialogs,trade)
 outline(trade,line,2)
 Instance.new("UIScale",trade)
 local picture=icon(trade,"Icon",18,11,36)
-local head=label(trade,"Title",62,13,400,30,22,ivory)
+local head=label(trade,"Title",62,13,380,30,22,ivory)
 closer(trade,568,9).Activated:Connect(function() trade.Visible=false end)
 local remote=storage:WaitForChild("WMTrade")
 local orders,prices=block(trade,"Orders",0,56,624,278,ink,18),block(trade,"Prices",0,56,624,278,ink,18)
@@ -1202,14 +1212,58 @@ for i=1,8 do
  p.name.Size=UDim2.fromOffset(94,21) p.info.Size=UDim2.fromOffset(94,18)
  goods[i]=p
 end
+-- Third page: minimum stock for the reorders of the office.
+local auto=block(trade,"Auto",0,56,624,278,ink,18)
+local pageTabs={}
+for i,id in {"Orders","Auto"} do
+ local b=block(trade,"Tab"..id,450+(i-1)*56,9,50,42,deep,11,"TextButton")
+ icon(b,"Icon",8,4,34,if id=="Orders" then "Delivery" else "AutoOrder")
+ pageTabs[id]={b,outline(b,line,2)}
+end
+local stocks={}
+for i,id in {"Wood","Set"} do
+ local r=block(auto,id,16,8+(i-1)*128,592,118,deep,13)
+ icon(r,"Icon",16,27,64,if id=="Wood" then "WoodPallets" else "Screws")
+ local a={name=label(r,"Name",98,18,280,26,19,ivory),least=label(r,"Least",98,48,280,20,14,mute),state=label(r,"State",98,76,280,22,15,green),
+  value=label(r,"Value",448,31,76,34,24,amber,center),unit=label(r,"Unit",448,66,76,18,12,mute,center),level=0,most=0}
+ for k,sign in {-1,1} do
+  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 392 else 528,33,52,52,blue,11,"TextButton")
+  label(b,"Text",10,8,32,36,28,ivory,center).Text=if sign<0 then "–" else "+"
+  b.Activated:Connect(function() local n=a.level+sign if n>=0 and n<=a.most then remote:FireServer("Auto"..id..n) end end)
+  a[k]=b
+ end
+ stocks[id]=a
+end
+local why={Off="autoOff",Enough="autoEnough",OnTheWay="tripway",Cash="autoCash",Now="autoNow",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="autoEnough",Reserve="reserve",Locked="Lift2"}
 local levels={100,115,130,150,175}
 local reasons={Cash="cash",Reserve="reserve",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="stocked",OnTheWay="tripway",Locked="Lift2"}
 local page="Orders"
 local function draw()
  if not trade.Visible then return end
- orders.Visible=page=="Orders" prices.Visible=page=="Prices"
- head.Text=t(if page=="Orders" then "orders" else "ownMarket")
- Icons.apply(picture,if page=="Orders" then "OrderDesk" else "Store4")
+ local plans=attr("Auto")
+ if page=="Auto" and not plans then page="Orders" end
+ orders.Visible=page=="Orders" prices.Visible=page=="Prices" auto.Visible=page=="Auto"
+ head.Text=t(if page=="Orders" then "orders" elseif page=="Auto" then "AutoOrder" else "ownMarket")
+ Icons.apply(picture,if page=="Prices" then "Store4" else "OrderDesk")
+ for id,tab in pageTabs do
+  tab[1].Visible=plans~=nil and page~="Prices"
+  tab[1].BackgroundColor3=if id==page then line else deep
+  tab[2].Color=if id==page then amber else line
+ end
+ if page=="Auto" then
+  for id,level,most,state in string.gmatch(plans,"(%a+):(%d):(%d):(%a+)") do
+   local a=stocks[id]
+   a.level,a.most=tonumber(level),tonumber(most)
+   a.name.Text=t("auto"..id) a.least.Text=t("autoLeast")
+   a.value.Text=if a.level==0 then "–" elseif id=="Wood" then level else a.level*25 .." %"
+   a.unit.Text=if id=="Wood" and a.level>0 then t("pallets") else ""
+   a.state.Text=t(why[state] or state)
+   a.state.TextColor3=if state=="Off" then mute elseif state=="Enough" or state=="OnTheWay" or state=="Now" or state=="Stocked" then green else amber
+   a[1].BackgroundColor3=if a.level>0 then blue else ink
+   a[2].BackgroundColor3=if a.level<a.most then blue else ink
+  end
+  return
+ end
  if page=="Orders" then
   for way,w in ways do w.name.Text=t(way) w.state.Text=t("DriverTruck") for _,row in w.rows do row[1].Visible=false end end
   for way,what,price,reason,state in string.gmatch(attr("Orders") or "","(%a+):(%w+):(%d+):(%a*):(%a*)") do
@@ -1242,10 +1296,126 @@ local function draw()
   for k,p in goods do p.row.Visible=k<=i end
  end
 end
+for id,tab in pageTabs do tab[1].Activated:Connect(function() page=id draw() end) end
 for _,id in {"Orders","Prices"} do
  action:GetAttributeChangedSignal(id):Connect(function() if not modal() then page=id trade.Visible=true draw() end end)
 end
-for _,id in {"Orders","Prices","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
+for _,id in {"Orders","Prices","Auto","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
+end
+-- Targets on the left, rankings on the right.
+local aims=block(gui,"GoalsDialog",0,0,624,334,ink,18)
+do
+aims.AnchorPoint=Vector2.one*.5
+aims.Position=UDim2.fromScale(.5,.5)
+aims.Visible=false
+aims.Active=true
+table.insert(dialogs,aims)
+outline(aims,line,2)
+Instance.new("UIScale",aims)
+local remote=storage:WaitForChild("WMTrade")
+local ranks=storage:WaitForChild("WMRanks")
+icon(aims,"Icon",18,11,36,"Trophy")
+local head=label(aims,"Title",62,13,250,30,22,ivory)
+closer(aims,568,9).Activated:Connect(function() aims.Visible=false end)
+local pictures={"Carton","SofaPaint","Coin"}
+local keys={"sold","produced","revenue"}
+local spans,later={},label(aims,"Later",40,130,242,90,16,mute,center)
+later.TextWrapped=true
+for k,span in {"Day","Week"} do
+ local y=56+(k-1)*136
+ local o={head=label(aims,span,20,y,286,18,14,mute),rows={}}
+ for i=1,3 do
+  local r=block(aims,span..i,16,y+20+(i-1)*37,290,34,deep,9)
+  icon(r,"Icon",5,3,28,pictures[i])
+  local bar=block(r,"Bar",40,24,166,5,line,3)
+  local a={row=r,name=label(r,"Name",40,3,96,18,13,ivory),count=label(r,"Count",132,4,74,16,12,mute,right),fill=block(bar,"Fill",0,0,0,5,green,3)}
+  a.claim=block(r,"Claim",214,2,72,30,blue,8,"TextButton")
+  a.gems=label(a.claim,"Gems",8,5,26,20,15,ivory,right)
+  a.gem=icon(a.claim,"Gem",38,5,20,"Gem")
+  a.check=icon(a.claim,"Check",26,5,20,"Check")
+  a.check.ImageColor3=green
+  a.claim.Activated:Connect(function() if a.claim.AutoButtonColor then remote:FireServer("Claim"..span..i) end end)
+  o.rows[i]=a
+ end
+ spans[span]=o
+end
+local kinds={"Wealth","Revenue","Produced"}
+local kind=1
+local kindTabs={}
+for i,id in kinds do
+ local b=block(aims,"Tab"..id,392+(i-1)*56,9,50,42,deep,11,"TextButton")
+ icon(b,"Icon",8,4,34,({"Coin","Dealer","SofaPaint"})[i])
+ kindTabs[i]={b,outline(b,line,2)}
+end
+local rankHead=label(aims,"RankTitle",322,56,286,18,14,mute)
+local none=label(aims,"Empty",322,150,286,24,16,mute,center)
+local list={}
+for n=1,11 do
+ local r=block(aims,"Rank"..n,318,if n==11 then 304 else 77+(n-1)*22,290,if n==11 then 24 else 20,deep,5)
+ list[n]={r,label(r,"Place",6,2,24,16,13,mute),label(r,"Name",34,2,150,16,13,ivory),label(r,"Value",186,2,98,16,13,amber,right)}
+end
+local function short(n)
+ if n>=1e9 then return ("%.2f B"):format(n/1e9) elseif n>=1e7 then return ("%.1f M"):format(n/1e6) end
+ return tostring(n)
+end
+local function draw()
+ local ready=false
+ for span,i,have,want,done,gems in string.gmatch(attr("Targets") or "","(%a+):(%d):(%d+):(%d+):(%d):(%d+)") do
+  if done=="0" and have==want then ready=true end
+  if not aims.Visible then continue end
+  local a=spans[span].rows[tonumber(i)]
+  a.name.Text=t("target"..keys[tonumber(i)])
+  a.count.Text=if #want>5 then short(tonumber(have)//1000).."/"..tonumber(want)//1000 .."K" else have.."/"..want
+  a.fill.Size=UDim2.fromScale(tonumber(have)/tonumber(want),1)
+  a.gems.Text=gems
+  local able=done=="0" and have==want
+  a.gems.Visible=done=="0" a.gem.Visible=done=="0" a.check.Visible=done=="1"
+  a.claim.BackgroundColor3=if able then blue else ink
+  a.claim.AutoButtonColor=able
+  a.gems.TextColor3=if able then ivory else mute
+ end
+ cupEdge.Color=if ready then amber else line
+ if not aims.Visible then return end
+ local open=attr("Targets")~=nil
+ head.Text=t(if open then "targets" else "ranks")
+ later.Visible=not open later.Text=t("targetsLater")
+ for span,o in spans do
+  o.head.Visible=open o.head.Text=t("target"..span)
+  for _,a in o.rows do a.row.Visible=open end
+ end
+ for i,tab in kindTabs do
+  tab[1].BackgroundColor3=if i==kind then line else deep
+  tab[2].Color=if i==kind then amber else line
+ end
+ rankHead.Text=t("rank"..kinds[kind])
+ local entries=string.split(ranks:GetAttribute(kinds[kind]) or "",",")
+ local sign=if kind==3 then "" else "$ "
+ local place
+ for n=1,10 do
+  local id,name,value=(entries[n] or ""):match("^(%d+):([%w_]+):(%d+)$")
+  local r=list[n]
+  r[1].Visible=id~=nil
+  if not id then continue end
+  local own=tonumber(id)==player.UserId
+  if own then place=n end
+  r[2].Text=tostring(n) r[3].Text=name r[4].Text=sign..short(tonumber(value))
+  r[3].TextColor3=if own then amber else ivory
+ end
+ none.Visible=entries[1]=="" none.Text=t("rankEmpty")
+ local mine=string.split(attr("Scores") or "0|0|0","|")[kind]
+ list[11][1].BackgroundColor3=line
+ list[11][2].Text=if place then tostring(place) else "–"
+ list[11][3].Text=t("rankYou") list[11][4].Text=sign..short(tonumber(mine) or 0)
+end
+for i,tab in kindTabs do tab[1].Activated:Connect(function() kind=i draw() end) end
+cup.Activated:Connect(function()
+ if modal() then return end
+ aims.Visible=true
+ draw()
+end)
+for _,id in {"Targets","Scores","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
+ranks.AttributeChanged:Connect(draw)
+draw()
 end
 local selected=lang
 local choices={}
@@ -1258,6 +1428,7 @@ local function fitDialogs()
  redoScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/334)
  desk.UIScale.Scale=redoScale.Scale
  trade.UIScale.Scale=redoScale.Scale
+ aims.UIScale.Scale=redoScale.Scale
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()

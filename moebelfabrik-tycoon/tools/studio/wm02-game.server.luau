@@ -11,6 +11,7 @@ local Lift=require(script.Lift)
 local Visitors=require(script.Visitors)
 local Company=require(game.ReplicatedFirst.WMCompany)
 local Save=require(script.Save)
+local Ranks=require(script.Ranks)
 local sessions,joining,saves={},{},{}
 local order={"West","Heide","Hang","Au","Muehle","Sued"}
 local kit=game.ServerStorage.OP_Plot
@@ -80,6 +81,13 @@ end
 -- Furniture market and orders.
 for id,at in {KBase={-6,-20.8},KWalls={-6,-28},KRoof={-6,-30},KLights={-6,-31.4},KShelf={-8,-26.2},KTill={-1.4,-32.2},KDesk={-1.4,-28.6},HireCashier={-1.9,-35},HireHandout={-3.4,-28.4},HireStocker={-2.4,-26.2},
  OrderDesk={-9.2,.1},DriverTruck={43.6,-25.5}} do markers[id]=at end
+-- Last run (R5-01): both steps of a line use pads at its machines. The villa has its own frame outside of the yard.
+for _,name in M.programme do markers[name.."Max"]=markers[name.."Assemble"] markers[name.."Lux"]=markers[name.."Pack"] end
+markers.AutoOrder=markers.OrderDesk
+markers.Statue={-38,-24.4}
+for id,at in {VBase={0,-20},VHouse={0,-.8},VGarden={4.7,-6.4},VPool={-2.9,-8.6},VCar={9.25,.6}} do markers[id]=at end
+local villa={}
+for _,id in M.villa do villa[id]=true end
 local rows={-34.2,-32.25,-29.35,-27.4}
 for i=1,8 do markers["KShow"..i]={if i%2==1 then -7.6 else -11.4,rows[(i+1)//2]} end
 local solids={
@@ -167,6 +175,14 @@ solids.KTill={{-.01,-33.8,.78,2.48,.98},{1.475,-33.8,.37,1.76,.94}}
 solids.KDesk={{0,-29.9,.72,2.54,.93},{1.48,-29.9,.36,2.24,1.62},{0,-31.87,.64,.88,1}}
 solids.OrderDesk={{-7.64,.1,.54,.84,1.38}}
 for i=1,8 do solids["KShow"..i]={{if i%2==1 then -9.1 else -12.85,rows[(i+1)//2],1,1.3,.24}} end
+-- Villa and statue (assets/opus/villa5), written from the manifest. The villa counts from the middle of its own land.
+solids.VBase={{-1.65,-12.75,.3,.5,1.3,0},{-7.475,-12.75,11.05,.2,1.1,0},{-12.75,0,.2,26,1.1,0},{-1.65,-14.225,.3,2.45,3.45,-3},{-1.65,-16.675,.3,2.45,2.05,-3},{1.65,-12.75,.3,.5,1.3,0},{7.475,-12.75,11.05,.2,1.1,0},{12.75,0,.2,26,1.1,0},{1.65,-14.225,.3,2.45,3.45,-3},{1.65,-16.675,.3,2.45,2.05,-3},{0,12.75,26,.2,1.1,0},{0,0,26,26,3,-3},{0,-13.175,3,.35,2.8,-3},{0,-13.525,3,.35,2.6,-3},{0,-13.875,3,.35,2.4,-3},{0,-14.225,3,.35,2.2,-3},{0,-14.575,3,.35,2,-3},{0,-14.925,3,.35,1.8,-3},{0,-15.275,3,.35,1.6,-3},{0,-15.625,3,.35,1.4,-3},{0,-15.975,3,.35,1.2,-3},{0,-16.325,3,.35,1,-3},{0,-16.675,3,.35,.8,-3},{0,-17.025,3,.35,.6,-3},{0,-17.375,3,.35,.4,-3},{0,-17.725,3,.35,.2,-3},{-3.1,-11.82,.76,.76,1.35,0},{3.1,-11.82,.76,.76,1.35,0}}
+solids.VHouse={{-4.5,3.12,7,.24,3.2,0},{2.8,3.12,3.6,.24,3.2,0},{-1.7,10.48,12.6,.24,3.2,0},{-7.88,6.8,.24,7.6,3.2,0},{4.48,6.8,.24,7.6,3.2,0},{0,3.12,2,.24,.64,2.56},{-1.7,6.8,12.84,7.84,.07,0},{-1.35,5.85,14.1,10.3,.3,3.2},{1,6,8.8,8,2.9,3.5},{1,5.7,10,9.6,.35,6.4},{-3.6,1.725,.4,2.55,7.15,0},{-8.05,1.05,.16,.16,3.2,0},{5.35,1.05,.16,.16,3.2,0},{-6.95,5.9,.9,2.7,.73,.07},{-5.15,5.9,.8,1.2,.36,.07},{-.2,10.18,1.8,.36,2.33,.07},{4.03,6.98,.66,5.44,.93,.07},{1.92,6.9,1.04,2.64,.94,.07},{-7.3,9.85,.5,.5,1.53,.07}}
+solids.VGarden={{-12.1,0,.6,24.8,1.15,0},{0,12.1,23.58,.6,1.35,0},{12.1,-7.2,.6,10.4,1.15,0},{-7.77,-12.1,8.04,.6,.7,0},{7.77,-12.1,8.04,.6,.7,0},{-10.2,8.6,.3,.3,2,0},{-10.2,1.6,.3,.3,2,0},{10.2,-3.9,.3,.3,2,0},{4.5,-9.9,.3,.3,2,0},{2.85,-6.65,.9,3.5,.18,0},{2.85,-2.85,.9,1.7,.18,0},{7.5,-11.05,3.8,.9,.18,0},{-11.05,4.95,.9,3.3,.18,0},{7.3,-2.35,2.6,.8,.18,0},{7.5,-7,.8,.8,.48,0},{7.5,-5.81,1.7,.62,.8,0},{6.31,-7,.62,.95,.8,0},{7.5,-8.19,1.7,.62,.8,0}}
+solids.VPool={{-6.2,-6.025,1.4,.95,.235,-0},{-6.2,-6.19,1.4,.62,.37,0},{-7.2,-4.4,7.8,4.2,.105,-.001},{-8,-10.8,6.2,.4,.5,0},{-8,-6.7,6.2,.4,.5,0},{-10.9,-8.75,.4,4.5,.5,0},{-5.1,-8.75,.4,4.5,.5,0},{-10.1,-4.45,.72,1.9,.3,.1},{-8.3,-4.45,.72,1.9,.3,.1},{-9.2,-3.3,.2,.2,2.6,0},{-4.05,-4.4,.74,.74,.55,0}}
+solids.VCar={{9.25,6.1,5.4,7.1,.25,2.75},{9.25,9.3,5,.14,2.75,0},{6.85,3,.14,.14,2.75,0},{11.65,3,.14,.14,2.75,0},{11.33,3.55,.4,.4,1.15,0},{9.25,6,3.4,3.4,.075,.001},{9.25,6,1.9,4.4,.81,.07,-14},{9.25,6.4,1.4,1.8,.32,.88,-14}}
+solids.Statue={{40,0,1.6,1.6,.86,0},{40,0,1.24,.72,2.24,.86}}
+solids.TableLux={{-32.98,8.18,.74,.27,1.9},{-32.98,9.42,.74,.27,1.9}}
 local function moved(from,x,y)
  local rows={}
  for i,row in solids[from] do
@@ -176,6 +192,7 @@ local function moved(from,x,y)
  end
  return rows
 end
+solids.Statue=moved("Statue",V.moved.Statue[1],V.moved.Statue[2])
 for _,part in {"Base","Left","Back","Roof","Gate"} do solids["H3"..part]=moved("H2"..part,V.halls,0) end
 solids.HallShelfB=moved("HallShelf",V.halls,0)
 for _,part in {"Base","Left","Right","Front","Back","Roof","Gate"} do solids["H4"..part]=moved("H3"..part,V.hall4[1],V.hall4[2]) end
@@ -185,6 +202,7 @@ for _,L in M.lines do
  if by then
   for i,id in M.auto do solids[L.ids[i]]=moved(id,by[1],by[2]) end
   solids[L.inn]=moved("PalletIn",by[1],by[2])
+  solids[L.kind.."Lux"]=moved("TableLux",by[1],by[2])
  end
 end
 for _,y in {-5.85,-3.2,-.5,2.3,5.75,7.45,10.25} do for _,x in {-15.53,-14.87} do table.insert(solids.TableLink,{x,y,.06,.06,2.5}) end end
@@ -197,6 +215,20 @@ local function part(parent,name,cf,size,solid)
  p.CanTouch=false p.CanCollide=solid p.CanQuery=solid
  p.Size=size/.28 p.CFrame=cf p.Parent=parent
  return p
+end
+local function padAt(plot,id,z)
+ local t=markers[id]
+ if villa[id] then
+  local cf=V.villaFrame(plot)*CFrame.new(t[1]/.28,z/.28,-t[2]/.28)
+  if id~="VBase" then return cf end
+  -- The empty land has no terrace yet, the first pad lies on the slope.
+  local only=RaycastParams.new()
+  only.FilterType=Enum.RaycastFilterType.Include
+  only.FilterDescendantsInstances={world.WMGround}
+  local hit=workspace:Raycast(cf.Position+Vector3.new(0,40,0),Vector3.new(0,-100,0),only)
+  return if hit then cf+Vector3.new(0,hit.Position.Y+(z+.12)/.28-cf.Y,0) else cf
+ end
+ return pos(plot,t[1],t[2],z)
 end
 local L=require(game.ReplicatedFirst.WMText)
 local function tr(s,key)
@@ -393,12 +425,13 @@ function construct(s,id)
   brand(s,s.rigs[id])
   return
  end
- if id=="DriverTruck" then return end
+ if id=="DriverTruck" or id=="AutoOrder" then return end
  local group=Instance.new("Model")
  group.Name=id
  for _,row in solids[id] or {} do
-  local x,y,w,d,h,bottom=table.unpack(row)
-  part(group,"Hull",pos(s.plot,x,y,(bottom or 0)+h*.5),Vector3.new(w,h,d),true)
+  local x,y,w,d,h,bottom,yaw=table.unpack(row)
+  local cf=CFrame.new(x/.28,((bottom or 0)+h*.5)/.28,-y/.28)*CFrame.Angles(0,math.rad(yaw or 0),0)
+  part(group,"Hull",(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*cf,Vector3.new(w,h,d),true)
  end
  if id=="Starter" then
   for _,o in templates[s.plot.Name]:GetChildren() do
@@ -421,7 +454,7 @@ function construct(s,id)
   for _,o in kit:GetDescendants() do
    if o:IsA("MeshPart") and (o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") or V.extra[id] and o.Name:match("^"..V.extra[id].."_")) then
     local mesh=o:Clone()
-    mesh.CFrame=s.plot:GetPivot()*shift*o.CFrame
+    mesh.CFrame=(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*shift*o.CFrame
     mesh.Parent=group
    end
   end
@@ -432,7 +465,8 @@ function construct(s,id)
  local n=tonumber(id:match("^KShow(%d)$"))
  if n then
   local x,y=if n%2==1 then -9.1 else -12.85,rows[(n+1)//2]
-  V.sample(s,M.stations[M.shows[n]=="Stool" and "Paint" or M.shows[n].."Paint"].to,x,y,group)
+  local kind=M.shows[n]
+  V.sample(s,if s.data.built[kind.."Lux"] then "Show"..kind else M.stations[kind=="Stool" and "Paint" or kind.."Paint"].to,x,y,group)
   -- Digits only, so the tag needs no translation.
   local tag=part(group,"Tag",pos(s.plot,x+.49,y+.46,.76)*CFrame.Angles(0,-math.pi/2,0),Vector3.new(.33,.25,.01),false)
   local gui=Instance.new("SurfaceGui")
@@ -447,6 +481,11 @@ function construct(s,id)
  if id=="Starter" then brand(s,s.rig) end
  if id=="Starter" or id=="KRoof" then signboard(s) end
  group.Parent=s.folder
+ -- The store shows the best piece the factory makes.
+ local fine=id:match("^(%u%l+)Lux$")
+ local show=fine and "KShow"..table.find(M.shows,fine)
+ local shown=show and s.folder:FindFirstChild(show)
+ if shown then shown:Destroy() construct(s,show) end
  -- Site litter makes room for the paved yard and returns when the owner leaves.
  if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="H4Base" or id=="ZBase" or id=="KBase") and not s.site then
   s.site=s.plot:FindFirstChild("OPSite")
@@ -457,7 +496,7 @@ function construct(s,id)
   construct(s,"Interior")
  end
 end
-local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,DriverTruck=true,KBase=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
+local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,DriverTruck=true,KBase=true,VBase=true,VHouse=true,VGarden=true,VPool=true,VCar=true,Statue=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
 local function showButton(s,id,pr,enabled)
  local anchor=pr.Parent
  pr.Enabled=enabled
@@ -471,8 +510,7 @@ local function showButton(s,id,pr,enabled)
   elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]") or id:match("^K")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
- local t=markers[id]
- local cf=pos(s.plot,t[1],t[2],.01)
+ local cf=padAt(s.plot,id,.01)
  for _,o in kit:GetDescendants() do
   if not o:IsA("MeshPart") or not o.Name:match("^Button_") then continue end
   local mesh=o:Clone()
@@ -523,6 +561,10 @@ local function plan(s)
  if busy then return "working",busy,stationAt(s,busy),home end
  local next=M.restart(d)
  if next and next.ready then return "restartReady","Gem",s.buttons.Starter.Parent.Position,home end
+ -- The villa stands outside of the yard, so its pad needs a guide once the money is there.
+ for _,id in {"VBase","VHouse","VGarden","VPool","VCar","Statue"} do
+  if M.available(d,id) and d.profile.money>=M.prices[id] then return "buildNext",id,s.buttons[id].Parent.Position,home end
+ end
  -- In the tutorial the next station is bought as soon as the last sale has paid for it.
  local step=d.progress.guide
  local nextStation=if step and step>=2 and step<=5 then M.order[step] else nil
@@ -598,8 +640,10 @@ local function plan(s)
  local till=world.Market.Checkout.Position
  -- With the order terminal nobody has to drive for wood or material.
  local busy=false
+ -- What the office orders by itself is no job for the owner.
+ local function office(goods) return d.built.AutoOrder and d.auto[goods]~=nil end
  local function order(what)
-  if not d.built.OrderDesk then return false end
+  if not d.built.OrderDesk or office(if what=="Set" then "Set" else "Wood") then return false end
   for way,truck in M.trucks do
    if d.trips[way] then busy=true
    elseif d.built[truck.part] and not M.orderBlock(d,way,what) and M.affordable(d,M.orderPrice(way,what)) then return true end
@@ -610,6 +654,7 @@ local function plan(s)
  local sale=M.sale(d)
  -- A vehicle that is half full of goods sells them before it fetches material.
  if sale and M.stage(sale)~="Holzpaket" and M.used(d,"Rack")*2>=M.capacity(d,"Rack") then need=nil end
+ if need and M.fills[need].supply~="Pallet" and office("Set") then need=nil end
  if need then
   local kind=M.fills[need].supply
   if kind~="Pallet" and order("Set") then return "orderGoods","OrderDesk",desk,home end
@@ -631,13 +676,13 @@ local function plan(s)
  -- Restock before the next wood, so the line does not stop halfway.
  for _,id in M.all do
   local kind=M.stations[id].supply
-  if kind and d.built[id] and M.supplied(d,kind)<M.stations[id].uses and M.affordable(d,M.supplies[kind].price[1]) then
+  if kind and not office("Set") and d.built[id] and M.supplied(d,kind)<M.stations[id].uses and M.affordable(d,M.supplies[kind].price[1]) then
    if order("Set") then return "orderGoods","OrderDesk",desk,home end
    return "buySupply",M.supplies[kind].stage,till,"Market"
   end
  end
  if order("Wood1") then return "orderGoods","OrderDesk",desk,home end
- if busy then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
+ if busy or office("Wood") then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
  return "toMarket","Holzpaket",till,"Market"
 end
 -- Restart and perks for the dialog of the HUD: conditions with their state, missing purchases with prices.
@@ -726,13 +771,36 @@ local function syncTrade(s)
  list={}
  for i,kind in M.shows do
   if not d.built["KShow"..i] then continue end
-  local price=M.marketPrice(d,kind)
+  local fine=if d.built[kind.."Lux"] then M.luxuryOf[kind] else nil
+  local price=M.marketPrice(d,kind,fine)
   s.tags[kind].Text="$ "..price
-  table.insert(list,kind..":"..M.priceLevel(d,kind)..":"..price..":"..M.marketStock(d,M.cartons[kind]))
+  table.insert(list,kind..":"..M.priceLevel(d,kind)..":"..price..":"..M.marketStock(d,M.cartons[kind])+(if fine then M.marketStock(d,fine) else 0))
  end
  p:SetAttribute("WMPrices",table.concat(list,","))
  s.orders.Enabled=d.built.OrderDesk==true
  s.prices.Enabled=d.built.KShow1==true
+end
+-- Reorders with the reason why nothing is ordered, targets and the own figures for the rankings.
+local function syncFinal(s)
+ local d,p=s.data,s.player
+ local list={}
+ if d.built.AutoOrder then
+  for _,goods in {"Wood","Set"} do
+   local way,why=M.autoPlan(d,goods)
+   table.insert(list,goods..":"..(d.auto[goods] or 0)..":"..M.autoMost[goods]..":"..(if way then "Now" else why))
+  end
+ end
+ p:SetAttribute("WMAuto",if #list>0 then table.concat(list,",") else nil)
+ list={}
+ for _,span in {"Day","Week"} do
+  for i in M.targetKeys do
+   local r=M.target(d,span,i)
+   if r then table.insert(list,("%s:%d:%d:%d:%d:%d"):format(span,i,r.have,r.want,if r.done then 1 else 0,r.gems)) end
+  end
+ end
+ p:SetAttribute("WMTargets",if #list>0 then table.concat(list,",") else nil)
+ local r=M.scores(d)
+ p:SetAttribute("WMScores",("%d|%d|%d"):format(r.Wealth,r.Revenue,r.Produced))
 end
 local function sync(s)
  local p=s.player
@@ -796,6 +864,7 @@ local function sync(s)
  syncLine(s)
  syncOffice(s)
  syncTrade(s)
+ syncFinal(s)
  if s.rig then V.display(s) end
  s.last=load
 end
@@ -853,7 +922,11 @@ local function transact(s,id)
   payout+=more
   if extra then bonus=(bonus or 0)+extra end
  end
- if not success then say(s.player,refusals[reason] or "bring") return end
+ if not success then
+  local quiet=reason=="Wait" or reason=="Repeated" or reason=="Invalid" or reason=="Locked"
+  if refusals[reason] or not quiet then say(s.player,refusals[reason] or "bring") end
+  return
+ end
  if markers[id] then
   construct(s,id)
   say(s.player,"unlocked",id)
@@ -865,6 +938,8 @@ local function transact(s,id)
  elseif id=="MarketHand" then say(s.player,"handedOut")
  elseif id:match("^Price%u") then say(s.player,"priceSet")
  elseif id:match("^Order%u") then say(s.player,"ordered")
+ elseif id:match("^Auto%u%l+%d$") then say(s.player,"autoSaved")
+ elseif id:match("^Claim%u") then say(s.player,"targetDone")
  elseif id=="KShelfPut" or id=="KShelfUnload" then say(s.player,"stored")
  elseif id=="Stow" then say(s.player,"loaded")
  elseif id=="ShelfPut" then say(s.player,"stored")
@@ -1035,10 +1110,10 @@ local function join(p)
  end
  p.CharacterAdded:Connect(spawnAtPlot)
  if p.Character then task.spawn(spawnAtPlot,p.Character) end
- for action,t in markers do
+ for action in markers do
   local title=tr(s,action)
   local buy=if action=="Starter" then tr(s,"claim") else tr(s,"build").." · $"..M.prices[action]
-  local pr=prompt(folder,action.."Pad",pos(plot,t[1],t[2],.85),title,buy,10)
+  local pr=prompt(folder,action.."Pad",padAt(plot,action,.85),title,buy,10)
   pr.Enabled=false
   pr:SetAttribute("WMOwner",p.UserId)
   pr:SetAttribute("WMPrice",M.prices[action] or 0)
@@ -1091,7 +1166,8 @@ tradeRemote.Name="WMTrade"
 tradeRemote.OnServerEvent:Connect(function(p,id)
  local s=sessions[p]
  if not s or type(id)~="string" then return end
- if id:match("^Price%u%l+[1-5]$") and near(p,s.prices) or id:match("^Order%u%l+%u%l+%d?$") and id~="OrderDesk" and near(p,s.orders) then transact(s,id) end
+ if id:match("^Price%u%l+[1-5]$") and near(p,s.prices) or id:match("^Order%u%l+%u%l+%d?$") and id~="OrderDesk" and near(p,s.orders)
+  or id:match("^Auto%u%l+%d$") and near(p,s.orders) or id:match("^Claim%u%l+[1-3]$") then transact(s,id) end
 end)
 tradeRemote.Parent=game.ReplicatedStorage
 local bays={}
@@ -1202,6 +1278,7 @@ players.PlayerRemoving:Connect(function(p)
  if not s then return end
  sessions[p]=nil
  for _,bay in bays do if bay.owner==p then release(bay) end end
+ task.spawn(function() Ranks.write(p,M.scores(s.data)) Ranks.forget(p) end)
  s.plot:SetAttribute("Owner",nil)
  s.folder:Destroy()
  if s.site then s.site.Parent=s.plot end
@@ -1273,6 +1350,40 @@ task.spawn(function()
   end
  end
 end)
+-- The office looks at the stock every five seconds and never faster than the economy allows. New days start here, too.
+task.spawn(function()
+ while task.wait(5) do
+  for _,s in sessions do
+   local fresh=M.targetStep(s.data,os.time())
+   if M.autoStep(s.data,time()) or fresh then sync(s) else syncFinal(s) end
+  end
+ end
+end)
+Ranks.start(function()
+ local list={}
+ for p,s in sessions do list[p]=M.scores(s.data) end
+ return list
+end)
+do -- Board beside the loading bays of the dealer. Everybody comes past it.
+ local board=kit:FindFirstChild("Board5")
+ if board then
+  local group=Instance.new("Model")
+  group.Name="RankBoard"
+  local at=CFrame.new(V.board[1],V.board[2],V.board[3])*CFrame.Angles(0,math.rad(V.board[4]),0)
+  for _,o in board:GetChildren() do
+   local mesh=o:Clone()
+   mesh.CFrame=at*o.CFrame
+   mesh.Parent=group
+  end
+  part(group,"Hull",at*CFrame.new(0,V.BOARD[3]*.5/.28,0),Vector3.new(V.BOARD[1],V.BOARD[3],V.BOARD[2]),true)
+  local screens={}
+  for i,row in V.panels do
+   screens[i]=part(group,"Screen"..i,at*CFrame.new(row[1]/.28,row[3]/.28,-row[2]/.28)*CFrame.Angles(0,math.pi,0),Vector3.new(row[4],row[5],.01),false)
+  end
+  group.Parent=world
+  Ranks.board(screens)
+ end
+end
 -- Signal of a dock: red while any vehicle stands in it.
 local function signals()
  for _,s in sessions do

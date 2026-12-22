@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935",F="rbxassetid://114211539848153",G="rbxassetid://129060367347214",H="rbxassetid://127246482039732"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935",F="rbxassetid://114211539848153",G="rbxassetid://129060367347214",H="rbxassetid://127246482039732",I="rbxassetid://110595362043406"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -127,6 +127,22 @@ local cells={
  Show={"H",512,0,256},
  Store4={"H",768,0,256},
  Till={"H",0,256,256},
+ Villa={"I",0,0,256},
+ VGarden={"I",256,0,256},
+ VPool={"I",512,0,256},
+ VCar={"I",768,0,256},
+ Statue={"I",0,256,256},
+ Trophy={"I",256,256,256},
+ Target={"I",512,256,256},
+ AutoOrder={"I",768,256,256},
+ TableLux={"I",0,512,256},
+ ClosetLux={"I",256,512,256},
+ SofaLux={"I",512,512,256},
+ VitrineLux={"I",768,512,256},
+ BedLux={"I",0,768,256},
+ DresserLux={"I",256,768,256},
+ LuxModule={"I",512,768,256},
+ MaxBadge={"I",768,768,256},
 }
 -- Icon and text key per goods stage.
 I.stage=table.freeze({
@@ -138,6 +154,7 @@ I.stage=table.freeze({
  VitrineBausatz="VitrineKit",VitrineGeschliffen="VitrineSanded",Rohvitrine="Vitrine",VitrineFertig="VitrinePaint",VitrineKarton="VitrineCarton",
  BettBausatz="BedKit",BettGeschliffen="BedSanded",Rohbett="Bed",BettFertig="BedPaint",BettKarton="BedCarton",
  KommodeBausatz="DresserKit",KommodeGeschliffen="DresserSanded",Rohkommode="Dresser",KommodeFertig="DresserPaint",KommodeKarton="DresserCarton",
+ TischLuxusKarton="TableLux",SchrankLuxusKarton="ClosetLux",SofaLuxusKarton="SofaLux",VitrineLuxusKarton="VitrineLux",BettLuxusKarton="BedLux",KommodeLuxusKarton="DresserLux",
  MarketSale="Customer",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
 })
 function I.apply(label,id)

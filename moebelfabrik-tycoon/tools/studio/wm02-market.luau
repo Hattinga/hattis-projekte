@@ -5,6 +5,7 @@ return function(M,h)
  local cartons={Stool="Karton",Chair="StuhlKarton",Table="TischKarton",Closet="SchrankKarton",Sofa="SofaKarton",Vitrine="VitrineKarton",Bed="BettKarton",Dresser="KommodeKarton"}
  local kinds={}
  for kind,stage in cartons do kinds[stage]=kind end
+ for kind,stage in M.luxuryOf do kinds[stage]=kind end
  M.cartons,M.cartonKind=table.freeze(cartons),table.freeze(kinds)
  -- Furniture on the display places KShow1 to KShow8.
  M.shows=table.freeze({"Sofa","Vitrine","Closet","Table","Bed","Dresser","Chair","Stool"})
@@ -15,8 +16,9 @@ return function(M,h)
  M.staff=table.freeze({Cashier=true,Handout=true,Stocker=true})
  function M.marketOpen(s) return s.built.KShow1==true end
  function M.priceLevel(s,kind) return s.prices[kind] or M.LEVEL end
- function M.marketPrice(s,kind)
-  return math.floor(M.quote({id="Normal1",stage=cartons[kind]},s).value*M.LEVELS[M.priceLevel(s,kind)]/100+.5)
+ -- Luxury furniture sells at the same level of its own dealer price.
+ function M.marketPrice(s,kind,stage)
+  return math.floor(M.quote({id=if M.basicOf[stage] then "Normal"..kind.."luxe1" else "Normal1",stage=if M.basicOf[stage] then "Karton" else cartons[kind]},s).value*M.LEVELS[M.priceLevel(s,kind)]/100+.5)
  end
  function M.marketStock(s,stage)
   local n=0
@@ -32,6 +34,8 @@ return function(M,h)
   if not kind or not s.built["KShow"..i] then return "Empty" end
   local stage=cartons[kind]
   if roll>=M.ACCEPT[M.priceLevel(s,kind)] then return "Price",stage end
+  local fine=M.luxuryOf[kind]
+  if fine and M.marketFree(s,fine)>0 then stage=fine end
   if M.marketFree(s,stage)<1 then return "Empty",stage end
   reserve(s,stage,1)
   return "Buy",stage
@@ -56,9 +60,10 @@ return function(M,h)
  local function takeable(s)
   local space=2-M.used(s,"Hand")
   for _,kind in M.shows do
-   local stage=cartons[kind]
-   local b=find(s,"KShelf",stage,space)
-   if space>0 and b and M.units(b)<=M.marketFree(s,stage) then return b end
+   for _,stage in {cartons[kind],M.luxuryOf[kind]} do
+    local b=find(s,"KShelf",stage,space)
+    if space>0 and b and M.units(b)<=M.marketFree(s,stage) then return b end
+   end
   end
  end
  M.marketIds={KShelf=true,KTill=true,KDesk=true}
@@ -82,14 +87,16 @@ return function(M,h)
  end
  -- Deliveries: Deliver is the truck of the hardware store, Fetch the own one with its driver.
  M.trucks=table.freeze({Deliver={part="OrderDesk",seconds=60,fee=15},Fetch={part="DriverTruck",seconds=120,fee=0}})
- M.goods=table.freeze({Wood1={pallets=1,price=576},Wood3={pallets=3,price=1640},Set={packs=4,price=0}})
+ -- The single supplies are only ordered by the office itself.
  local set={"Screws","Paint","Wrap"}
+ M.goods=table.freeze({Wood1={pallets=1,price=576},Wood3={pallets=3,price=1640},Set={packs=4,price=0,kinds=set},
+  Screws={packs=12,price=0,kinds={"Screws"}},Paint={packs=12,price=0,kinds={"Paint"}},Wrap={packs=12,price=0,kinds={"Wrap"}}})
  local shelves={"HallShelf","HallShelfB","HallShelfC"}
  M.orderList=table.freeze({"Wood1","Wood3","Set"})
  function M.orderPrice(way,what)
   local row=M.goods[what]
   local price=row.price
-  if row.packs then for _,kind in set do price+=M.supplies[kind].price[2]*row.packs end end
+  if row.packs then for _,kind in row.kinds do price+=M.supplies[kind].price[2]*row.packs end end
   return price+math.ceil(price*M.trucks[way].fee/100)
  end
  local function shelfRoom(s)
@@ -110,8 +117,8 @@ return function(M,h)
    -- The storage must have a place for every pallet on the way.
    if wood//24+row.pallets>M.storeRoom(s) then return "StoreFull" end
   else
-   if shelfRoom(s)<supplies+row.packs*#set*2 then return "ShelfFull" end
-   for _,kind in set do
+   if shelfRoom(s)<supplies+row.packs*#row.kinds*2 then return "ShelfFull" end
+   for _,kind in row.kinds do
     local open=M.open(s,kind)
     if not open or M.supplied(s,kind)+M.supplies[kind].uses[2]*row.packs>open then return "Stocked" end
    end
@@ -143,7 +150,7 @@ return function(M,h)
    if not stage then return true,"NoCustomer" end
    local b=find(c,"KShelf",stage,2)
    if not b then return true,"Empty" end
-   local value=M.marketPrice(s,kinds[stage])
+   local value=M.marketPrice(s,kinds[stage],stage)
    p.batches[b.id]=nil
    if M.units(b)==2 then
     -- One of two pieces leaves, the other one stays under the same number.
@@ -173,7 +180,7 @@ return function(M,h)
    p.batches[uid]=h.batch(uid,p.ownerUserId,free(c,way,2))
   end
   if row.pallets then for _=1,row.pallets*12 do add("") end
-  else for _,supply in set do for _=1,row.packs do add(supply) end end end
+  else for _,supply in row.kinds do for _=1,row.packs do add(supply) end end end
   p.revision+=n-1
   return true,nil,nil,nil,function() s.trips[way]={state="way",due=now+M.trucks[way].seconds} end
  end
@@ -232,15 +239,14 @@ return function(M,h)
   local have,stored={},{}
   for _,b in s.profile.batches do
    local place,stage=h.placeOf[b.locationId],M.stage(b)
-   if place=="KShelf" then have[stage]=(have[stage] or 0)+M.units(b)
-   elseif place=="Store" and kinds[stage] and (not stored[stage] or b.locationId<stored[stage].locationId) then stored[stage]=b end
+   if place=="KShelf" then have[kinds[stage]]=(have[kinds[stage]] or 0)+M.units(b)
+   elseif place=="Store" and kinds[stage] and (not stored[kinds[stage]] or b.locationId<stored[kinds[stage]].locationId) then stored[kinds[stage]]=b end
   end
   local best,least
   for i,kind in M.shows do
    if not s.built["KShow"..i] then continue end
-   local stage=cartons[kind]
-   local n=have[stage] or 0
-   local b=n<limit and (not least or n<least) and stored[stage]
+   local n=have[kind] or 0
+   local b=n<limit and (not least or n<least) and stored[kind]
    if b and free(s,"KShelf",M.units(b)) then best,least=b,n end
   end
   if best then return {action="Take",batch=best.id,spot=best.locationId} end

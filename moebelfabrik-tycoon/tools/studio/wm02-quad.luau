@@ -11,6 +11,8 @@ local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Ca
  BettBausatz="BedKit",BettGeschliffen="BedSanded",Rohbett="Bed",BettFertig="BedPaint",BettKarton="BedCarton",
  KommodeBausatz="DresserKit",KommodeGeschliffen="DresserSanded",Rohkommode="Dresser",KommodeFertig="DresserPaint",KommodeKarton="DresserCarton",
  StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton"}
+-- Luxury cartons, and the unpacked piece the store shows.
+for kind,stage in M.luxuryOf do art[stage]=kind.."LuxCarton" art["Show"..kind]=kind.."Lux" end
 local flat={Sanded=true,ChairKit=true,ChairSanded=true,TableKit=true,TableSanded=true,ClosetKit=true,ClosetSanded=true,SofaKit=true,SofaSanded=true,VitrineKit=true,VitrineSanded=true,
  BedKit=true,BedSanded=true,DresserKit=true,DresserSanded=true}
 -- Hand stations: mesh prefix, centre and where the figure stands (assets/opus/line-a, line-b).
@@ -54,6 +56,8 @@ V.extra={Palletizer="R3Link"}
 V.moved={HallShelfB={V.halls,0},HallShelfC={0,V.hall4[2]}}
 for _,part in {"Base","Left","Back","Roof","Gate","Lights"} do V.art["H3"..part]="H2"..part V.moved["H3"..part]={V.halls,0} V.art["H4"..part]="H2"..part V.moved["H4"..part]={0,V.hall4[2]} end
 V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},HallShelfC={5.35,-2},MixOut={-3.1,33.5},Store={24,-20.5},KShelf={-4.6,-25.6},KTill={.4,-33.8},KDesk={.4,-29.9}}
+-- Top level: a badge on every machine. Luxury finish: a press on the packing machine.
+V.art.TableMax,V.art.TableLux="MaxBadge","LuxModule"
 -- Per line of M.lines, from the finished goods back to the wood.
 V.lineOrder={{"PalletOut","TablePallet","TablePack","TablePaint","TableAssemble","TableSand","TableSaw","Feed"}}
 local BELT=.984
@@ -79,6 +83,7 @@ for n,L in M.lines do
   end
  end
  V.art[L.pallet]=V.art.TablePallet V.moved[L.pallet]=by
+ for _,part in {"Max","Lux"} do V.art[L.kind..part]=V.art["Table"..part] V.moved[L.kind..part]=by end
  V.art[L.inn]=V.art.PalletIn V.moved[L.inn]=by
  for from,to in {TableBelt1=L.belt.."1",TableBelt2=L.belt.."2",Feed1=L.feed.."1",Feed2=L.feed.."2",Feed3=L.feed.."3",Feed4=L.feed.."4"} do
   floors[to]={floors[from][1]+by[1],floors[from][2],floors[from][3]+by[2]}
@@ -111,6 +116,19 @@ V.stacks=stacks
 -- Parking places in the yard, plot metres and heading. Package places relative to the vehicle in metres:
 -- across, height above the ground, along (rear is positive), from the manifests in assets/opus/vehicles.
 V.park={Quad={-19,-15,math.pi},Pickup={-30.5,-37.9,0},Van={-24.5,-37.9,0},Truck={-.6,.5,0},TruckBig={45.1,22,0}}
+-- Villa (R5-01): own piece of land outside of the yard, 28 m square. Middle in plot metres, height of the terrace
+-- above the origin of the plot in studs, quarter turns so that the stairs face the yard. Measured on the ground.
+-- The terrace lies 0.8 m or more above the highest ground, so that no grass or bush looks through it.
+V.villa={West={62,64.3,10,0},Heide={89.3,61.4,17.4,3},Hang={82,53.6,6.2,3},Au={28.7,74.5,7.5,0},Muehle={-128.7,9,.3,1},Sued={-48.4,137.9,6.5,0}}
+-- Monument in the yard and the ranking board at the dealer: place in the world with heading, size and text fields in metres.
+V.moved.Statue={-78,-22.6}
+V.board={5838,15.6,-583,0}
+V.BOARD={6.2,.7,4.16}
+V.panels={{-2,-.05,1.95,1.7,2.1},{0,-.05,1.95,1.7,2.1},{2,-.05,1.95,1.7,2.1}}
+function V.villaFrame(plot)
+ local at=V.villa[plot.Name]
+ return plot:GetPivot()*CFrame.new(at[1]/.28,at[3],-at[2]/.28)*CFrame.Angles(0,at[4]*math.pi/2,0)
+end
 -- Places of the big truck at the two docks.
 V.docks={{17.5,-34.2,math.pi/2},{30.5,-34.2,math.pi/2}}
 -- Widest package in one truck slot.

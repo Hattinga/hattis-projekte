@@ -1,4 +1,4 @@
--- R1-01 to R4-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
+-- R1-01 to R5-01: automatic lines, forklift and supply worker. Added to the economy module, which hands over its
 -- private helpers. Every place holds one package. A machine that cannot pass its package on keeps it, so a jam
 -- grows backwards. Both lines run the same rules with their own places, stocks and switch.
 return function(M,h)
@@ -21,7 +21,7 @@ return function(M,h)
  function M.switchOf(id) for _,L in M.lines do if id==L.name.."LineSwitch" then return L.off end end end
  -- Mixed pallet: units as everywhere, plus a weight limit in kilograms per unit.
  M.MIX_UNITS,M.MIX_KG=24,600
- local weight={SofaKarton=30,VitrineKarton=20}
+ local weight={SofaKarton=30,VitrineKarton=20,SofaLuxusKarton=30,VitrineLuxusKarton=20}
  -- The palletizer has a finished pallet like a line and uses the magazines of both lines.
  local mixer={name="Mix",out="MixOut",pallet="SofaPallet",last="Palletizer"}
  local lineOf,acts={},{}
@@ -30,6 +30,7 @@ return function(M,h)
  for shelf in shelves do M.lineIds[shelf]=true end
  for _,L in M.lines do
   L.first,L.last=L.ids[1],L.ids[5]
+  L.kind=L.first:match("^%u%l+")
   for _,id in L.ids do lineOf[id]=L end
   for _,id in {L.feed,L.out,L.pallet} do lineOf[id]=L M.lineIds[id]=true end
   for verb,part in {FeedPut=L.first,Unload=L.first,PalletLoad=L.last,PalletTake=L.last,LineSwitch=L.last} do acts[L.name..verb]={verb,part,L} end
@@ -70,7 +71,7 @@ return function(M,h)
  local function run(s,L,now)
   if not s.built[L.last] then return false end
   local cur,c,p=s,nil,nil
-  local dues={}
+  local dues,made={},0
   local function due(slot)
    local d=dues[slot]
    if d==nil then d=s.due[slot] end
@@ -122,13 +123,14 @@ return function(M,h)
    local b=ready(st.work)
    if b and not at(cur.profile,st.out) then
     edit()
-    h.convert(p,p.batches[b.id],st)
+    h.convert(p,p.batches[b.id],st,if id==L.last and s.built[L.kind.."Lux"] then L.kind else nil)
+    if id==L.last then made+=M.units(b) end
     dues[st.work]=false
     dues[st.out]=now+TRAVEL
    end
    b=not s[L.off] and ready(source(L,i))
    if b and not at(cur.profile,st.work) then
-    local use=(st.uses or 0)*M.units(b)
+    local use=M.uses(s,id)*M.units(b)
     if (cur.stock[id] or 0)>=use then
      move(b,st.work,M.seconds(s,id))
      if use>0 then c.stock[id]-=use end
@@ -150,6 +152,7 @@ return function(M,h)
   end
   if not c then return false end
   h.commit(s,c)
+  if made>0 then h.life(s,"produced",made) end
   for key,d in dues do s.due[key]=d or nil end
   return true
  end
@@ -226,7 +229,7 @@ return function(M,h)
   if s[L.off] then return "Off" end
   local i=table.find(L.ids,id)
   local b=at(s.profile,source(L,i))
-  if b and (s.stock[id] or 0)<(st.uses or 0)*M.units(b) then return "NeedSupply" end
+  if b and (s.stock[id] or 0)<M.uses(s,id)*M.units(b) then return "NeedSupply" end
   return if not b and i==1 then "NeedWood" else "Idle"
  end
  -- Any supply package in a place. The shelf of the second hall takes nothing else.
@@ -428,6 +431,11 @@ return function(M,h)
   end
   return math.min(gaps,MOST_WOOD-woods)
  end
+ function M.woodPallets(s)
+  local n=0
+  for i=1,PLACES do local units,pure=look(s,"Store",i) if units>0 and pure then n+=1 end end
+  return n
+ end
  function M.storePlan(s,dock)
   if not s.built.Lift2 then return nil end
   local gap,wood,goods,woods,stocks=nil,nil,nil,0,0
@@ -517,7 +525,7 @@ return function(M,h)
   for _,id in ids do
    if M.stations[id].supply and s.built[id] then
     table.insert(list,id)
-    low=low or (s.stock[id] or 0)<M.stations[id].uses*2
+    low=low or (s.stock[id] or 0)<M.uses(s,id)*2
    end
   end
   table.sort(list,function(a,b)

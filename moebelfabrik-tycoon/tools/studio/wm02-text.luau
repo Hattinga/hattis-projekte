@@ -346,6 +346,44 @@ local rows={
  serveDesk={"A customer waits at the pickup desk","Ein Kunde wartet an der Ausgabe","Un cliente espera en la entrega","Un client attend au retrait","Um cliente espera na retirada","Un cliente aspetta al ritiro","Klient czeka na odbiór"},
  fillMarket={"Bring furniture to the store shelf","Möbel ins Marktregal bringen","Lleva muebles al estante de la tienda","Apporte des meubles au rayon","Leve móveis para a prateleira da loja","Porta mobili sullo scaffale del negozio","Zanieś meble na regał sklepowy"},
  takeStored={"Take one package","Ein Paket nehmen","Tomar un paquete","Prendre un colis","Pegar um pacote","Prendi un pacco","Weź jedną paczkę"},
+ topLevel={"top level","Höchststufe","nivel máximo","niveau maximal","nível máximo","livello massimo","najwyższy poziom"},
+ luxury={"luxury finish","Veredelung","acabado de lujo","finition de luxe","acabamento de luxo","finitura di lusso","wykończenie premium"},
+ AutoOrder={"Automatic reorders","Automatische Nachbestellung","Reposición automática","Réassort automatique","Reposição automática","Riordino automatico","Automatyczne zamówienia"},
+ VBase={"Villa · grounds","Villa · Grundstück","Villa · terreno","Villa · terrain","Mansão · terreno","Villa · terreno","Willa · teren"},
+ VHouse={"Villa · house","Villa · Haus","Villa · casa","Villa · maison","Mansão · casa","Villa · casa","Willa · dom"},
+ VGarden={"Villa · garden","Villa · Garten","Villa · jardín","Villa · jardin","Mansão · jardim","Villa · giardino","Willa · ogród"},
+ VPool={"Villa · pool","Villa · Pool","Villa · piscina","Villa · piscine","Mansão · piscina","Villa · piscina","Willa · basen"},
+ VCar={"Villa · sports car","Villa · Sportwagen","Villa · deportivo","Villa · voiture de sport","Mansão · carro esportivo","Villa · auto sportiva","Willa · samochód sportowy"},
+ Statue={"Golden monument","Goldenes Denkmal","Monumento dorado","Monument doré","Monumento dourado","Monumento dorato","Złoty pomnik"},
+ GoodsTableLux={"Luxury table","Luxustisch","Mesa de lujo","Table de luxe","Mesa de luxo","Tavolo di lusso","Stół premium"},
+ GoodsClosetLux={"Luxury wardrobe","Luxusschrank","Armario de lujo","Armoire de luxe","Armário de luxo","Armadio di lusso","Szafa premium"},
+ GoodsSofaLux={"Luxury sofa","Luxussofa","Sofá de lujo","Canapé de luxe","Sofá de luxo","Divano di lusso","Sofa premium"},
+ GoodsVitrineLux={"Luxury glass cabinet","Luxusvitrine","Vitrina de lujo","Vitrine de luxe","Cristaleira de luxo","Vetrina di lusso","Witryna premium"},
+ GoodsBedLux={"Luxury bed","Luxusbett","Cama de lujo","Lit de luxe","Cama de luxo","Letto di lusso","Łóżko premium"},
+ GoodsDresserLux={"Luxury dresser","Luxuskommode","Cómoda de lujo","Commode de luxe","Cômoda de luxo","Comò di lusso","Komoda premium"},
+ autoWood={"Wood in the central storage","Holz im Zentrallager","Madera en el almacén central","Bois dans l’entrepôt central","Madeira no armazém central","Legno nel magazzino centrale","Drewno w magazynie centralnym"},
+ autoSet={"Screws, paint and wrap","Schrauben, Lack, Verpackung","Tornillos, pintura y embalaje","Vis, peinture et emballage","Parafusos, tinta e embalagem","Viti, vernice e imballaggi","Śruby, lakier i opakowania"},
+ autoLeast={"Reorder below","Nachbestellen unter","Pedir por debajo de","Commander en dessous de","Pedir abaixo de","Riordina sotto","Zamów poniżej"},
+ autoOff={"Off","Aus","Desactivado","Désactivé","Desligado","Spento","Wyłączone"},
+ autoEnough={"Enough in stock","Genug auf Lager","Hay suficiente","Stock suffisant","Estoque suficiente","Scorte sufficienti","Zapas wystarcza"},
+ autoCash={"Keeps $ 5000 in the account","Lässt 5000 $ auf dem Konto","Deja $ 5000 en la cuenta","Laisse 5000 $ sur le compte","Mantém $ 5000 na conta","Lascia $ 5000 sul conto","Zostawia 5000 $ na koncie"},
+ autoNow={"Ordering now","Wird bestellt","Pidiendo ahora","Commande en cours","Fazendo pedido","Ordine in corso","Zamawianie"},
+ autoSaved={"Minimum stock saved.","Mindestbestand gespeichert.","Mínimo guardado.","Stock minimal enregistré.","Mínimo salvo.","Scorta minima salvata.","Zapisano minimalny zapas."},
+ pallets={"pallets","Paletten","palés","palettes","paletes","pallet","palet"},
+ targets={"Targets","Ziele","Objetivos","Objectifs","Metas","Obiettivi","Cele"},
+ targetDay={"Today","Heute","Hoy","Aujourd’hui","Hoje","Oggi","Dzisiaj"},
+ targetWeek={"This week","Diese Woche","Esta semana","Cette semaine","Esta semana","Questa settimana","Ten tydzień"},
+ targetsLater={"Daily and weekly targets start in the last level.","Tages- und Wochenziele gibt es ab der letzten Stufe.","Los objetivos diarios y semanales empiezan en el último nivel.","Les objectifs du jour et de la semaine commencent au dernier niveau.","As metas diárias e semanais começam no último nível.","Gli obiettivi giornalieri e settimanali iniziano all’ultimo livello.","Cele dzienne i tygodniowe zaczynają się na ostatnim poziomie."},
+ targetsold={"Packages sold","Pakete verkauft","Paquetes vendidos","Colis vendus","Pacotes vendidos","Pacchi venduti","Sprzedane paczki"},
+ targetproduced={"Furniture made","Möbel gefertigt","Muebles fabricados","Meubles fabriqués","Móveis fabricados","Mobili prodotti","Wykonane meble"},
+ targetrevenue={"Revenue","Umsatz","Ingresos","Chiffre d’affaires","Receita","Ricavi","Przychód"},
+ targetDone={"Gems received.","Edelsteine erhalten.","Gemas recibidas.","Gemmes reçues.","Gemas recebidas.","Gemme ricevute.","Otrzymano klejnoty."},
+ ranks={"Rankings","Ranglisten","Clasificación","Classements","Rankings","Classifiche","Rankingi"},
+ rankWealth={"Wealth","Vermögen","Patrimonio","Fortune","Patrimônio","Patrimonio","Majątek"},
+ rankRevenue={"Revenue, all levels","Umsatz, alle Stufen","Ingresos, todos los niveles","Recettes, tous niveaux","Receita, todos os níveis","Ricavi, tutti i livelli","Przychód, wszystkie poziomy"},
+ rankProduced={"Furniture made, all levels","Möbel gefertigt, alle Stufen","Muebles, todos los niveles","Meubles, tous niveaux","Móveis, todos os níveis","Mobili, tutti i livelli","Meble, wszystkie poziomy"},
+ rankYou={"You","Du","Tú","Toi","Você","Tu","Ty"},
+ rankEmpty={"No entries yet","Noch keine Einträge","Aún sin entradas","Pas encore d’entrées","Ainda sem registros","Ancora nessun dato","Brak wpisów"},
 }
 function L.detect(locale)
  local code=string.lower(string.sub(locale or "",1,2))
@@ -362,6 +400,11 @@ function L.text(code,key)
   if place then return L.text(code,place).." · "..L.text(code,wall) end
   local display=tonumber(key:match("^KShow(%d)$"))
   if display then return L.text(code,"show").." · "..L.text(code,({"sofa","vitrine","closet","table","bed","dresser","chair","stool"})[display]) end
+  -- Last run: top level and luxury finish of a line, luxury goods in the shelf.
+  local fine,step=key:match("^(%u%l+)(%u%a%a)$")
+  if step=="Max" or step=="Lux" then return L.text(code,fine:lower().."Line").." · "..L.text(code,if step=="Max" then "topLevel" else "luxury") end
+  local best=key:match("^Shelf(%u%l+Lux)$")
+  if best then return L.text(code,"Goods"..best) end
   for name,own in {Closet="closet",Sofa="sofa",Vitrine="vitrine",Bed="bed",Dresser="dresser"} do
    local part=key:match("^"..name.."(%a+2?)$")
    if part then

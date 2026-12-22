@@ -1,4 +1,4 @@
--- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01), third hall and central storage (R3-01), fourth hall (R4-01). One Factory.State profile per owner.
+-- WM-02 economy: two hand lines, crew, shelves, vehicles (R0-03), automatic lines (R1-01), second hall (R2-01), third hall and central storage (R3-01), fourth hall (R4-01), final programme (R5-01). One Factory.State profile per owner.
 local State=require(game.ServerScriptService.Factory.State)
 local M={}
 local prices={
@@ -74,6 +74,21 @@ for name,row in {Sofa={"H3Roof",1800},Vitrine={"H3Roof",1500},Bed={"H4Roof",4500
   prices[id.."2"]=row[2]
  end
 end
+-- Last run (R5-01): top level and luxury finish per automatic line, reorders, villa and monument.
+M.programme=table.freeze({"Table","Closet","Vitrine","Dresser","Sofa","Bed"})
+for i,name in M.programme do
+ prices[name.."Max"]=90000+30000*i prices[name.."Lux"]=150000+50000*i
+ needs[name.."Max"]={name.."Saw2",name.."Sand2",name.."Assemble2",name.."Paint2",name.."Pack2"}
+ needs[name.."Lux"]={name.."Max"}
+ since[name.."Max"]=5 since[name.."Lux"]=5
+end
+M.villa=table.freeze({"VBase","VHouse","VGarden","VPool","VCar"})
+for i,id in M.villa do
+ prices[id]=({500000,1500000,750000,1000000,1250000})[i]
+ needs[id]={if i==1 then "H4Roof" else M.villa[i-1]} since[id]=5
+end
+prices.Statue=2500000 needs.Statue={"VHouse"} since.Statue=5
+prices.AutoOrder=100000 needs.AutoOrder={"DriverTruck"} since.AutoOrder=5
 M.RESERVE=60
 -- Supplies: price and uses per normal and large package. limit is per station and covers stock plus unopened packages.
 M.supplies=table.freeze({
@@ -180,7 +195,7 @@ M.runs=table.freeze({[0]=table.freeze({money=2500,gems=10,goals=table.freeze({"K
  [3]=table.freeze({money=400000,gems=25,goals=table.freeze({"SofaKarton","VitrineKarton"})}),
  [4]=table.freeze({money=1500000,gems=50,goals=table.freeze({"BettKarton","KommodeKarton","MarketSale"})})})
 -- Permanent perks. step is dollars for Start and percent for the others.
-M.perks=table.freeze({Start={cost={2,4,6},step=100},Sale={cost={3,5,8},step=5},Hands={cost={2,4,6},step=10},Crew={cost={3,5,8},step=10}})
+M.perks=table.freeze({Start={cost={2,4,6,10,15},step=100},Sale={cost={3,5,8,12,18},step=5},Hands={cost={2,4,6,10,15},step=10},Crew={cost={3,5,8,12,18},step=10}})
 M.perkOrder=table.freeze({"Start","Sale","Hands","Crew"})
 local fresh=table.freeze({run=0,gems=0,perks=table.freeze({}),goals=table.freeze({})})
 function M.legacy(s) return s.progress.rebirth or fresh end
@@ -196,6 +211,14 @@ local values={
  BettBausatz={150,300},BettGeschliffen={190,380},Rohbett={255,510},BettFertig={350,700},BettKarton={450,900},
  KommodeBausatz={120,240},KommodeGeschliffen={155,310},Rohkommode={210,420},KommodeFertig={285,570},KommodeKarton={365,730}
 }
+-- Luxury cartons: the packing machine turns the painted furniture into them once the line has the finish.
+local luxuryOf,basicOf={},{}
+for kind,stage in {Table="TischKarton",Closet="SchrankKarton",Sofa="SofaKarton",Vitrine="VitrineKarton",Bed="BettKarton",Dresser="KommodeKarton"} do
+ local fine=stage:gsub("Karton$","LuxusKarton")
+ values[fine]={values[stage][1]*1.6//1,values[stage][2]*1.6//1}
+ luxuryOf[kind]=fine basicOf[fine]=stage
+end
+M.luxuryOf,M.basicOf=table.freeze(luxuryOf),table.freeze(basicOf)
 -- One-time help for the first sale of each stage in the tutorial. It pays for the next station as long as nothing else is bought.
 M.bonus=table.freeze({10,15,40,35,50})
 -- Position of a stage in its line, the stations before it, and the stage State knows for it.
@@ -211,6 +234,7 @@ for _,list in every do
   previous[id]=list[i-1]
  end
 end
+for fine,stage in basicOf do ranks[fine]=ranks[stage] raw[fine]=raw[stage] made[fine]=made[stage] end
 local sales={}
 for stage in values do table.insert(sales,stage) end
 table.sort(sales,function(a,b) return values[a][1]>values[b][1] end)
@@ -232,9 +256,10 @@ others.Sofasanded=table.clone(others.Sofa) others.Sofasanded.Bausatz="SofaGeschl
 others.Vitrinesanded=table.clone(others.Vitrine) others.Vitrinesanded.Bausatz="VitrineGeschliffen"
 others.Bedsanded=table.clone(others.Bed) others.Bedsanded.Bausatz="BettGeschliffen"
 others.Dressersanded=table.clone(others.Dresser) others.Dressersanded.Bausatz="KommodeGeschliffen"
+for kind,fine in luxuryOf do others[kind.."luxe"]={Karton=fine} end
 -- Kind of furniture per stage, for the statistics.
 local kinds={}
-for _,kind in {"Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do for _,name in {kind,kind.."sanded"} do for _,stage in others[name] do kinds[stage]=kind end end end
+for _,kind in {"Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do for _,name in {kind,kind.."sanded",kind.."luxe"} do for _,stage in others[name] or {} do kinds[stage]=kind end end end
 local function kindOf(b) return b.id:match("^%u%l+(%u%l+)%d+$") end
 function M.stage(b)
  local kind=kindOf(b)
@@ -246,6 +271,7 @@ local function known(b)
  local size,kind=b.id:match("^(%u%l+)(%u?%l*)%d+$")
  if size~="Normal" and size~="Large" or b.recipeId~="Hocker01" then return false end
  if kind=="" then return b.stage=="Holzpaket" or b.stage=="Bausatz" end
+ if kind:find("luxe$") then return others[kind]~=nil and b.stage=="Karton" end
  if others[kind] and not kind:find("sanded$") then return b.stage=="Bausatz" end
  if kind=="Sanded" or others[kind] then return b.stage~="Holzpaket" end
  return M.supplies[kind]~=nil and b.stage=="Holzpaket"
@@ -361,7 +387,7 @@ end
 function M.new(owner)
  local p=blank(owner,100)
  assert(State.validate(p))
- return {profile=p,started=false,built={},stock={},due={},count=0,vehicle="Quad",prices={},reserved={},waiting={},trips={},
+ return {profile=p,started=false,built={},stock={},due={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},
   progress={version=1,selectedRecipeId="Hocker01",selectedRecipeVersion=1}}
 end
 -- Places every save has had from the start.
@@ -376,6 +402,7 @@ function M.pack(s)
   for id,n in s.stock do if n>0 then built["Stock."..id.."."..n]=true end end
   for _,L in M.lines do if s[L.off] then built[L.saved]=true end end
   for kind,level in s.prices do built["Price."..kind.."."..level]=true end
+  for goods,level in s.auto do built["Auto."..goods.."."..level]=true end
   progress.yard={built=built}
  end
  -- Empty places come back by themselves when the profile is loaded. So a save holds the used ones and those M.unpack asks for.
@@ -391,8 +418,19 @@ end
 function M.at(s,slot) return at(s.profile,slot) end
 function M.hired(s,id) return s.built["Hire"..id]==true end
 function M.seconds(s,id)
- if M.stations[id].auto then return if s.built[id.."2"] then M.stations[id].fast else M.stations[id].seconds end
+ if M.stations[id].auto then
+  if s.built[id:match("^%u%l+").."Max"] then return M.stations[id].fast*.65 end
+  return if s.built[id.."2"] then M.stations[id].fast else M.stations[id].seconds
+ end
  return M.stations[id].seconds*(100-gain(s,if M.hired(s,id) then "Crew" else "Hands"))/100
+end
+-- Supplies per unit. The top level saves half of them, the luxury finish needs twice the packaging.
+function M.uses(s,id)
+ local n=M.stations[id].uses or 0
+ if not M.stations[id].auto then return n end
+ local kind=id:match("^%u%l+")
+ if s.built[kind.."Max"] then n/=2 end
+ return if id:find("Pack$") and s.built[kind.."Lux"] then n*2 else n
 end
 -- The station the owner works at. Hired stations run on their own.
 function M.running(s)
@@ -417,10 +455,11 @@ function M.unpack(data,now)
   end
  end
  local yard=data.progress.yard
- local s={profile=p,started=yard~=nil,built={},stock={},due={},count=0,vehicle="Quad",prices={},reserved={},waiting={},trips={},progress=data.progress}
+ local s={profile=p,started=yard~=nil,built={},stock={},due={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},progress=data.progress}
  for id in if yard then yard.built else {} do
   local station,n=id:match("^Stock%.(%a+)%.([1-9]%d*)$")
   local kind,level=id:match("^Price%.(%a+)%.([1-5])$")
+  local goods,least=id:match("^Auto%.(%a+)%.([1-9])$")
   if station then
    local fill=M.fills[station]
    n=tonumber(n)
@@ -429,6 +468,10 @@ function M.unpack(data,now)
   elseif kind then
    if not M.cartons[kind] or s.prices[kind] then return nil end
    s.prices[kind]=tonumber(level)
+  elseif goods then
+   least=tonumber(least)
+   if not M.autoMost[goods] or s.auto[goods] or least>M.autoMost[goods] then return nil end
+   s.auto[goods]=least
   elseif M.switches[id] then s[M.switches[id]]=true
   elseif M.prices[id] and open(s,id) then
    s.built[id]=true
@@ -451,7 +494,7 @@ function M.unpack(data,now)
   local place=b.locationId
   local spot=spots[place]
   if spot then
-   if M.stage(b)~=spot[2] or (spot[1]~="Saw" and not s.built[spot[1]]) then return nil end
+   if (basicOf[M.stage(b)] or M.stage(b))~=spot[2] or (spot[1]~="Saw" and not s.built[spot[1]]) then return nil end
    if place==M.stations[spot[1]].work and not M.hired(s,spot[1]) and not M.stations[spot[1]].auto then busy+=1 end
   end
   local crew=place:match("^Crew(%a+)$")
@@ -470,6 +513,7 @@ function M.unpack(data,now)
  -- Interrupted work starts again. The package is still on the station, its supplies are paid.
  for id,st in M.stations do if at(p,st.work) then s.due[if st.auto then st.work else id]=now+M.seconds(s,id) end end
  if next(s.prices) and not s.built.KShelf then return nil end
+ if next(s.auto) and not s.built.AutoOrder then return nil end
  M.resumeTrips(s,now)
  return s
 end
@@ -486,7 +530,7 @@ function M.quote(b,s)
  for _,id in made[stage] do
   local st=M.stations[id]
   local supply=M.supplies[st.supply]
-  if supply then material+=supply.price[1]*st.uses*units/supply.uses[1] end
+  if supply then material+=supply.price[1]*st.uses*units/supply.uses[1]*(if basicOf[stage] and st.supply=="Wrap" then 2 else 1)*(if s and st.auto and s.built[id:match("^%u%l+").."Max"] then .5 else 1) end
  end
  local value=(values[stage] or values.Bausatz)[units]
  if s then value=math.floor(value*(100+gain(s,"Sale"))/100+.5) end
@@ -562,10 +606,11 @@ local takes={ShelfWood="Holzpaket",ShelfCut="Bausatz",ShelfSanded="Geschliffen",
  ShelfPainted="Fertig",ShelfPacked="Karton",ShelfChairCut="StuhlBausatz",ShelfChairSanded="StuhlGeschliffen",
  ShelfChairRaw="Rohstuhl",ShelfChairPainted="StuhlFertig",ShelfChairPacked="StuhlKarton",
  ShelfTablePacked="TischKarton",ShelfClosetPacked="SchrankKarton",ShelfSofaPacked="SofaKarton",ShelfVitrinePacked="VitrineKarton",ShelfBedPacked="BettKarton",ShelfDresserPacked="KommodeKarton",ShelfPallet="Leerpalette",
+ ShelfTableLux="TischLuxusKarton",ShelfClosetLux="SchrankLuxusKarton",ShelfSofaLux="SofaLuxusKarton",ShelfVitrineLux="VitrineLuxusKarton",ShelfBedLux="BettLuxusKarton",ShelfDresserLux="KommodeLuxusKarton",
  ShelfScrews="Schrauben",ShelfPaint="Lack",ShelfWrap="Verpackung"}
 M.takes=table.freeze(takes)
 local shelfOrder={"ShelfWood","ShelfCut","ShelfSanded","ShelfRaw","ShelfPainted","ShelfPacked",
- "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfSofaPacked","ShelfVitrinePacked","ShelfBedPacked","ShelfDresserPacked","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
+ "ShelfChairCut","ShelfChairSanded","ShelfChairRaw","ShelfChairPainted","ShelfChairPacked","ShelfTablePacked","ShelfClosetPacked","ShelfSofaPacked","ShelfVitrinePacked","ShelfBedPacked","ShelfDresserPacked","ShelfTableLux","ShelfClosetLux","ShelfSofaLux","ShelfVitrineLux","ShelfBedLux","ShelfDresserLux","ShelfScrews","ShelfPaint","ShelfWrap","ShelfPallet"}
 -- First and second action at the shelf, then every possible removal.
 -- Full hands store, a free hand can still take what fits.
 function M.shelf(s)
@@ -719,11 +764,12 @@ local function commit(s,c)
  s.stock=c.stock
 end
 -- Sawing for chairs and sanding change the id, size and number stay.
-local function convert(p,b,st)
+-- fine is the kind of furniture that gets the luxury finish.
+local function convert(p,b,st,fine)
  local size,number=b.id:match("^(%u%l+)%u?%l*(%d+)$")
  local kind=({Geschliffen="Sanded",StuhlBausatz="Chair",StuhlGeschliffen="Chairsanded",TischBausatz="Table",TischGeschliffen="Tablesanded",SchrankBausatz="Closet",SchrankGeschliffen="Closetsanded",
   SofaBausatz="Sofa",SofaGeschliffen="Sofasanded",VitrineBausatz="Vitrine",VitrineGeschliffen="Vitrinesanded",
-  BettBausatz="Bed",BettGeschliffen="Bedsanded",KommodeBausatz="Dresser",KommodeGeschliffen="Dressersanded"})[st.to]
+  BettBausatz="Bed",BettGeschliffen="Bedsanded",KommodeBausatz="Dresser",KommodeGeschliffen="Dressersanded"})[st.to] or fine and fine.."luxe"
  if kind then
   p.batches[b.id]=nil
   b.id=size..kind..number
@@ -732,10 +778,17 @@ local function convert(p,b,st)
  b.stage=raw[st.to]
  b.locationId=st.out
 end
-local helpers={at=at,free=free,copy=copy,commit=commit,convert=convert,refill=refill,held=held,goods=goods,placeOf=placeOf,
+-- Totals over all runs, for the rankings and the targets.
+local function life(s,key,n)
+ local l=table.clone(s.progress.life or {})
+ l[key]=(l[key] or 0)+n
+ s.progress.life=l
+end
+local helpers={life=life,at=at,free=free,copy=copy,commit=commit,convert=convert,refill=refill,held=held,goods=goods,placeOf=placeOf,
  batch=function(uid,owner,slot) return State.newBatch(uid,owner,"Holzpaket",slot) end}
 require(script.Line)(M,helpers)
 require(script.Market)(M,helpers)
+require(script.Final)(M,helpers)
 -- Ends the work at a station, by the owner or the crew.
 function M.finish(s,id,now)
  local st=M.stations[id]
@@ -744,6 +797,7 @@ function M.finish(s,id,now)
  convert(p,at(p,st.work),st)
  commit(s,c)
  s.due[id]=nil
+ if id=="Pack" or id=="ChairPack" then life(s,"produced",M.units(at(s.profile,st.out))) end
  return true
 end
 -- Next step of a crew member: Take (from), Place, Fill, Store, Return, Work or Wait with a reason.
@@ -935,6 +989,7 @@ function M.act(s,owner,id,now)
   local mine,reason,key=M.lineAct(s,c,id)
   switch=key
   if not mine then mine,reason,payout,goal,after=M.marketAct(s,c,id,pay,now) end
+  if not mine then mine,reason,after=M.finalAct(s,id) end
   if not mine then return false,"Invalid" end
   if reason then return false,reason end
  end
@@ -950,6 +1005,7 @@ function M.act(s,owner,id,now)
   stats[key]=(stats[key] or 0)+math.abs(change)
   if id=="Dealer" or id=="MarketPay" then
    stats.sold=(stats.sold or 0)+1
+   life(s,"sold",1) life(s,"revenue",payout)
    -- Income and packages per kind of furniture for the second office.
    if id=="MarketPay" then stats.Market=(stats.Market or 0)+payout stats.MarketSold=(stats.MarketSold or 0)+1 end
    if goal~="Holzpaket" then
@@ -1007,7 +1063,7 @@ function M.rebirth(s,owner,run)
  s.progress.stats=nil
  s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad"
  for _,L in M.lines do s[L.off]=nil end
- s.prices={} s.reserved={} s.waiting={} s.trips={} s.visitor=nil
+ s.prices={} s.auto={} s.reserved={} s.waiting={} s.trips={} s.visitor=nil
  return true
 end
 -- level is the level the owner wants to reach, so a double click pays once.

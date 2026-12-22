@@ -11,7 +11,7 @@ export type Progress = {version: number, selectedRecipeId: string, selectedRecip
 	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?,
 	guide: number?, company: {first: number, second: number, color: number}?,
 	rebirth: {run: number, gems: number, perks: {[string]: number}, goals: {[string]: boolean}}?,
-	stats: {[string]: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	stats: {[string]: number}?, life: {[string]: number}?, targets: {[string]: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -22,7 +22,8 @@ Profiles.PROGRESS_VERSION = 1
 local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
-	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true, stats=true}
+	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true, stats=true,
+	life=true, targets=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
@@ -32,6 +33,8 @@ local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=
 	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true,
 	Bed=true, BedSold=true, Dresser=true, DresserSold=true,
 	Market=true, MarketSold=true}
+local LIFE_FIELDS = {sold=true, produced=true, revenue=true}
+local TARGET_FIELDS = {d=true, d1=true, d2=true, d3=true, dDone=true, w=true, w1=true, w2=true, w3=true, wDone=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
@@ -115,6 +118,16 @@ local function validate(data: any, ownerUserId: number): string?
 		if not record(progress.stats, STATS_FIELDS) then return "INVALID_PROGRESS" end
 		for _, n in progress.stats do if not positiveInteger(n) then return "INVALID_PROGRESS" end end
 	end
+	-- R5-01: totals over all runs, and the start values of the daily and weekly targets.
+	for name, fields in {life=LIFE_FIELDS, targets=TARGET_FIELDS} do
+		local saved=progress[name]
+		if saved~=nil then
+			if not record(saved, fields) then return "INVALID_PROGRESS" end
+			for _, n in saved do if not positiveInteger(n) then return "INVALID_PROGRESS" end end
+		end
+	end
+	local targets=progress.targets
+	if targets~=nil and (not targets.d or not targets.w or (targets.dDone or 0)>7 or (targets.wDone or 0)>7) then return "INVALID_PROGRESS" end
 	local yard=progress.yard
 	if yard~=nil then
 		if not record(yard, YARD_FIELDS) or not plain(yard.built) then return "INVALID_PROGRESS" end

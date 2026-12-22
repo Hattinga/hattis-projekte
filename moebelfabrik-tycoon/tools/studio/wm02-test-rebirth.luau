@@ -122,7 +122,7 @@ local function run()
  refused("run",function(r) r.run=6 end)
  refused("gems",function(r) r.gems=-1 end)
  refused("perk name",function(r) r.perks.Nope=1 end)
- refused("perk level",function(r) r.perks.Sale=4 end)
+ refused("perk level",function(r) r.perks.Sale=6 end)
  refused("goal",function(r) r.goals.Nope=true end)
  refused("field",function(r) r.more=1 end)
  -- The save loop: a lost answer, a lost write and a crash before the write.
