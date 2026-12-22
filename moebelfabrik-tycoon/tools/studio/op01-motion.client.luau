@@ -17,19 +17,31 @@ local function sound(parent,id,volume,looped)
 end
 local plots={}
 
--- The owner's right hand follows the saw handle, the left one holds the board down.
+-- Per station, plot metres as (x, height, -y): tool meshes, both hands, stroke, strokes per second.
+-- shift lifts the tool out of its rest and over the goods first. Figures from the manifests in assets/opus.
+local SAW=Vector3.new(0,-.11971,-.99281)*.06
+local WOOD={"E8BF8C","C8905B"}
+local stations={
+ Saw={tool="_Cut0Tool_",left=Vector3.new(-36.95,.93,6.3),stroke=SAW,rate=1.7,dust=Vector3.new(-36.57,.99,6),color=WOOD,sound=true},
+ Sand={tool="Sand0Tool_",right=Vector3.new(-31.39,1.0675,6.16),left=Vector3.new(-32.25,.902,6.32),stroke=Vector3.new(0,0,-.07),rate=1.5,dust=Vector3.new(-31.39,.95,6.05),color=WOOD},
+ Assemble={tool="Asm0Tool_",right=Vector3.new(-27.33,1.02,6.297),left=Vector3.new(-28.18,.902,6.32),shift=Vector3.new(0,0,-.018),stroke=Vector3.new(0,0,-.018),rate=1.1},
+ Paint={tool="Paint0Tool_",right=Vector3.new(-23.49,1.005,6.446),left=Vector3.new(-24.15,.87,6.46),lift=.06,shift=Vector3.new(-.32,.06,0),stroke=Vector3.new(.16,0,0),rate=.7,mist=Vector3.new(-23.49,1.07,6.295),color={"FF3738","FF3738"}},
+ Pack={tool="Pack0Tool_",right=Vector3.new(-19.306,.975,6.414),left=Vector3.new(-20.1,.91,6.44),lift=.08,shift=Vector3.new(-.44,.08,0),stroke=Vector3.new(0,.08,0),rate=.8},
+}
+-- The owner's right hand follows the tool, the left one holds the goods.
 local function grip(st,owner)
  local c=owner and owner.Character
  local hum=c and c:FindFirstChildOfClass("Humanoid")
- if st.body==c and st.ik then return end
+ if st.body==c and st.ik and st.gripped==st.id then return end
  for _,o in st.ik or {} do o:Destroy() end
  st.ik=nil st.body=nil
  if not hum or hum.RigType~=Enum.HumanoidRigType.R15 then return end
+ local def=stations[st.id]
  local handle
  for o in st.tool do if o.Name:find("3855FA") then handle=o end end
  if not handle or not c:FindFirstChild("RightHand") or not c:FindFirstChild("LeftHand") then return end
  local ik={}
- for side,place in {Right=handle.CFrame,Left=st.pivot*CFrame.new(-36.95/M,.93/M,6.3/M)} do
+ for side,place in {Right=if def.right then st.pivot*CFrame.new(def.right/M) else handle.CFrame,Left=st.pivot*CFrame.new(def.left/M)} do
   local goal=Instance.new("Attachment")
   goal.Name="Saw"..side
   goal.Parent=handle
@@ -48,23 +60,29 @@ local function grip(st,owner)
   table.insert(ik,goal) table.insert(ik,elbow) table.insert(ik,k)
   if side=="Left" then st.rest=goal st.restAt=place end
  end
- st.ik=ik st.body=c
+ st.ik=ik st.body=c st.gripped=st.id
+end
+local function letGo(st)
+ for _,o in st.ik or {} do o:Destroy() end
+ st.ik=nil st.body=nil st.rest=nil
 end
 
--- Hand saw: 12 cm stroke along the blade while the plot owner's cargo is being cut.
-local STROKE=Vector3.new(0,-.11971,-.99281)*.06/M
-local function addTool(st,o)
- if st.tool[o] then return end
- st.tool[o]=o.CFrame
+local function toolOf(name)
+ for id,def in stations do if name:find(def.tool,1,true) then return id end end
+ return nil
 end
-local function dust(st)
+local function addTool(st,o)
+ local list=st.tools[toolOf(o.Name)]
+ if not list[o] then list[o]=o.CFrame end
+end
+local function dust(st,def)
  local a=Instance.new("Part")
  a.Name="SawDust" a.Anchored=true a.CanCollide=false a.CanQuery=false a.CanTouch=false
  a.Transparency=1 a.CastShadow=false a.Size=Vector3.new(.15,.1,.5)
- a.CFrame=st.pivot*CFrame.new(-36.57/M,.99/M,6/M)
+ a.CFrame=st.pivot*CFrame.new((def.dust or def.mist)/M)
  a.Parent=workspace.CurrentCamera
  local e=Instance.new("ParticleEmitter")
- e.Color=ColorSequence.new(Color3.fromHex("E8BF8C"),Color3.fromHex("C8905B"))
+ e.Color=ColorSequence.new(Color3.fromHex(def.color[1]),Color3.fromHex(def.color[2]))
  e.LightEmission=0 e.LightInfluence=1
  e.Texture="rbxasset://textures/particles/smoke_main.dds"
  e.Size=NumberSequence.new({NumberSequenceKeypoint.new(0,.26),NumberSequenceKeypoint.new(1,.1)})
@@ -72,8 +90,15 @@ local function dust(st)
  e.Lifetime=NumberRange.new(.35,.7) e.Rate=60
  e.Speed=NumberRange.new(1.5,4) e.SpreadAngle=Vector2.new(55,55)
  e.Acceleration=Vector3.new(0,-22,0) e.Rotation=NumberRange.new(0,360)
+ if def.mist then
+  -- Spray leaves the gun towards the booth.
+  a.Size=Vector3.one*.1
+  e.EmissionDirection=Enum.NormalId.Front e.SpreadAngle=Vector2.new(9,9)
+  e.Speed=NumberRange.new(4,5) e.Lifetime=NumberRange.new(.18,.26) e.Acceleration=Vector3.zero
+  e.Size=NumberSequence.new(.08,.45) e.Transparency=NumberSequence.new(.45,1)
+ end
  e.Enabled=false e.Parent=a
- return a,e,sound(a,9114769852,.45,true)
+ return {part=a,emitter=e,sound=if def.sound then sound(a,9114769852,.45,true) else nil}
 end
 
 -- Goods are rebuilt on every sync. Fly a ghost from the last pose of the same batch.
@@ -165,7 +190,7 @@ end
 
 local function watchPlot(plot)
  if plots[plot] then return end
- local st={plot=plot,pivot=plot:GetPivot(),tool={},last={},live={},quads={},born=os.clock(),blend=0,phase=0}
+ local st={plot=plot,pivot=plot:GetPivot(),tools={Saw={},Sand={},Assemble={},Paint={},Pack={}},dusts={},last={},live={},quads={},born=os.clock(),blend=0,phase=0}
  plots[plot]=st
  local function folder(f)
   st.born=os.clock() st.last={} st.live={}
@@ -176,10 +201,10 @@ local function watchPlot(plot)
   end
   f.ChildAdded:Connect(child)
   f.DescendantAdded:Connect(function(o)
-   if o:IsA("BasePart") and o.Name:find("_Cut0Tool_") then task.defer(addTool,st,o) end
+   if o:IsA("BasePart") and toolOf(o.Name) then task.defer(addTool,st,o) end
   end)
   for _,o in f:GetDescendants() do
-   if o:IsA("BasePart") and o.Name:find("_Cut0Tool_") then addTool(st,o) end
+   if o:IsA("BasePart") and toolOf(o.Name) then addTool(st,o) end
   end
   for _,c in f:GetChildren() do child(c) end
  end
@@ -214,30 +239,47 @@ run.RenderStepped:Connect(function(dt)
  local eye=camera.CFrame.Position
  local busy={}
  for _,p in players:GetPlayers() do
-  if p:GetAttribute("WMCargo")=="Busy" then busy[p:GetAttribute("WMPlot") or ""]=p end
+  if p:GetAttribute("WMRunning") then busy[p:GetAttribute("WMPlot") or ""]=p end
  end
  for plot,st in plots do
   local close=(st.pivot.Position-eye).Magnitude<REACH*2
-  local on=busy[plot.Name] and close and next(st.tool)~=nil
-  st.blend=math.clamp(st.blend+(if on then dt else -dt)*4,0,1)
-  if on and not st.dust then st.dust,st.emitter,st.sound=dust(st) end
-  if st.dust then
-   st.emitter.Enabled=on or false
-   if on and not st.sound.Playing then st.sound:Play() elseif not on and st.sound.Playing then st.sound:Stop() end
+  local owner=busy[plot.Name]
+  local wanted=owner and owner:GetAttribute("WMRunning")
+  -- A new station starts once the tool of the last one is back at rest.
+  if wanted and wanted~=st.id and st.blend==0 and stations[wanted] then
+   st.id=wanted st.tool=st.tools[wanted] st.phase=0
   end
-  if on then grip(st,busy[plot.Name]) end
-  if st.blend>0 or st.moving then
-   st.phase+=dt*2*math.pi*1.7
-   st.moving=st.blend>0
-   local shift=st.pivot:VectorToWorldSpace(STROKE)*math.sin(st.phase)*st.blend
-   for o,rest in st.tool do
-    if o.Parent then o.CFrame=rest+shift else st.tool[o]=nil end
+  local def=stations[st.id]
+  if def then
+   local on=wanted==st.id and close and next(st.tool)~=nil
+   st.blend=math.clamp(st.blend+(if on then dt else -dt)*(if def.lift then 2.5 else 4),0,1)
+   if on and def.color and not st.dusts[st.id] then st.dusts[st.id]=dust(st,def) end
+   local d=st.dusts[st.id]
+   if on then grip(st,owner) end
+   if st.blend>0 or st.moving then
+    st.phase+=dt*2*math.pi*def.rate
+    st.moving=st.blend>0
+    local b=st.blend
+    local move=def.stroke*math.sin(st.phase)*b*b
+    if def.lift then
+     -- First straight out of the holder, then across.
+     local side=ease((b-.35)/.65)
+     move+=Vector3.new(def.shift.X*side,def.shift.Y*ease(b/.35),0)
+    elseif def.shift then move+=def.shift*b end
+    local shift=st.pivot:VectorToWorldSpace(move/M)
+    for o,rest in st.tool do
+     if o.Parent then o.CFrame=rest+shift else st.tool[o]=nil end
+    end
+    if d and def.mist then d.part.CFrame=st.pivot*CFrame.new((def.mist+move)/M) end
+    for _,o in st.ik or {} do if o:IsA("IKControl") then o.Weight=ease(b*2) end end
+    if st.rest and st.rest.Parent then st.rest.WorldCFrame=st.restAt end
+    if b==0 then letGo(st) end
    end
-   for _,o in st.ik or {} do if o:IsA("IKControl") then o.Weight=ease(st.blend) end end
-   if st.rest and st.rest.Parent then st.rest.WorldCFrame=st.restAt end
-   if st.blend==0 then
-    for _,o in st.ik or {} do o:Destroy() end
-    st.ik=nil st.body=nil st.rest=nil
+   if d then
+    d.emitter.Enabled=(on and st.blend>.8) or false
+    if d.sound then
+     if on and not d.sound.Playing then d.sound:Play() elseif not on and d.sound.Playing then d.sound:Stop() end
+    end
    end
   end
   for id,o in st.live do

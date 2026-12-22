@@ -1,312 +1,411 @@
--- WM-02: the server owns all prices, locations, actions and balances.
-local RunService = game:GetService("RunService")
-if game.PlaceId ~= 79033653140107 then return end
-if workspace:GetAttribute("WM02Active") ~= true then return end
+-- WM-02: the server owns all prices, locations, actions and balances. This script only draws them.
+local RunService=game:GetService("RunService")
+if game.PlaceId~=79033653140107 then return end
+if workspace:GetAttribute("WM02Active")~=true then return end
 
-local player = game:GetService("Players").LocalPlayer
-local storage = game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local player=game:GetService("Players").LocalPlayer
+local storage=game:GetService("ReplicatedStorage")
 local L=require(game.ReplicatedFirst:WaitForChild("WMText"))
+local Icons=require(game.ReplicatedFirst:WaitForChild("WMIcons"))
+local map=workspace:WaitForChild("WerkstueckWM02")
+-- Everything that may yield comes before the first connection.
+local route=require(script:WaitForChild("Navigation"))
+local remote=storage:WaitForChild("WMShop")
+local actionEvent=storage:WaitForChild("WMAction")
 local lang=player:GetAttribute("WMLanguage") or L.detect(player.LocaleId)
 local function t(key) return L.text(lang,key) end
-local function attr(key)
-    return player:GetAttribute("WM"..key)
-end
-local ink, blue = Color3.fromHex("142B47"), Color3.fromHex("2056C7")
-local ivory, amber = Color3.fromHex("FFFCF1"), Color3.fromHex("FFBF50")
-local gui = Instance.new("ScreenGui")
-gui.Name = "WM02HUD"
+local function attr(key) return player:GetAttribute("WM"..key) end
+
+local hex=Color3.fromHex
+local ink,deep,blue=hex("142B47"),hex("0D1F35"),hex("2B66E0")
+local ivory,amber,green=hex("FFFCF1"),hex("FFBF50"),hex("19B877")
+local mute,red,line=hex("8FA6C0"),hex("FF8A7A"),hex("35557C")
+
+local gui=Instance.new("ScreenGui")
+gui.Name="WM02HUD"
 gui.AutoLocalize=false
-gui.ResetOnSpawn = false
-gui.DisplayOrder = 5
-gui.Parent = player:WaitForChild("PlayerGui")
+gui.ResetOnSpawn=false
+gui.DisplayOrder=5
+gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+gui.Parent=player:WaitForChild("PlayerGui")
 
-local function block(parent, name, x, y, w, h, color, radius, class)
-    local obj = Instance.new(class or "Frame")
-    obj.Name = name
-    obj.Position = UDim2.fromOffset(x, y)
-    obj.Size = UDim2.fromOffset(w, h)
-    obj.BackgroundColor3 = color
-    obj.BorderSizePixel = 0
-    obj.Parent = parent
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, radius)
-    corner.Parent = obj
-    return obj
+-- Building blocks
+local function block(parent,name,x,y,w,h,color,radius,class)
+ local o=Instance.new(class or "Frame")
+ o.Name=name
+ o.Position=UDim2.fromOffset(x,y)
+ o.Size=UDim2.fromOffset(w,h)
+ o.BackgroundColor3=color
+ o.BorderSizePixel=0
+ if class=="TextButton" then o.Text="" o.AutoButtonColor=true end
+ Instance.new("UICorner",o).CornerRadius=UDim.new(0,radius)
+ o.Parent=parent
+ return o
+end
+local function outline(o,color,width)
+ local s=Instance.new("UIStroke",o)
+ s.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+ s.Color=color s.Thickness=width or 1.5
+ return s
+end
+local function label(parent,name,x,y,w,h,size,color,align)
+ local o=Instance.new("TextLabel")
+ o.Name=name
+ o.Position=UDim2.fromOffset(x,y)
+ o.Size=UDim2.fromOffset(w,h)
+ o.BackgroundTransparency=1
+ o.TextColor3=color
+ o.Font=Enum.Font.GothamBold
+ o.TextXAlignment=align or Enum.TextXAlignment.Left
+ o.Text=""
+ o.TextScaled=true
+ Instance.new("UITextSizeConstraint",o).MaxTextSize=size
+ o.Parent=parent
+ return o
+end
+local function icon(parent,name,x,y,size,id)
+ local o=Instance.new("ImageLabel")
+ o.Name=name
+ o.BackgroundTransparency=1
+ o.Position=UDim2.fromOffset(x,y)
+ o.Size=UDim2.fromOffset(size,size)
+ o.Parent=parent
+ if id then Icons.apply(o,id) end
+ return o
+end
+local center,right=Enum.TextXAlignment.Center,Enum.TextXAlignment.Right
+local function narrow() return gui.AbsoluteSize.X<620 end
+local function low() return gui.AbsoluteSize.Y<380 end
+local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"}
+local verbs={Saw="saw",Sand="sandVerb",Assemble="assembleVerb",Paint="paintVerb",Pack="packVerb"}
+local function stationName(id) return t(if id=="Saw" then "bench" else id) end
+local function pictureOf(id) return Icons.stage[id] or (if id=="Saw" then "Starter" else id) end
+
+-- Status: money, what the hands and the ATV carry, next step, progress
+local panel=block(gui,"Factory",8,10,340,92,ink,14)
+outline(panel,line)
+local scale=Instance.new("UIScale",panel)
+icon(panel,"Coin",9,8,34,"Coin")
+local money=label(panel,"Balance",48,9,86,32,25,ivory)
+local function slots(name,x,glyph)
+ icon(panel,name.."Icon",x,13,24,glyph)
+ local cells={}
+ for i=1,2 do
+  local cell=block(panel,name..i,x+27+(i-1)*37,8,34,34,deep,8)
+  outline(cell,line)
+  cells[i]={cell,icon(cell,"Icon",2,2,30)}
+ end
+ return cells,x+27
+end
+local handCells,handX=slots("Hand",136,"Hand")
+local rackCells,rackX=slots("Quad",238,"Quad")
+local goalIcon=icon(panel,"GoalIcon",10,47,26)
+local goal=label(panel,"Goal",43,49,226,22,15,amber)
+local range=label(panel,"Distance",272,49,58,22,15,ivory,right)
+local track=block(panel,"Track",12,79,264,5,deep,3)
+local fill=block(track,"Fill",0,0,0,5,green,3)
+local count=label(panel,"Built",280,74,50,15,12,mute,right)
+
+local function fillCells(cells,x,list)
+ local index=1
+ for _,c in cells do
+  c[1].Size=UDim2.fromOffset(34,34)
+  c[1].Visible=true
+  c[2].Visible=false
+  c[2].Position=UDim2.fromOffset(2,2)
+ end
+ for stage,units in string.gmatch(list or "","(%a+):(%d)") do
+  local c=cells[index]
+  if not c then break end
+  Icons.apply(c[2],Icons.stage[stage])
+  if units=="2" then
+   -- A large package takes both places.
+   c[1].Size=UDim2.fromOffset(71,34)
+   c[2].Position=UDim2.fromOffset(20,2)
+   cells[2][1].Visible=false
+  end
+  index+=1
+ end
 end
 
-local function label(parent, name, x, y, w, h, fontSize, color)
-    local obj = Instance.new("TextLabel")
-    obj.Name = name
-    obj.Position = UDim2.fromOffset(x,y)
-    obj.Size = UDim2.fromOffset(w,h)
-    obj.BackgroundTransparency = 1
-    obj.TextColor3 = color
-    obj.TextSize = fontSize
-    obj.Font = Enum.Font.GothamBold
-    obj.TextXAlignment = Enum.TextXAlignment.Left
-    obj.Text = ""
-    obj.TextScaled=true
-    Instance.new("UITextSizeConstraint",obj).MaxTextSize=fontSize
-    obj.Parent = parent
-    return obj
+local tools=block(gui,"Tools",0,0,96,44,ink,12)
+tools.BackgroundTransparency=1
+local recover=block(tools,"Recover",0,0,44,44,ink,12,"TextButton")
+outline(recover,line)
+icon(recover,"Quad",4,3,36,"Quad")
+icon(recover,"Turn",25,24,17,"Recover").ImageColor3=amber
+local settings=block(tools,"Language",50,0,44,44,ink,12,"TextButton")
+outline(settings,line)
+icon(settings,"Globe",9,5,26,"Globe")
+local code=label(settings,"Code",0,30,44,12,10,amber,center)
+
+local notice=block(gui,"Notice",0,0,340,40,ink,10)
+outline(notice,line)
+notice.Visible=false
+block(notice,"Bar",0,8,4,24,amber,2)
+local message=label(notice,"Text",14,3,316,34,14,ivory)
+message.TextWrapped=true
+
+local function layout()
+ local size=gui.AbsoluteSize
+ scale.Scale=math.min(1,(size.X-18)/340,if low() then .85 else 1)
+ local top=if low() then 4 else 10
+ local w,h=340*scale.Scale,92*scale.Scale
+ panel.Position=UDim2.fromOffset(8,top)
+ tools.Position=if narrow() then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
+ notice.Position=UDim2.fromOffset(8,top+h+(if narrow() then 56 else 6))
 end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+layout()
 
-local panel = block(gui, "Factory", 12, 10, 326, 90, ivory, 13)
-local scale = Instance.new("UIScale")
-scale.Parent = panel
-local money = label(panel, "Balance", 13, 6, 108, 27, 21, ink)
-local plot = label(panel, "Plot", 121, 8, 94, 23, 14, blue)
-local cargo = label(panel, "Load", 13, 33, 135, 23, 14, ink)
-local count = label(panel, "Built", 148, 33, 65, 23, 14, blue)
-count.TextXAlignment = Enum.TextXAlignment.Right
-local segments = {}
-
-local recover = block(panel, "Recover", 222, 11, 94, 48, blue, 10, "TextButton")
-recover.Font = Enum.Font.GothamBold
-recover.TextColor3 = ivory
-recover.TextScaled=true
-local cap=Instance.new("UITextSizeConstraint",recover)
-cap.MaxTextSize=14
-recover.Text = t("recover")
-local range = label(panel, "Distance", 222, 61, 94, 23, 14, blue)
-range.TextXAlignment = Enum.TextXAlignment.Center
-local goal = label(panel, "Goal", 13, 65, 206, 21, 14, ink)
-local notice = block(panel, "Notice", 0, 96, 326, 46, ink, 10)
-notice.Visible = false
-local message = label(notice, "Text", 12, 3, 302, 40, 14, ivory)
-message.TextWrapped = true
-message.TextTruncate = Enum.TextTruncate.None
-local pin = block(gui, "Waypoint", 0, 0, 18, 18, ink, 5)
-pin.AnchorPoint = Vector2.new(.5,.5)
-pin.Rotation = 45
-pin.Visible = false
-block(pin, "Core", 3, 3, 12, 12, amber, 3)
-
-local function resize()
-    local size = gui.AbsoluteSize
-    scale.Scale = math.min(1, (size.X-18)/326, if size.Y < 380 then .85 else 1)
-    panel.Position = UDim2.fromOffset(8, if size.Y < 380 then 4 else 10)
+local function goalText()
+ local key,what=attr("Goal"),attr("GoalIcon")
+ if key=="working" or key=="process" then return stationName(what).." · "..t(verbs[what] or "saw") end
+ if key=="fill" or key=="collect" then return stationName(what).." · "..t(key) end
+ if key=="buySupply" then return t("market").." · "..t(names[what] or what) end
+ return if key then t(key) else ""
 end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
-resize()
-
+local shown=0
 local function update()
-    recover.Text=t("recover")
-    local built = attr("Count") or 0
-    local kind = attr("Cargo") or "Empty"
-    local started = attr("Starter") == true
-    panel.Visible = attr("Plot") ~= nil
-    money.Text = "$ "..tostring(attr("Money") or 0)
-    plot.Text = (t("plot").." ")..tostring(attr("Plot") or "")
-    cargo.Text = (t("cargo").." · ")..(t(kind))
-    local total = attr("Total") or 0
-    count.Text = tostring(built).." / "..total
-    if #segments ~= total then
-        for _,segment in segments do segment:Destroy() end
-        table.clear(segments)
-        for i=1,total do
-            local step=200/total
-            segments[i]=block(panel,"Step"..i,14+(i-1)*step,58,step-2,4,blue,2)
-        end
-    end
-    for i, segment in segments do
-        segment.BackgroundColor3 = i <= built and blue or Color3.fromHex("D7DEDF")
-    end
-    recover.Visible = started
-    local bay=attr("Bay")
-    if bay and bay:sub(1,6)=="Market" and kind=="Empty" then
-        goal.Text=(t("bay").." ")..bay:sub(-1)..(" · "..t("checkout"))
-    elseif not started then goal.Text = t("getKit")
-    elseif kind == "Ready" then goal.Text = t("loadBoards")
-    elseif kind == "Wood" then goal.Text = t("toBench")
-    elseif kind == "Busy" then goal.Text = t("sawing")
-    elseif kind == "Cut" and attr("Sale")==0 and (attr("Hand") or 0)>0 then goal.Text=t("stow")
-    elseif kind == "Cut" then goal.Text = t("toDealer")
-    elseif (attr("Shelf") or 0) > 0 then goal.Text = t("fromShelf")
-    else goal.Text = t("toMarket") end
+ local balance=attr("Money") or 0
+ if balance~=shown and panel.Visible then
+  -- A short bump makes income and spending noticeable.
+  money.TextColor3=if balance>shown then green else red
+  TweenService:Create(money,TweenInfo.new(.9),{TextColor3=ivory}):Play()
+ end
+ shown=balance
+ money.Text="$ "..balance
+ panel.Visible=attr("Plot")~=nil
+ tools.Visible=panel.Visible
+ recover.Visible=attr("Starter")==true
+ fillCells(handCells,handX,attr("HandItems"))
+ fillCells(rackCells,rackX,attr("RackItems"))
+ goal.Text=goalText()
+ Icons.apply(goalIcon,pictureOf(attr("GoalIcon") or ""))
+ local built,total=attr("Count") or 0,math.max(1,attr("Total") or 1)
+ count.Text=built.." / "..total
+ TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _, key in {"Plot","Money","Count","Total","Hand","Rack","Shelf","Sale","Bay","Cargo","Starter"} do
-    player:GetAttributeChangedSignal("WM"..key):Connect(update)
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","Goal","GoalIcon","Starter"} do
+ player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 update()
 
--- Screen-space controls also work when the avatar hides the world marker.
-local map=workspace:WaitForChild("WerkstueckWM02")
-local markers={}
-local action=block(gui,"Action",0,0,254,64,ink,14,"TextButton")
-action.AnchorPoint=Vector2.new(.5,1)
-action.Position=UDim2.new(.5,0,1,-29)
-action.Text=""
-action.Visible=false
-local key=label(action,"Key",10,10,44,44,19,ink)
-key.BackgroundColor3=amber
-key.BackgroundTransparency=0
-key.TextXAlignment=Enum.TextXAlignment.Center
-Instance.new("UICorner",key)
-local title=label(action,"Title",65,8,183,24,16,ivory)
-local verb=label(action,"Verb",65,32,183,21,14,amber)
-local active
-local touch=game:GetService("UserInputService").TouchEnabled
-local function promptText(pr)
-    local name=pr.Parent.Name
-    local price=pr:GetAttribute("WMPrice")
-    if price then return t(name:sub(1,-4)),if price==0 then t("claim") else t("build").." · $"..price end
-    if name=="Work" then return t("bench"),t(if attr("Cargo")=="Ready" then "collect" else "saw") end
-    if name=="Store" then return t("Shelf").." · "..(attr("Shelf") or 0).."/"..(attr("ShelfMax") or 0),t(attr("ShelfMain") or "ShelfEmpty") end
-    if name=="Switch" then return t("Gate"),t(if pr.Parent.Parent:GetAttribute("Open") then "close" else "open") end
-    if name=="Checkout" then return t("market"),t("buyWood") end
-    if pr.Name=="DrivePrompt" then return "Quad",t("ride") end
-    return pr.ObjectText,pr.ActionText
-end
-local function sign(pr)
-    if not pr:IsA("ProximityPrompt") or markers[pr] then return end
-    local owner=pr:GetAttribute("WMOwner")
-    if not owner and not pr.Parent:GetAttribute("WMTrade") then return end
-    if owner and owner~=player.UserId then
-        pr.Enabled=false
-        pr:GetPropertyChangedSignal("Enabled"):Connect(function() if pr.Enabled then pr.Enabled=false end end)
-        return
-    end
-    pr.Style=Enum.ProximityPromptStyle.Custom
-    local price=pr:GetAttribute("WMPrice")
-    local tag=block(gui,"Marker",0,0,138,46,ink,10)
-    tag.AnchorPoint=Vector2.new(.5,1)
-    tag.Visible=false
-    local heading=label(tag,"Title",2,3,134,20,14,ivory)
-    heading.TextXAlignment=Enum.TextXAlignment.Center
-    heading.Text=promptText(pr)
-    local cost=label(tag,"Price",2,22,134,20,14,amber)
-    cost.TextXAlignment=Enum.TextXAlignment.Center
-    cost.Text=if price==0 then (t("free")) elseif price then "$ "..price else pr.ActionText
-    markers[pr]={tag=tag,cost=cost,price=price}
-end
-map.DescendantAdded:Connect(function(o) if o:IsA("ProximityPrompt") then task.defer(function() if o.Parent then sign(o) end end) end end)
-map.DescendantRemoving:Connect(function(o)
-    if markers[o] then markers[o].tag:Destroy() markers[o]=nil end
-end)
-for _,obj in map:GetDescendants() do sign(obj) end
-RunService.PreRender:Connect(function()
-    local cam=workspace.CurrentCamera
-    local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-    active=nil
-    local best=math.huge
-    local shown={}
-    for pr,info in markers do
-        info.tag.Visible=false
-        if not (root and cam and pr.Enabled and pr.Parent) then continue end
-        local pos=pr.Parent.Position
-        local dist=(pos-root.Position).Magnitude
-        if dist<=pr.MaxActivationDistance and dist<best then
-            active=pr best=dist
-        elseif dist>pr.MaxActivationDistance and dist<92 and info.price then
-            local pt,visible=cam:WorldToScreenPoint(pos+Vector3.yAxis*3)
-            if visible and pt.Y>50 and (pt.X>410 or pt.Y>158) then
-                local overlap=false
-                for _,other in shown do
-                    if math.abs(other.X-pt.X)<144 and math.abs(other.Y-pt.Y)<50 then overlap=true break end
-                end
-                if overlap or pt.X<70 or pt.X>gui.AbsoluteSize.X-70 then continue end
-                table.insert(shown,pt)
-                info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
-                info.tag.Visible=true
-            end
-        end
-    end
-    action.Visible=active~=nil
-    if active then
-        key.Text=if touch then "↓" else active.KeyboardKeyCode.Name
-        title.Text,verb.Text=promptText(active)
-        if active.Parent:GetAttribute("WMTrade")=="Dealer" then
-            title.Text=(t("dealer").." · ")..active.Parent.Name:sub(-1)
-            local amount=attr("Sale") or 0
-            verb.Text=if amount>0 then (t("sell").." · +$")..amount else (t("loadBoards"))
-        end
-    end
-end)
-local actionEvent=storage:WaitForChild("WMAction")
-local pressing=false
-action.Activated:Connect(function()
-    local p=active
-    if not p or pressing then return end
-    pressing=true
-    actionEvent:FireServer(p)
-    task.wait(.25)
-    pressing=false
-end)
-local token = 0
+local token=0
 local function showNotice()
-    token += 1
-    local current = token
-    message.Text = attr("Hint") or ""
-    notice.Visible = message.Text ~= ""
-    task.delay(3.5, function()
-        if token == current then notice.Visible = false end
-    end)
+ token+=1
+ local current=token
+ message.Text=attr("Hint") or ""
+ notice.Visible=message.Text~=""
+ task.delay(3.5,function() if token==current then notice.Visible=false end end)
 end
 player:GetAttributeChangedSignal("WMNotice"):Connect(function() task.defer(showNotice) end)
 if attr("Hint") then showNotice() end
-local nextRequest = 0
+local nextRequest=0
 recover.Activated:Connect(function()
-    local remote = storage:FindFirstChild("WMRecover")
-    if attr("Starter") ~= true or os.clock() < nextRequest or not remote then return end
-    nextRequest = os.clock()+1
-    remote:FireServer()
+ local remote=storage:FindFirstChild("WMRecover")
+ if attr("Starter")~=true or os.clock()<nextRequest or not remote then return end
+ nextRequest=os.clock()+1
+ remote:FireServer()
 end)
 
-local route=require(script:WaitForChild("Navigation"))
-local compass=block(gui,"RoadGuide",0,0,168,48,ink,12)
+-- Main action at the bottom. Also works when the figure hides the marker in the world.
+local markers={}
+local action=block(gui,"Action",0,0,290,64,ink,16,"TextButton")
+action.AnchorPoint=Vector2.new(.5,1)
+action.Position=UDim2.new(.5,0,1,-24)
+action.Visible=false
+outline(action,amber,2)
+local tile=block(action,"Tile",6,6,52,52,deep,11)
+local actionIcon=icon(tile,"Icon",3,3,46)
+local title=label(action,"Title",67,9,172,23,17,ivory)
+local verb=label(action,"Verb",67,33,172,20,14,amber)
+local key=label(action,"Key",246,14,36,36,18,ink,center)
+key.BackgroundColor3=amber
+key.BackgroundTransparency=0
+Instance.new("UICorner",key).CornerRadius=UDim.new(0,9)
+local tap=icon(key,"Tap",6,6,24,"Tap")
+tap.ImageColor3=ink
+local input=game:GetService("UserInputService")
+local active
+
+-- Title, verb, picture and whether the action is possible right now.
+local function describe(pr)
+ local anchor=pr.Parent
+ local name=anchor.Name
+ local price=pr:GetAttribute("WMPrice")
+ if price then
+  local id=name:sub(1,-4)
+  return t(id),if price==0 then t("claim") else t("build").." · $ "..price,id,price<=(attr("Money") or 0)
+ end
+ local station=pr:GetAttribute("WMStation")
+ if station then
+  local state,stock,limit=(attr("St"..station) or ""):match("^(%a+)|(%d+)|(%d+)$")
+  local head=stationName(station)
+  if limit and limit~="0" then head..=" · "..stock.."/"..limit end
+  local text,ok
+  if state=="Ready" then text,ok=t("collect"),true
+  elseif state=="Fill" then text,ok=t("fill"),true
+  elseif state=="Work" then text,ok=t(verbs[station]),true
+  elseif state=="Busy" then text=t("working")
+  elseif state=="NeedSupply" then text,ok=t("supplyMissing"),false
+  else text,ok=t(if station=="Saw" then "woodMissing" else "goodsMissing"),false end
+  return head,text,pictureOf(station),ok
+ end
+ if name=="Store" then
+  local main=attr("ShelfMain")
+  return t("Shelf").." · "..(attr("Shelf") or 0).."/"..(attr("ShelfMax") or 0),t(main or "ShelfEmpty"),"Shelf",main~=nil
+ end
+ if name=="Switch" then return t("Gate"),t(if anchor.Parent:GetAttribute("Open") then "close" else "open"),"Gate",true end
+ if name=="Checkout" then return t("market"),t("shop"),"Market",true end
+ if anchor:GetAttribute("WMTrade")=="Dealer" then
+  local amount=attr("Sale") or 0
+  local stage=attr("SaleStage")
+  return t("dealer"),if amount>0 then t(names[stage] or "Cut").." · +$ "..amount else t("loadGoods"),Icons.stage[stage] or "Dealer",amount>0
+ end
+ return pr.ObjectText,pr.ActionText,nil,true
+end
+local function sign(pr)
+ if not pr:IsA("ProximityPrompt") or markers[pr] then return end
+ local owner=pr:GetAttribute("WMOwner")
+ if not owner and not pr.Parent:GetAttribute("WMTrade") then return end
+ if owner and owner~=player.UserId then
+  pr.Enabled=false
+  pr:GetPropertyChangedSignal("Enabled"):Connect(function() if pr.Enabled then pr.Enabled=false end end)
+  return
+ end
+ pr.Style=Enum.ProximityPromptStyle.Custom
+ local price=pr:GetAttribute("WMPrice")
+ local entry={price=price}
+ if price then
+  local tag=block(gui,"Marker",0,0,132,46,ink,11)
+  tag.AnchorPoint=Vector2.new(.5,1)
+  tag.Visible=false
+  tag.ZIndex=0
+  outline(tag,line)
+  icon(tag,"Icon",4,4,38,pr.Parent.Name:sub(1,-4))
+  entry.heading=label(tag,"Title",46,5,82,17,13,ivory)
+  entry.cost=label(tag,"Price",46,23,82,18,15,amber)
+  entry.tag=tag
+ end
+ markers[pr]=entry
+end
+map.DescendantAdded:Connect(function(o) if o:IsA("ProximityPrompt") then task.defer(function() if o.Parent then sign(o) end end) end end)
+map.DescendantRemoving:Connect(function(o)
+ if markers[o] then
+  if markers[o].tag then markers[o].tag:Destroy() end
+  markers[o]=nil
+ end
+end)
+for _,o in map:GetDescendants() do sign(o) end
+local shop,picker,value
+RunService.PreRender:Connect(function()
+ local cam=workspace.CurrentCamera
+ local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+ active=nil
+ local best=math.huge
+ local taken={}
+ local open=(shop and shop.Visible) or (picker and picker.Visible)
+ for pr,info in markers do
+  if info.tag then info.tag.Visible=false end
+  if not (root and cam and pr.Enabled and pr.Parent) then continue end
+  local at=pr.Parent.Position
+  local dist=(at-root.Position).Magnitude
+  if dist<=pr.MaxActivationDistance then
+   if dist<best then active=pr best=dist end
+  elseif dist<92 and info.tag and not open then
+   local pt,visible=cam:WorldToScreenPoint(at+Vector3.yAxis*3)
+   if not visible or pt.Y<54 or (pt.X<460 and pt.Y<170) or pt.X<70 or pt.X>gui.AbsoluteSize.X-70 then continue end
+   -- Not behind the price panel.
+   local overlap=value and value.Visible and pt.X+70>value.AbsolutePosition.X and pt.Y-50<value.AbsolutePosition.Y+value.AbsoluteSize.Y
+   for _,other in taken do
+    if math.abs(other.X-pt.X)<138 and math.abs(other.Y-pt.Y)<50 then overlap=true break end
+   end
+   if overlap then continue end
+   table.insert(taken,pt)
+   info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
+   info.heading.Text=t(pr.Parent.Name:sub(1,-4))
+   info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
+   info.cost.TextColor3=if info.price>(attr("Money") or 0) then red else amber
+   info.tag.Visible=true
+  end
+ end
+ action.Visible=active~=nil and not open
+ if action.Visible then
+  local touch=input.PreferredInput==Enum.PreferredInput.Touch
+  key.Text=if touch then "" else active.KeyboardKeyCode.Name
+  tap.Visible=touch
+  local head,text,picture,ok=describe(active)
+  title.Text=head
+  verb.Text=text
+  verb.TextColor3=if ok then amber elseif ok==false then red else ivory
+  if picture then Icons.apply(actionIcon,picture) else actionIcon.Visible=false end
+ end
+end)
+local pressing=false
+action.Activated:Connect(function()
+ local p=active
+ if not p or pressing then return end
+ pressing=true
+ actionEvent:FireServer(p)
+ task.wait(.25)
+ pressing=false
+end)
+
+-- Road guide
+local pin=block(gui,"Waypoint",0,0,42,42,ink,21)
+pin.AnchorPoint=Vector2.new(.5,1)
+pin.Visible=false
+outline(pin,amber,2)
+local pinIcon=icon(pin,"Icon",5,5,32)
+local compass=block(gui,"RoadGuide",0,0,178,52,ink,14)
+outline(compass,line)
 compass.Visible=false
-local arrow=label(compass,"Direction",5,3,42,42,29,amber)
-arrow.Text="↑"
-arrow.TextXAlignment=Enum.TextXAlignment.Center
-local destinationLabel=label(compass,"Destination",50,4,114,21,14,ivory)
-local distanceLabel=label(compass,"Distance",50,24,114,19,14,amber)
+block(compass,"Disc",5,5,42,42,deep,21)
+local arrow=icon(compass,"Direction",11,11,30,"Arrow")
+arrow.ImageColor3=amber
+local destinationLabel=label(compass,"Destination",54,6,118,21,15,ivory)
+local distanceLabel=label(compass,"Distance",54,27,118,19,14,amber)
 local guidePoint
 local nextGuide=0
 local function guidance(root,camera,target)
  local hum=root.Parent:FindFirstChildOfClass("Humanoid")
  local seat=hum and hum.SeatPart
- local cargo=attr("Cargo")
- local destination=if cargo=="Empty" then "Market" elseif cargo=="Wood" then attr("Plot") elseif cargo=="Cut" and (attr("Sale") or 0)>0 then "Dealer" else nil
- if not seat or not destination or not target or (attr("Bay") or ""):sub(1,-2)==destination then
+ local destination=attr("Destination")
+ if not seat or not destination or (attr("Bay") or ""):sub(1,-2)==destination then
   compass.Visible=false guidePoint=nil nextGuide=0
   return
  end
  local now=os.clock()
  if now>=nextGuide then
   nextGuide=now+.2
-  compass.Position=if gui.AbsoluteSize.X<620 then UDim2.fromOffset(8,if notice.Visible then 158 else 106) else UDim2.new(.5,math.max(-84,414-gui.AbsoluteSize.X*.5),0,11)
-  destinationLabel.Text=if destination=="Market" then (t("market")) elseif destination=="Dealer" then (t("dealer")) else (t("plot").." ")..destination
+  compass.Position=if narrow() then UDim2.new(1,-186,0,panel.AbsolutePosition.Y+panel.AbsoluteSize.Y+6) else UDim2.new(.5,math.max(-89,464-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
+  destinationLabel.Text=if destination=="Market" then t("market") elseif destination=="Dealer" then t("dealer") else t("plot").." "..destination
   local metres
   local store=map:FindFirstChild(destination)
-  if store and (destination=="Market" or destination=="Dealer") then
+  local parking=destination=="Market" or destination=="Dealer"
+  if store and parking then
    local available=false
    for _,i in {2,3,1,4} do
     local bay=store:FindFirstChild("Bay"..i)
     if not bay or not bay:GetAttribute("WMReserved") then
      local point=store:GetAttribute("Bay"..i)
-     if point then
-      target=point
-      available=true
-      break
-     end
+     if point then target=point available=true break end
     end
    end
    if not available then
     guidePoint=nil
     compass.Visible=true
-    arrow.Text="…"
     arrow.Rotation=0
     distanceLabel.Text=t("full")
     return
    end
   end
-  arrow.Text="↑"
   guidePoint,metres=route(root.Position,destination,target)
-  local parking=destination=="Market" or destination=="Dealer"
   compass.Visible=parking or metres>5
   local brake=parking and metres<=22 and seat.AssemblyLinearVelocity.Magnitude>18
-  distanceLabel.Text=math.round(metres).." m"..(if brake then (" · "..t("brake")) else "")
+  distanceLabel.Text=math.round(metres).." m"..(if brake then " · "..t("brake") else "")
  end
  if guidePoint then
   local d=guidePoint-root.Position
@@ -315,185 +414,245 @@ local function guidance(root,camera,target)
  end
 end
 RunService.PreRender:Connect(function()
-    local camera = workspace.CurrentCamera
-    local target = attr("Target")
-    local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-    if not panel.Visible or not root or not camera or typeof(target) ~= "Vector3" then
-        compass.Visible=false
-        pin.Visible = false
-        range.Text = ""
-        return
-    end
-    guidance(root,camera,target)
-    local metres = (target-root.Position).Magnitude*.28
-    local text = tostring(math.round(metres)).." m"
-    if compass.Visible then text="" end
-    if text ~= range.Text then range.Text = text end
-    local p, inView = camera:WorldToScreenPoint(target+Vector3.yAxis*6)
-    local bottom = panel.AbsolutePosition.Y+scale.Scale*(notice.Visible and 142 or 90)
-    pin.Visible = not compass.Visible and inView and metres > 5 and (p.X > panel.AbsoluteSize.X+22 or p.Y > bottom+14)
-    if pin.Visible then pin.Position = UDim2.fromOffset(p.X,p.Y) end
+ local camera=workspace.CurrentCamera
+ local target=attr("Target")
+ local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+ if not panel.Visible or not root or not camera or typeof(target)~="Vector3" then
+  compass.Visible=false
+  pin.Visible=false
+  range.Text=""
+  return
+ end
+ guidance(root,camera,target)
+ local metres=(target-root.Position).Magnitude*.28
+ range.Text=if compass.Visible then "" else math.round(metres).." m"
+ local p,inView=camera:WorldToScreenPoint(target+Vector3.yAxis*7)
+ pin.Visible=not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not shop.Visible and not picker.Visible
+ if pin.Visible then
+  pin.Position=UDim2.fromOffset(p.X,p.Y)
+  Icons.apply(pinIcon,pictureOf(attr("GoalIcon") or ""))
+ end
 end)
 
-local remote=storage:WaitForChild("WMShop")
-local shop=block(gui,"Shop",0,0,404,302,ink,18)
+-- Hardware store: one card per product, two sizes, delivery to the hands or the parked ATV
+shop=block(gui,"Shop",0,0,624,322,ink,20)
 shop.AnchorPoint=Vector2.one*.5
 shop.Position=UDim2.fromScale(.5,.5)
 shop.Visible=false
-local ss=Instance.new("UIScale",shop)
-local function fitShop()
- ss.Scale=math.min(1,(gui.AbsoluteSize.X-20)/404,(gui.AbsoluteSize.Y-12)/302)
+shop.Active=true
+outline(shop,line,2)
+local shopScale=Instance.new("UIScale",shop)
+icon(shop,"Icon",18,13,32,"Market").ImageColor3=amber
+local shopTitle=label(shop,"Title",60,13,250,32,24,ivory)
+icon(shop,"Coin",448,14,30,"Coin")
+local shopMoney=label(shop,"Money",484,14,78,30,22,ivory)
+local function closer(parent,x,y)
+ local b=block(parent,"Close",x,y,44,40,deep,11,"TextButton")
+ icon(b,"X",11,9,22,"Close")
+ return b
 end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitShop)
-fitShop()
-label(shop,"Title",20,13,310,32,23,ivory).Text=t("market").."  /  "..t("Wood")
-local hint=label(shop,"Hint",20,50,365,27,15,amber)
-local function button(parent,name,x,y,width,height,msg,color)
- local btn=block(parent,name,x,y,width,height,color,9,"TextButton")
- btn.Font=Enum.Font.GothamBold
- btn.TextColor3=ivory btn.TextSize=15 btn.Text=msg
- return btn
+closer(shop,568,10).Activated:Connect(function() shop.Visible=false end)
+local ticket,parked,goods
+local place="Hand"
+local tabs={}
+for i,id in {"Hand","Rack"} do
+ local b=block(shop,id,18+(i-1)*298,58,290,44,deep,11,"TextButton")
+ icon(b,"Icon",10,6,32,if id=="Hand" then "Hand" else "Quad")
+ tabs[id]={button=b,edge=outline(b,line,2),text=label(b,"Text",52,8,176,28,16,ivory),used=label(b,"Used",230,8,50,28,16,amber,right)}
 end
-button(shop,"Close",347,10,44,40,"×",blue).Activated:Connect(function() shop.Visible=false end)
-local ticket,parked
-local options={}
-for i,id in {"NormalHand","LargeHand","NormalRack","Market"} do
- local rack=i>2
- local large=i%2==0
- local x=if large then 208 else 18
- local y=if rack then 212 else 112
- if not large then
-  label(shop,id.."Label",18,y-30,362,26,16,ivory).Text=if rack then (t("rack")) else (t("carry"))
+local cards={}
+for i=1,4 do
+ local card=block(shop,"Card"..i,18+(i-1)*149,112,141,198,deep,13)
+ local c={frame=card,picture=icon(card,"Icon",38,4,64),name=label(card,"Name",6,68,129,22,16,ivory,center),buttons={}}
+ for size=1,2 do
+  local b=block(card,if size==1 then "Normal" else "Large",7,46+size*50,127,44,blue,10,"TextButton")
+  icon(b,"Stool",5,9,26,"Stool")
+  c.buttons[size]={button=b,uses=label(b,"Uses",32,10,38,24,14,ivory),price=label(b,"Price",70,8,51,28,17,ivory,right)}
+  b.Activated:Connect(function()
+   local item=goods and goods[i]
+   if not shop.Visible or not item then return end
+   shop.Visible=false
+   remote:FireServer(item.id..(if place=="Hand" then (if size==1 then "NormalHand" else "LargeHand") else (if size==1 then "NormalRack" else "Market")),ticket)
+  end)
  end
- local btn=button(shop,id,x,y,178,54,if large then (t("large").."   $60") else t("normal").."   $30",blue)
- options[i]=btn
- btn.Activated:Connect(function()
-  if not shop.Visible or (rack and not parked) then return end
-  shop.Visible=false
-  remote:FireServer(id,ticket)
- end)
+ c.lock=icon(card,"Lock",54,104,34,"Lock")
+ c.lock.ImageColor3=mute
+ c.need=label(card,"Need",8,144,125,42,13,mute,center)
+ c.need.TextWrapped=true
+ cards[i]=c
 end
-remote.OnClientEvent:Connect(function(id,available)
- ticket=id parked=available
- hint.Text=(t("hands").." ")..(attr("Hand") or 0).."/2    ·    "..(if available then "Quad "..(attr("Rack") or 0).."/2" else (t("missing")))
- for i,btn in options do
-  local used=attr(if i>2 then "Rack" else "Hand") or 0
-  local enabled=(i<=2 or available) and used+(if i%2==0 then 2 else 1)<=2
-  btn.BackgroundColor3=if enabled then blue else Color3.fromHex("445669")
-  btn.Interactable=enabled
+local function drawShop()
+ if not goods then return end
+ shopTitle.Text=t("market")
+ shopMoney.Text="$ "..(attr("Money") or 0)
+ if not parked then place="Hand" end
+ for id,tab in tabs do
+  local on=id==place
+  tab.text.Text=t(if id=="Hand" then "carry" elseif parked then "rack" else "missing")
+  tab.used.Text=(attr(id) or 0).."/2"
+  tab.button.BackgroundColor3=if on then line else deep
+  tab.edge.Color=if on then amber else line
+  tab.button.Interactable=id=="Hand" or parked==true
+  tab.text.TextColor3=if id=="Rack" and not parked then mute else ivory
  end
+ for i,c in cards do
+  local item=goods[i]
+  c.frame.Visible=item~=nil
+  if not item then continue end
+  Icons.apply(c.picture,item.icon)
+  c.picture.ImageTransparency=if item.open then 0 else .55
+  c.name.Text=t(item.icon)
+  c.lock.Visible=not item.open
+  c.need.Visible=not item.open
+  if not item.open then c.need.Text=stationName(item.station) end
+  for size,b in c.buttons do
+   b.button.Visible=item.open
+   b.uses.Text="×"..item.uses[size]
+   b.price.Text="$ "..item.price[size]
+   local ok=(attr(place) or 0)+size<=2 and item.price[size]<=(attr("Money") or 0)
+   b.button.Interactable=ok
+   b.button.BackgroundColor3=if ok then blue else hex("3A4C62")
+   b.price.TextColor3=if item.price[size]>(attr("Money") or 0) then red else ivory
+  end
+ end
+end
+for id,tab in tabs do
+ tab.button.Activated:Connect(function() place=id drawShop() end)
+end
+remote.OnClientEvent:Connect(function(id,available,list)
+ ticket=id parked=available goods=list
+ place=if available then "Rack" else "Hand"
+ drawShop()
  shop.Visible=true
 end)
-local transfer=button(gui,"Transfer",0,0,202,44,"",blue)
-transfer.AnchorPoint=Vector2.new(.5,1)
-transfer.Position=UDim2.new(.5,0,1,-101)
-transfer.Visible=false
-local transferId
-transfer.Activated:Connect(function() if transfer.Visible then remote:FireServer(transferId,attr("TransferRevision")) end end)
+
+-- Secondary actions: move goods between hands and ATV, or pick something else from the shelf
+local extras=block(gui,"Extras",0,0,10,50,ink,0)
+extras.BackgroundTransparency=1
+extras.AnchorPoint=Vector2.new(.5,1)
+extras.Position=UDim2.new(.5,0,1,-96)
+extras.AutomaticSize=Enum.AutomaticSize.X
+local row=Instance.new("UIListLayout",extras)
+row.FillDirection=Enum.FillDirection.Horizontal
+row.HorizontalAlignment=Enum.HorizontalAlignment.Center
+row.SortOrder=Enum.SortOrder.LayoutOrder
+row.Padding=UDim.new(0,7)
+local function request(id) remote:FireServer(id,attr("TransferRevision")) end
+local moves={}
+for i,id in {"Stow","Take"} do
+ local b=block(extras,id,0,0,176,48,blue,12,"TextButton")
+ b.LayoutOrder=i
+ icon(b,"Icon",7,6,36,if id=="Stow" then "Quad" else "Hand")
+ moves[id]=label(b,"Text",50,8,120,32,15,ivory)
+ b.Activated:Connect(function() request(id) end)
+end
+local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
+local pickButtons={}
+for id,picture in picks do
+ local b=block(extras,id,0,0,50,50,ink,12,"TextButton")
+ outline(b,line,2)
+ icon(b,"Icon",4,4,42,picture)
+ b.Visible=false
+ b.Activated:Connect(function() request(id) end)
+ pickButtons[id]=b
+end
 RunService.Heartbeat:Connect(function()
  local plot=map:FindFirstChild(attr("Plot") or "")
  local f=plot and plot:FindFirstChild("Business")
  local q=f and f:FindFirstChild("Quad")
  local c=q and q:FindFirstChild("Chassis")
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
- local store=map:FindFirstChild("Market")
- local till=store and store:FindFirstChild("Checkout")
+ local market=map:FindFirstChild("Market")
+ local till=market and market:FindFirstChild("Checkout")
  if shop.Visible and (not root or not till or (root.Position-till.Position).Magnitude>13) then shop.Visible=false end
- local hand=attr("Hand") or 0
- local rack=attr("Rack") or 0
- transfer.Visible=not shop.Visible and c~=nil and c.Anchored and root~=nil and (root.Position-c.Position).Magnitude<10 and hand+rack>0
+ local open=shop.Visible or picker.Visible or attr("Running")~=nil
+ local quadAt=if c and c.Anchored and root then (root.Position-c.Position).Magnitude else math.huge
  local store=f and f:FindFirstChild("Store")
- local alt=attr("ShelfAlt")
- if store and root and alt and not shop.Visible and (root.Position-store.Position).Magnitude<=10
-  and not (transfer.Visible and (root.Position-c.Position).Magnitude<(root.Position-store.Position).Magnitude) then
-  transferId=alt
-  transfer.Text=t(alt)
-  transfer.Visible=true
- elseif transfer.Visible then
-  transferId=if hand>0 then "Stow" else "Take"
-  transfer.Text=if hand>0 then (t("stow")) else (t("take"))
+ local shelfAt=if store and root then (root.Position-store.Position).Magnitude else math.huge
+ local list=attr("ShelfList") or ""
+ local atShelf=not open and list~="" and shelfAt<=10 and shelfAt<=quadAt
+ local atQuad=not open and not atShelf and quadAt<10
+ local hand,rack=attr("Hand") or 0,attr("Rack") or 0
+ extras.Stow.Visible=atQuad and hand>0 and rack<2
+ extras.Take.Visible=atQuad and rack>0 and hand<2
+ for id,b in pickButtons do
+  b.Visible=atShelf and id~=attr("ShelfMain") and table.find(string.split(list,","),id)~=nil
  end
 end)
 
--- What the current package is worth. Server figures, shown at the bench and with boards in hand.
-local info=block(gui,"Value",0,0,190,104,ink,12)
-info.AnchorPoint=Vector2.new(1,0)
-info.Visible=false
-local infoTitle=label(info,"Title",12,7,166,22,16,ivory)
-local infoRows={}
-for i,id in {"material","cutting","value"} do
+-- What the current package is worth. Server figures, shown at a station and with goods in hand.
+value=block(gui,"Value",0,0,216,112,ink,14)
+value.AnchorPoint=Vector2.new(1,0)
+value.Visible=false
+outline(value,line)
+local valueIcon=icon(value,"Icon",9,5,38)
+local valueTitle=label(value,"Title",54,10,152,28,17,ivory)
+local rows={}
+for i,id in {"material","work","value"} do
  local color=if id=="value" then amber else ivory
- local y=if id=="value" then 78 else 12+i*20
- local name=label(info,id.."Label",12,y,112,18,14,color)
- local sum=label(info,id,126,y,52,18,14,color)
- sum.TextXAlignment=Enum.TextXAlignment.Right
- infoRows[id]={name,sum}
+ local y=if id=="value" then 88 else 29+i*18
+ local name=label(value,id.."Label",12,y,128,17,14,if id=="value" then amber else mute)
+ rows[id]={name,label(value,id,140,y,64,17,14,color,right)}
 end
-block(info,"Rule",12,74,166,2,blue,1)
+block(value,"Rule",12,84,192,1,line,0)
 RunService.PreRender:Connect(function()
  local stage,material,work=attr("QuoteStage"),attr("QuoteMaterial"),attr("QuoteWork")
  local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
- local atBench=active~=nil and active.Parent.Name=="Work"
- local carrying=stage=="Bausatz" and attr("Cargo")=="Cut" and (attr("Hand") or 0)>0
- info.Visible=stage~=nil and material~=nil and work~=nil and (atBench or carrying) and not (hum and hum.SeatPart) and not shop.Visible
- if not info.Visible then return end
- local size=gui.AbsoluteSize
- -- Below the player list on a monitor, below the language button on a narrow phone.
- info.Position=UDim2.new(1,-12,0,if size.X<620 then (if notice.Visible then 204 else 152) elseif size.Y<380 then 10 else 170)
- infoTitle.Text=if stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t("Cut")
- infoRows.material[1].Text=t("material") infoRows.material[2].Text="$ "..material
- infoRows.cutting[1].Text=t("cutting") infoRows.cutting[2].Text="+$ "..work
- infoRows.value[1].Text=t("value") infoRows.value[2].Text="$ "..material+work
+ local atStation=active~=nil and active:GetAttribute("WMStation")~=nil
+ local carrying=stage~="Holzpaket" and (attr("Hand") or 0)>0 and stage~=nil and (attr("HandItems") or ""):find(stage,1,true)~=nil
+ value.Visible=stage~=nil and material~=nil and work~=nil and (atStation or carrying) and not (hum and hum.SeatPart) and not shop.Visible and not picker.Visible
+ if not value.Visible then return end
+ -- Below the player list on a monitor, under the other panels on a narrow phone.
+ value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then 4 else 170)
+ Icons.apply(valueIcon,Icons.stage[stage])
+ valueTitle.Text=if stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t(names[stage])
+ rows.material[1].Text=t("material") rows.material[2].Text="$ "..material
+ rows.work[1].Text=t("refine") rows.work[2].Text="+$ "..work
+ rows.value[1].Text=t("value") rows.value[2].Text="$ "..material+work
 end)
 
--- Explicit confirmation on first join, reachable again during play.
-local settings=button(gui,"Language",0,10,62,38,"",ink)
-settings.AnchorPoint=Vector2.new(1,0)
-local picker=block(gui,"Languages",0,0,320,308,ivory,16)
-picker.AnchorPoint=Vector2.new(.5,.5)
+-- Explicit language confirmation on first join, reachable again during play
+picker=block(gui,"Languages",0,0,330,312,ink,18)
+picker.AnchorPoint=Vector2.one*.5
 picker.Position=UDim2.fromScale(.5,.5)
+picker.Visible=false
+picker.Active=true
+outline(picker,line,2)
 local fit=Instance.new("UIScale",picker)
-local function layout()
- local size=gui.AbsoluteSize
- fit.Scale=math.min(1,(size.X-18)/320,(size.Y-16)/308)
- settings.Position=if size.X>=620 then UDim2.fromOffset(404,10) else UDim2.new(1,-12,0,if notice.Visible then 158 else 106)
-end
-layout()
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
-notice:GetPropertyChangedSignal("Visible"):Connect(layout)
-local heading=label(picker,"Title",16,12,230,34,22,ink)
-local dismiss=button(picker,"Close",262,9,42,38,"×",ink)
-local apply=button(picker,"Confirm",16,248,288,46,"",blue)
+icon(picker,"Globe",16,13,30,"Globe").ImageColor3=amber
+local heading=label(picker,"Title",56,13,210,30,21,ivory)
+local dismiss=closer(picker,274,9)
+local apply=block(picker,"Confirm",16,252,298,48,blue,12,"TextButton")
+local applyText=label(apply,"Text",10,8,278,32,18,ivory,center)
 local selected=lang
 local choices={}
-local function preview(code)
- selected=code
- heading.Text=L.text(code,"language")
- apply.Text=L.text(code,"confirm")
- for id,b in choices do
-  b.BackgroundColor3=if id==code then blue else Color3.fromHex("DFE7F2")
-  b.TextColor3=if id==code then ivory else ink
- end
+local function fitDialogs()
+ local size=gui.AbsoluteSize
+ shopScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/322)
+ fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/312)
 end
-for i,code in L.codes do
- local b=button(picker,code,16+((i-1)%2)*148,56+math.floor((i-1)/2)*47,140,40,L.names[code],blue)
- choices[code]=b
- b.Activated:Connect(function() preview(code) end)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
+fitDialogs()
+local function preview(id)
+ selected=id
+ heading.Text=L.text(id,"language")
+ applyText.Text=L.text(id,"confirm")
+ for other,b in choices do b.BackgroundColor3=if other==id then blue else deep end
+end
+for i,id in L.codes do
+ local b=block(picker,id,16+((i-1)%2)*152,56+math.floor((i-1)/2)*48,146,42,deep,10,"TextButton")
+ label(b,"Text",8,8,130,26,15,ivory,center).Text=L.names[id]
+ choices[id]=b
+ b.Activated:Connect(function() preview(id) end)
 end
 local function refreshLanguage()
  lang=attr("Language") or L.detect(player.LocaleId)
- settings.Text=lang:upper().."  ..."
+ code.Text=lang:upper()
+ moves.Stow.Text=t("stow")
+ moves.Take.Text=t("take")
+ shop.Visible=false
  update()
  preview(lang)
- shop.Visible=false
- shop.Title.Text=t("market").."  /  "..t("Wood")
- shop.NormalHandLabel.Text=t("carry")
- shop.NormalRackLabel.Text=t("rack")
- for i,b in options do b.Text=if i%2==0 then t("large").."   $60" else t("normal").."   $30" end
- for pr,info in markers do
-  if pr.Parent then info.tag.Title.Text=promptText(pr) end
-  if info.price==0 then info.cost.Text=t("free") end
- end
 end
 local function firstJoin()
  picker.Visible=attr("LanguageConfirmed")==false

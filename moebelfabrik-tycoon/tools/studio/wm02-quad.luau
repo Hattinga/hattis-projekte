@@ -1,6 +1,14 @@
 -- WM-02: reuse the physical chassis and steerable axles. Park until the owner sits.
 local templates=game.ServerStorage.WM02Templates
+local M=require(script.Parent.Economy)
 local V={}
+-- Stage to template. Stools, cartons and supplies stand on their base, one per unit.
+local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"}
+local spots={}
+for id,x in {Saw=-36,Sand=-31.95,Assemble=-27.9,Paint=-23.85,Pack=-19.8} do
+ spots[M.stations[id].work]={x,1.013}
+ spots[M.stations[id].out]={x+1.85,.853}
+end
 -- Hall shelf against the left wall, front towards the hall. Waist height fills first.
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
 local levels={1,2,0,3}
@@ -106,21 +114,38 @@ function V.display(s)
  group.Name="Goods"
  local char=s.player.Character
  for id,b in s.data.profile.batches do
-  local small=id:sub(1,6)=="Normal"
+  local small=M.units(b)==1
   local kind=if small then "Small" else "Large"
   local origin=templates.Cargo[kind.."_Oak"].Position
   -- Sawn goods use the board stack. A normal package holds boards of half the length.
-  local length=1
-  if b.stage=="Bausatz" then
-   kind="Boards" origin=templates.Cargo:GetAttribute("Boards")
-   if small then length=.48 end
-  end
-  local scale=Vector3.new(length,1,1)
+  local scale=Vector3.one
   local slot=b.locationId
+  local spot=spots[slot]
+  local copies={0}
+  local new=art[M.stage(b)]
+  if new then
+   kind=new
+   origin=templates.Cargo:GetAttribute(new)+Vector3.new(0,.084/.28,0)
+   if new=="Sanded" then
+    if small then scale=Vector3.new(.48,1,1) end
+   else
+    -- Full size on a station, sized to a package slot everywhere else.
+    if not spot then
+     local width=templates.Cargo:GetAttribute(new.."Width")
+     scale=Vector3.one*math.min(1,.29/.28/width)
+     origin-=Vector3.new(0,.084/.28*(1-1/scale.Y),0)
+    end
+    if not small and not spot then copies={-.16,.16}
+    elseif not small and slot:find("Out") then copies={-.595,.595} end
+   end
+  elseif b.stage=="Bausatz" then
+   kind="Boards" origin=templates.Cargo:GetAttribute("Boards")
+   if small then scale=Vector3.new(.48,1,1) end
+  end
   local offset=if small then (if slot:sub(-1)=="2" then .16 else -.16) else 0
   local anchor,cf
-  if slot=="Bench" or slot=="Output" then
-   cf=s.plot:GetPivot()*CFrame.new((if slot=="Bench" then -36 else -34.15)/.28,(if slot=="Bench" then 1.01 else .85)/.28,6/.28)
+  if spot then
+   cf=s.plot:GetPivot()*CFrame.new(spot[1]/.28,spot[2]/.28,6/.28)
   elseif slot:sub(1,5)=="Shelf" then
    local n=tonumber(slot:sub(6,6))-1
    cf=s.plot:GetPivot()*rack*CFrame.new(((n%2-.5)*.76+offset)/.28,(.243+.53*levels[n//2+1])/.28,0)
@@ -134,12 +159,15 @@ function V.display(s)
   end
   for _,src in templates.Cargo:GetChildren() do
    if src.Name:match("^"..kind.."_") then
-    local p=src:Clone()
-    p:SetAttribute("Batch",id)
-    p.Size*=scale
-    p.CFrame=cf*CFrame.new((src.Position-origin)*scale)*src.CFrame.Rotation
-    if anchor then weld(p,anchor) end
-    p.Parent=group
+    for i,shift in copies do
+     local p=src:Clone()
+     if i>1 then p.Name..="_"..i end
+     p:SetAttribute("Batch",id)
+     p.Size*=scale
+     p.CFrame=cf*CFrame.new((src.Position-origin)*scale+Vector3.new(shift/.28,0,0))*src.CFrame.Rotation
+     if anchor then weld(p,anchor) end
+     p.Parent=group
+    end
    end
   end
  end

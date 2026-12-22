@@ -5,6 +5,17 @@ local first=game:GetService("ReplicatedFirst")
 local player=game:GetService("Players").LocalPlayer
 local pg=player:WaitForChild("PlayerGui")
 local L=require(first:WaitForChild("WMText"))
+local Icons=require(first:WaitForChild("WMIcons"))
+-- The HUD icons load while this screen is up. Entry does not wait for them.
+task.spawn(function()
+ local list={}
+ for _,id in Icons.sheets do
+  local image=Instance.new("ImageLabel")
+  image.Image=id
+  table.insert(list,image)
+ end
+ game:GetService("ContentProvider"):PreloadAsync(list)
+end)
 local function t(key) return L.text(player:GetAttribute("WMLanguage") or L.detect(player.LocaleId),key) end
 local gui=Instance.new("ScreenGui")
 gui.AutoLocalize=false

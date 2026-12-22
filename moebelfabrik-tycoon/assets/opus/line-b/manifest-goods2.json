@@ -1,0 +1,440 @@
+{
+ "asset": "OP_Goods2",
+ "sha256": "fdb1ff82e3456a4295d65bfef636fa79208887265fdd6faed7c27c79a65fd587",
+ "frame": "local",
+ "triangles": 6012,
+ "groups": {
+  "Lacquer": 1084,
+  "Sanded": 1260,
+  "Screws": 1388,
+  "StoolPaint": 872,
+  "Wrap": 1408
+ },
+ "objects": {
+  "Lacquer_D0A273": {
+   "center": [
+    0.25,
+    2.0,
+    0.028
+   ],
+   "size": [
+    0.32,
+    0.17,
+    0.056
+   ],
+   "color": [
+    208,
+    162,
+    115
+   ],
+   "hex": "D0A273",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Lacquer_FF3738": {
+   "center": [
+    0.25,
+    2.0,
+    0.0953
+   ],
+   "size": [
+    0.2984,
+    0.1444,
+    0.1305
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "hex": "FF3738",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 256
+  },
+  "Lacquer_B1BFC5": {
+   "center": [
+    0.25,
+    2.0,
+    0.0858
+   ],
+   "size": [
+    0.301,
+    0.147,
+    0.1505
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 608
+  },
+  "Lacquer_F8FAFC": {
+   "center": [
+    0.25,
+    2.0,
+    0.0967
+   ],
+   "size": [
+    0.196,
+    0.151,
+    0.0585
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Sanded_3855FA": {
+   "center": [
+    -1.6,
+    2.0,
+    0.007
+   ],
+   "size": [
+    0.46,
+    0.42,
+    0.014
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "Sanded_E8BF8C": {
+   "center": [
+    -1.6017,
+    2.0,
+    0.0865
+   ],
+   "size": [
+    0.3665,
+    0.38,
+    0.125
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 552
+  },
+  "Sanded_F0CFA0": {
+   "center": [
+    -1.5983,
+    2.0,
+    0.0865
+   ],
+   "size": [
+    0.3665,
+    0.38,
+    0.125
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 552
+  },
+  "Sanded_F8FAFC": {
+   "center": [
+    -1.6,
+    2.0,
+    0.064
+   ],
+   "size": [
+    0.415,
+    0.385,
+    0.101
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 112
+  },
+  "Screws_3855FA": {
+   "center": [
+    -0.3,
+    2.0,
+    0.058
+   ],
+   "size": [
+    0.272,
+    0.21,
+    0.116
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 204
+  },
+  "Screws_B1BFC5": {
+   "center": [
+    -0.3001,
+    2.0001,
+    0.104
+   ],
+   "size": [
+    0.2047,
+    0.1672,
+    0.034
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 684
+  },
+  "Screws_F8FAFC": {
+   "center": [
+    -0.3,
+    2.0,
+    0.0552
+   ],
+   "size": [
+    0.17,
+    0.2077,
+    0.0678
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  },
+  "Screws_151C27": {
+   "center": [
+    -0.2997,
+    1.9808,
+    0.104
+   ],
+   "size": [
+    0.2059,
+    0.1313,
+    0.0229
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 216
+  },
+  "Screws_263045": {
+   "center": [
+    -0.3,
+    2.0,
+    0.0602
+   ],
+   "size": [
+    0.226,
+    0.2107,
+    0.0576
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 196
+  },
+  "StoolPaint_FF3738": {
+   "center": [
+    -0.9,
+    2.0,
+    0.22
+   ],
+   "size": [
+    0.366,
+    0.366,
+    0.44
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "hex": "FF3738",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 872
+  },
+  "Wrap_3855FA": {
+   "center": [
+    0.8,
+    2.0,
+    0.082
+   ],
+   "size": [
+    0.164,
+    0.228,
+    0.164
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 256
+  },
+  "Wrap_D0A273": {
+   "center": [
+    0.8,
+    2.0,
+    0.082
+   ],
+   "size": [
+    0.043,
+    0.364,
+    0.043
+   ],
+   "color": [
+    208,
+    162,
+    115
+   ],
+   "hex": "D0A273",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 128
+  },
+  "Wrap_B1BFC5": {
+   "center": [
+    0.8,
+    2.0,
+    0.082
+   ],
+   "size": [
+    0.129,
+    0.3628,
+    0.1258
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 448
+  },
+  "Wrap_F8FAFC": {
+   "center": [
+    0.8,
+    2.0,
+    0.082
+   ],
+   "size": [
+    0.16,
+    0.36,
+    0.16
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 576
+  }
+ },
+ "collision": [],
+ "cells": {
+  "Sanded": {
+   "origin": [
+    -1.6,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte"
+  },
+  "StoolPaint": {
+   "origin": [
+    -0.9,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte"
+  },
+  "Screws": {
+   "origin": [
+    -0.3,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte"
+  },
+  "Lacquer": {
+   "origin": [
+    0.25,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte"
+  },
+  "Wrap": {
+   "origin": [
+    0.8,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte"
+  }
+ },
+ "goods": {
+  "note": "Ware mit origin auf goods.Station oder goods.Output der Stationen setzen"
+ },
+ "replaces": []
+}
