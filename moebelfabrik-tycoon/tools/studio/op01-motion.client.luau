@@ -7,14 +7,7 @@ if not world then return end
 local M=.28
 local REACH=160 -- studs, no motion beyond
 local function ease(t) t=math.clamp(t,0,1) return t*t*(3-2*t) end
-local function sound(parent,id,volume,looped)
- local s=Instance.new("Sound")
- s.SoundId="rbxassetid://"..id s.Volume=volume s.Looped=looped
- s.RollOffMode=Enum.RollOffMode.InverseTapered
- s.RollOffMinDistance=8 s.RollOffMaxDistance=90
- s.Parent=parent
- return s
-end
+local A=require(game.ReplicatedFirst:WaitForChild("WMAudio"))
 local plots={}
 
 -- Per station, plot metres as (x, height, -y): tool meshes, both hands, stroke, strokes per second.
@@ -22,11 +15,11 @@ local plots={}
 local SAW=Vector3.new(0,-.11971,-.99281)*.06
 local WOOD={"E8BF8C","C8905B"}
 local stations={
- Saw={tool="_Cut0Tool_",left=Vector3.new(-36.95,.93,6.3),stroke=SAW,rate=1.7,dust=Vector3.new(-36.57,.99,6),color=WOOD,sound=true},
- Sand={tool="Sand0Tool_",right=Vector3.new(-31.39,1.0675,6.16),left=Vector3.new(-32.25,.902,6.32),stroke=Vector3.new(0,0,-.07),rate=1.5,dust=Vector3.new(-31.39,.95,6.05),color=WOOD},
- Assemble={tool="Asm0Tool_",right=Vector3.new(-27.33,1.02,6.297),left=Vector3.new(-28.18,.902,6.32),shift=Vector3.new(0,0,-.018),stroke=Vector3.new(0,0,-.018),rate=1.1},
- Paint={tool="Paint0Tool_",right=Vector3.new(-23.49,1.005,6.446),left=Vector3.new(-24.15,.87,6.46),lift=.06,shift=Vector3.new(-.32,.06,0),stroke=Vector3.new(.16,0,0),rate=.7,mist=Vector3.new(-23.49,1.07,6.295),color={"FF3738","FF3738"}},
- Pack={tool="Pack0Tool_",right=Vector3.new(-19.306,.975,6.414),left=Vector3.new(-20.1,.91,6.44),lift=.08,shift=Vector3.new(-.44,.08,0),stroke=Vector3.new(0,.08,0),rate=.8},
+ Saw={tool="_Cut0Tool_",left=Vector3.new(-36.95,.93,6.3),stroke=SAW,rate=1.7,dust=Vector3.new(-36.57,.99,6),color=WOOD,sound="saw"},
+ Sand={tool="Sand0Tool_",right=Vector3.new(-31.39,1.0675,6.16),left=Vector3.new(-32.25,.902,6.32),stroke=Vector3.new(0,0,-.07),rate=1.5,dust=Vector3.new(-31.39,.95,6.05),color=WOOD,sound="sand"},
+ Assemble={tool="Asm0Tool_",right=Vector3.new(-27.33,1.02,6.297),left=Vector3.new(-28.18,.902,6.32),shift=Vector3.new(0,0,-.018),stroke=Vector3.new(0,0,-.018),rate=1.1,sound="drill"},
+ Paint={tool="Paint0Tool_",right=Vector3.new(-23.49,1.005,6.446),left=Vector3.new(-24.15,.87,6.46),lift=.06,shift=Vector3.new(-.32,.06,0),stroke=Vector3.new(.16,0,0),rate=.7,mist=Vector3.new(-23.49,1.07,6.295),color={"FF3738","FF3738"},sound="spray"},
+ Pack={tool="Pack0Tool_",right=Vector3.new(-19.306,.975,6.414),left=Vector3.new(-20.1,.91,6.44),lift=.08,shift=Vector3.new(-.44,.08,0),stroke=Vector3.new(0,.08,0),rate=.8,sound="tape"},
 }
 -- The chair line repeats the stations 1.5 m further right and 10 m further back.
 for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do
@@ -75,6 +68,7 @@ local function letGo(st)
  st.ik=nil st.body=nil st.rest=nil
 end
 
+local loud={saw=.45,sand=.35,drill=.45,spray=.7,tape=.3}
 local bases={"Saw","Sand","Assemble","Paint","Pack"}
 -- Both lines use the same meshes, the model they stand in tells them apart.
 local function toolOf(o)
@@ -113,7 +107,7 @@ local function dust(st,def)
   e.Size=NumberSequence.new(.08,.45) e.Transparency=NumberSequence.new(.45,1)
  end
  e.Enabled=false e.Parent=a
- return {part=a,emitter=e,sound=if def.sound then sound(a,9114769852,.45,true) else nil}
+ return {part=a,emitter=e}
 end
 
 -- Travel on the automatic lines in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
@@ -404,6 +398,8 @@ local function watchLift(st,model)
 end
 local function driveLift(e,eye)
  local path=e.path
+ if path and not e.noise then e.noise=A.new(e.root,if e.truck then "engine" else "lift",if e.truck then .22 else .16,if e.truck then 110 else 70) if e.truck then e.noise.PlaybackSpeed=.8 end end
+ if e.noise then A.set(e.noise,path~=nil) end
  if not path then return end
  local now=workspace:GetServerTimeNow()-path.start
  local rows=path.rows
@@ -478,6 +474,12 @@ local function lamps(group)
  end
  local on=lit[group:GetAttribute("State")]
  m.run=group:GetAttribute("State")=="Run"
+ -- One hum per line, at its middle machine.
+ if group.Name:find("Assemble") then
+  local spot=group:FindFirstChildWhichIsA("MeshPart")
+  if not m.hum and spot and m.run then m.hum=A.new(spot,"hum",.16,70) end
+  if m.hum then A.set(m.hum,m.run and spot~=nil) end
+ end
  for _,o in group:GetChildren() do
   local lamp=o.Name:match("Lamp(%u)_")
   if lamp then
@@ -508,9 +510,7 @@ local function finishFlight(f,i)
  end
  table.remove(flights,i)
  if f.lead.Parent and not f.seconds then
-  local s=sound(f.lead,9113466745,.3,false)
-  s.PlayOnRemove=false s:Play()
-  s.Ended:Once(function() s:Destroy() end)
+  A.once(f.lead,"drop",.3,90)
  end
 end
 
@@ -544,6 +544,12 @@ run.RenderStepped:Connect(function(dt)
    if on and def.color and not sub.dust then sub.dust=dust(sub,def) end
    local d=sub.dust
    if on then grip(sub,body) end
+   if on and not sub.noise then sub.noise=A.new(next(sub.tool),def.sound,0,90) sub.noise.Looped=true end
+   if sub.noise then
+    -- The crew works all day, so it is quieter than the owner.
+    sub.noise.Volume=loud[def.sound]*(if running==id then 1 else .3)
+    if sub.noise.Parent then A.set(sub.noise,on) else sub.noise=nil end
+   end
    sub.phase+=dt*2*math.pi*def.rate
    sub.moving=sub.blend>0
    local b=sub.blend
@@ -561,14 +567,7 @@ run.RenderStepped:Connect(function(dt)
    for _,o in sub.ik or {} do if o:IsA("IKControl") then o.Weight=ease(b*2) end end
    if sub.rest and sub.rest.Parent then sub.rest.WorldCFrame=sub.restAt end
    if b==0 then letGo(sub) end
-   if d then
-    d.emitter.Enabled=(on and b>.8) or false
-    if d.sound then
-     -- The crew works all day, so it is quieter than the owner.
-     d.sound.Volume=if running==id then .45 else .14
-     if on and not d.sound.Playing then d.sound:Play() elseif not on and d.sound.Playing then d.sound:Stop() end
-    end
-   end
+   if d then d.emitter.Enabled=(on and b>.8) or false end
   end
   for id,o in st.live do
    if o.Parent then st.last[id]=o.CFrame else st.live[id]=nil end

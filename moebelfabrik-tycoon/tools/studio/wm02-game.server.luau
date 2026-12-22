@@ -246,6 +246,7 @@ local function say(p,key,arg,bonus)
   if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus end
  end
  p:SetAttribute("WMHint",msg)
+ p:SetAttribute("WMNoticeKey",key)
  p:SetAttribute("WMNotice",(p:GetAttribute("WMNotice") or 0)+1)
 end
 local art=V.art
