@@ -301,6 +301,50 @@ local rows={
  GoodsDresser={"Raw dresser","Rohkommode","Cómoda cruda","Commode brute","Cômoda crua","Comò grezzo","Surowa komoda"},
  GoodsDresserPaint={"Painted dresser","Lackierte Kommode","Cómoda pintada","Commode laquée","Cômoda pintada","Comò laccato","Lakierowana komoda"},
  GoodsDresserCarton={"Packed dresser","Verpackte Kommode","Cómoda embalada","Commode emballée","Cômoda embalada","Comò imballato","Komoda w kartonie"},
+ ownMarket={"Furniture store","Möbelmarkt","Tienda de muebles","Magasin de meubles","Loja de móveis","Negozio di mobili","Sklep meblowy"},
+ KShelf={"Store shelf","Marktregal","Estante de la tienda","Rayon du magasin","Prateleira da loja","Scaffale del negozio","Regał sklepowy"},
+ KTill={"Till","Kasse","Caja","Caisse","Caixa","Cassa","Kasa"},
+ KDesk={"Pickup desk","Ausgabe","Entrega","Retrait","Retirada","Ritiro","Punkt odbioru"},
+ show={"Display","Ausstellung","Exposición","Exposition","Exposição","Esposizione","Ekspozycja"},
+ table={"Table","Tisch","Mesa","Table","Mesa","Tavolo","Stół"},
+ stool={"Stool","Hocker","Taburete","Tabouret","Banco","Sgabello","Taboret"},
+ Cashier={"Cashier","Kassenkraft","Cajero","Caissier","Caixa","Cassiere","Kasjer"},
+ Handout={"Pickup worker","Ausgabekraft","Encargado de entrega","Agent de retrait","Atendente de retirada","Addetto al ritiro","Pracownik odbioru"},
+ Stocker={"Store helper","Markthelfer","Ayudante de tienda","Aide de magasin","Ajudante da loja","Aiutante di negozio","Pomocnik sklepu"},
+ OrderDesk={"Order terminal","Bestellplatz","Terminal de pedidos","Terminal de commande","Terminal de pedidos","Terminale ordini","Terminal zamówień"},
+ DriverTruck={"Supply truck with driver","Einkaufs-Lkw mit Fahrer","Camión de compras con conductor","Camion d’achat avec chauffeur","Caminhão de compras com motorista","Camion acquisti con autista","Ciężarówka z kierowcą"},
+ orders={"Orders","Bestellungen","Pedidos","Commandes","Pedidos","Ordini","Zamówienia"},
+ prices={"Prices","Preise","Precios","Prix","Preços","Prezzi","Ceny"},
+ setPrices={"Set prices","Preise festlegen","Fijar precios","Fixer les prix","Definir preços","Imposta i prezzi","Ustal ceny"},
+ orderGoods={"Order material","Material bestellen","Pedir material","Commander du matériel","Pedir material","Ordina materiale","Zamów materiał"},
+ Deliver={"Hardware store delivery","Baumarkt liefert","Entrega de la ferretería","Livraison bricolage","Entrega dos materiais","Consegna ferramenta","Dostawa z marketu"},
+ Fetch={"Own truck","Eigener Lkw","Camión propio","Camion de l’usine","Caminhão próprio","Camion proprio","Własna ciężarówka"},
+ Wood1={"1 wood pallet","1 Palette Holz","1 palé de madera","1 palette de bois","1 palete de madeira","1 pallet di legno","1 paleta drewna"},
+ Wood3={"3 wood pallets","3 Paletten Holz","3 palés de madera","3 palettes de bois","3 paletes de madeira","3 pallet di legno","3 palety drewna"},
+ Set={"Material set","Materialset","Lote de material","Lot de matériel","Kit de material","Set di materiali","Zestaw materiałów"},
+ withFee={"incl. 15 % fee","inkl. 15 % Gebühr","incl. 15 % de tarifa","15 % de frais inclus","inclui taxa de 15 %","incl. 15 % di costi","z opłatą 15 %"},
+ noFee={"no fee","ohne Gebühr","sin tarifa","sans frais","sem taxa","senza costi","bez opłaty"},
+ tripway={"On the way","Unterwegs","En camino","En route","A caminho","In viaggio","W drodze"},
+ tripwait={"Dock 1 is taken","Tor 1 ist belegt","Muelle 1 ocupado","Quai 1 occupé","Doca 1 ocupada","Porta 1 occupata","Brama 1 zajęta"},
+ tripcome={"Arriving","Kommt an","Llegando","Arrive","Chegando","In arrivo","Podjeżdża"},
+ tripdock={"Unloading","Wird entladen","Descargando","Déchargement","Descarregando","Scarico in corso","Rozładunek"},
+ tripleave={"Done","Fertig","Listo","Terminé","Pronto","Finito","Gotowe"},
+ inShelf={"In the shelf","Im Regal","En el estante","En rayon","Na prateleira","Sullo scaffale","Na regale"},
+ noCustomerYet={"No customer","Kein Kunde","Sin clientes","Aucun client","Sem clientes","Nessun cliente","Brak klienta"},
+ takePay={"Take payment","Kassieren","Cobrar","Encaisser","Cobrar","Incassa","Przyjmij zapłatę"},
+ handOver={"Hand over","Ware übergeben","Entregar","Remettre","Entregar","Consegna","Wydaj towar"},
+ MarketSale={"First store sale","Erster Marktverkauf","Primera venta en tienda","Première vente en magasin","Primeira venda na loja","Prima vendita in negozio","Pierwsza sprzedaż w sklepie"},
+ needPacked={"Only packed furniture goes here.","Hier passen nur verpackte Möbel.","Aquí solo van muebles embalados.","Uniquement des meubles emballés.","Aqui só entram móveis embalados.","Qui vanno solo mobili imballati.","Tu trafiają tylko zapakowane meble."},
+ reserved={"A customer is waiting for it.","Darauf wartet ein Kunde.","Un cliente lo espera.","Un client l’attend.","Um cliente está esperando por isso.","Un cliente lo aspetta.","Klient na to czeka."},
+ storeFull={"The central storage is full.","Das Zentrallager ist voll.","El almacén central está lleno.","L’entrepôt central est plein.","O armazém central está cheio.","Il magazzino centrale è pieno.","Magazyn centralny jest pełny."},
+ onTheWay={"This truck is already on its way.","Dieser Lkw ist schon unterwegs.","Este camión ya está en camino.","Ce camion est déjà en route.","Este caminhão já está a caminho.","Questo camion è già in viaggio.","Ta ciężarówka jest już w drodze."},
+ noCustomer={"Nobody is waiting here.","Hier wartet niemand.","Aquí no espera nadie.","Personne n’attend ici.","Ninguém está esperando aqui.","Qui non aspetta nessuno.","Nikt tu nie czeka."},
+ handedOut={"Handed over.","Ware übergeben.","Entregado.","Remis.","Entregue.","Consegnato.","Wydano."},
+ priceSet={"Price saved.","Preis gespeichert.","Precio guardado.","Prix enregistré.","Preço salvo.","Prezzo salvato.","Cena zapisana."},
+ ordered={"Order placed.","Bestellt.","Pedido realizado.","Commande passée.","Pedido feito.","Ordine inviato.","Zamówiono."},
+ serveTill={"A customer wants to pay","Ein Kunde will zahlen","Un cliente quiere pagar","Un client veut payer","Um cliente quer pagar","Un cliente vuole pagare","Klient chce zapłacić"},
+ serveDesk={"A customer waits at the pickup desk","Ein Kunde wartet an der Ausgabe","Un cliente espera en la entrega","Un client attend au retrait","Um cliente espera na retirada","Un cliente aspetta al ritiro","Klient czeka na odbiór"},
+ fillMarket={"Bring furniture to the store shelf","Möbel ins Marktregal bringen","Lleva muebles al estante de la tienda","Apporte des meubles au rayon","Leve móveis para a prateleira da loja","Porta mobili sullo scaffale del negozio","Zanieś meble na regał sklepowy"},
  takeStored={"Take one package","Ein Paket nehmen","Tomar un paquete","Prendre un colis","Pegar um pacote","Prendi un pacco","Weź jedną paczkę"},
 }
 function L.detect(locale)
@@ -313,9 +357,11 @@ function L.text(code,key)
   -- Names made of two parts: hiring for a station, stations of the chair line, chair goods in the shelf.
   local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
   -- Second and third hall and the storage: parts of the building, and lines with the machines of the table line.
-  local hall,wall=key:match("^([HZ]%d?)(%u%a+)$")
-  local place=({H2="hall2",H3="hall3",H4="hall4",Z="storage"})[hall]
+  local hall,wall=key:match("^([HZK]%d?)(%u%a+)$")
+  local place=({H2="hall2",H3="hall3",H4="hall4",Z="storage",K="ownMarket"})[hall]
   if place then return L.text(code,place).." · "..L.text(code,wall) end
+  local display=tonumber(key:match("^KShow(%d)$"))
+  if display then return L.text(code,"show").." · "..L.text(code,({"sofa","vitrine","closet","table","bed","dresser","chair","stool"})[display]) end
   for name,own in {Closet="closet",Sofa="sofa",Vitrine="vitrine",Bed="bed",Dresser="dresser"} do
    local part=key:match("^"..name.."(%a+2?)$")
    if part then
@@ -330,7 +376,7 @@ function L.text(code,key)
   local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
   if better then return L.text(code,"upgrade").." · "..L.text(code,better) end
   if packed then return L.text(code,"GoodsTableCarton") end
-  if hired then return L.text(code,"worker").." · "..L.text(code,if hired=="Saw" then "bench" else hired) end
+  if hired then return if hired=="Cashier" or hired=="Handout" or hired=="Stocker" then L.text(code,hired) else L.text(code,"worker").." · "..L.text(code,if hired=="Saw" then "bench" else hired) end
   if chair then return L.text(code,"chair").." · "..L.text(code,if chair=="Saw" then "bench" else chair) end
   if stored then return L.text(code,({Cut="GoodsChairKit",Sanded="GoodsChairSanded",Raw="GoodsChair",Painted="GoodsChairPaint",Packed="GoodsChairCarton"})[stored] or stored) end
  end

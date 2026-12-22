@@ -93,7 +93,7 @@ local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stoo
  SofaBausatz="GoodsSofaKit",SofaGeschliffen="GoodsSofaSanded",Rohsofa="GoodsSofa",SofaFertig="GoodsSofaPaint",SofaKarton="GoodsSofaCarton",
  VitrineBausatz="GoodsVitrineKit",VitrineGeschliffen="GoodsVitrineSanded",Rohvitrine="GoodsVitrine",VitrineFertig="GoodsVitrinePaint",VitrineKarton="GoodsVitrineCarton",
  BettBausatz="GoodsBedKit",BettGeschliffen="GoodsBedSanded",Rohbett="GoodsBed",BettFertig="GoodsBedPaint",BettKarton="GoodsBedCarton",
- KommodeBausatz="GoodsDresserKit",KommodeGeschliffen="GoodsDresserSanded",Rohkommode="GoodsDresser",KommodeFertig="GoodsDresserPaint",KommodeKarton="GoodsDresserCarton",
+ KommodeBausatz="GoodsDresserKit",KommodeGeschliffen="GoodsDresserSanded",Rohkommode="GoodsDresser",KommodeFertig="GoodsDresserPaint",KommodeKarton="GoodsDresserCarton",MarketSale="MarketSale",
  StuhlBausatz="GoodsChairKit",StuhlGeschliffen="GoodsChairSanded",Rohstuhl="GoodsChair",StuhlFertig="GoodsChairPaint",StuhlKarton="GoodsChairCarton"}
 local verbs={Saw="saw",Sand="sandVerb",Assemble="assembleVerb",Paint="paintVerb",Pack="packVerb"}
 for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do verbs["Chair"..id]=verbs[id] end
@@ -109,12 +109,14 @@ end
 -- Picture for goods, stations, purchases and vehicles.
 local function pictureOf(id)
  if Icons.stage[id] then return Icons.stage[id] end
- if id:sub(1,4)=="Hire" then return if id:match("^HirePorter") then "Jack" else "Worker" end
+ if id:sub(1,4)=="Hire" then return ({HireCashier="Cashier",HireHandout="Cashier",HireStocker="Worker"})[id] or if id:match("^HirePorter") then "Jack" else "Worker" end
  if id:match("^H[234]%u") then return "Hall"..id:sub(2,2) end
  if id:match("^Dock%d$") then return "Dock" end
+ if id:match("^KShow") then return "Show" end
  id=id:match("^Chair(%a+)$") or id
  local own=({TableLink="Link",TablePallet="Pallet",PalletIn="WoodPallet",Feed="WoodPallet",PalletOut="TableCarton",
   PorterJack="JackE",PorterJackB="JackE",PorterJackC="JackE",HallShelfC="HallShelf",WoodRack="PalletRack",HallShelfB="HallShelf",Lift2="Lift",MixOut="MixedPallet",
+  KBase="Store4",KWalls="Store4",KRoof="Store4",KLights="Store4",KShelf="MarketShelf",KTill="Till",KDesk="Desk",OrderDesk="OrderDesk",DriverTruck="Driver",
   ZBase="Storage",ZWalls="Storage",ZRoof="Storage",ZLights="Storage",ZRack="StorageRack",Store="StorageRack"})[id]
  if own then return own end
  -- The other automatic lines share the pictures of the table line.
@@ -334,7 +336,7 @@ local function describe(pr)
  local price=pr:GetAttribute("WMPrice")
  if price then
   local id=name:sub(1,-4)
-  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" or id=="Truck" or id=="TruckBig" or id:match("^Lift") or id:match("^PorterJack") then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
+  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" or id=="Truck" or id=="TruckBig" or id=="DriverTruck" or id:match("^Lift") or id:match("^PorterJack") then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
  end
  local station=pr:GetAttribute("WMStation")
  if station then
@@ -348,8 +350,12 @@ local function describe(pr)
    if kg then head..=" · "..kg.." kg" end
   end
   if station=="Store" then text,ok=t(if state=="Ready" then "takeStored" else "ShelfEmpty"),state=="Ready"
-  elseif station:match("^HallShelf") then
-   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then "takeSupply" else "ShelfEmpty"),state~="Idle"
+  elseif station=="KTill" or station=="KDesk" then
+   head=stationName(station)
+   if state=="Work" then text,ok=t(if station=="KTill" then "takePay" else "handOver"),true
+   elseif state=="Crew" then text=t("working") else text=t("noCustomerYet") end
+  elseif station:match("^HallShelf") or station=="KShelf" then
+   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then (if station=="KShelf" then "takeStored" else "takeSupply") else "ShelfEmpty"),state~="Idle"
   elseif part or station=="MixOut" then
    -- Automatic line: state first, the saw also has the switch.
    local feed=part=="Feed"
@@ -378,6 +384,8 @@ local function describe(pr)
   return t("Shelf").." · "..(attr("Shelf") or 0).."/"..(attr("ShelfMax") or 0),t(main or "ShelfEmpty"),"Shelf",main~=nil
  end
  if name=="Desk" then return t("Office"),t("openStats"),"Office",true end
+ if name=="Orders" then return t("OrderDesk"),t("orderGoods"),"OrderDesk",true end
+ if name=="Prices" then return t("ownMarket"),t("setPrices"),"Store4",true end
  if name=="Switch" then return t("Gate"),t(if anchor.Parent:GetAttribute("Open") then "close" else "open"),"Gate",true end
  if name=="Checkout" then return t("market"),t("shop"),"Market",true end
  if anchor:GetAttribute("WMTrade")=="Dealer" then
@@ -387,6 +395,8 @@ local function describe(pr)
  end
  return pr.ObjectText,pr.ActionText,nil,true
 end
+-- Prompts that open a page of the HUD instead of asking the server.
+local pages={Desk="Desk",Orders="Orders",Prices="Prices"}
 local function sign(pr)
  if not pr:IsA("ProximityPrompt") or markers[pr] then return end
  local owner=pr:GetAttribute("WMOwner")
@@ -397,7 +407,8 @@ local function sign(pr)
   return
  end
  pr.Style=Enum.ProximityPromptStyle.Custom
- if pr.Parent.Name=="Desk" then pr.Triggered:Connect(function() action:SetAttribute("Desk",os.clock()) end) end
+ local own=pages[pr.Parent.Name]
+ if own then pr.Triggered:Connect(function() action:SetAttribute(own,os.clock()) end) end
  local price=pr:GetAttribute("WMPrice")
  local entry={price=price}
  if price then
@@ -470,7 +481,7 @@ local pressing=false
 action.Activated:Connect(function()
  local p=active
  if not p or pressing then return end
- if p.Parent.Name=="Desk" then action:SetAttribute("Desk",os.clock()) return end
+ if pages[p.Parent.Name] then action:SetAttribute(pages[p.Parent.Name],os.clock()) return end
  pressing=true
  actionEvent:FireServer(p)
  task.wait(.25)
@@ -1039,7 +1050,7 @@ table.insert(dialogs,desk)
 outline(desk,line,2)
 Instance.new("UIScale",desk)
 icon(desk,"Icon",18,11,36,"Office")
-local head=label(desk,"Title",62,13,400,30,22,ivory)
+local head=label(desk,"Title",62,13,164,30,22,ivory)
 closer(desk,568,9).Activated:Connect(function() desk.Visible=false end)
 local left=label(desk,"Run",20,54,280,20,14,mute)
 local lineHead=label(desk,"Line",322,54,280,20,14,mute)
@@ -1073,14 +1084,14 @@ local GOODS,STAFF=7,8
 local view=1
 local viewTabs={}
 for i,picture in {"TableCarton","ClosetCarton","SofaCarton","VitrineCarton","BedCarton","DresserCarton","Coin","Worker"} do
- local b=block(desk,"View"..i,280+(i-1)*41,8,38,44,deep,10,"TextButton")
+ local b=block(desk,"View"..i,232+(i-1)*41,8,38,44,deep,10,"TextButton")
  icon(b,"Icon",4,7,30,picture)
  viewTabs[i]={b,outline(b,line)}
  b:SetAttribute("View",i)
 end
 -- Five rows fit: the newest furniture.
 local furniture={"Karton","StuhlKarton","TischKarton","SchrankKarton","SofaKarton","VitrineKarton","BettKarton","KommodeKarton"}
-local crewIds={"Saw","Sand","Assemble","Paint","Pack","ChairSaw","ChairSand","ChairAssemble","ChairPaint","ChairPack","Porter","PorterB","PorterC"}
+local crewIds={"Saw","Sand","Assemble","Paint","Pack","ChairSaw","ChairSand","ChairAssemble","ChairPaint","ChairPack","Porter","PorterB","PorterC","Stocker"}
 local function draw()
  if not desk.Visible then return end
  head.Text=t("Office") left.Text=t("thisRun")
@@ -1093,7 +1104,7 @@ local function draw()
  local place=0
  for i,row in viewTabs do
   row[1].Visible=more~=nil and run>=opens[i]
-  if row[1].Visible then row[1].Position=UDim2.fromOffset(280+place*41,8) place+=1 end
+  if row[1].Visible then row[1].Position=UDim2.fromOffset(232+place*41,8) place+=1 end
   row[1].BackgroundColor3=if i==view then line else deep
  end
  local income,spent,sold,goods,crew=(attr("Office") or ""):match("^(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$")
@@ -1145,9 +1156,96 @@ action:GetAttributeChangedSignal("Desk"):Connect(function()
  draw()
 end)
 local watched={"Office","Office2","Language"}
-for i=1,2 do for k=1,5 do table.insert(watched,"St"..views[i][k]) end end
+for i=1,6 do for k=1,5 do table.insert(watched,"St"..views[i][k]) end end
 for _,id in crewIds do table.insert(watched,"Crew"..id) end
 for _,id in watched do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
+end
+-- Orders of the supply trucks and prices of the furniture store.
+local trade=block(gui,"TradeDialog",0,0,624,334,ink,18)
+do
+trade.AnchorPoint=Vector2.one*.5
+trade.Position=UDim2.fromScale(.5,.5)
+trade.Visible=false
+trade.Active=true
+table.insert(dialogs,trade)
+outline(trade,line,2)
+Instance.new("UIScale",trade)
+local picture=icon(trade,"Icon",18,11,36)
+local head=label(trade,"Title",62,13,400,30,22,ivory)
+closer(trade,568,9).Activated:Connect(function() trade.Visible=false end)
+local remote=storage:WaitForChild("WMTrade")
+local orders,prices=block(trade,"Orders",0,56,624,278,ink,18),block(trade,"Prices",0,56,624,278,ink,18)
+local ways={}
+for i,way in {"Deliver","Fetch"} do
+ local card=block(orders,way,16+(i-1)*302,4,290,258,deep,12)
+ icon(card,"Icon",10,8,44,if way=="Deliver" then "Delivery" else "Driver")
+ local w={name=label(card,"Name",62,10,216,22,16,ivory),state=label(card,"State",62,33,216,18,13,mute),rows={}}
+ for k,what in {"Wood1","Wood3","Set"} do
+  local b=block(card,what,10,62+(k-1)*63,270,57,blue,11,"TextButton")
+  icon(b,"Icon",7,8,41,({"WoodPallet","WoodPallets","Screws"})[k])
+  w.rows[what]={b,label(b,"Name",56,7,204,22,15,ivory),label(b,"Info",56,30,204,19,14,amber)}
+  b.Activated:Connect(function() if b.AutoButtonColor then remote:FireServer("Order"..way..what) end end)
+ end
+ ways[way]=w
+end
+local goods={}
+for i=1,8 do
+ local r=block(prices,"Price"..i,16+(i-1)%2*302,4+(i-1)//2*65,290,59,deep,11)
+ local p={row=r,picture=icon(r,"Icon",7,8,43),name=label(r,"Name",56,7,118,21,14,ivory),info=label(r,"Info",56,31,118,18,13,mute),value=label(r,"Value",196,9,46,22,15,amber,center),share=label(r,"Share",196,31,46,18,12,mute,center)}
+ for k,sign in {-1,1} do
+  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 176 else 244,9,if sign<0 then 20 else 40,41,blue,9,"TextButton")
+  b.Position=UDim2.fromOffset(if sign<0 then 152 else 246,9) b.Size=UDim2.fromOffset(40,41)
+  local l=label(b,"Text",6,5,28,30,22,ivory,center) l.Text=if sign<0 then "–" else "+"
+  b.Activated:Connect(function() if p.kind and p.level+sign>=1 and p.level+sign<=5 then remote:FireServer("Price"..p.kind..p.level+sign) end end)
+  p[k]=b
+ end
+ p.name.Size=UDim2.fromOffset(94,21) p.info.Size=UDim2.fromOffset(94,18)
+ goods[i]=p
+end
+local levels={100,115,130,150,175}
+local reasons={Cash="cash",Reserve="reserve",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="stocked",OnTheWay="tripway",Locked="Lift2"}
+local page="Orders"
+local function draw()
+ if not trade.Visible then return end
+ orders.Visible=page=="Orders" prices.Visible=page=="Prices"
+ head.Text=t(if page=="Orders" then "orders" else "ownMarket")
+ Icons.apply(picture,if page=="Orders" then "OrderDesk" else "Store4")
+ if page=="Orders" then
+  for way,w in ways do w.name.Text=t(way) w.state.Text=t("DriverTruck") for _,row in w.rows do row[1].Visible=false end end
+  for way,what,price,reason,state in string.gmatch(attr("Orders") or "","(%a+):(%w+):(%d+):(%a*):(%a*)") do
+   local w=ways[way]
+   local b,name,info=table.unpack(w.rows[what])
+   w.state.Text=if state~="" then t("trip"..state) else t(if way=="Deliver" then "withFee" else "noFee")
+   w.state.TextColor3=if state~="" then green else mute
+   b.Visible=true
+   b.AutoButtonColor=reason==""
+   b.BackgroundColor3=if reason=="" then blue else ink
+   name.Text=t(what)
+   info.Text="$ "..price..(if reason~="" and reason~="OnTheWay" then " · "..t(reasons[reason] or reason) else "")
+   info.TextColor3=if reason=="" then amber else mute
+  end
+ else
+  local i=0
+  for kind,level,price,stock in string.gmatch(attr("Prices") or "","(%a+):(%d):(%d+):(%d+)") do
+   i+=1
+   local p=goods[i]
+   p.kind,p.level=kind,tonumber(level)
+   Icons.apply(p.picture,if kind=="Stool" then "StoolPaint" else kind.."Paint")
+   p.name.Text=t(kind:lower())
+   p.info.Text=t("inShelf")..": "..stock
+   p.info.TextColor3=if stock=="0" then red else mute
+   p.value.Text="$ "..price
+   p.share.Text=levels[p.level].." %"
+   p[1].BackgroundColor3=if p.level>1 then blue else ink
+   p[2].BackgroundColor3=if p.level<5 then blue else ink
+  end
+  for k,p in goods do p.row.Visible=k<=i end
+ end
+end
+for _,id in {"Orders","Prices"} do
+ action:GetAttributeChangedSignal(id):Connect(function() if not modal() then page=id trade.Visible=true draw() end end)
+end
+for _,id in {"Orders","Prices","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
 end
 local selected=lang
 local choices={}
@@ -1159,6 +1257,7 @@ local function fitDialogs()
  firmScale.Scale=math.min(1,(size.X-18)/392,(size.Y-10)/330)
  redoScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/334)
  desk.UIScale.Scale=redoScale.Scale
+ trade.UIScale.Scale=redoScale.Scale
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()

@@ -26,6 +26,7 @@ V.hall4={43,-27}
 local parts={PalletIn="PalletIn",PalletOut="TablePack",ClosetIn="ClosetIn",ClosetOut="ClosetPack",WoodRack="WoodRack",
  SofaIn="SofaIn",SofaOut="SofaPack",VitrineIn="VitrineIn",VitrineOut="VitrinePack",MixOut="Palletizer",Store="ZRack",
  BedIn="BedIn",BedOut="BedPack",DresserIn="DresserIn",DresserOut="DresserPack"}
+local market={}
 V.line={
  Saw={x=-36,y=-6,stand={-36.88,-6.7}},
  Sand={art="Sand0",x=-31.95,y=-6,stand={-31.81,-6.6}},
@@ -46,13 +47,13 @@ end
 V.art={TableSaw="TSaw0",TableSand="TSand0",TableAssemble="TAsm0",TablePaint="TPaint0",TablePack="TPack0",TablePallet="TPallet0",
  TableSaw2="TSaw1",TableSand2="TSand1",TableAssemble2="TAsm1",TablePaint2="TPaint1",TablePack2="TPack1",
  PalletIn="TIn0",TableLink="TLink0",Office="TOffice0",HallShelf="H2Shelf",WoodRack="H2Rack",Office2="TOffice1",
- HallShelfB="H2Shelf",HallShelfC="H2Shelf",Dock1="ZDock1",Dock2="ZDock2",Palletizer="R3Pal"}
+ HallShelfB="H2Shelf",HallShelfC="H2Shelf",Dock1="ZDock1",Dock2="ZDock2",Palletizer="R3Pal",OrderDesk="KOrder"}
 -- A second group of meshes of the same purchase.
 V.extra={Palletizer="R3Link"}
 -- Purchases whose meshes are drawn somewhere else, with the way in metres.
 V.moved={HallShelfB={V.halls,0},HallShelfC={0,V.hall4[2]}}
 for _,part in {"Base","Left","Back","Roof","Gate","Lights"} do V.art["H3"..part]="H2"..part V.moved["H3"..part]={V.halls,0} V.art["H4"..part]="H2"..part V.moved["H4"..part]={0,V.hall4[2]} end
-V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},HallShelfC={5.35,-2},MixOut={-3.1,33.5},Store={24,-20.5}}
+V.auto={Feed={-2.9,8.8},PalletOut={-3.1,12.2},TablePallet={-3.1,14.3},HallShelf={5.35,25},HallShelfB={5.35+V.halls,25},HallShelfC={5.35,-2},MixOut={-3.1,33.5},Store={24,-20.5},KShelf={-4.6,-25.6},KTill={.4,-33.8},KDesk={.4,-29.9}}
 -- Per line of M.lines, from the finished goods back to the wood.
 V.lineOrder={{"PalletOut","TablePallet","TablePack","TablePaint","TableAssemble","TableSand","TableSaw","Feed"}}
 local BELT=.984
@@ -87,6 +88,10 @@ for n,L in M.lines do
  table.insert(list,L.feed)
  V.lineOrder[n]=list
  for i,id in V.lineOrder[1] do V.auto[list[i]]={V.auto[id][1]+by[1],V.auto[id][2]+by[2]} end
+end
+-- Shelf of the furniture market: sixteen places in two levels, cartons in full size.
+for i=0,15 do
+ for side=1,2 do local id="KShelf"..i+1 .."_"..side market[id]=true floors[id]={-11.26+i%8*.98,(if i<8 then .32 else 1.16)+.084,-24.7} end
 end
 floors.MixGate={-6.39,BELT,33.5}
 -- Pallets: height below the pallet, height of a layer and the centres. Four large packages a layer, twelve pairs a pallet.
@@ -144,6 +149,7 @@ local rack2=CFrame.new(4.75/.28,.03/.28,-24.1/.28)*CFrame.Angles(0,math.pi/2,0)
 local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2,HallShelfC=CFrame.new(0,0,-V.hall4[2]/.28)*rack2}
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
 racks.Shelf=rack
+beds.Deliver=beds.TruckBig beds.Fetch=beds.TruckBig
 local levels={1,2,0,3}
 V.SHELF2=1.8 -- the second shelf stands this far behind the first
 local function carry(p,root)
@@ -300,6 +306,24 @@ local function pallet(s,name,cf,root)
  model.Parent=s.folder.Goods
  return model
 end
+-- Goods outside of the stock: a sample on its display place and the carton in the arms of a customer.
+local function copy(stage,cf,scale,parent,root)
+ local kind=art[stage]
+ local origin=templates.Cargo:GetAttribute(kind)
+ for _,src in templates.Cargo:GetChildren() do
+  if not src.Name:match("^"..kind.."_") then continue end
+  local p=src:Clone()
+  p.Size*=scale
+  p.CFrame=cf*CFrame.new((src.Position-origin)*scale)*src.CFrame.Rotation
+  p.CanTouch=false p.CanCollide=false p.CanQuery=false p.Anchored=true
+  if root then carry(p,root) end
+  p.Parent=parent
+ end
+end
+function V.carton(s,stage,root,parent) copy(stage,root.CFrame*CFrame.new(0,-.55,-1.55),.8,parent,root) end
+function V.sample(s,stage,x,y,parent)
+ copy(stage,s.plot:GetPivot()*CFrame.new(x/.28,.24/.28,-y/.28)*CFrame.Angles(0,-math.pi/2,0),2,parent)
+end
 -- Shows every package at its place. Only packages that moved or changed are rebuilt.
 -- load of a forklift holds the packages on its fork: they are still booked at their old place.
 function V.display(s,all)
@@ -346,7 +370,9 @@ function V.display(s,all)
   if lifted then anchor=lift[1].holder
   elseif slot:sub(1,4)=="Hand" then anchor=char and char:FindFirstChild("HumanoidRootPart")
   elseif worker then anchor=s.crew[worker] and s.crew[worker].root
-  elseif bed then anchor=s.rigs[vehicle] and s.rigs[vehicle].Chassis
+  elseif bed then
+   local own=s.rigs[vehicle] or s.trucks[vehicle] and s.trucks[vehicle].model
+   anchor=own and own.Chassis
   elseif slot:sub(1,4)=="Rack" then anchor=s.rigs.Quad and s.rigs.Quad.Chassis end
   local rise=0
   if bed and bed.rows then
@@ -374,12 +400,13 @@ function V.display(s,all)
     if small then scale=Vector3.new(.48,1,1) end
    else
     -- Full size on a station, sized to a package slot everywhere else.
-    if not spot then
+    if not spot and not market[slot] then
      local width=templates.Cargo:GetAttribute(new.."Width")
      scale=Vector3.one*math.min(1,(if bed and bed.rows then bed.width else .29)/.28/width)
      origin-=Vector3.new(0,.084/.28*(1-1/scale.Y),0)
     end
-    if not small and not spot then copies=if bed then {-(bed.copy or .22),bed.copy or .22} else {-.16,.16}
+    if market[slot] then copies=if small then {0} else {-.235,.235}
+    elseif not small and not spot then copies=if bed then {-(bed.copy or .22),bed.copy or .22} else {-.16,.16}
     elseif not small and slot:find("Out") then copies={-.595,.595} end
    end
   elseif b.stage=="Bausatz" then
@@ -387,11 +414,12 @@ function V.display(s,all)
    if small then scale=Vector3.new(.48,1,1) end
   end
   local offset=if small then (if slot:sub(-1)=="2" then .16 else -.16) else 0
+  if market[slot] then offset=if not small then 0 elseif slot:sub(-1)=="2" then .235 else -.235 end
   local cf
   if spot then
    cf=s.plot:GetPivot()*CFrame.new(spot[1]/.28,spot[2]/.28,-spot[3]/.28)
   elseif floor then
-   cf=s.plot:GetPivot()*CFrame.new(floor[1]/.28,floor[2]/.28,-floor[3]/.28)
+   cf=s.plot:GetPivot()*CFrame.new(floor[1]/.28,floor[2]/.28,-floor[3]/.28)*CFrame.new(if market[slot] then offset/.28 else 0,0,0)
   elseif stack then
    local n=tonumber(pair)-1
    local x,z,y=onPallet(n%12,offset,if M.stage(b)=="Holzpaket" then .2 else stack.layer)
@@ -458,8 +486,9 @@ function V.display(s,all)
   elseif old and not c then old:Destroy() s.pallets[name]=nil end
  end
  -- The pallets of the trucks are part of their models.
- for name,groups in {Truck={"^TruckPallet_"},TruckBig={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"}} do
-  local rig=s.rigs[name]
+ for name,groups in {Truck={"^TruckPallet_"},TruckBig={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"},
+  Deliver={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"},Fetch={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"}} do
+  local rig=s.rigs[name] or s.trucks[name] and s.trucks[name].model
   for i,pattern in if rig then groups else {} do
    local on=used[name..i]==true
    if rig:GetAttribute("Loaded"..i)==on then continue end

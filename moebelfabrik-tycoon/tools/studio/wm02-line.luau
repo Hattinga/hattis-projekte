@@ -308,6 +308,10 @@ return function(M,h)
   if id==L.first and s.built[L.last] then r.action=L.name.."LineSwitch" end
   return r
  end
+ -- After the last package has left a place of the storage its empty pallet goes to a magazine.
+ function h.lastOff(c,slot)
+  if look(c,"Store",(tonumber(slot:match("^Store(%d+)_"))-1)//12+1)==0 then pallets(c,mixer,1) end
+ end
  -- Part of M.act. Returns whether the id belongs here and the reason of a refusal.
  function M.lineAct(s,c,id)
   if id=="StoreTake" then
@@ -315,10 +319,9 @@ return function(M,h)
    local b=stored(c)
    local slot=b and free(c,"Hand",M.units(b))
    if not slot then return true,if b then "Full" else "Empty" end
-   local n=(tonumber(b.locationId:match("^Store(%d+)_"))-1)//12+1
+   local from=b.locationId
    b.locationId=slot
-   -- The empty pallet goes to a magazine.
-   if look(c,"Store",n)==0 then pallets(c,mixer,1) end
+   h.lastOff(c,from)
    return true
   end
   local row=acts[id]
@@ -417,6 +420,14 @@ return function(M,h)
  -- the parked big truck. Dock 1 unloads wood, dock 2 loads finished goods.
  -- Wood and finished goods both keep room in the storage, so neither can lock out the other.
  local PLACES,MOST_WOOD,MOST_GOODS=12,8,10
+ function M.storeRoom(s)
+  local gaps,woods=0,0
+  for n=1,PLACES do
+   local units,pure=look(s,"Store",n)
+   if units==0 then gaps+=1 elseif pure then woods+=1 end
+  end
+  return math.min(gaps,MOST_WOOD-woods)
+ end
  function M.storePlan(s,dock)
   if not s.built.Lift2 then return nil end
   local gap,wood,goods,woods,stocks=nil,nil,nil,0,0
@@ -427,6 +438,14 @@ return function(M,h)
    else goods=goods or n stocks+=1 end
   end
   local function plan(from,a,to,b) return {from=from,a=a,to=to,b=b} end
+  -- A supply truck at dock 1 is emptied first, so that the dock is free again.
+  local visit=s.visitor and s.trips[s.visitor]
+  if visit and visit.state=="dock" and gap and woods<MOST_WOOD then
+   for n=1,3 do
+    local units,pure=look(s,s.visitor,n)
+    if units>0 and pure then return plan(s.visitor,n,"Store",gap) end
+   end
+  end
   if wood then
    -- The line with the least on it comes first, so that both keep running.
    local least,to
@@ -462,7 +481,10 @@ return function(M,h)
   if not s.built.Lift2 then return false end
   local units,wood=look(s,plan.from,plan.a)
   if units==0 or look(s,plan.to,plan.b)>0 then return false end
-  if plan.from=="TruckBig" then if dock~=1 or not wood then return false end
+  if M.trucks[plan.from] then
+   local visit=s.trips[plan.from]
+   if s.visitor~=plan.from or not visit or visit.state~="dock" or not wood then return false end
+  elseif plan.from=="TruckBig" then if dock~=1 or not wood then return false end
   elseif plan.to=="TruckBig" then if dock~=2 or not s.built.Dock2 or wood then return false end
   elseif plan.to~="Store" and not wood then return false end
   carry(s,plan)

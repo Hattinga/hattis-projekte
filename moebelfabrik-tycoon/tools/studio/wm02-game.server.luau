@@ -8,6 +8,7 @@ local M=require(script.Economy)
 local V=require(script.Quad)
 local Crew=require(script.Crew)
 local Lift=require(script.Lift)
+local Visitors=require(script.Visitors)
 local Company=require(game.ReplicatedFirst.WMCompany)
 local Save=require(script.Save)
 local sessions,joining,saves={},{},{}
@@ -76,6 +77,11 @@ for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6,[M.bed]=29.3+V.hal
   markers[id.."2"]=markers[id]
  end
 end
+-- Furniture market and orders.
+for id,at in {KBase={-6,-20.8},KWalls={-6,-28},KRoof={-6,-30},KLights={-6,-31.4},KShelf={-8,-26.2},KTill={-1.4,-32.2},KDesk={-1.4,-28.6},HireCashier={-1.9,-35},HireHandout={-3.4,-28.4},HireStocker={-2.4,-26.2},
+ OrderDesk={-9.2,.1},DriverTruck={43.6,-25.5}} do markers[id]=at end
+local rows={-34.2,-32.25,-29.35,-27.4}
+for i=1,8 do markers["KShow"..i]={if i%2==1 then -7.6 else -11.4,rows[(i+1)//2]} end
 local solids={
  Base={{-23,2,32,26,.05,-.025}},
  Left={{-38.88,2,.29,26,5.96}},Right={{-7.12,2,.29,26,5.96}},
@@ -151,6 +157,16 @@ for _,y in {32.55,34.45} do
  for _,row in {{-4,y,.12,.12,3.46},{-5.62,y,.12,.12,3.46},{-4.81,y,1.5,.06,1.81}} do table.insert(solids.Palletizer,row) end
 end
 for _,x in {-6.75,-6.03} do for _,y in {26.06,27.14,32.56,33.16} do table.insert(solids.Palletizer,{x,y,.06,.06,3.45}) end end
+-- From the collision boxes in assets/opus/market4/manifest.json.
+solids.KBase={{-6,-30,16,12,.065,-.025}}
+solids.KWalls={{-13.88,-30,.42,12,5.2},{1.88,-30,.42,12,5.2},{-10.61,-35.87,6.78,.42,5.2},{-1.39,-35.87,6.78,.42,5.2},{-8.25,-24.13,11.5,.42,5.2},{1.25,-24.13,1.5,.42,5.2},{-6,-35.87,2.44,.5,2.15,3.05},{-1,-24.13,3,.6,2.18,3.02}}
+solids.KRoof={{-6,-30,17,13,.6,5.2}}
+solids.KPath={{-8.35,-37.05,.84,.6,1.2},{-3.65,-37.05,.84,.6,1.2},{5.7,-42.715,26.9,1.09,.065},{-6,-41.98,3.4,.7,.118},{-6,-39,3.4,4.95,.046}}
+solids.KShelf={{-7.83,-24.7,7.9,.56,2.1}}
+solids.KTill={{-.01,-33.8,.78,2.48,.98},{1.475,-33.8,.37,1.76,.94}}
+solids.KDesk={{0,-29.9,.72,2.54,.93},{1.48,-29.9,.36,2.24,1.62},{0,-31.87,.64,.88,1}}
+solids.OrderDesk={{-7.64,.1,.54,.84,1.38}}
+for i=1,8 do solids["KShow"..i]={{if i%2==1 then -9.1 else -12.85,rows[(i+1)//2],1,1.3,.24}} end
 local function moved(from,x,y)
  local rows={}
  for i,row in solids[from] do
@@ -319,7 +335,7 @@ local function signboard(s)
  piece("Cap",6,3.5,4.7,.1,.2,"263745",false)
  piece("Rail",6,2.08,4.7,.1,.2,"263745",false)
  local board=piece("Board",6,2.79,4.4,1.32,.1,Company.colors[c.color],false)
- for _,face in {Enum.NormalId.Front,Enum.NormalId.Back} do
+ local function name(board,face,ink)
   local g=Instance.new("SurfaceGui")
   g.Face=face
   g.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -333,9 +349,15 @@ local function signboard(s)
   l.Position=UDim2.fromScale(.05,.15)
   l.Font=Enum.Font.GothamBlack
   l.TextScaled=true
-  l.TextColor3=Company.ink(c.color)
+  l.TextColor3=ink
   l.Text=Company.name(c.first,c.second)
   g.Parent=board
+ end
+ for _,face in {Enum.NormalId.Front,Enum.NormalId.Back} do name(board,face,Company.ink(c.color)) end
+ -- The white field above the entrance of the furniture store.
+ if s.data.built.KRoof then
+  local field=part(group,"Store",pos(s.plot,-5.03,-36.88,5.52)*CFrame.Angles(0,math.pi,0),Vector3.new(4.94,1.68,.01),false)
+  name(field,Enum.NormalId.Front,Color3.fromHex("142B47"))
  end
  group.Parent=s.folder
 end
@@ -371,6 +393,7 @@ function construct(s,id)
   brand(s,s.rigs[id])
   return
  end
+ if id=="DriverTruck" then return end
  local group=Instance.new("Model")
  group.Name=id
  for _,row in solids[id] or {} do
@@ -403,14 +426,29 @@ function construct(s,id)
    end
   end
  end
+ if id=="KBase" then construct(s,"KPath") end
  if id=="Gate" then setupGate(s,group) end
  if id=="Palletizer" then s.board=display(s,group) end
+ local n=tonumber(id:match("^KShow(%d)$"))
+ if n then
+  local x,y=if n%2==1 then -9.1 else -12.85,rows[(n+1)//2]
+  V.sample(s,M.stations[M.shows[n]=="Stool" and "Paint" or M.shows[n].."Paint"].to,x,y,group)
+  -- Digits only, so the tag needs no translation.
+  local tag=part(group,"Tag",pos(s.plot,x+.49,y+.46,.76)*CFrame.Angles(0,-math.pi/2,0),Vector3.new(.33,.25,.01),false)
+  local gui=Instance.new("SurfaceGui")
+  gui.Face=Enum.NormalId.Front gui.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud gui.PixelsPerStud=80 gui.LightInfluence=0 gui.MaxDistance=70 gui.AutoLocalize=false
+  local l=Instance.new("TextLabel",gui)
+  l.Size=UDim2.fromScale(1,1) l.BackgroundTransparency=1 l.Font=Enum.Font.GothamBlack l.TextScaled=true l.TextColor3=Color3.fromHex("142B47")
+  gui.Parent=tag
+  s.tags[M.shows[n]]=l
+ end
  for name,fill in M.fills do if fill.part==id and fill.supply=="Pallet" then construct(s,name) end end
  brand(s,group)
- if id=="Starter" then brand(s,s.rig) signboard(s) end
+ if id=="Starter" then brand(s,s.rig) end
+ if id=="Starter" or id=="KRoof" then signboard(s) end
  group.Parent=s.folder
  -- Site litter makes room for the paved yard and returns when the owner leaves.
- if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="H4Base" or id=="ZBase") and not s.site then
+ if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="H4Base" or id=="ZBase" or id=="KBase") and not s.site then
   s.site=s.plot:FindFirstChild("OPSite")
   if s.site then s.site.Parent=nil end
  end
@@ -419,7 +457,7 @@ function construct(s,id)
   construct(s,"Interior")
  end
 end
-local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
+local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,DriverTruck=true,KBase=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
 local function showButton(s,id,pr,enabled)
  local anchor=pr.Parent
  pr.Enabled=enabled
@@ -430,7 +468,7 @@ local function showButton(s,id,pr,enabled)
  end
  if pad then return end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]")) then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]") or id:match("^K")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local t=markers[id]
@@ -530,6 +568,9 @@ local function plan(s)
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
  local full=space<=0
  if fill and (M.hasGoods(d) or full or d.profile.money<M.orders.NormalHand.price) then return "fill",fill,stationAt(s,fill),home end
+ -- Customers wait only a while.
+ if d.waiting.KTill and not M.hired(d,"Cashier") then return "serveTill","Till",stationAt(s,"KTill"),home end
+ if d.waiting.KDesk and not M.hired(d,"Handout") then return "serveDesk","Desk",stationAt(s,"KDesk"),home end
  if carried then return "process",carried,stationAt(s,carried),home end
  if ready and space>0 then return "collect",ready,stationAt(s,ready),home end
  if work then return "process",work,stationAt(s,work),home end
@@ -555,11 +596,23 @@ local function plan(s)
  end
  if forCrew(d) then return "toShelf",M.stage((forCrew(d))),s.shelf.Parent.Position,home end
  local till=world.Market.Checkout.Position
+ -- With the order terminal nobody has to drive for wood or material.
+ local busy=false
+ local function order(what)
+  if not d.built.OrderDesk then return false end
+  for way,truck in M.trucks do
+   if d.trips[way] then busy=true
+   elseif d.built[truck.part] and not M.orderBlock(d,way,what) and M.affordable(d,M.orderPrice(way,what)) then return true end
+  end
+  return false
+ end
+ local desk=s.orders.Parent.Position
  local sale=M.sale(d)
  -- A vehicle that is half full of goods sells them before it fetches material.
  if sale and M.stage(sale)~="Holzpaket" and M.used(d,"Rack")*2>=M.capacity(d,"Rack") then need=nil end
  if need then
   local kind=M.fills[need].supply
+  if kind~="Pallet" and order("Set") then return "orderGoods","OrderDesk",desk,home end
   if d.profile.money>=M.supplies[kind].price[1] then return "buySupply",M.supplies[kind].stage,till,"Market" end
  end
  if sale then return "toDealer",M.stage(sale),world.Dealer:GetAttribute("Bay2"),"Dealer" end
@@ -579,9 +632,12 @@ local function plan(s)
  for _,id in M.all do
   local kind=M.stations[id].supply
   if kind and d.built[id] and M.supplied(d,kind)<M.stations[id].uses and M.affordable(d,M.supplies[kind].price[1]) then
+   if order("Set") then return "orderGoods","OrderDesk",desk,home end
    return "buySupply",M.supplies[kind].stage,till,"Market"
   end
  end
+ if order("Wood1") then return "orderGoods","OrderDesk",desk,home end
+ if busy then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
  return "toMarket","Holzpaket",till,"Market"
 end
 -- Restart and perks for the dialog of the HUD: conditions with their state, missing purchases with prices.
@@ -646,11 +702,37 @@ local function syncOffice(s)
  for _,b in d.profile.batches do if M.stage(b):find("[Kk]arton$") then goods+=M.units(b) end end
  for _,id in M.all do if M.hired(d,id) then crew+=1 end end
  for id in M.porters do if M.hired(d,id) then crew+=1 end end
+ for id in M.staff do if M.hired(d,id) then crew+=1 end end
  for _,name in {"lift","lift2"} do if s[name] then crew+=1 end end
  local kinds={}
  for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do kinds[i]=(stats[id] or 0)..":"..(stats[id.."Sold"] or 0) end
  s.player:SetAttribute("WMOffice2",if d.built.Office2 then table.concat(kinds,",") else nil)
  s.player:SetAttribute("WMOffice",("%d|%d|%d|%d|%d"):format(stats.income or 0,stats.spent or 0,stats.sold or 0,goods,crew))
+end
+-- Orders with price and reason of a refusal, prices of the furniture on show.
+local function syncTrade(s)
+ local d,p=s.data,s.player
+ local list={}
+ for way,truck in M.trucks do
+  if not d.built[truck.part] then continue end
+  local trip=d.trips[way]
+  for _,what in M.orderList do
+   local price=M.orderPrice(way,what)
+   table.insert(list,way..":"..what..":"..price..":"..(M.orderBlock(d,way,what) or (if M.affordable(d,price) then "" else "Cash"))..":"..(if trip then trip.state else ""))
+  end
+ end
+ table.sort(list)
+ p:SetAttribute("WMOrders",table.concat(list,","))
+ list={}
+ for i,kind in M.shows do
+  if not d.built["KShow"..i] then continue end
+  local price=M.marketPrice(d,kind)
+  s.tags[kind].Text="$ "..price
+  table.insert(list,kind..":"..M.priceLevel(d,kind)..":"..price..":"..M.marketStock(d,M.cartons[kind]))
+ end
+ p:SetAttribute("WMPrices",table.concat(list,","))
+ s.orders.Enabled=d.built.OrderDesk==true
+ s.prices.Enabled=d.built.KShow1==true
 end
 local function sync(s)
  local p=s.player
@@ -713,6 +795,7 @@ local function sync(s)
  syncRestart(s)
  syncLine(s)
  syncOffice(s)
+ syncTrade(s)
  if s.rig then V.display(s) end
  s.last=load
 end
@@ -753,6 +836,7 @@ local function awaitWork(s)
  task.delay(math.max(0,(s.data.due[id] or 0)-time()),finish)
 end
 local refusals={
+ NeedPacked="needPacked",Reserved="reserved",StoreFull="storeFull",OnTheWay="onTheWay",NoCustomer="noCustomer",
  Reserve="reserve",Cash="cash",NeedCut="needCut",ShelfFull="shelfFull",Full="noRoom",
  Busy="busy",Crew="crewWorks",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked",NeedTruck="needTruck",NeedTruckBig="needTruckBig"
 }
@@ -777,6 +861,11 @@ local function transact(s,id)
  elseif id=="SkipGuide" then say(s.player,"skipped")
  elseif id=="Dealer" then
   if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,"sold",payout,bonus) end
+ elseif id=="MarketPay" then say(s.player,"sold",payout)
+ elseif id=="MarketHand" then say(s.player,"handedOut")
+ elseif id:match("^Price%u") then say(s.player,"priceSet")
+ elseif id:match("^Order%u") then say(s.player,"ordered")
+ elseif id=="KShelfPut" or id=="KShelfUnload" then say(s.player,"stored")
  elseif id=="Stow" then say(s.player,"loaded")
  elseif id=="ShelfPut" then say(s.player,"stored")
  elseif id:match("LineSwitch$") then say(s.player,if s.data[M.switchOf(id)] then "lineStopped" else "lineStarted")
@@ -870,11 +959,11 @@ end)
 companyRemote.Parent=game.ReplicatedStorage
 -- New run: the plot becomes the empty site again, the prompts stay.
 local function clearPlot(s)
- local keep={[s.shelf.Parent]=true,[s.desk.Parent]=true}
+ local keep={[s.shelf.Parent]=true,[s.desk.Parent]=true,[s.orders.Parent]=true,[s.prices.Parent]=true}
  for _,list in {s.buttons,s.stations} do for _,pr in list do keep[pr.Parent]=true end end
  for _,o in s.folder:GetChildren() do if not keep[o] then o:Destroy() end end
  for id in s.crew do s.player:SetAttribute("WMCrew"..id,nil) end
- s.lift=nil s.lift2=nil
+ s.lift=nil s.lift2=nil s.tags={} Visitors.clear(s)
  s.rig=nil s.rigs={} s.crew={} s.shown={} s.ticket=nil
  if s.site then s.site.Parent=s.plot s.site=nil end
 end
@@ -931,7 +1020,8 @@ local function join(p)
  p:SetAttribute("WMLoad",nil)
  local folder=Instance.new("Folder")
  folder.Name="Business" folder.Parent=plot
- local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={}}
+ local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={}}
+ Visitors.clear(s)
  sessions[p]=s
  p:SetAttribute("WMLanguage",data.progress.language or L.detect(p.LocaleId))
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)
@@ -981,6 +1071,10 @@ local function join(p)
  s.desk=prompt(folder,"Desk",pos(plot,-9.2,1.9,1.2),tr(s,"Office"),"",9)
  s.desk.Enabled=false
  s.desk:SetAttribute("WMOwner",p.UserId)
+ -- Orders and market prices open as pages of the HUD, too.
+ s.orders=prompt(folder,"Orders",pos(plot,-8.3,.1,1.2),tr(s,"OrderDesk"),"",8)
+ s.prices=prompt(folder,"Prices",pos(plot,-3.6,-35.2,1.2),tr(s,"prices"),"",9)
+ for _,pr in {s.orders,s.prices} do pr.Enabled=false pr:SetAttribute("WMOwner",p.UserId) end
  s.shelf=prompt(folder,"Store",pos(plot,-37.7,-1.5,1.2),tr(s,"Shelf"),"",10)
  s.shelf:SetAttribute("WMOwner",p.UserId)
  bind(s.shelf,function(owner)
@@ -992,6 +1086,14 @@ local function join(p)
  sync(s)
  if M.running(data) then awaitWork(s) end
 end
+local tradeRemote=Instance.new("RemoteEvent")
+tradeRemote.Name="WMTrade"
+tradeRemote.OnServerEvent:Connect(function(p,id)
+ local s=sessions[p]
+ if not s or type(id)~="string" then return end
+ if id:match("^Price%u%l+[1-5]$") and near(p,s.prices) or id:match("^Order%u%l+%u%l+%d?$") and id~="OrderDesk" and near(p,s.orders) then transact(s,id) end
+end)
+tradeRemote.Parent=game.ReplicatedStorage
 local bays={}
 -- The vehicle in use is the one the owner drives, on foot the closest one within reach.
 local function pickVehicle(p,s)
@@ -1166,6 +1268,7 @@ task.spawn(function()
    local moved=next(s.crew) and Crew.step(s,time())
    moved=M.line(s.data,time()) or moved
    moved=Lift.step(s,time()) or moved
+   moved=Visitors.step(s,time(),not s.dockTaken,brand) or moved
    if moved then sync(s) else syncLine(s) end
   end
  end
@@ -1184,6 +1287,7 @@ local function signals()
      if math.abs(rel.X)<5.5 and math.abs(rel.Z)<2.2 then taken=true end
     end
    end
+   if i==1 then s.dockTaken=taken taken=taken or s.data.visitor~=nil end
    local state=if taken then "Taken" else "Free"
    if group:GetAttribute("State")~=state then group:SetAttribute("State",state) end
   end

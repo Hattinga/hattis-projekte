@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935",F="rbxassetid://114211539848153"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://140489330010610",C="rbxassetid://86632154400005",D="rbxassetid://73813207721310",E="rbxassetid://93375678072935",F="rbxassetid://114211539848153",G="rbxassetid://129060367347214",H="rbxassetid://127246482039732"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -106,6 +106,27 @@ local cells={
  StorageRack={"F",256,768,256},
  Dock={"F",512,768,256},
  Palletizer={"F",768,768,256},
+ Bed={"G",0,0,256},
+ BedCarton={"G",256,0,256},
+ BedKit={"G",512,0,256},
+ BedPaint={"G",768,0,256},
+ BedSanded={"G",0,256,256},
+ Dresser={"G",256,256,256},
+ DresserCarton={"G",512,256,256},
+ DresserKit={"G",768,256,256},
+ DresserPaint={"G",0,512,256},
+ DresserSanded={"G",256,512,256},
+ Hall4={"G",512,512,256},
+ Cashier={"G",768,512,256},
+ Customer={"G",0,768,256},
+ Delivery={"G",256,768,256},
+ Desk={"G",512,768,256},
+ Driver={"G",768,768,256},
+ MarketShelf={"H",0,0,256},
+ OrderDesk={"H",256,0,256},
+ Show={"H",512,0,256},
+ Store4={"H",768,0,256},
+ Till={"H",0,256,256},
 }
 -- Icon and text key per goods stage.
 I.stage=table.freeze({
@@ -115,7 +136,9 @@ I.stage=table.freeze({
  SchrankBausatz="ClosetKit",SchrankGeschliffen="ClosetSanded",Rohschrank="Closet",SchrankFertig="ClosetPaint",SchrankKarton="ClosetCarton",
  SofaBausatz="SofaKit",SofaGeschliffen="SofaSanded",Rohsofa="Sofa",SofaFertig="SofaPaint",SofaKarton="SofaCarton",
  VitrineBausatz="VitrineKit",VitrineGeschliffen="VitrineSanded",Rohvitrine="Vitrine",VitrineFertig="VitrinePaint",VitrineKarton="VitrineCarton",
- Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
+ BettBausatz="BedKit",BettGeschliffen="BedSanded",Rohbett="Bed",BettFertig="BedPaint",BettKarton="BedCarton",
+ KommodeBausatz="DresserKit",KommodeGeschliffen="DresserSanded",Rohkommode="Dresser",KommodeFertig="DresserPaint",KommodeKarton="DresserCarton",
+ MarketSale="Customer",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
 })
 function I.apply(label,id)
  local c=cells[id]

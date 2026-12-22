@@ -25,7 +25,7 @@
 | [R1-01](docs/evidence/R101.md) | Gameplay | Automatik, Tisch, Sammelband, erstes Büro und Palettenbetrieb | T08, erste Palette ohne spätere Freischaltung entladbar |
 | [R2-01](docs/evidence/R201.md) | Gameplay | Zweite Halle, Schrank, Maschinen und Büro II, Stapler und Lkw | T09, zwei Hallen gleichzeitig unter Last |
 | [R3-01](docs/design/R301.md) | Gameplay | Dritte Halle, Sofa, Vitrine, Zentrallager, Docks und Palettierung | T10, Rückstau und Palettenwechsel ohne Warenverlust |
-| R4-01 | Gameplay | Vierte Halle, Möbelmarkt, Lieferungen, Fuhrpark und Fahrer | T11, Wareneingang und Kundenbetrieb parallel |
+| [R4-01](docs/evidence/R401.md) | Gameplay | Vierte Halle, Möbelmarkt, Lieferungen, Fuhrpark und Fahrer | T11, Wareneingang und Kundenbetrieb parallel |
 | R5-01 | Gameplay | Nachbestellung, Luxusprogramm, Prestige und Ranglisten | T12, Endausbau ohne weiteren Pflichtreset spielbar |
 | QA-01 | QA | Vollständigen Durchlauf, Geräte, Sprachen und Mehrspielerbetrieb prüfen | [Testmatrix](docs/qa/ABNAHME.md) mit Belegen, Restfehlern und Freigabeentscheidung |
 | OPT-01 | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |

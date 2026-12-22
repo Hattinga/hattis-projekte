@@ -238,9 +238,9 @@ end
 
 -- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
 local rises={}
-local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Gate=true}
+local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Gate=true,SupplyDeliver=true,SupplyFetch=true}
 local function watchBuild(st,group)
- if skip[group.Name] or not group:IsA("Model") or os.clock()-st.born<4 then return end
+ if skip[group.Name] or group.Name:sub(1,5)=="Guest" or not group:IsA("Model") or os.clock()-st.born<4 then return end
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
  if not root or (st.pivot.Position-root.Position).Magnitude>REACH*2 then return end
  -- Streaming delivers the model first and its meshes later.
@@ -363,11 +363,16 @@ end
 -- Forklift: rows of time, x, y, heading, fork height and pallet turn. The server sends the timetable once.
 local lifts2={}
 local function watchLift(st,model)
- local root=model:WaitForChild("Root",20)
- local fork,holder=model:WaitForChild("Fork",20),model:WaitForChild("Holder",20)
- local lift,hold=fork and fork:WaitForChild("Joint",20),holder and holder:WaitForChild("Joint",20)
- if not root or not lift or not hold then return end
- local entry={model=model,pivot=st.pivot,root=root,lift=lift,hold=hold,rest=CFrame.new(hold.C0.Position)}
+ local truck=model.Name:sub(1,6)=="Supply"
+ local root=model:WaitForChild(if truck then "Chassis" else "Root",20)
+ local entry={model=model,pivot=st.pivot,root=root,truck=truck and (model:GetAttribute("Rise") or 2.75)}
+ if not truck then
+  local fork,holder=model:WaitForChild("Fork",20),model:WaitForChild("Holder",20)
+  local lift,hold=fork and fork:WaitForChild("Joint",20),holder and holder:WaitForChild("Joint",20)
+  if not lift or not hold then return end
+  entry.lift,entry.hold,entry.rest=lift,hold,CFrame.new(hold.C0.Position)
+ end
+ if not root then return end
  local function read()
   local text=model:GetAttribute("Path")
   if not text then return end
@@ -405,11 +410,20 @@ local function driveLift(e,eye)
  local last=rows[#rows]
  local a,b,t=last,last,1
  for i=2,#rows do
-  if now<rows[i][1] then a,b=rows[i-1],rows[i] t=ease((now-a[1])/math.max(b[1]-a[1],.01)) break end
+  if now<rows[i][1] then a,b=rows[i-1],rows[i] t=math.clamp((now-a[1])/math.max(b[1]-a[1],.01),0,1) if not e.truck then t=ease(t) end break end
  end
  if a==last then e.path=nil end
  if e.path and (e.root.Position-eye).Magnitude>REACH*2 then return end
  local function at(k) return a[k]+(b[k]-a[k])*t end
+ if e.truck then
+  -- Fades in and out at the end of the driveway.
+  local fade=math.floor(math.clamp((-63-at(3))/8,0,1)*20)/20
+  if fade~=(e.fade or 0) then
+   e.fade=fade
+   for _,o in e.root:GetConnectedParts(true) do o.LocalTransparencyModifier=fade end
+  end
+ end
+ if e.truck then e.root.CFrame=e.pivot*CFrame.new(at(2)/M,e.truck+at(5)/M,-at(3)/M)*CFrame.Angles(0,at(4),0)*CFrame.Angles(at(6),0,0) return end
  e.root.CFrame=e.pivot*CFrame.new(at(2)/M,.02/M,-at(3)/M)*CFrame.Angles(0,at(4),0)
  e.lift.C0=CFrame.new(0,at(5)/M,0)
  e.hold.C0=e.rest*CFrame.Angles(0,at(6),0)
@@ -425,8 +439,9 @@ local function watchPlot(plot)
   local function child(c)
    if c.Name=="Goods" then watchGoods(st,c)
    elseif bars[c.Name] then task.spawn(watchQuad,st,c)
-   elseif c.Name:sub(1,4)=="Crew" then task.spawn(watchCrew,st,c)
+   elseif c.Name:sub(1,4)=="Crew" or c.Name:sub(1,5)=="Guest" then task.spawn(watchCrew,st,c)
    elseif c.Name=="Lift" or c.Name=="Lift2" then task.spawn(watchLift,st,c)
+   elseif c.Name:sub(1,6)=="Supply" then task.spawn(watchLift,st,c)
    else watchBuild(st,c) end
   end
   f.ChildAdded:Connect(child)

@@ -25,6 +25,15 @@ local function target(id,spot)
   if station then return {x=V.auto[station][1],y=28.4} end
   return {x=7.6,y=if (tonumber(spot:match("^HallShelf(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
  end
+ -- Staff of the furniture market: two behind their counters, one between storage and shelf.
+ if M.staff[id] then
+  if id~="Stocker" then return {x=.84,y=if id=="Cashier" then -33.8 else -29.9,shelf=true} end
+  local place,n=spot:match("^(%a+)(%d+)_")
+  n=tonumber(n)-1
+  if place=="KShelf" then return {x=-11.26+n%8*.98,y=-25.78} end
+  local at=V.stacks.Store.at[n//12+1]
+  return {x=at[1],y=if at[2]>-20 then -16.5 else -24.5,store=true}
+ end
  local by=away[id]
  if by then
   local station=M.stationOf(spot)
@@ -47,6 +56,17 @@ local function route(id,a,b)
  if id=="Porter" then
   if a.x==b.x then return {a,b} end
   return {a,{x=a.x,y=27},{x=b.x,y=27},b}
+ end
+ if M.staff[id] then
+  if a.store==b.store then return {a,b} end
+  local shelf,store=if a.store then b else a,if a.store then a else b
+  local way={shelf,{x=-1,y=-25.78},{x=-1,y=-20.5},{x=9,y=-12.4},{x=14.05,y=-12.4},{x=14.05,y=-20.5},{x=store.x,y=-20.5},store}
+  if a.store then
+   local back={}
+   for i=#way,1,-1 do table.insert(back,way[i]) end
+   return back
+  end
+  return way
  end
  local by=away[id]
  if by then
@@ -190,7 +210,7 @@ local function load(s)
  end)
 end
 -- Where a crew member waits.
-local function post(id) return if M.porters[id] then M.porters[id].shelf.."1_1" else M.stations[id].work end
+local function post(id) return if M.staff[id] then "KShelf1_1" elseif M.porters[id] then M.porters[id].shelf.."1_1" else M.stations[id].work end
 function C.hire(s,id)
  s.crew[id]={id=id,at=target(id,post(id))}
  load(s)
@@ -239,12 +259,12 @@ function C.step(s,now)
    local plan=c.plan
    c.plan=nil
    if plan.batch then
-    if (if M.porters[id] then M.porterAct(s.data,plan,id) else M.crewAct(s.data,id,plan,now)) then changed=true end
+    if (if M.staff[id] then M.staffAct(s.data,plan,id) elseif M.porters[id] then M.porterAct(s.data,plan,id) else M.crewAct(s.data,id,plan,now)) then changed=true end
     c.pause=now+.35
    end
   end
   if now<(c.pause or 0) then continue end
-  local plan=if M.porters[id] then M.porterPlan(s.data,id) else M.crewPlan(s.data,id)
+  local plan=if M.staff[id] then M.staffPlan(s.data,id) elseif M.porters[id] then M.porterPlan(s.data,id) else M.crewPlan(s.data,id)
   local home=same(c.at,target(id,post(id)))
   local working=plan.action=="Work" and home
   if c.model:GetAttribute("Working")~=working then c.model:SetAttribute("Working",working) end

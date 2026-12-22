@@ -14,7 +14,11 @@ local WEST,EAST=math.pi/2,-math.pi/2
 local LANE=40.9       -- second hall: aisle between rack and truck
 local ROAD=1.5        -- third hall: loading road beside the infeeds
 local AISLE=-20.5     -- middle of the central storage
-local function hallWay(y) return {{ROAD,y},{ROAD,-12},{14.2,-12},{14.2,AISLE}} end
+local function hallWay(y) return {{ROAD,y},{ROAD,-12.3},{14.2,-12.3},{14.2,AISLE}} end
+-- Fourth hall: in front of it to the lane beside the truck, turning point from assets/opus/hall4.
+local EDGE=42.1
+local fourth={BedIn=true,BedOut=true,DresserIn=true,DresserOut=true}
+local function eastWay(y) return {{EDGE,y},{EDGE,-12.3},{14.2,-12.3},{14.2,AISLE}} end
 local homes={lift={x=43.2,y=36,a=math.pi,way={{LANE,36}}},lift2={x=19.5,y=-17.6,a=math.pi,way={{19.5,AISLE}}}}
 local TRAVEL,LIFTED=.12,.3
 local FLOOR=.02
@@ -54,7 +58,8 @@ local kinds={
 -- Where a forklift stands with its fork under a pallet, and the height of the pallet's underside. turn is the quarter
 -- turn of the pallet on the fork: on the truck it lies across.
 local function dock(place,n,at,back)
- if place=="TruckBig" then
+ if place=="TruckBig" or M.trucks[place] then
+  if M.trucks[place] then at,back=1,false end
   local along=(if back then 1 else -1)*V.bigPallets[n]
   if type(at)=="number" then
    local spot=V.docks[at]
@@ -71,8 +76,21 @@ local function dock(place,n,at,back)
   local north=y>AISLE
   return {x=x,y=y+(if north then -LOAD else LOAD),a=if north then 0 else math.pi,z=z,turn=0,way={{x,AISLE}}}
  end
- return {x=x+LOAD,y=y,a=WEST,z=z,turn=0,way=if x>20 then {{LANE,y}} else hallWay(y)}
+ return {x=x+LOAD,y=y,a=WEST,z=z,turn=0,way=if fourth[place] then eastWay(y) elseif x>20 then {{LANE,y}} else hallWay(y)}
 end
+-- Any truck that moves on the lane beside the fourth hall. A turning forklift needs that room.
+local lane={}
+local function busy(s)
+ local pivot=s.plot:GetPivot()
+ for _,rig in s.rigs do
+  local at=pivot:PointToObjectSpace(rig.Chassis.Position)*.28
+  local last=lane[rig]
+  lane[rig]=rig.Chassis.Position
+  if at.X>40 and at.X<47 and at.Z<16 and at.Z>-14 and last and (last-rig.Chassis.Position).Magnitude>.4 then return true end
+ end
+ return false
+end
+setmetatable(lane,{__mode="k"})
 -- Corners between two places: both ways without the corners they share.
 local function route(a,b)
  local i,j=#a,#b
@@ -200,6 +218,7 @@ local function tick(s,c,now)
   c.plan=nil
  end
  plan=kind.plan(s.data,docked)
+ if plan and (fourth[plan.from] or fourth[plan.to]) and busy(s) then return false end
  if plan then
   c.plan=plan c.back=back c.place=docked c.phase="pick"
   go(s,c,dock(plan.from,plan.a,docked,back),now)
