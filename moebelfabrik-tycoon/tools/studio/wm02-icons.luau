@@ -1,6 +1,6 @@
 -- UI icons rendered from the game models. Source and cells: assets/opus/icons.
 local I={}
-local sheets={A="rbxassetid://115250188858310",B="rbxassetid://128349736451653"}
+local sheets={A="rbxassetid://115250188858310",B="rbxassetid://128349736451653",C="rbxassetid://86632154400005"}
 I.sheets=sheets
 local cells={
  Wood={"A",0,0,256},
@@ -19,6 +19,14 @@ local cells={
  Paint={"A",256,768,256},
  Pack={"A",512,768,256},
  Coin={"A",768,768,256},
+ Chair={"C",0,0,256},
+ ChairPaint={"C",256,0,256},
+ ChairCarton={"C",512,0,256},
+ ChairKit={"C",768,0,256},
+ ChairSanded={"C",0,256,256},
+ Worker={"C",256,256,256},
+ Pickup={"C",512,256,256},
+ Van={"C",768,256,256},
  Arrow={"B",0,0,128},
  Back={"B",128,0,128},
  BackGlass={"B",256,0,128},
@@ -55,6 +63,7 @@ local cells={
 -- Icon and text key per goods stage.
 I.stage=table.freeze({
  Holzpaket="Wood",Bausatz="Boards",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",
+ StuhlBausatz="ChairKit",StuhlGeschliffen="ChairSanded",Rohstuhl="Chair",StuhlFertig="ChairPaint",StuhlKarton="ChairCarton",
  Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"
 })
 function I.apply(label,id)

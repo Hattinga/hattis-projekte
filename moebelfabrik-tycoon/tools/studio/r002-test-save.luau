@@ -49,7 +49,7 @@ for name,e in cases do
  check(name.." twice",kept(e,assert(open(M.pack(s)))))
 end
 local s=open(cases["old sawing with full shelf"])
-check("old saw resumes",M.load(s)=="Busy" and s.due==106 and not M.act(s,7,"Finish",105) and M.act(s,7,"Finish",106))
+check("old saw resumes",M.load(s)=="Busy" and s.due.Saw==106 and not M.act(s,7,"Finish",105) and M.act(s,7,"Finish",106))
 -- An old profile plays through every new station, saved and loaded after every action.
 s=open(cases["old goods without shelf places"])
 s.profile.money=500
@@ -63,10 +63,10 @@ act("Collect")
 for i=2,5 do
  local supply=M.stations[M.order[i]].supply
  if supply then act(supply.."NormalHand") act(M.order[i].."Fill") end
- act(M.order[i].."Work") assert(M.running(s)==M.order[i] and s.due==100+M.stations[M.order[i]].seconds)
- act("Finish",s.due) act(M.order[i].."Collect")
+ act(M.order[i].."Work") assert(M.running(s)==M.order[i] and s.due[M.order[i]]==100+M.stations[M.order[i]].seconds)
+ act("Finish",s.due[M.order[i]]) act(M.order[i].."Collect")
 end
-check("old goods packed",M.stage(M.find(s.profile,"Rack"))=="Karton" and s.profile.batches.LargeSanded9~=nil
+check("old goods packed",M.stage(M.find(s,"Rack"))=="Karton" and s.profile.batches.LargeSanded9~=nil
  and s.stock.Assemble==6 and s.stock.Paint==4 and s.stock.Pack==1 and s.profile.batches.Normal3~=nil)
 -- Anything unknown is refused and the stored text stays as it was.
 local good=M.pack(s)
@@ -141,7 +141,7 @@ check("old profile in the save loop",h and s.profile.money==400 and F.db.Player_
 step("Dealer") step("Sand") step("Assemble") step("ScrewsNormalRack") step("AssembleFill") step("Collect") step("SandWork")
 h.close()
 h=start()
-check("reopen while sanding",not lost and M.running(s)=="Sand" and s.due==6 and s.stock.Assemble==10 and s.profile.money==357)
+check("reopen while sanding",not lost and M.running(s)=="Sand" and s.due.Sand==6 and s.stock.Assemble==10 and s.profile.money==357)
 step("Finish",6) step("SandCollect")
 F.fault="late" step("AssembleWork") settle(h)
 check("late commit books supplies once",not lost and s.stock.Assemble==6)

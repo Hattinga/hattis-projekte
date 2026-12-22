@@ -61,8 +61,8 @@ local function run()
  h.close()
  check("released",F.db[key].sessionId=="")
  h,d=start()
- check("reopen",d.started and d.built.Base and d.count==1 and d.profile.money==25 and M.load(d)=="Busy" and M.used(d.profile,"Rack")==1 and d.due>0)
- check("saw resumes",not M.act(d,7,"Finish",0) and M.act(d,7,"Finish",d.due))
+ check("reopen",d.started and d.built.Base and d.count==1 and d.profile.money==25 and M.load(d)=="Busy" and M.used(d,"Rack")==1 and d.due.Saw>0)
+ check("saw resumes",not M.act(d,7,"Finish",0) and M.act(d,7,"Finish",d.due.Saw))
  -- Second server cannot take a live lease. renewals keep it alive beyond its first expiry.
  task.wait(4.5)
  check("lease renewed",F.db[key].expiresAt>os.time())
@@ -73,7 +73,7 @@ local function run()
  F.fault="late" act(d,"Collect") settle(h,d)
  check("late commit reconciled",not lost and F.db[key].data.state.revision==d.profile.revision)
  F.fault="drop" act(d,"Stow") settle(h,d)
- check("dropped write repeated",not lost and F.db[key].data.state.revision==d.profile.revision and M.used(d.profile,"Rack")==2)
+ check("dropped write repeated",not lost and F.db[key].data.state.revision==d.profile.revision and M.used(d,"Rack")==2)
  -- Foreign owner wins. We stop and leave its data untouched.
  F.db[key].sessionId="foreign" F.db[key].revision+=5 F.db[key].expiresAt=os.time()+60
  local foreign=F.db[key].revision
@@ -83,20 +83,20 @@ local function run()
  -- Crash: lease expires, then the profile loads again.
  F.db[key].expiresAt=os.time()+2
  h,d=start()
- check("after crash",h and M.used(d.profile,"Rack")==2)
+ check("after crash",h and M.used(d,"Rack")==2)
  h.close()
  -- Profiles saved before the shelf existed keep everything and gain empty slots.
  local old=F.db[key].data
  for id in old.state.locations do if id:sub(1,5)=="Shelf" then old.state.locations[id]=nil end end
  old.state.money=200
  h,d=start()
- check("legacy without shelf",h and M.used(d.profile,"Rack")==2 and d.profile.money==200 and M.used(d.profile,"Shelf")==0)
+ check("legacy without shelf",h and M.used(d,"Rack")==2 and d.profile.money==200 and M.used(d,"Shelf")==0)
  act(d,"Shelf") act(d,"Take") act(d,"ShelfPut") settle(h,d)
  h.close()
  h,d=start()
- check("shelf restored",not lost and d.built.Shelf and M.used(d.profile,"Shelf")==1 and M.used(d.profile,"Rack")==1)
+ check("shelf restored",not lost and d.built.Shelf and M.used(d,"Shelf")==1 and M.used(d,"Rack")==1)
  F.fault="late" act(d,"ShelfWood") settle(h,d)
- check("shelf late commit",not lost and M.used(d.profile,"Shelf")==0 and M.used(d.profile,"Hand")==1)
+ check("shelf late commit",not lost and M.used(d,"Shelf")==0 and M.used(d,"Hand")==1)
  act(d,"ShelfPut") h.close()
  local bad=table.clone(F.db[key].data) bad.progress=table.clone(bad.progress) bad.progress.yard={built={Base=true}}
  check("goods without shelf",M.unpack(bad,0)==nil)

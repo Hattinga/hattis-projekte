@@ -86,10 +86,18 @@ end
 local center,right=Enum.TextXAlignment.Center,Enum.TextXAlignment.Right
 local function narrow() return gui.AbsoluteSize.X<620 end
 local function low() return gui.AbsoluteSize.Y<380 end
-local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap"}
+local names={Holzpaket="Wood",Bausatz="Cut",Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap",
+ StuhlBausatz="GoodsChairKit",StuhlGeschliffen="GoodsChairSanded",Rohstuhl="GoodsChair",StuhlFertig="GoodsChairPaint",StuhlKarton="GoodsChairCarton"}
 local verbs={Saw="saw",Sand="sandVerb",Assemble="assembleVerb",Paint="paintVerb",Pack="packVerb"}
+for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do verbs["Chair"..id]=verbs[id] end
 local function stationName(id) return t(if id=="Saw" then "bench" else id) end
-local function pictureOf(id) return Icons.stage[id] or (if id=="Saw" then "Starter" else id) end
+-- Picture for goods, stations, purchases and vehicles.
+local function pictureOf(id)
+ if Icons.stage[id] then return Icons.stage[id] end
+ if id:sub(1,4)=="Hire" then return "Worker" end
+ id=id:match("^Chair(%a+)$") or id
+ return if id=="Saw" then "Starter" elseif id=="Shelf2" then "Shelf" else id
+end
 
 -- Status: money, what the hands and the ATV carry, next step, progress
 local panel=block(gui,"Factory",8,10,340,92,ink,14)
@@ -98,17 +106,20 @@ local scale=Instance.new("UIScale",panel)
 icon(panel,"Coin",9,8,34,"Coin")
 local money=label(panel,"Balance",48,9,86,32,25,ivory)
 local function slots(name,x,glyph)
- icon(panel,name.."Icon",x,13,24,glyph)
+ local head=icon(panel,name.."Icon",x,13,24,glyph)
  local cells={}
  for i=1,2 do
   local cell=block(panel,name..i,x+27+(i-1)*37,8,34,34,deep,8)
   outline(cell,line)
   cells[i]={cell,icon(cell,"Icon",2,2,30)}
  end
- return cells,x+27
+ return cells,x+27,head
 end
 local handCells,handX=slots("Hand",136,"Hand")
-local rackCells,rackX=slots("Quad",238,"Quad")
+local rackCells,rackX,rackHead=slots("Quad",238,"Quad")
+-- Pickup and van hold more than two places: best goods and the filling as a number.
+local rackSum=label(panel,"RackSum",rackX+36,10,38,30,14,ivory,center)
+rackSum.Visible=false
 local goalIcon=icon(panel,"GoalIcon",10,47,26)
 local goal=label(panel,"Goal",43,49,226,22,15,amber)
 local range=label(panel,"Distance",272,49,58,22,15,ivory,right)
@@ -221,14 +232,21 @@ local function update()
  end
  layout()
  fillCells(handCells,handX,attr("HandItems"))
- fillCells(rackCells,rackX,attr("RackItems"))
+ local vehicle,most=attr("Vehicle") or "Quad",attr("RackMax") or 2
+ Icons.apply(rackHead,vehicle)
+ rackSum.Visible=most>2
+ if most>2 then
+  fillCells(rackCells,rackX,((attr("RackItems") or ""):match("^(%a+):") or "none")..":1")
+  rackCells[2][1].Visible=false
+  rackSum.Text=(attr("Rack") or 0).."/"..most
+ else fillCells(rackCells,rackX,attr("RackItems")) end
  goal.Text=goalText()
  Icons.apply(goalIcon,pictureOf(attr("GoalIcon") or ""))
  local built,total=attr("Count") or 0,math.max(1,attr("Total") or 1)
  count.Text=built.." / "..total
  TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","Goal","GoalIcon","Starter","Guide","Company"} do
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 update()
@@ -278,7 +296,7 @@ local function describe(pr)
  local price=pr:GetAttribute("WMPrice")
  if price then
   local id=name:sub(1,-4)
-  return t(id),if price==0 then t("claim") else t("build").." · $ "..price,id,price<=(attr("Money") or 0)
+  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
  end
  local station=pr:GetAttribute("WMStation")
  if station then
@@ -290,8 +308,11 @@ local function describe(pr)
   elseif state=="Fill" then text,ok=t("fill"),true
   elseif state=="Work" then text,ok=t(verbs[station]),true
   elseif state=="Busy" then text=t("working")
+  elseif state=="Crew" then
+   local reason=attr("Crew"..station) or "working"
+   text=t("worker")..": "..t(({needWood="woodMissing",needInput="goodsMissing",needSupply="supplyMissing",shelfFull="shelfIsFull"})[reason] or reason)
   elseif state=="NeedSupply" then text,ok=t("supplyMissing"),false
-  else text,ok=t(if station=="Saw" then "woodMissing" else "goodsMissing"),false end
+  else text,ok=t(if station=="Saw" or station=="ChairSaw" then "woodMissing" else "goodsMissing"),false end
   return head,text,pictureOf(station),ok
  end
  if name=="Store" then
@@ -325,7 +346,7 @@ local function sign(pr)
   tag.Visible=false
   tag.ZIndex=0
   outline(tag,line)
-  icon(tag,"Icon",4,4,38,pr.Parent.Name:sub(1,-4))
+  icon(tag,"Icon",4,4,38,pictureOf(pr.Parent.Name:sub(1,-4)))
   entry.heading=label(tag,"Title",46,5,82,17,13,ivory)
   entry.cost=label(tag,"Price",46,23,82,18,15,amber)
   entry.tag=tag
@@ -366,7 +387,8 @@ RunService.PreRender:Connect(function()
    if overlap then continue end
    table.insert(taken,pt)
    info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
-   info.heading.Text=t(pr.Parent.Name:sub(1,-4))
+   -- The worker is in the picture, so the sign only names the station.
+   info.heading.Text=(t(pr.Parent.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""))
    info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
    info.cost.TextColor3=if info.price>(attr("Money") or 0) then red else amber
    info.tag.Visible=true
@@ -499,8 +521,8 @@ local place="Hand"
 local tabs={}
 for i,id in {"Hand","Rack"} do
  local b=block(shop,id,18+(i-1)*298,58,290,44,deep,11,"TextButton")
- icon(b,"Icon",10,6,32,if id=="Hand" then "Hand" else "Quad")
- tabs[id]={button=b,edge=outline(b,line,2),text=label(b,"Text",52,8,176,28,16,ivory),used=label(b,"Used",230,8,50,28,16,amber,right)}
+ local head=icon(b,"Icon",10,6,32,if id=="Hand" then "Hand" else "Quad")
+ tabs[id]={button=b,head=head,edge=outline(b,line,2),text=label(b,"Text",52,8,176,28,16,ivory),used=label(b,"Used",230,8,50,28,16,amber,right)}
 end
 local cards={}
 for i=1,4 do
@@ -530,8 +552,10 @@ local function drawShop()
  if not parked then place="Hand" end
  for id,tab in tabs do
   local on=id==place
-  tab.text.Text=t(if id=="Hand" then "carry" elseif parked then "rack" else "missing")
-  tab.used.Text=(attr(id) or 0).."/2"
+  local vehicle=attr("Vehicle") or "Quad"
+  if id=="Rack" then Icons.apply(tab.head,vehicle) end
+  tab.text.Text=t(if id=="Hand" then "carry" elseif not parked then "missing" elseif vehicle=="Quad" then "rack" else "rackVehicle")
+  tab.used.Text=(attr(id) or 0).."/"..(if id=="Rack" then attr("RackMax") or 2 else 2)
   tab.button.BackgroundColor3=if on then line else deep
   tab.edge.Color=if on then amber else line
   tab.button.Interactable=id=="Hand" or parked==true
@@ -551,7 +575,7 @@ local function drawShop()
    b.button.Visible=item.open
    b.uses.Text="×"..item.uses[size]
    b.price.Text="$ "..item.price[size]
-   local ok=(attr(place) or 0)+size<=2 and item.price[size]<=(attr("Money") or 0)
+   local ok=(attr(place) or 0)+size<=(if place=="Rack" then attr("RackMax") or 2 else 2) and item.price[size]<=(attr("Money") or 0)
    b.button.Interactable=ok
    b.button.BackgroundColor3=if ok then blue else hex("3A4C62")
    b.price.TextColor3=if item.price[size]>(attr("Money") or 0) then red else ivory
@@ -580,15 +604,17 @@ row.HorizontalAlignment=Enum.HorizontalAlignment.Center
 row.SortOrder=Enum.SortOrder.LayoutOrder
 row.Padding=UDim.new(0,7)
 local function request(id) remote:FireServer(id,attr("TransferRevision")) end
-local moves={}
+local moves,moveIcon={},nil
 for i,id in {"Stow","Take"} do
  local b=block(extras,id,0,0,176,48,blue,12,"TextButton")
  b.LayoutOrder=i
- icon(b,"Icon",7,6,36,if id=="Stow" then "Quad" else "Hand")
+ local head=icon(b,"Icon",7,6,36,if id=="Stow" then "Quad" else "Hand")
+ if id=="Stow" then moveIcon=head end
  moves[id]=label(b,"Text",50,8,120,32,15,ivory)
  b.Activated:Connect(function() request(id) end)
 end
-local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
+local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",
+ ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
 local pickButtons={}
 for id,picture in picks do
  local b=block(extras,id,0,0,50,50,ink,12,"TextButton")
@@ -601,7 +627,7 @@ end
 RunService.Heartbeat:Connect(function()
  local plot=map:FindFirstChild(attr("Plot") or "")
  local f=plot and plot:FindFirstChild("Business")
- local q=f and f:FindFirstChild("Quad")
+ local q=f and f:FindFirstChild(attr("Vehicle") or "Quad")
  local c=q and q:FindFirstChild("Chassis")
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
  local market=map:FindFirstChild("Market")
@@ -613,9 +639,12 @@ RunService.Heartbeat:Connect(function()
  local shelfAt=if store and root then (root.Position-store.Position).Magnitude else math.huge
  local list=attr("ShelfList") or ""
  local atShelf=not open and list~="" and shelfAt<=10 and shelfAt<=quadAt
- local atQuad=not open and not atShelf and quadAt<10
+ local vehicle=attr("Vehicle") or "Quad"
+ local atQuad=not open and not atShelf and quadAt<(if vehicle=="Quad" then 10 else 15)
  local hand,rack=attr("Hand") or 0,attr("Rack") or 0
- extras.Stow.Visible=atQuad and hand>0 and rack<2
+ extras.Stow.Visible=atQuad and hand>0 and rack<(attr("RackMax") or 2)
+ Icons.apply(moveIcon,vehicle)
+ moves.Stow.Text=t(if vehicle=="Quad" then "stow" else "stowVehicle")
  extras.Take.Visible=atQuad and rack>0 and hand<2
  for id,b in pickButtons do
   b.Visible=atShelf and id~=attr("ShelfMain") and table.find(string.split(list,","),id)~=nil

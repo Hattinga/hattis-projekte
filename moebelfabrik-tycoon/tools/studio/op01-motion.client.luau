@@ -28,18 +28,26 @@ local stations={
  Paint={tool="Paint0Tool_",right=Vector3.new(-23.49,1.005,6.446),left=Vector3.new(-24.15,.87,6.46),lift=.06,shift=Vector3.new(-.32,.06,0),stroke=Vector3.new(.16,0,0),rate=.7,mist=Vector3.new(-23.49,1.07,6.295),color={"FF3738","FF3738"}},
  Pack={tool="Pack0Tool_",right=Vector3.new(-19.306,.975,6.414),left=Vector3.new(-20.1,.91,6.44),lift=.08,shift=Vector3.new(-.44,.08,0),stroke=Vector3.new(0,.08,0),rate=.8},
 }
--- The owner's right hand follows the tool, the left one holds the goods.
-local function grip(st,owner)
- local c=owner and owner.Character
+-- The chair line repeats the stations 1.5 m further right and 10 m further back.
+for _,id in {"Saw","Sand","Assemble","Paint","Pack"} do
+ local def=table.clone(stations[id])
+ for _,key in {"left","right","dust","mist"} do
+  if def[key] then def[key]+=Vector3.new(1.5,0,-10) end
+ end
+ stations["Chair"..id]=def
+end
+-- The worker's right hand follows the tool, the left one holds the goods.
+-- st is one station here, c the owner's or the crew member's figure.
+local function grip(st,c)
  local hum=c and c:FindFirstChildOfClass("Humanoid")
- if st.body==c and st.ik and st.gripped==st.id then return end
+ if st.body==c and st.ik then return end
  for _,o in st.ik or {} do o:Destroy() end
  st.ik=nil st.body=nil
  if not hum or hum.RigType~=Enum.HumanoidRigType.R15 then return end
  local def=stations[st.id]
  local handle
  for o in st.tool do if o.Name:find("3855FA") then handle=o end end
- if not handle or not c:FindFirstChild("RightHand") or not c:FindFirstChild("LeftHand") then return end
+ if not handle or not c:FindFirstChild("RightHand") or not c:FindFirstChild("LeftHand") or not c:FindFirstChild("HumanoidRootPart") then return end
  local ik={}
  for side,place in {Right=if def.right then st.pivot*CFrame.new(def.right/M) else handle.CFrame,Left=st.pivot*CFrame.new(def.left/M)} do
   local goal=Instance.new("Attachment")
@@ -60,20 +68,27 @@ local function grip(st,owner)
   table.insert(ik,goal) table.insert(ik,elbow) table.insert(ik,k)
   if side=="Left" then st.rest=goal st.restAt=place end
  end
- st.ik=ik st.body=c st.gripped=st.id
+ st.ik=ik st.body=c
 end
 local function letGo(st)
  for _,o in st.ik or {} do o:Destroy() end
  st.ik=nil st.body=nil st.rest=nil
 end
 
-local function toolOf(name)
- for id,def in stations do if name:find(def.tool,1,true) then return id end end
+local bases={"Saw","Sand","Assemble","Paint","Pack"}
+-- Both lines use the same meshes, the model they stand in tells them apart.
+local function toolOf(o)
+ for _,id in bases do
+  if o.Name:find(stations[id].tool,1,true) then
+   return if o.Parent and o.Parent.Name:sub(1,5)=="Chair" then "Chair"..id else id
+  end
+ end
  return nil
 end
 local function addTool(st,o)
- local list=st.tools[toolOf(o.Name)]
- if not list[o] then list[o]=o.CFrame end
+ local id=toolOf(o)
+ local list=id and st.subs[id].tool
+ if list and not list[o] then list[o]=o.CFrame end
 end
 local function dust(st,def)
  local a=Instance.new("Part")
@@ -101,49 +116,46 @@ local function dust(st,def)
  return {part=a,emitter=e,sound=if def.sound then sound(a,9114769852,.45,true) else nil}
 end
 
--- Goods are rebuilt on every sync. Fly a ghost from the last pose of the same batch.
+-- A package that moved is rebuilt. Fly a ghost from its last pose.
 local flights={}
-local function watchGoods(st,group)
+local function watchBatch(st,model)
  task.defer(function()
   local count,since=0,os.clock()
   repeat
-   count=#group:GetChildren()
+   count=#model:GetChildren()
    run.Heartbeat:Wait()
-  until (count>0 and #group:GetChildren()==count) or os.clock()-since>1
-  if not group.Parent then return end
-  local rows={}
-  for _,o in group:GetChildren() do
-   local id=o:GetAttribute("Batch")
-   if id and o:IsA("BasePart") then
-    rows[id]=rows[id] or {}
-    table.insert(rows[id],o)
-   end
-  end
+  until (count>0 and #model:GetChildren()==count) or os.clock()-since>1
+  local list={}
+  for _,o in model:GetChildren() do if o:IsA("BasePart") then table.insert(list,o) end end
+  if not model.Parent or #list==0 then return end
   local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
-  for id,list in rows do
-   local from=st.last[id]
-   local to=list[1].Position
-   st.live[id]=list[1]
-   -- A sync without a move keeps the pose. Long trips happened while out of view.
-   if not from or (from.Position-to).Magnitude<.7 or (from.Position-to).Magnitude>45 then continue end
-   if not root or (root.Position-to).Magnitude>REACH then continue end
-   local flight={t=0,parts={},origin=from,lead=list[1]}
-   for _,o in list do
-    local ghost=o:Clone()
-    for _,c in ghost:GetChildren() do c:Destroy() end
-    ghost.Anchored=true ghost.CanCollide=false ghost.CanQuery=false ghost.CanTouch=false
-    ghost.Parent=workspace.CurrentCamera
-    o.LocalTransparencyModifier=1
-    table.insert(flight.parts,{ghost,o,list[1].CFrame:ToObjectSpace(o.CFrame)})
-   end
-   table.insert(flights,flight)
+  local id=model.Name
+  local from=st.last[id]
+  local to=list[1].Position
+  st.live[id]=list[1]
+  -- Long trips happened while out of view.
+  if not from or (from.Position-to).Magnitude<.7 or (from.Position-to).Magnitude>45 then return end
+  if not root or (root.Position-to).Magnitude>REACH then return end
+  local flight={t=0,parts={},origin=from,lead=list[1]}
+  for _,o in list do
+   local ghost=o:Clone()
+   for _,c in ghost:GetChildren() do c:Destroy() end
+   ghost.Anchored=true ghost.CanCollide=false ghost.CanQuery=false ghost.CanTouch=false
+   ghost.Parent=workspace.CurrentCamera
+   o.LocalTransparencyModifier=1
+   table.insert(flight.parts,{ghost,o,list[1].CFrame:ToObjectSpace(o.CFrame)})
   end
+  table.insert(flights,flight)
  end)
+end
+local function watchGoods(st,group)
+ group.ChildAdded:Connect(function(model) watchBatch(st,model) end)
+ for _,model in group:GetChildren() do watchBatch(st,model) end
 end
 
 -- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
 local rises={}
-local skip={Goods=true,Quad=true,Gate=true}
+local skip={Goods=true,Quad=true,Pickup=true,Van=true,Gate=true}
 local function watchBuild(st,group)
  if skip[group.Name] or not group:IsA("Model") or os.clock()-st.born<4 then return end
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
@@ -160,17 +172,21 @@ local function watchBuild(st,group)
  table.insert(rises,r)
 end
 
--- Handlebar turns with the front axle around the raked steering column.
-local BASE=Vector3.new(0,.17,-.42)/M
-local AXIS=Vector3.new(0,.245,.105).Unit
+-- Handlebar and steering wheels turn with the front axle around their column. Studs from the chassis.
+local bars={
+ Quad={mesh="_ATVBar_",base=Vector3.new(0,.17,-.42)/M,axis=Vector3.new(0,.245,.105).Unit,turn=.8},
+ Pickup={mesh="PickupBar_",base=Vector3.new(-.19,.425,-.33)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
+ Van={mesh="VanBar_",base=Vector3.new(-.22,.64,-.37)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
+}
 local function watchQuad(st,rig)
+ local bar=bars[rig.Name]
  local chassis=rig:WaitForChild("Chassis",20)
  local joints=rig:WaitForChild("Constraints",20)
  local servo=joints and joints:WaitForChild("SteerFL",20)
  if not chassis or not servo then return end
- local entry={chassis=chassis,servo=servo,parts={},angle=0,shown=0}
+ local entry={chassis=chassis,servo=servo,bar=bar,parts={},angle=0,shown=0}
  local function add(o)
-  if o:IsA("BasePart") and o.Name:find("_ATVBar_") then
+  if o:IsA("BasePart") and o.Name:find(bar.mesh,1,true) then
    -- Writing the CFrame of a welded part would drag the whole vehicle. Swap in a local joint.
    local rel=chassis.CFrame:ToObjectSpace(o.CFrame)
    local joint=Instance.new("Weld")
@@ -188,23 +204,96 @@ local function watchQuad(st,rig)
  rig.Destroying:Once(function() st.quads[rig]=nil end)
 end
 
+-- Crew figures: the server sends the way once, every client walks it on its own.
+local moves={walk="rbxassetid://507777826",idle="rbxassetid://507766388"}
+local function watchCrew(st,model)
+ local root=model:WaitForChild("HumanoidRootPart",20)
+ local hum=model:WaitForChild("Humanoid",20)
+ local animator=hum and hum:WaitForChild("Animator",20)
+ if not root or not animator then return end
+ local entry={model=model,root=root,station=model:GetAttribute("Station"),tracks={}}
+ for name,id in moves do
+  local a=Instance.new("Animation")
+  a.AnimationId=id
+  local ok,track=pcall(animator.LoadAnimation,animator,a)
+  if ok then
+   track.Looped=true
+   track.Priority=if name=="walk" then Enum.AnimationPriority.Movement else Enum.AnimationPriority.Idle
+   entry.tracks[name]=track
+  end
+ end
+ local function read()
+  local text=model:GetAttribute("Walk")
+  if not text then return end
+  local rows=string.split(text,";")
+  local path={start=tonumber(rows[1]),speed=tonumber(rows[2]),points={},lengths={},total=0}
+  for i=3,#rows do
+   local x,y=rows[i]:match("^(.-),(.+)$")
+   local p=Vector3.new(tonumber(x),0,-tonumber(y))
+   if #path.points>0 then
+    local d=(p-path.points[#path.points]).Magnitude
+    table.insert(path.lengths,d) path.total+=d
+   end
+   table.insert(path.points,p)
+  end
+  entry.path=path
+ end
+ model:GetAttributeChangedSignal("Walk"):Connect(read)
+ read()
+ st.crew[entry.station]=entry
+ model.Destroying:Once(function() if st.crew[entry.station]==entry then st.crew[entry.station]=nil end end)
+end
+local function play(entry,name)
+ if entry.playing==name then return end
+ for id,track in entry.tracks do if id~=name then track:Stop(.2) end end
+ local track=entry.tracks[name]
+ if track then track:Play(.2) if name=="walk" then track:AdjustSpeed(.85) end end
+ entry.playing=name
+end
+local function walk(st,entry,dt)
+ local path=entry.path
+ if not path or not path.start then play(entry,"idle") return end
+ local way=(workspace:GetServerTimeNow()-path.start)*path.speed
+ if way>=path.total then
+  entry.path=nil
+  play(entry,"idle")
+  return
+ end
+ way=math.max(way,0)
+ local i=1
+ while i<#path.lengths and way>path.lengths[i] do way-=path.lengths[i] i+=1 end
+ local a,b=path.points[i],path.points[i+1]
+ local at=a:Lerp(b,if path.lengths[i]>0 then way/path.lengths[i] else 1)/M+Vector3.yAxis*(entry.model:GetAttribute("Rise") or 3)
+ local world=st.pivot*at
+ local ahead=st.pivot:VectorToWorldSpace(b-a)
+ if ahead.Magnitude>.01 then
+  -- Turn smoothly at the corners.
+  local look=entry.root.CFrame.LookVector:Lerp(ahead.Unit,1-math.exp(-dt*12))
+  if look.Magnitude<.05 then look=ahead.Unit end
+  entry.root.CFrame=CFrame.lookAt(world,world+Vector3.new(look.X,0,look.Z))
+ end
+ play(entry,"walk")
+end
+
 local function watchPlot(plot)
  if plots[plot] then return end
- local st={plot=plot,pivot=plot:GetPivot(),tools={Saw={},Sand={},Assemble={},Paint={},Pack={}},dusts={},last={},live={},quads={},born=os.clock(),blend=0,phase=0}
+ local st={plot=plot,pivot=plot:GetPivot(),subs={},crew={},last={},live={},quads={},born=os.clock()}
+ for id in stations do st.subs[id]={id=id,pivot=st.pivot,tool={},blend=0,phase=0} end
  plots[plot]=st
  local function folder(f)
-  st.born=os.clock() st.last={} st.live={}
+  st.born=os.clock() st.last={} st.live={} st.crew={}
   local function child(c)
    if c.Name=="Goods" then watchGoods(st,c)
-   elseif c.Name=="Quad" then task.spawn(watchQuad,st,c)
+   elseif bars[c.Name] then task.spawn(watchQuad,st,c)
+   elseif c.Name:sub(1,4)=="Crew" then task.spawn(watchCrew,st,c)
    else watchBuild(st,c) end
   end
   f.ChildAdded:Connect(child)
   f.DescendantAdded:Connect(function(o)
-   if o:IsA("BasePart") and toolOf(o.Name) then task.defer(addTool,st,o) end
+   if o:IsA("BasePart") and toolOf(o) then task.defer(addTool,st,o) end
   end)
   for _,o in f:GetDescendants() do
-   if o:IsA("BasePart") and toolOf(o.Name) then addTool(st,o) end
+   if o:IsA("BasePart") and toolOf(o) then addTool(st,o) end
   end
   for _,c in f:GetChildren() do child(c) end
  end
@@ -244,40 +333,47 @@ run.RenderStepped:Connect(function(dt)
  for plot,st in plots do
   local close=(st.pivot.Position-eye).Magnitude<REACH*2
   local owner=busy[plot.Name]
-  local wanted=owner and owner:GetAttribute("WMRunning")
-  -- A new station starts once the tool of the last one is back at rest.
-  if wanted and wanted~=st.id and st.blend==0 and stations[wanted] then
-   st.id=wanted st.tool=st.tools[wanted] st.phase=0
+  local running=owner and owner:GetAttribute("WMRunning")
+  for _,entry in st.crew do
+   if entry.root.Parent then walk(st,entry,dt) end
   end
-  local def=stations[st.id]
-  if def then
-   local on=wanted==st.id and close and next(st.tool)~=nil
-   st.blend=math.clamp(st.blend+(if on then dt else -dt)*(if def.lift then 2.5 else 4),0,1)
-   if on and def.color and not st.dusts[st.id] then st.dusts[st.id]=dust(st,def) end
-   local d=st.dusts[st.id]
-   if on then grip(st,owner) end
-   if st.blend>0 or st.moving then
-    st.phase+=dt*2*math.pi*def.rate
-    st.moving=st.blend>0
-    local b=st.blend
-    local move=def.stroke*math.sin(st.phase)*b*b
-    if def.lift then
-     -- First straight out of the holder, then across.
-     local side=ease((b-.35)/.65)
-     move+=Vector3.new(def.shift.X*side,def.shift.Y*ease(b/.35),0)
-    elseif def.shift then move+=def.shift*b end
-    local shift=st.pivot:VectorToWorldSpace(move/M)
-    for o,rest in st.tool do
-     if o.Parent then o.CFrame=rest+shift else st.tool[o]=nil end
-    end
-    if d and def.mist then d.part.CFrame=st.pivot*CFrame.new((def.mist+move)/M) end
-    for _,o in st.ik or {} do if o:IsA("IKControl") then o.Weight=ease(b*2) end end
-    if st.rest and st.rest.Parent then st.rest.WorldCFrame=st.restAt end
-    if b==0 then letGo(st) end
+  for id,sub in st.subs do
+   local def=stations[id]
+   local worker=st.crew[id]
+   local body=if running==id then owner.Character
+    elseif worker and worker.model:GetAttribute("Working") then worker.model else nil
+   local on=body~=nil and close and next(sub.tool)~=nil
+   if not on and sub.blend==0 and not sub.moving then
+    -- Nothing to do for an idle station, the sound below is already off.
+    if sub.dust then sub.dust.emitter.Enabled=false end
+    continue
    end
+   sub.blend=math.clamp(sub.blend+(if on then dt else -dt)*(if def.lift then 2.5 else 4),0,1)
+   if on and def.color and not sub.dust then sub.dust=dust(sub,def) end
+   local d=sub.dust
+   if on then grip(sub,body) end
+   sub.phase+=dt*2*math.pi*def.rate
+   sub.moving=sub.blend>0
+   local b=sub.blend
+   local move=def.stroke*math.sin(sub.phase)*b*b
+   if def.lift then
+    -- First straight out of the holder, then across.
+    local side=ease((b-.35)/.65)
+    move+=Vector3.new(def.shift.X*side,def.shift.Y*ease(b/.35),0)
+   elseif def.shift then move+=def.shift*b end
+   local shift=st.pivot:VectorToWorldSpace(move/M)
+   for o,rest in sub.tool do
+    if o.Parent then o.CFrame=rest+shift else sub.tool[o]=nil end
+   end
+   if d and def.mist then d.part.CFrame=st.pivot*CFrame.new((def.mist+move)/M) end
+   for _,o in sub.ik or {} do if o:IsA("IKControl") then o.Weight=ease(b*2) end end
+   if sub.rest and sub.rest.Parent then sub.rest.WorldCFrame=sub.restAt end
+   if b==0 then letGo(sub) end
    if d then
-    d.emitter.Enabled=(on and st.blend>.8) or false
+    d.emitter.Enabled=(on and b>.8) or false
     if d.sound then
+     -- The crew works all day, so it is quieter than the owner.
+     d.sound.Volume=if running==id then .45 else .14
      if on and not d.sound.Playing then d.sound:Play() elseif not on and d.sound.Playing then d.sound:Stop() end
     end
    end
@@ -287,11 +383,11 @@ run.RenderStepped:Connect(function(dt)
   end
   for _,q in st.quads do
    if not q.chassis.Parent or (q.chassis.Position-eye).Magnitude>REACH then continue end
-   local goal=math.rad(math.clamp(q.servo.CurrentAngle,-32,32))*.8
+   local goal=math.rad(math.clamp(q.servo.CurrentAngle,-40,40))*q.bar.turn
    q.angle+=(goal-q.angle)*(1-math.exp(-dt*14))
    if math.abs(q.angle-q.shown)<.002 then continue end
    q.shown=q.angle
-   local turn=CFrame.new(BASE)*CFrame.fromAxisAngle(AXIS,q.angle)*CFrame.new(-BASE)
+   local turn=CFrame.new(q.bar.base)*CFrame.fromAxisAngle(q.bar.axis,q.angle)*CFrame.new(-q.bar.base)
    for joint,rel in q.parts do
     if joint.Parent then joint.C0=turn*rel else q.parts[joint]=nil end
    end

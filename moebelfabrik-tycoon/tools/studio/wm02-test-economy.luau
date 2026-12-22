@@ -1,7 +1,9 @@
 -- Studio Edit, pure profile assertions. No world, vehicle or datastore changes.
 assert(game:GetService("RunService"):IsStudio() and not game:GetService("RunService"):IsRunning())
-local M=require(game.ServerScriptService.WM02Game.Economy)
-local Profiles=require(game.ServerScriptService.Factory.Profiles)
+-- Fresh copies, Edit keeps old modules cached.
+local function fresher(o) local c=o:Clone() c.Name="QA_"..o.Name c.Parent=o.Parent local ok,m=pcall(require,c) c:Destroy() assert(ok,m) return m end
+local M=fresher(game.ServerScriptService.WM02Game.Economy)
+local Profiles=fresher(game.ServerScriptService.Factory.Profiles)
 local out={}
 local s,count=nil,0
 local function act(id,expected,now)
@@ -26,7 +28,7 @@ fresh()
 for _,id in {"Assemble","Paint","Pack"} do act(id,"Locked") end
 act("SandWork","Locked") act("ScrewsNormalHand","Locked") act("AssembleFill","Locked")
 act("Sand",true) act("Sand","Locked")
-assert(s.profile.money==70 and M.total==26 and next(s.built)=="Sand")
+assert(s.profile.money==70 and M.total==44 and next(s.built)=="Sand")
 act("Assemble","Reserve")
 -- Whole chain with both sizes. Every stage sells for exactly its quote and beats the stage before.
 local names={"Bausatz","Geschliffen","Rohhocker","Fertig","Karton"}
@@ -38,7 +40,7 @@ for size,want in dealer do
   for i=2,5 do act(M.order[i],true) end
   for kind in M.supplies do
    act(kind.."LargeRack","Invalid") act(kind.."Market",true) act("Dealer","NeedCut")
-   act(M.supplies[kind].station.."Fill",true)
+   act(({Screws="Assemble",Paint="Paint",Wrap="Pack"})[kind].."Fill",true)
   end
   act(size.."Hand",true)
   local units=M.units(only())
@@ -54,7 +56,7 @@ for size,want in dealer do
    act("Finish","Wait",10*i+99)
    act("Dealer","NeedCut")
    act(M.station(s,id).action,true)
-   assert(M.stage(only())==names[i] and M.units(only())==units and M.find(s.profile,"Hand",names[i]))
+   assert(M.stage(only())==names[i] and M.units(only())==units and M.find(s,"Hand",names[i]))
    for j=1,5 do if j~=i+1 then act(if j==1 then "Saw" else M.order[j].."Work",false) end end
   end
   assert(total(only())==want[stop] and M.load(s)=="Cut")
@@ -67,8 +69,9 @@ for size,want in dealer do
   -- Small supply packages are the expensive case.
   local cost=0
   for i=2,stop do
-   local supply=M.supplies[M.stations[M.order[i]].supply]
-   if supply then cost+=units*M.STOOLS*supply.price[1]/supply.uses[1] end
+   local st=M.stations[M.order[i]]
+   local supply=M.supplies[st.supply]
+   if supply then cost+=units*st.uses*supply.price[1]/supply.uses[1] end
   end
   local profit=paid-30*units-cost
   assert(profit>last) last=profit
@@ -103,7 +106,7 @@ act("PackWork","NeedSupply")
 -- A small package may go first when the rest is too little for the large one.
 fresh(1000) for i=2,5 do act(M.order[i],true) end
 wood("LargeHand",2) act("Stow",true) wood("NormalHand",2)
-s.stock.Assemble=2 act("AssembleWork",true) assert(M.units(M.find(s.profile,"Rack"))==2 and s.stock.Assemble==0)
+s.stock.Assemble=2 act("AssembleWork",true) assert(M.units(M.find(s,"Rack"))==2 and s.stock.Assemble==0)
 -- Shelf: every stage in and out, old choice first.
 fresh(5000)
 for _,id in {"Base","Shelf","Sand","Assemble","Paint","Pack"} do act(id,true) end
@@ -137,7 +140,7 @@ repeat
   end
   act(st.action,true) act("Finish",true,99) act(M.station(s,M.order[i]).action,true)
  end
- if M.find(s.profile,"Hand") then act("Stow",true) end
+ if M.find(s,"Hand") then act("Stow",true) end
  sold=M.stage(M.sale(s)) act("Dealer",true)
  table.insert(log,sold.." "..s.profile.money)
 until sold=="Karton" or rounds>20
@@ -175,27 +178,100 @@ s=M.new(123) act("Starter",true) s.profile.money=1000 act("Sand",true)
 wood("NormalHand",2) sell(M.bonus[2]) wood("NormalHand",1) sell(nil) assert(s.progress.guide==3)
 -- Saves from before the tutorial stay without it.
 s=M.new(123) act("Starter",true) s.progress.guide=nil reload() wood("NormalHand",1) sell(nil) assert(s.progress.guide==nil)
+-- Second line: chairs, larger profit per package than the finished stool, own ids survive saving.
+local function line2() fresh(9000) for _,id in {"Base","Shelf","Sand","Assemble","Paint","Pack"} do act(id,true) end end
+line2() act("ChairSand","Locked") for _,id in M.chairs do act(id,true) end
+for size,want in {Normal={46,58,78,104,130},Large={93,117,157,209,261}} do
+ local last=0
+ for stop=1,5 do
+  s.stock={ChairAssemble=80,ChairPaint=64,ChairPack=40}
+  act(size.."Hand",true)
+  for i=1,stop do act(M.chairs[i].."Work",true) act("Finish",true,99) act(M.chairs[i].."Collect",true) act("SawWork",false) end
+  local b=only() local q=M.quote(b) reload()
+  assert(q.value==want[stop] and q.material+q.work==q.value and q.value-q.material>last) last=q.value-q.material
+  sell(nil)
+ end
+end
+-- Crew: needs a shelf, blocks the owner's start, works the whole line and stores the result.
+fresh(9000) act("HireSaw","Locked") act("Base",true) act("Shelf",true)
+act("NormalHand",true) act("Saw",true) act("HireSaw","Busy") act("Finish",true,99) act("HireSaw",true)
+act("Collect",true) act("Stow",true) act("NormalHand",true) act("Saw","Crew") assert(M.station(s,"Saw").state=="Crew") act("ShelfPut",true)
+local now=1000
+-- One round: every crew member takes its next step. Work ends after the station time.
+local function crew(rounds)
+ local moved=0
+ for _=1,rounds do
+  for _,id in M.all do
+   local plan=M.crewPlan(s,id)
+   if not plan then continue end
+   if plan.action=="Work" then M.finish(s,id,now)
+   elseif plan.batch then assert(M.crewAct(s,id,plan,now),id..plan.action) moved+=1 end
+  end
+  now+=3
+ end
+ return moved
+end
+crew(40) assert(M.find(s,"Shelf","Bausatz") and not M.find(s,"Shelf","Holzpaket"))
+fresh(9000) for _,id in {"Base","Shelf","Sand","Assemble","Paint","Pack"} do act(id,true) end
+for _,id in M.order do act("Hire"..id,true) end
+for _=1,3 do act("LargeHand",true) act("ShelfPut",true) end
+for _,kind in {"Screws","Paint","Wrap"} do act(kind.."LargeHand",true) act("ShelfPut",true) end
+assert(M.crewPlan(s,"Pack").action=="Take" and M.crewPlan(s,"Sand").reason=="needInput")
+crew(400)
+local cartons,large=0,0
+for _,b in s.profile.batches do if M.stage(b)=="Karton" then cartons+=1 if b.locationId:find("^Shelf") then large+=M.units(b) end end end
+assert(cartons==3 and large==6 and s.stock.Assemble==28 and s.stock.Paint==20 and s.stock.Pack==8 and crew(20)==0)
+reload() table.insert(out,"crew packed 3 large packages, stock 28 20 8")
+-- Two stations share a supply: a large package that fits neither fills both.
+line2() for _,id in M.chairs do act(id,true) end s.stock={Pack=30,ChairPack=30}
+act("WrapLargeHand",true) act("WrapNormalRack","Stocked") act("PackFill",true) assert(s.stock.Pack==40 and s.stock.ChairPack==40) act("PackFill",false)
+-- Two crews for the last package: the first gets it, the second plan is refused.
+line2() act("ChairSaw",true) act("HireSaw",true) act("HireChairSaw",true) act("NormalHand",true) act("ShelfPut",true)
+local a,b=M.crewPlan(s,"Saw"),M.crewPlan(s,"ChairSaw")
+assert(a.batch==b.batch and M.crewAct(s,"ChairSaw",b,0) and not M.crewAct(s,"Saw",a,0) and M.crewPlan(s,"Saw").reason=="needWood")
+-- Full shelf: the output waits, after a removal the crew goes on.
+fresh(9000) for _,id in {"Base","Shelf","HireSaw"} do act(id,true) end
+act("LargeHand",true) act("ShelfPut",true) assert(M.crewAct(s,"Saw",M.crewPlan(s,"Saw"),0) and M.crewAct(s,"Saw",M.crewPlan(s,"Saw"),0))
+for _=1,8 do act("LargeHand",true) act("ShelfPut",true) end
+assert(M.finish(s,"Saw",99) and M.crewPlan(s,"Saw").reason=="shelfFull")
+act("ShelfWood",true) assert(M.crewPlan(s,"Saw").action=="Take") M.crewAct(s,"Saw",M.crewPlan(s,"Saw"),0)
+act("ShelfPut",true) assert(M.crewPlan(s,"Saw").action=="Return") M.crewAct(s,"Saw",M.crewPlan(s,"Saw"),0)
+act("Shelf2",true) assert(M.crewPlan(s,"Saw").action=="Take" and M.capacity(s,"Shelf")==32) reload()
+-- Vehicles: capacity 2, 6 and 12 units, each keeps its own load.
+fresh(9000) act("Pickup","Locked") act("Yard",true) act("Pickup",true) act("Van",true)
+for name,n in {Quad=1,Pickup=3,Van=6} do
+ s.vehicle=name for _=1,n do act("Market",true) end act("Market","Full") act("NormalRack","Full")
+ assert(M.used(s,"Rack")==2*n)
+end
+reload() s.vehicle="Pickup" assert(M.used(s,"Rack")==6) act("Take",true) assert(M.used(s,"Rack")==4)
+table.insert(out,"crew, race, full shelf, vehicles ok")
 -- Random play. After every step the owner can pay for wood or owns goods, and all of it can be sold.
-local ids={"Starter","Finish","Finish","Finish","Stow","Take","Dealer","Dealer","ShelfPut","Saw","Collect","Nope"}
+local ids={"Starter","Finish","Finish","Finish","Stow","Take","Dealer","Dealer","ShelfPut","Saw","Collect","ChairSawCollect","ChairSawWork","Nope"}
 for id in M.prices do table.insert(ids,id) end
 for id in M.orders do table.insert(ids,id) end
-for _,id in {"Wood","Cut","Sanded","Raw","Painted","Packed","Screws","Paint","Wrap"} do table.insert(ids,"Shelf"..id) end
-for i=2,5 do for _,verb in {"Work","Collect","Fill"} do for _=1,2 do table.insert(ids,M.order[i]..verb) end end end
+for _,id in {"Wood","Cut","Sanded","Raw","Painted","Packed","ChairCut","ChairSanded","ChairRaw","ChairPainted","ChairPacked","Screws","Paint","Wrap"} do table.insert(ids,"Shelf"..id) end
+for i=2,10 do for _,verb in {"Work","Collect","Fill"} do table.insert(ids,M.all[i]..verb) end end
 local free={"Finish","AssembleFill","PaintFill","PackFill","Dealer","Collect","SandCollect","AssembleCollect","PaintCollect","PackCollect","Saw","Stow"}
-for _,id in ids do if id:sub(1,5)=="Shelf" and id~="Shelf" and id~="ShelfPut" then table.insert(free,id) end end
+for _,id in M.chairs do for _,verb in {"Collect","Fill"} do table.insert(free,id..verb) end end
+for _,id in ids do if id:sub(1,5)=="Shelf" and id~="Shelf" and id~="Shelf2" and id~="ShelfPut" then table.insert(free,id) end end
 local function goods(p) local n=0 for _,b in p.batches do if M.quote(b) then n+=1 end end return n end
 local function liquidate(from)
- local c=table.clone(from) c.built=table.clone(from.built)
- for _=1,400 do
+ local c=table.clone(from) c.built=table.clone(from.built) c.due=table.clone(from.due)
+ for _=1,1500 do
   if not next(c.profile.batches) then break end
   local moved=false
   for _,id in free do if M.act(c,123,id,math.huge) then moved=true break end end
+  for _,id in M.all do
+   local plan=M.crewPlan(c,id)
+   if plan and plan.action=="Work" then moved=M.finish(c,id,math.huge) or moved
+   elseif plan and plan.batch then moved=M.crewAct(c,id,plan,0) or moved end
+  end
   assert(moved,"stuck")
  end
  assert(not next(c.profile.batches) and c.profile.money>=30 and M.act(c,123,"NormalHand",0),"broke")
 end
 local random=Random.new(20261222)
-local steps,done,low,rescues,packed=0,0,math.huge,0,0
+local steps,done,low,rescues,packed,crewed=0,0,math.huge,0,0,0
 local http=game:GetService("HttpService")
 for run=1,240 do
  s=M.new(123) M.act(s,123,"Starter",0)
@@ -203,6 +279,7 @@ for run=1,240 do
  if run%2==0 then
   s.profile.money=5000
   for _,id in {"Sand","Assemble","Paint","Pack","Base","Shelf"} do M.act(s,123,id,0) end
+  if run%6==0 then for _,id in M.chairs do M.act(s,123,id,0) end for _,id in M.all do M.act(s,123,"Hire"..id,0) end end
   s.profile.money=random:NextInteger(60,if run%4==0 then 120 else 1500)
  end
  local now=0
@@ -211,7 +288,7 @@ for run=1,240 do
   -- Two of three runs mostly follow the stations, so late stages occur often enough.
   local id=ids[random:NextInteger(1,#ids)]
   if run%3>0 and random:NextInteger(1,4)>1 then
-   local at=M.order[random:NextInteger(1,5)]
+   local at=M.all[random:NextInteger(1,if s.built.ChairPack then 10 else 5)]
    local st=M.station(s,at)
    if M.running(s) then id="Finish"
    elseif st and st.action then id=st.action
@@ -221,6 +298,8 @@ for run=1,240 do
   local n=goods(p)
   local ok,_,paid,extra=M.act(s,123,id,now)
   steps+=1
+  -- The crew acts between the steps of the owner.
+  local member=M.all[random:NextInteger(1,10)]
   if ok then
    done+=1
    assert(s.profile.revision==p.revision+1)
@@ -228,8 +307,17 @@ for run=1,240 do
    assert(s.profile.money==money+delta,"ledger "..id)
    local change=if id=="Dealer" then -1 elseif M.orders[id] and not M.orders[id].supply then 1 else 0
    assert(goods(s.profile)==n+change,"goods "..id)
-   if paid==97 or paid==195 then packed+=1 end
+   if paid==97 or paid==195 or paid==130 or paid==261 then packed+=1 end
   else assert(p==s.profile and stock==s.stock) end
+  for _=1,2 do
+   local plan=M.crewPlan(s,member)
+   if plan and plan.action=="Work" then M.finish(s,member,now)
+   elseif plan and plan.batch then
+    local cash,count2=s.profile.money,goods(s.profile)
+    assert(M.crewAct(s,member,plan,now),"crew "..member..plan.action) crewed+=1
+    assert(s.profile.money==cash and goods(s.profile)==count2)
+   end
+  end
   assert(s.profile.money>=30 or goods(s.profile)>0,"insolvent after "..id)
   for station,k in s.stock do assert(k>=0 and k<=M.supplies[M.stations[station].supply].limit) end
   low=math.min(low,s.profile.money)
@@ -248,5 +336,5 @@ for run=1,240 do
  if run%4==0 then task.wait() end
 end
 assert(packed>0)
-table.insert(out,("random runs 240, steps %d, successful %d, lowest money %d, liquidations %d, packed sales %d"):format(steps,done,low,rescues,packed))
+table.insert(out,("random runs 240, steps %d, successful %d, lowest money %d, liquidations %d, packed sales %d, crew steps %d"):format(steps,done,low,rescues,packed,crewed))
 return table.concat(out,"\n").."\nPASS"

@@ -24,7 +24,7 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 | O02 | WM-01 | Grundstückszahl aus AS-07 anhand von Fläche und Wegen wählen. In WM-02 mit Fahrzeiten bestätigen. |
 | O03 | SYS-01 | Profilmigration und Verhalten bei fehlendem Freundesavatar klären. Vorschlag für die Figur ist ein neutrales Ersatzmodell. |
 | O04 | R0-01 | Preise, Verbräuche, Zeit, Belohnungen und Schutz vor Zahlungsunfähigkeit testen. Ziel ist eine spielbare erste Fahrt auch bei übersprungenem Tutorial. |
-| O05 | R0-03 | Restware bei Linienverkauf. Vorschlag ist ein Verkaufsstopp bis zur Räumung. |
+| O05 | RB-01 | Restware bei Linienverkauf. In R0 lassen sich Linien nicht verkaufen, siehe [R0-03](R003.md). Vorschlag bleibt ein Verkaufsstopp bis zur Räumung. |
 | O06 | RB-01 | Pflichtkäufe, Geldziele, Gem-Erträge und dauerhafte Vorteile festlegen. Kein unerreichbares Ziel durch alternative Linien. |
 | O07 | R1-01 | Kleiner Lkw vor eigenem Stapler. Vorschlag ist die manuelle Entnahme einzelner Großpakete am Hof mit E und eine eigene Interaktion für die leere Palette. Ganze beladene Paletten erst mit Stapler einlagern. Freischaltung der zweiten Automatik festlegen. |
 | O08 | R1-01 | Vorab prüfen, wie Fertigware bis zum Zentrallager lokal gesammelt wird. Vorläufig lokales Fertigwarenregal bereits in R1 einplanen. Anzahl der Logistikkräfte in Lasttests bestimmen. |

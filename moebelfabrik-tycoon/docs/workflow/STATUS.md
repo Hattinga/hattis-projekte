@@ -4,7 +4,9 @@
 
 **Testbuild vorbereitet, nicht veröffentlicht** (Version 218). Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Kauf, Sägen und Regal mit zwei Clients, Start auf einem echten Server. Handy und Tablet sind in den Spieleinstellungen noch ausgeschaltet. Veröffentlichen und Zugang für Tester erst durch Jonas.
 
-**[R0-02](../evidence/R002.md) spielbar** (Version 225). Fünf Handstationen vom Holz bis zum verpackten Hocker und eine neue Oberfläche mit eigenen Icons. Ganze Kette, Tutorial, Überspringen und Firmenwahl (T05) mit einem Client bestanden, 24 echte Spielstände laden. Nächster Auftrag für Gameplay ist R0-03. Offen: gefahrene Runde, zwei Clients, Geräusche der neuen Stationen.
+**[R0-02](../evidence/R002.md) spielbar** (Version 225). Fünf Handstationen vom Holz bis zum verpackten Hocker und eine neue Oberfläche mit eigenen Icons. Ganze Kette, Tutorial, Überspringen und Firmenwahl (T05) mit einem Client bestanden, 24 echte Spielstände laden. Offen: gefahrene Runde, zwei Clients, Geräusche der neuen Stationen.
+
+**[R0-03](../evidence/R003.md) spielbar** (Version 233). Stuhllinie mit fünf Stationen, zehn Mitarbeiter, zweites Regal, Pickup und Van. T06 mit einem Client bestanden, alte Spielstände laden. Nächster Auftrag für Gameplay ist RB-01.
 
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.

@@ -10,7 +10,7 @@ local rows={
  Busy={"Sawing","Zuschnitt","Cortando","Sciage","Cortando","Taglio","Cięcie"},
  Ready={"Ready","Bereit","Listo","Prêt","Pronto","Pronto","Gotowe"},
  Cut={"Boards","Bretter","Tablas","Planches","Tábuas","Assi","Deski"},
- recover={"Recover ATV","Quad bergen","Recuperar quad","Récupérer","Recuperar","Recupera","Odzyskaj"},
+ recover={"Recover vehicle","Fahrzeug bergen","Recuperar vehículo","Récupérer","Recuperar","Recupera","Odzyskaj"},
  plot={"Lot","Hof","Lote","Terrain","Lote","Lotto","Działka"},
  cargo={"Load","Ladung","Carga","Charge","Carga","Carico","Ładunek"},
  bay={"Bay","Platz","Plaza","Quai","Vaga","Posto","Miejsce"},
@@ -34,7 +34,7 @@ local rows={
  large={"Large","Groß","Grande","Grand","Grande","Grande","Duża"},
  normal={"Normal","Normal","Normal","Normal","Normal","Normale","Zwykła"},
  hands={"Hands","Hand","Manos","Mains","Mãos","Mani","Ręce"},
- missing={"ATV not parked","Quad nicht geparkt","Quad sin aparcar","Quad non garé","Quadri fora da vaga","Quad non parcheggiato","Quad poza miejscem"},
+ missing={"Vehicle not parked","Fahrzeug nicht geparkt","Vehículo sin aparcar","Véhicule non garé","Veículo fora da vaga","Veicolo non parcheggiato","Pojazd poza miejscem"},
  take={"Take package","Paket nehmen","Tomar paquete","Prendre le colis","Pegar pacote","Prendi pacco","Weź paczkę"},
  ride={"Ride","Aufsteigen","Subir","Monter","Subir","Sali","Wsiądź"},
  build={"Build","Bauen","Construir","Construire","Construir","Costruisci","Buduj"},
@@ -67,6 +67,25 @@ local rows={
  Gate={"Roll-up door","Rolltor","Portón","Porte roulante","Portão","Serranda","Brama"},
  Fence={"Fence","Zaun","Valla","Clôture","Cerca","Recinzione","Płot"},
  Shelf={"Storage shelf","Lagerregal","Estantería","Étagère","Estante","Scaffale","Regał"},
+ hire={"Hire","Einstellen","Contratar","Embaucher","Contratar","Assumi","Zatrudnij"},
+ buy={"Buy","Kaufen","Comprar","Acheter","Comprar","Compra","Kup"},
+ worker={"Worker","Mitarbeiter","Empleado","Employé","Funcionário","Addetto","Pracownik"},
+ chair={"Chair","Stuhl","Silla","Chaise","Cadeira","Sedia","Krzesło"},
+ Shelf2={"Second shelf","Zweites Regal","Segundo estante","2e étagère","2ª estante","2º scaffale","Drugi regał"},
+ Pickup={"Pickup","Pickup","Camioneta","Pick-up","Picape","Pick-up","Pickup"},
+ Van={"Van","Van","Furgoneta","Fourgon","Van","Furgone","Furgon"},
+ GoodsChairKit={"Chair parts","Stuhlteile","Piezas de silla","Pièces de chaise","Peças de cadeira","Pezzi di sedia","Części krzesła"},
+ GoodsChairSanded={"Sanded chair parts","Geschliffene Stuhlteile","Piezas lijadas","Pièces poncées","Peças lixadas","Pezzi levigati","Szlifowane części"},
+ GoodsChair={"Raw chair","Rohstuhl","Silla cruda","Chaise brute","Cadeira crua","Sedia grezza","Surowe krzesło"},
+ GoodsChairPaint={"Painted chair","Lackierter Stuhl","Silla pintada","Chaise laquée","Cadeira pintada","Sedia laccata","Krzesło lakierowane"},
+ GoodsChairCarton={"Packed chair","Verpackter Stuhl","Silla embalada","Chaise emballée","Cadeira embalada","Sedia imballata","Krzesło w kartonie"},
+ doneChair={"Done. Ready to collect.","Fertig. Jetzt abholen.","Listo para recoger.","Prêt à récupérer.","Pronto para coletar.","Pronto da ritirare.","Gotowe do odbioru."},
+ toShelf={"Bring to the shelf","Ins Regal bringen","Llevar al estante","Porter à l’étagère","Levar à estante","Porta allo scaffale","Zanieś na regał"},
+ waitNext={"Waiting for the next station","Wartet auf die nächste Station","Espera a la siguiente","Attend le poste suivant","Espera a próxima","Attende la prossima","Czeka na następne"},
+ shelfIsFull={"Shelf full","Regal voll","Estante lleno","Étagère pleine","Estante cheio","Scaffale pieno","Regał pełny"},
+ crewWorks={"A worker runs this station. Put goods on the shelf.","Hier arbeitet ein Mitarbeiter. Ware ins Regal legen.","Aquí trabaja un empleado. Usa el estante.","Un employé s’en charge. Utilise l’étagère.","Um funcionário cuida disso. Use a estante.","Ci pensa un addetto. Usa lo scaffale.","Tu działa pracownik. Użyj regału."},
+ stowVehicle={"Load vehicle","Einladen","Cargar vehículo","Charger","Carregar veículo","Carica veicolo","Załaduj auto"},
+ rackVehicle={"Load parked vehicle","Ins geparkte Fahrzeug","Al vehículo","Dans le véhicule","No veículo","Sul veicolo","Do pojazdu"},
  ShelfPut={"Store","Einlagern","Guardar","Ranger","Guardar","Riponi","Odłóż"},
  ShelfWood={"Take wood","Holz nehmen","Tomar madera","Prendre du bois","Pegar madeira","Prendi legno","Weź drewno"},
  ShelfCut={"Take boards","Bretter nehmen","Tomar tablas","Prendre planches","Pegar tábuas","Prendi assi","Weź deski"},
@@ -87,17 +106,17 @@ local rows={
  needCut={"Load the boards first.","Erst die Bretter verladen.","Carga las tablas primero","Charge les planches","Carregue as tábuas","Carica prima le assi","Najpierw załaduj deski"},
  noRoom={"No room. Unload a package first.","Kein Platz. Erst ein Paket ablegen.","Descarga un paquete","Dépose un colis","Descarregue um pacote","Scarica un pacco","Odłóż paczkę"},
  bring={"Bring wood from the hardware store.","Holz vom Baumarkt mitbringen.","Trae madera de la ferretería","Rapporte du bois","Traga madeira da loja","Porta il legno dal negozio","Przywieź drewno z marketu"},
- loaded={"Loaded onto ATV.","Aufs Quad geladen.","Quad cargado","Quad chargé","Quadri carregado","Quad caricato","Załadowano quad"},
+ loaded={"Loaded.","Aufgeladen.","Cargado","Chargé","Carregado","Caricato","Załadowano"},
  taken={"Package collected.","Paket übernommen.","Paquete recogido","Colis récupéré","Pacote coletado","Pacco ritirato","Odebrano paczkę"},
  bought={"Purchased.","Gekauft.","Comprado.","Acheté.","Comprado.","Acquistato.","Kupiono."},
- near={"Park the ATV within 7 m.","Quad bis auf 7 m heranbringen.","Acerca el quad a 7 m","Gare le quad à 7 m max.","Traga o quadri a até 7 m","Avvicina il quad entro 7 m","Podjedź quadem na 7 m"},
+ near={"Park your vehicle within 7 m.","Fahrzeug bis auf 7 m heranbringen.","Acerca el vehículo a 7 m","Gare le véhicule à 7 m max.","Traga o veículo a até 7 m","Avvicina il veicolo entro 7 m","Podjedź pojazdem na 7 m"},
  freeHands={"Free your hands.","Hände freimachen.","Libera las manos","Libère tes mains","Libere as mãos","Libera le mani","Zwolnij ręce"},
- parkHere={"Park your ATV here.","Eigenes Quad hier parken.","Aparca tu quad aquí","Gare ton quad ici","Estacione seu quadri aqui","Parcheggia qui il quad","Zaparkuj tu swój quad"},
+ parkHere={"Park your vehicle here.","Eigenes Fahrzeug hier parken.","Aparca tu vehículo aquí","Gare ton véhicule ici","Estacione seu veículo aqui","Parcheggia qui il veicolo","Zaparkuj tu swój pojazd"},
  first={"Collect your starter kit first.","Erst das Startpaket abholen.","Recoge el kit primero","Prends le kit de départ","Pegue o kit primeiro","Ritira prima il kit","Najpierw odbierz zestaw"},
- park={"Park your ATV in a loading bay.","Eigenes Quad in einer Ladebucht parken.","Aparca en una plaza","Gare le quad à un quai","Estacione na vaga","Parcheggia in uno stallo","Zaparkuj w zatoce"},
+ park={"Park your vehicle in a loading bay.","Eigenes Fahrzeug in einer Ladebucht parken.","Aparca en una plaza","Gare le véhicule à un quai","Estacione na vaga","Parcheggia in uno stallo","Zaparkuj w zatoce"},
  off={"Dismount before recovering.","Zum Bergen zuerst absteigen.","Baja del quad primero","Descends du quad","Desça do quadri","Scendi dal quad","Zsiądź z quada"},
  noRoad={"No free road position.","Kein freier Straßenpunkt.","No hay espacio libre","Route occupée","Via ocupada","Strada occupata","Brak wolnego miejsca"},
- rescued={"ATV recovered on the nearest free road.","Quad am nächsten freien Straßenpunkt.","Quad en la carretera","Quad remis sur la route","Quadri na estrada","Quad sulla strada","Quad na drodze"},
+ rescued={"Vehicle recovered on the nearest free road.","Fahrzeug am nächsten freien Straßenpunkt.","Vehículo en la carretera","Véhicule remis sur la route","Veículo na estrada","Veicolo sulla strada","Pojazd na drodze"},
  unlocked={"Unlocked","Freigeschaltet","Desbloqueado","Débloqué","Desbloqueado","Sbloccato","Odblokowano"},
  sold={"Sold","Verkauft","Vendido","Vendu","Vendido","Venduto","Sprzedano"},
  factory={"Furniture factory","Möbelfabrik","Fábrica de muebles","Usine de meubles","Fábrica de móveis","Fabbrica di mobili","Fabryka mebli"},
@@ -131,7 +150,7 @@ local rows={
  supplyMissing={"Material missing","Material fehlt","Falta material","Matériel manquant","Falta material","Manca materiale","Brak materiału"},
  woodMissing={"Bring wood","Holz bringen","Trae madera","Apporte du bois","Traga madeira","Porta legno","Przynieś drewno"},
  goodsMissing={"Bring goods","Ware bringen","Trae piezas","Apporte des pièces","Traga peças","Porta i pezzi","Przynieś części"},
- loadGoods={"Load goods on the ATV","Ware aufs Quad laden","Carga el quad","Charge le quad","Carregue o quadri","Carica il quad","Załaduj quad"},
+ loadGoods={"Load goods first","Ware aufladen","Carga la mercancía","Charge la marchandise","Carregue a mercadoria","Carica la merce","Załaduj towar"},
  shop={"Shop","Einkaufen","Comprar","Acheter","Comprar","Compra","Kupuj"},
  refine={"Processing","Veredelung","Elaboración","Transformation","Processamento","Lavorazione","Obróbka"},
  doneSaw={"Boards are ready.","Bretter sind fertig.","Tablas listas.","Planches prêtes.","Tábuas prontas.","Assi pronte.","Deski gotowe."},
@@ -164,6 +183,13 @@ function L.detect(locale)
 end
 function L.text(code,key)
  local row=rows[key]
+ if not row and type(key)=="string" then
+  -- Names made of two parts: hiring for a station, stations of the chair line, chair goods in the shelf.
+  local hired,chair,stored=key:match("^Hire(%a+)$"),key:match("^Chair(%a+)$"),key:match("^ShelfChair(%a+)$")
+  if hired then return L.text(code,"worker").." · "..L.text(code,if hired=="Saw" then "bench" else hired) end
+  if chair then return L.text(code,"chair").." · "..L.text(code,if chair=="Saw" then "bench" else chair) end
+  if stored then return L.text(code,({Cut="GoodsChairKit",Sanded="GoodsChairSanded",Raw="GoodsChair",Painted="GoodsChairPaint",Packed="GoodsChairCarton"})[stored] or stored) end
+ end
  if not row then return key end
  return row[table.find(L.codes,code) or 1] or row[1]
 end

@@ -6,6 +6,7 @@ local world=workspace.WerkstueckWM02
 local templates=game.ServerStorage.WM02Templates
 local M=require(script.Economy)
 local V=require(script.Quad)
+local Crew=require(script.Crew)
 local Company=require(game.ReplicatedFirst.WMCompany)
 local Save=require(script.Save)
 local sessions,joining,saves={},{},{}
@@ -14,24 +15,24 @@ local kit=game.ServerStorage.OP_Plot
 local markers={
  Starter={-12,-14},
  Base={-24,-16},
- Left={-36,2},
+ Left={-36,8},
  Right={-10,2},
  Back={-23,12},
  Front={-23,-13},
- Roof={-23,2},
+ Roof={-23,8},
  Yard={12,-32},
- Lines={-24,-32},
+ Lines={-14,-32},
  Posts={38,-29},
  Plants={-42,-22},
- LeftGlass={-36,10},
+ LeftGlass={-36,11},
  RightGlass={-10,10},
  FrontGlass={-33,-14},
  BackGlass={-23,12},
  Safety={-6,-15},
  Trim={-24,-16},
- Lights={-23,2},
- Skylights={-31,4},
- Fans={-16,6},
+ Lights={-23,8.5},
+ Skylights={-30,8.5},
+ Fans={-15,8.5},
  Gate={-12,-6},
  Fence={-6,-30},
  Shelf={-36.4,-1.5},
@@ -40,14 +41,12 @@ local markers={
  Paint={-23.85,-8.4},
  Pack={-19.8,-8.4},
 }
--- Hand stations: mesh prefix, centre and where the figure stands (assets/opus/line-a, line-b).
-local line={
- Saw={x=-36,stand={-36.88,-6.7}},
- Sand={art="Sand0",x=-31.95,stand={-31.81,-6.6}},
- Assemble={art="Asm0",x=-27.9,stand={-27.75,-6.72}},
- Paint={art="Paint0",x=-23.85,stand={-23.85,-6.7}},
- Pack={art="Pack0",x=-19.8,stand={-19.8,-6.7}},
-}
+local line=V.line
+-- Pads of the chair line stand in front of its stations, hiring pads behind the station.
+for _,id in M.chairs do markers[id]={line[id].x,line[id].y-2.4} end
+for _,id in M.all do markers["Hire"..id]={line[id].x+.9,line[id].y+2.1} end
+markers.Shelf2={-36.4,.5}
+for _,id in {"Pickup","Van"} do markers[id]={V.park[id][1],-33.5} end
 local solids={
  Base={{-23,2,32,26,.05,-.025}},
  Left={{-38.88,2,.29,26,5.96}},Right={{-7.12,2,.29,26,5.96}},
@@ -71,6 +70,17 @@ for _,x in {-46.55,46.55} do
  for y=-34,34,17 do table.insert(solids.Posts,{x,y,.23,.23,7.6}) end
 end
 for i=0,5 do table.insert(solids.Yard,{-36.5+i*3,-40.54,1.82,.21,.16}) end
+for _,id in M.chairs do
+ local base=line[id].base
+ solids[id]={}
+ for i,row in solids[if base=="Saw" then "Starter" else base] do
+  local moved=table.clone(row)
+  moved[1]+=V.shift[1] moved[2]+=V.shift[2]
+  solids[id][i]=moved
+ end
+end
+solids.Shelf2={table.clone(solids.Shelf[1])}
+solids.Shelf2[1][2]+=V.SHELF2
 local function pos(plot,x,y,z)
  return plot:GetPivot()*CFrame.new(x/.28,z/.28,-y/.28)
 end
@@ -153,7 +163,8 @@ local function setupGate(s,group)
  params.FilterDescendantsInstances={group,world.WMGround}
  local function blocked()
   for _,o in workspace:GetPartBoundsInBox(cf,Vector3.new(4.97,4.58,1.2)/.28,params) do
-   if o:FindFirstAncestor("Quad") or (o.Parent and o.Parent:FindFirstChildOfClass("Humanoid")) then return true end
+   local vehicle=o:FindFirstAncestorOfClass("Model")
+   if vehicle and vehicle:FindFirstChildOfClass("VehicleSeat") or (o.Parent and o.Parent:FindFirstChildOfClass("Humanoid")) then return true end
   end
   return false
  end
@@ -239,6 +250,13 @@ end
 local indoor={"Base","Left","Right","Back","Front","Roof","Lights"}
 local construct
 function construct(s,id)
+ local station=id:match("^Hire(%a+)$")
+ if station then Crew.hire(s,station) return end
+ if id=="Pickup" or id=="Van" then
+  s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
+  brand(s,s.rigs[id])
+  return
+ end
  local group=Instance.new("Model")
  group.Name=id
  for _,row in solids[id] or {} do
@@ -249,12 +267,23 @@ function construct(s,id)
   for _,o in templates[s.plot.Name]:GetChildren() do
    if o.Name:find("_Cut0_") or o.Name:find("_Cut0Tool_") then o:Clone().Parent=group end
   end
-  s.rig=V.spawn(s.player,s.plot,s.folder)
+  s.rig=V.spawn(s.player,s.plot,s.folder,"Quad")
+  s.rigs.Quad=s.rig
+ elseif id=="ChairSaw" then
+  local pivot=s.plot:GetPivot()
+  for _,o in templates[s.plot.Name]:GetChildren() do
+   if not o.Name:find("_Cut0_") and not o.Name:find("_Cut0Tool_") then continue end
+   local mesh=o:Clone()
+   mesh.CFrame=pivot*CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28)*pivot:ToObjectSpace(o.CFrame)
+   mesh.Parent=group
+  end
  else
+  local at=line[id]
+  local shift=if at and at.base then CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28) elseif id=="Shelf2" then CFrame.new(0,0,-V.SHELF2/.28) else CFrame.identity
   for _,o in kit:GetDescendants() do
-   if o:IsA("MeshPart") and o.Name:match(if line[id] then "^"..line[id].art.."%a*_" else "^"..id.."_") then
+   if o:IsA("MeshPart") and o.Name:match(if at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") then
     local mesh=o:Clone()
-    mesh.CFrame=s.plot:GetPivot()*o.CFrame
+    mesh.CFrame=s.plot:GetPivot()*shift*o.CFrame
     mesh.Parent=group
    end
   end
@@ -273,7 +302,7 @@ function construct(s,id)
   construct(s,"Interior")
  end
 end
-local outside={Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
+local outside={Pickup=true,Van=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
 local function showButton(s,id,pr,enabled)
  local anchor=pr.Parent
  pr.Enabled=enabled
@@ -284,7 +313,7 @@ local function showButton(s,id,pr,enabled)
  end
  if pad then return end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and not line[id] then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local t=markers[id]
@@ -305,16 +334,31 @@ local function showButton(s,id,pr,enabled)
  pad.Parent=anchor
 end
 -- Goods in a place as "stage:units,...", in slot order, for the icons of the HUD.
-local function items(p,a,b)
+local function items(d,place)
  local list={}
- for _,slot in {a,b} do
-  for _,batch in p.batches do
-   if batch.locationId==slot then table.insert(list,M.stage(batch)..":"..M.units(batch)) end
-  end
+ for _,slot in M.slots(d,place) do
+  local batch=M.at(d,slot)
+  if batch then table.insert(list,M.stage(batch)..":"..M.units(batch)) end
  end
  return table.concat(list,",")
 end
 local function stationAt(s,id) return s.stations[id].Parent.Position end
+-- Does the crew take goods of this stage from the shelf?
+local function wanted(d,stage)
+ for _,id in M.all do if M.hired(d,id) and M.stations[id].from==stage then return true end end
+ return false
+end
+-- Goods in the hands or the vehicle that the crew works on.
+local function forCrew(d)
+ for _,place in {"Hand","Rack"} do
+  for _,id in M.all do
+   if M.hired(d,id) then
+    local b=M.find(d,place,M.stations[id].from)
+    if b and M.free(d,"Shelf",M.units(b)) then return b,place end
+   end
+  end
+ end
+end
 -- Next sensible step: goal key, icon, position and road destination.
 local function plan(s)
  local d=s.data
@@ -329,10 +373,12 @@ local function plan(s)
   return "buildNext",nextStation,s.buttons[nextStation].Parent.Position,home
  end
  local ready,fill,work,carried,need
- for i=#M.order,1,-1 do
-  local id=M.order[i]
+ for i=#M.all,1,-1 do
+  local id=M.all[i]
   local r=M.station(d,id)
   if not r then continue end
+  -- The crew looks after its own output.
+  if r.hired and r.state~="Fill" then continue end
   if r.state=="Ready" then ready=ready or id
   elseif r.state=="Fill" then fill=fill or id
   elseif r.state=="Work" then
@@ -341,11 +387,13 @@ local function plan(s)
   elseif r.state=="NeedSupply" then need=need or id end
  end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
- local full=M.used(d.profile,"Hand")+M.used(d.profile,"Rack")>=4
+ local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
+ local full=space<=0
  if fill and (M.hasGoods(d) or full or d.profile.money<M.orders.NormalHand.price) then return "fill",fill,stationAt(s,fill),home end
  if carried then return "process",carried,stationAt(s,carried),home end
- if ready and M.used(d.profile,"Hand")+M.used(d.profile,"Rack")<4 then return "collect",ready,stationAt(s,ready),home end
+ if ready and space>0 then return "collect",ready,stationAt(s,ready),home end
  if work then return "process",work,stationAt(s,work),home end
+ if forCrew(d) then return "toShelf",M.stage((forCrew(d))),s.shelf.Parent.Position,home end
  local till=world.Market.Checkout.Position
  if need then
   local kind=M.stations[need].supply
@@ -353,15 +401,15 @@ local function plan(s)
  end
  local sale=M.sale(d)
  if sale then return "toDealer",M.stage(sale),world.Dealer:GetAttribute("Bay2"),"Dealer" end
- if M.used(d.profile,"Hand")>0 then return "stow","Quad",s.rig.Chassis.Position,home end
+ if M.used(d,"Hand")>0 then return if d.vehicle=="Quad" then "stow" else "stowVehicle",d.vehicle,s.rig.Chassis.Position,home end
  local _,_,stored=M.shelf(d)
  for _,id in stored do
-  if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
+  if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" and not wanted(d,M.takes[id]) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
  end
  -- Restock before the next wood, so the line does not stop halfway.
- for _,id in M.order do
+ for _,id in M.all do
   local kind=M.stations[id].supply
-  if kind and d.built[id] and M.supplied(d,kind)<M.STOOLS and M.affordable(d,M.supplies[kind].price[1]) then
+  if kind and d.built[id] and M.supplied(d,kind)<M.stations[id].uses and M.affordable(d,M.supplies[kind].price[1]) then
    return "buySupply",M.supplies[kind].stage,till,"Market"
   end
  end
@@ -387,10 +435,12 @@ local function sync(s)
  p:SetAttribute("WMCargo",load)
  p:SetAttribute("WMRunning",M.running(s.data))
  p:SetAttribute("WMTransferRevision",profile.revision)
- p:SetAttribute("WMHand",M.used(profile,"Hand"))
- p:SetAttribute("WMRack",M.used(profile,"Rack"))
- p:SetAttribute("WMHandItems",items(profile,"Hand","Hand2"))
- p:SetAttribute("WMRackItems",items(profile,"Rack","Rack2"))
+ p:SetAttribute("WMHand",M.used(s.data,"Hand"))
+ p:SetAttribute("WMRack",M.used(s.data,"Rack"))
+ p:SetAttribute("WMRackMax",M.capacity(s.data,"Rack"))
+ p:SetAttribute("WMVehicle",s.data.vehicle)
+ p:SetAttribute("WMHandItems",items(s.data,"Hand"))
+ p:SetAttribute("WMRackItems",items(s.data,"Rack"))
  for id,pr in s.buttons do showButton(s,id,pr,M.available(s.data,id)) end
  for id,pr in s.stations do
   local r=M.station(s.data,id)
@@ -405,15 +455,15 @@ local function sync(s)
   end
  end
  local main,_,stored=M.shelf(s.data)
- p:SetAttribute("WMShelf",M.used(profile,"Shelf"))
- p:SetAttribute("WMShelfMax",M.shelfUnits)
+ p:SetAttribute("WMShelf",M.used(s.data,"Shelf"))
+ p:SetAttribute("WMShelfMax",M.capacity(s.data,"Shelf"))
  p:SetAttribute("WMShelfMain",main)
  p:SetAttribute("WMShelfList",table.concat(stored,","))
  s.shelf.Enabled=s.data.built.Shelf==true
  local sale,price=M.sale(s.data)
  p:SetAttribute("WMSale",price or 0)
  p:SetAttribute("WMSaleStage",if sale then M.stage(sale) else nil)
- local stage,quote=M.info(profile)
+ local stage,quote=M.info(s.data)
  p:SetAttribute("WMQuoteMaterial",if quote then quote.material else nil)
  p:SetAttribute("WMQuoteWork",if quote then quote.work else nil)
  p:SetAttribute("WMQuoteStage",stage)
@@ -437,7 +487,7 @@ local function hold(s)
  while hum.SeatPart and os.clock()-since<1 do task.wait() end
  if hum.SeatPart or s.player.Character~=c or sessions[s.player]~=s or M.running(s.data)~=id then return end
  local ray=RaycastParams.new()
- ray.FilterDescendantsInstances={c,s.rig}
+ ray.FilterDescendantsInstances={c,s.rigs.Quad,s.folder:FindFirstChild("Goods")}
  local x,y=table.unpack(line[id].stand)
  local spot=pos(s.plot,x,y,1.5)
  local hit=workspace:Raycast(spot.Position,Vector3.new(0,-10,0),ray)
@@ -454,20 +504,30 @@ local function awaitWork(s)
  local function finish()
   local id=M.running(s.data)
   if sessions[s.player]~=s or not id then return end
-  if time()<s.data.due then task.delay(.1,finish) return end
+  if time()<s.data.due[id] then task.delay(.1,finish) return end
   M.act(s.data,s.owner,"Finish",time())
-  release(s) sync(s) say(s.player,"done"..id)
+  release(s) sync(s) say(s.player,if line[id].base then "doneChair" else "done"..id)
  end
- task.delay(math.max(0,s.data.due-time()),finish)
+ local id=M.running(s.data)
+ task.delay(math.max(0,(s.data.due[id] or 0)-time()),finish)
 end
 local refusals={
  Reserve="reserve",Cash="cash",NeedCut="needCut",ShelfFull="shelfFull",Full="noRoom",
- Busy="busy",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked"
+ Busy="busy",Crew="crewWorks",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked"
 }
 local function transact(s,id)
  if sessions[s.player]~=s or os.clock()<(s.cooldown or 0) then return end
  s.cooldown=os.clock()+.4
  local success,reason,payout,bonus=M.act(s.data,s.owner,id,time())
+ -- One press at the dealer sells the whole load. Uncut wood only goes on its own.
+ while success and id=="Dealer" do
+  local left=M.sale(s.data)
+  if not left or M.stage(left)=="Holzpaket" then break end
+  local ok,_,more,extra=M.act(s.data,s.owner,id,time())
+  if not ok then break end
+  payout+=more
+  if extra then bonus=(bonus or 0)+extra end
+ end
  if not success then say(s.player,refusals[reason] or "bring") return end
  if markers[id] then
   construct(s,id)
@@ -489,15 +549,14 @@ local function operate(s,id)
  if not r or r.state=="Busy" then return end
  local p=s.player
  if not r.action then
-  say(p,if r.state=="NeedSupply" then "needSupply" elseif id=="Saw" then "bring" else "needInput")
+  say(p,if r.state=="Crew" then "crewWorks" elseif r.state=="NeedSupply" then "needSupply" elseif id=="Saw" then "bring" else "needInput")
   return
  end
  local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>7/.28
  if far and r.source=="Rack" then say(p,"near") return end
  if far and r.state=="Ready" then
-  for _,b in s.data.profile.batches do
-   if b.locationId==M.stations[id].out and M.used(s.data.profile,"Hand")+M.units(b)>2 then say(p,"freeHands") return end
-  end
+  local b=M.at(s.data,M.stations[id].out)
+  if b and M.used(s.data,"Hand")+M.units(b)>2 then say(p,"freeHands") return end
  end
  transact(s,r.action)
 end
@@ -524,7 +583,7 @@ language.OnServerEvent:Connect(function(p,code)
   s.data.profile.revision+=1
  end
  p:SetAttribute("WMLanguage",code)
- if s.rig then s.rig.Seat.DrivePrompt.ActionText=tr(s,"ride") end
+ for _,rig in s.rigs do rig.Seat.DrivePrompt.ActionText=tr(s,"ride") end
  p:SetAttribute("WMLanguageConfirmed",true)
 end)
 language.Parent=game.ReplicatedStorage
@@ -574,6 +633,9 @@ local function join(p)
   if alive() then refuse(p,code or "INVALID_YARD") end
   return
  end
+ -- Studio only: money for a fresh test profile, so late purchases can be tried without an hour of play.
+ local gift=run:IsStudio() and workspace:GetAttribute("WMTestMoney")
+ if gift and not data.started then data.profile.money=gift end
  save.read=function() return M.pack(data) end
  save.lost=function(reason) if alive() then refuse(p,reason) end end
  saves[save]=true
@@ -581,7 +643,7 @@ local function join(p)
  p:SetAttribute("WMLoad",nil)
  local folder=Instance.new("Folder")
  folder.Name="Business" folder.Parent=plot
- local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={}}
+ local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={}}
  sessions[p]=s
  p:SetAttribute("WMLanguage",data.progress.language or L.detect(p.LocaleId))
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)
@@ -608,7 +670,7 @@ local function join(p)
   end)
  end
  for id,at in line do
-  local pr=prompt(folder,if id=="Saw" then "Work" else "Work"..id,pos(plot,at.x,-6,1.2),tr(s,if id=="Saw" then "bench" else id),"",10)
+  local pr=prompt(folder,if id=="Saw" then "Work" else "Work"..id,pos(plot,at.x,at.y,1.2),tr(s,if id=="Saw" then "bench" else id),"",10)
   pr.Enabled=false
   pr:SetAttribute("WMOwner",p.UserId)
   pr:SetAttribute("WMStation",id)
@@ -629,6 +691,24 @@ local function join(p)
  if M.running(data) then awaitWork(s) end
 end
 local bays={}
+-- The vehicle in use is the one the owner drives, on foot the closest one within reach.
+local function pickVehicle(p,s)
+ local c=p.Character
+ local root=c and c:FindFirstChild("HumanoidRootPart")
+ if not root or not s.rig then return end
+ local best,nearest=nil,15
+ for name,rig in s.rigs do
+  local hum=rig.Seat.Occupant
+  if hum and hum.Parent==c then best=name break end
+  local dist=(rig.Chassis.Position-root.Position).Magnitude
+  if dist<nearest then best,nearest=name,dist end
+ end
+ if best and best~=s.data.vehicle then
+  s.data.vehicle=best
+  s.rig=s.rigs[best]
+  sync(s)
+ end
+end
 local function inside(s,bay)
  if not s or not s.rig or not s.rig.Parent then return false end
  local v=bay.frame:PointToObjectSpace(s.rig.Chassis.Position)*.28
@@ -668,24 +748,24 @@ bind(checkout,function(p)
  s.order=(s.order or 0)+1
  s.ticket=s.order
  -- Prices and ranges come from the economy, the client only draws them.
- local goods={{id="",icon="Wood",price={30,60},uses={M.STOOLS,2*M.STOOLS},open=true}}
+ local goods={{id="",icon="Wood",price={30,60},uses={2,4},open=true}}
  for _,kind in {"Screws","Paint","Wrap"} do
   local supply=M.supplies[kind]
-  table.insert(goods,{id=kind,icon=if kind=="Paint" then "Lacquer" else kind,price=supply.price,uses=supply.uses,open=s.data.built[supply.station]==true,station=supply.station})
+  table.insert(goods,{id=kind,icon=if kind=="Paint" then "Lacquer" else kind,price=supply.price,uses=supply.uses,open=M.open(s.data,kind)~=nil,station=({Screws="Assemble",Paint="Paint",Wrap="Pack"})[kind]})
  end
  shopRemote:FireClient(p,s.ticket,parked(s),goods)
 end)
 shopRemote.OnServerEvent:Connect(function(p,id,ticket)
  local s=sessions[p]
  if not s or not s.rig or type(id)~="string" then return end
- if id:match("^Shelf%u%l+$") then
+ if id:match("^Shelf%u%a+$") then
   if type(ticket)=="number" and ticket==p:GetAttribute("WMTransferRevision") and near(p,s.shelf) then transact(s,id) end
   return
  end
  if id=="Stow" or id=="Take" then
   if type(ticket)~="number" or ticket~=p:GetAttribute("WMTransferRevision") then return end
   local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-  if not root or not p.Character:FindFirstChildOfClass("Humanoid") or p.Character:FindFirstChildOfClass("Humanoid").Health<=0 or s.rig.Seat.Occupant or (root.Position-s.rig.Chassis.Position).Magnitude>11 then return end
+  if not root or not p.Character:FindFirstChildOfClass("Humanoid") or p.Character:FindFirstChildOfClass("Humanoid").Health<=0 or s.rig.Seat.Occupant or (root.Position-s.rig.Chassis.Position).Magnitude>16 then return end
   transact(s,id) return
  end
  if not s.ticket or s.ticket~=ticket or not near(p,checkout) then return end
@@ -733,14 +813,14 @@ recover.OnServerEvent:Connect(function(p)
  local distance,best=math.huge,nil
  for _,cf in world.RoadCandidates:GetAttributes() do
   local dist=(cf.Position-here).Magnitude
-  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,0),Vector3.new(6,7,10),params)==0 then
+  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,0),(if s.data.vehicle=="Quad" then Vector3.new(6,7,10) else Vector3.new(8,8,18)),params)==0 then
    distance,best=dist,cf
   end
  end
  if not best then say(p,"noRoad") return end
  s.nextRecovery=time()+15
- s.rig:PivotTo(best*CFrame.new(0,2.4,0))
- V.display(s)
+ s.rig:PivotTo(best*CFrame.new(0,.62+(s.rig:GetAttribute("Height") or 1.785714),0))
+ V.display(s,true)
  say(p,"rescued")
 end)
 local function updateBays()
@@ -765,4 +845,14 @@ world.WMEntry.Enabled=true
 workspace.SpawnLocation.Enabled=false
 players.PlayerAdded:Connect(join)
 for _,p in players:GetPlayers() do task.spawn(join,p) end
-while task.wait(.3) do updateBays() end
+task.spawn(function()
+ while task.wait(.15) do
+  for _,s in sessions do
+   if next(s.crew) and Crew.step(s,time()) then sync(s) end
+  end
+ end
+end)
+while task.wait(.3) do
+ for p,s in sessions do pickVehicle(p,s) end
+ updateBays()
+end
