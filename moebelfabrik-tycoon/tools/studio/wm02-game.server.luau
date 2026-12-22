@@ -6,6 +6,7 @@ local world=workspace.WerkstueckWM02
 local templates=game.ServerStorage.WM02Templates
 local M=require(script.Economy)
 local V=require(script.Quad)
+local Company=require(game.ReplicatedFirst.WMCompany)
 local Save=require(script.Save)
 local sessions,joining,saves={},{},{}
 local order={"West","Heide","Hang","Au","Muehle","Sued"}
@@ -84,11 +85,13 @@ local L=require(game.ReplicatedFirst.WMText)
 local function tr(s,key)
  return L.text(s.player:GetAttribute("WMLanguage"),key)
 end
-local function say(p,key,arg)
+local function say(p,key,arg,bonus)
  local lang=p:GetAttribute("WMLanguage") or "en"
  local msg=L.text(lang,key)
  if key=="unlocked" then msg..=" · "..L.text(lang,arg)
- elseif key=="sold" then msg..=" · +$"..arg end
+ elseif key=="sold" then msg..=" · +$ "..arg
+  if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus end
+ end
  p:SetAttribute("WMHint",msg)
  p:SetAttribute("WMNotice",(p:GetAttribute("WMNotice") or 0)+1)
 end
@@ -182,6 +185,57 @@ local function setupGate(s,group)
   finish()
  end)
 end
+-- Company colour on everything that is brand blue in the models. The hex in the mesh name marks it.
+local function brand(s,root)
+ local c=s.data.progress.company
+ if not c or not Company.valid(c.first,c.second,c.color) then return end
+ local color=Color3.fromHex(Company.colors[c.color])
+ for _,o in root:GetDescendants() do
+  if o:IsA("BasePart") and (o.Name:find("_3855FA") or o.Name:find("_185ACE")) and not o:GetAttribute("Batch") then o.Color=color end
+ end
+end
+-- Board beside the entrance, readable from the road and from the yard.
+local function signboard(s)
+ local c=s.data.progress.company
+ if not c or not Company.valid(c.first,c.second,c.color) then return end
+ local old=s.folder:FindFirstChild("CompanySign")
+ if old then old:Destroy() end
+ local group=Instance.new("Model")
+ group.Name="CompanySign"
+ local function piece(name,x,z,w,h,d,color,solid)
+  local p=part(group,name,pos(s.plot,x,-43.8,z),Vector3.new(w,h,d),solid)
+  p.Transparency=0 p.CastShadow=true
+  p.Material=Enum.Material.SmoothPlastic
+  p.Color=Color3.fromHex(color)
+  return p
+ end
+ for _,x in {3.9,8.1} do
+  piece("Post",x,1.75,.14,3.5,.14,"263745",true)
+  piece("Foot",x,.06,.5,.12,.5,"B4B8B2",true)
+ end
+ piece("Cap",6,3.5,4.7,.1,.2,"263745",false)
+ piece("Rail",6,2.08,4.7,.1,.2,"263745",false)
+ local board=piece("Board",6,2.79,4.4,1.32,.1,Company.colors[c.color],false)
+ for _,face in {Enum.NormalId.Front,Enum.NormalId.Back} do
+  local g=Instance.new("SurfaceGui")
+  g.Face=face
+  g.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud
+  g.PixelsPerStud=40
+  g.LightInfluence=1
+  g.MaxDistance=260
+  g.AutoLocalize=false
+  local l=Instance.new("TextLabel",g)
+  l.BackgroundTransparency=1
+  l.Size=UDim2.fromScale(.9,.7)
+  l.Position=UDim2.fromScale(.05,.15)
+  l.Font=Enum.Font.GothamBlack
+  l.TextScaled=true
+  l.TextColor3=Company.ink(c.color)
+  l.Text=Company.name(c.first,c.second)
+  g.Parent=board
+ end
+ group.Parent=s.folder
+end
 local indoor={"Base","Left","Right","Back","Front","Roof","Lights"}
 local construct
 function construct(s,id)
@@ -206,6 +260,8 @@ function construct(s,id)
   end
  end
  if id=="Gate" then setupGate(s,group) end
+ brand(s,group)
+ if id=="Starter" then brand(s,s.rig) signboard(s) end
  group.Parent=s.folder
  -- Site litter makes room for the paved yard and returns when the owner leaves.
  if id=="Yard" and not s.site then
@@ -266,6 +322,12 @@ local function plan(s)
  local home=s.plot.Name
  local busy=M.running(d)
  if busy then return "working",busy,stationAt(s,busy),home end
+ -- In the tutorial the next station is bought as soon as the last sale has paid for it.
+ local step=d.progress.guide
+ local nextStation=if step and step>=2 and step<=5 then M.order[step] else nil
+ if nextStation and not d.built[nextStation] and M.available(d,nextStation) and M.affordable(d,M.prices[nextStation]) then
+  return "buildNext",nextStation,s.buttons[nextStation].Parent.Position,home
+ end
  local ready,fill,work,carried,need
  for i=#M.order,1,-1 do
   local id=M.order[i]
@@ -278,7 +340,9 @@ local function plan(s)
    if r.source=="Hand" then carried=carried or id end
   elseif r.state=="NeedSupply" then need=need or id end
  end
- if fill then return "fill",fill,stationAt(s,fill),home end
+ -- Screws alone are no reason to drive home, wood comes along on the same trip.
+ local full=M.used(d.profile,"Hand")+M.used(d.profile,"Rack")>=4
+ if fill and (M.hasGoods(d) or full or d.profile.money<M.orders.NormalHand.price) then return "fill",fill,stationAt(s,fill),home end
  if carried then return "process",carried,stationAt(s,carried),home end
  if ready and M.used(d.profile,"Hand")+M.used(d.profile,"Rack")<4 then return "collect",ready,stationAt(s,ready),home end
  if work then return "process",work,stationAt(s,work),home end
@@ -294,6 +358,13 @@ local function plan(s)
  for _,id in stored do
   if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
  end
+ -- Restock before the next wood, so the line does not stop halfway.
+ for _,id in M.order do
+  local kind=M.stations[id].supply
+  if kind and d.built[id] and M.supplied(d,kind)<M.STOOLS and M.affordable(d,M.supplies[kind].price[1]) then
+   return "buySupply",M.supplies[kind].stage,till,"Market"
+  end
+ end
  return "toMarket","Holzpaket",till,"Market"
 end
 local function sync(s)
@@ -305,6 +376,14 @@ local function sync(s)
  p:SetAttribute("WMTotal",M.total)
  p:SetAttribute("WMCount",s.data.count)
  p:SetAttribute("WMStarter",s.data.started)
+ local guide=s.data.progress.guide
+ local left=0
+ if guide and guide>=1 then for i=guide,5 do left+=M.bonus[i] end end
+ p:SetAttribute("WMGuideBonus",M.bonus[guide or 0])
+ p:SetAttribute("WMGuideLeft",left)
+ p:SetAttribute("WMGuide",guide)
+ local c=s.data.progress.company
+ p:SetAttribute("WMCompany",if c then c.first.."|"..c.second.."|"..c.color else nil)
  p:SetAttribute("WMCargo",load)
  p:SetAttribute("WMRunning",M.running(s.data))
  p:SetAttribute("WMTransferRevision",profile.revision)
@@ -388,13 +467,15 @@ local refusals={
 local function transact(s,id)
  if sessions[s.player]~=s or os.clock()<(s.cooldown or 0) then return end
  s.cooldown=os.clock()+.4
- local success,reason,payout=M.act(s.data,s.owner,id,time())
+ local success,reason,payout,bonus=M.act(s.data,s.owner,id,time())
  if not success then say(s.player,refusals[reason] or "bring") return end
  if markers[id] then
   construct(s,id)
   say(s.player,"unlocked",id)
  elseif M.running(s.data) and (id=="Saw" or id:match("Work$")) then awaitWork(s)
- elseif id=="Dealer" then say(s.player,"sold",payout)
+ elseif id=="SkipGuide" then say(s.player,"skipped")
+ elseif id=="Dealer" then
+  if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,"sold",payout,bonus) end
  elseif id=="Stow" then say(s.player,"loaded")
  elseif id=="ShelfPut" then say(s.player,"stored")
  elseif id:match("Fill$") then say(s.player,"filled")
@@ -447,6 +528,35 @@ language.OnServerEvent:Connect(function(p,code)
  p:SetAttribute("WMLanguageConfirmed",true)
 end)
 language.Parent=game.ReplicatedStorage
+local guideRemote=Instance.new("RemoteEvent")
+guideRemote.Name="WMSkipGuide"
+guideRemote.OnServerEvent:Connect(function(p)
+ local s=sessions[p]
+ if s then transact(s,"SkipGuide") end
+end)
+guideRemote.Parent=game.ReplicatedStorage
+-- Company name and colour, free after the tutorial and changeable at any time.
+local companyRemote=Instance.new("RemoteEvent")
+companyRemote.Name="WMCompany"
+companyRemote.OnServerEvent:Connect(function(p,first,second,color)
+ local s=sessions[p]
+ if not s or not s.data.started or type(first)~="number" or type(second)~="number" or type(color)~="number" then return end
+ if first~=first or second~=second or color~=color or not Company.valid(first,second,color) then return end
+ local guide=s.data.progress.guide
+ if guide and guide>=1 and guide<=5 then return end
+ if os.clock()<(s.nextCompany or 0) then return end
+ s.nextCompany=os.clock()+1
+ local old=s.data.progress.company
+ if not old or old.first~=first or old.second~=second or old.color~=color then
+  s.data.progress.company={first=first,second=second,color=color}
+  s.data.profile.revision+=1
+  brand(s,s.folder)
+  signboard(s)
+  sync(s)
+ end
+ say(p,"companySaved")
+end)
+companyRemote.Parent=game.ReplicatedStorage
 local function join(p)
  if sessions[p] or joining[p] then return end
  local plot=claim(p)

@@ -15,7 +15,8 @@ local function act(id,expected,now)
  count+=1
 end
 local function fresh(money)
- s=M.new(123) act("Starter",true)
+ -- The tutorial bonuses have their own block, prices are checked without them.
+ s=M.new(123) act("Starter",true) act("SkipGuide",true)
  if money then s.profile.money=money end
 end
 local function only() local b=select(2,next(s.profile.batches)) return b end
@@ -141,6 +142,39 @@ repeat
  table.insert(log,sold.." "..s.profile.money)
 until sold=="Karton" or rounds>20
 assert(sold=="Karton") table.insert(out,"rounds "..rounds..": "..table.concat(log,", "))
+-- Tutorial with the smallest packages: every sale pays its bonus once and the next station is affordable.
+local function reload()
+ local saved=game:GetService("HttpService"):JSONEncode(M.pack(s))
+ local r=Profiles.load(123,function() return game:GetService("HttpService"):JSONDecode(saved) end)
+ assert(r.ok,r.code) s=assert(M.unpack(r.data,0))
+end
+local function sell(bonus)
+ act("Stow",true)
+ local money=s.profile.money
+ local ok,_,paid,extra=M.act(s,123,"Dealer",0)
+ assert(ok and extra==bonus and s.profile.money==money+paid+(bonus or 0))
+end
+s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) assert(s.progress.guide==1)
+local trail={}
+for step=1,5 do
+ if step>1 then
+  assert(M.affordable(s,M.prices[M.order[step]])) act(M.order[step],true)
+  local kind=M.stations[M.order[step]].supply
+  if kind then act(kind.."NormalRack",true) act(M.order[step].."Fill",true) end
+ end
+ wood("NormalHand",step) reload() sell(M.bonus[step]) reload()
+ assert(s.progress.guide==step+1)
+ table.insert(trail,s.profile.money)
+end
+act("SkipGuide","Invalid") wood("NormalHand",1) sell(nil) assert(s.progress.guide==6)
+table.insert(out,"tutorial money "..table.concat(trail,", "))
+-- Skipped: no bonus now or after loading. A later stage first: only its own bonus.
+s=M.new(123) act("Starter",true) act("SkipGuide",true) act("SkipGuide","Invalid") reload()
+assert(s.progress.guide==0) wood("NormalHand",1) sell(nil) assert(s.progress.guide==0)
+s=M.new(123) act("Starter",true) s.profile.money=1000 act("Sand",true)
+wood("NormalHand",2) sell(M.bonus[2]) wood("NormalHand",1) sell(nil) assert(s.progress.guide==3)
+-- Saves from before the tutorial stay without it.
+s=M.new(123) act("Starter",true) s.progress.guide=nil reload() wood("NormalHand",1) sell(nil) assert(s.progress.guide==nil)
 -- Random play. After every step the owner can pay for wood or owns goods, and all of it can be sold.
 local ids={"Starter","Finish","Finish","Finish","Stow","Take","Dealer","Dealer","ShelfPut","Saw","Collect","Nope"}
 for id in M.prices do table.insert(ids,id) end
@@ -185,12 +219,12 @@ for run=1,240 do
   end
   local p,stock,money=s.profile,s.stock,s.profile.money
   local n=goods(p)
-  local ok,_,paid=M.act(s,123,id,now)
+  local ok,_,paid,extra=M.act(s,123,id,now)
   steps+=1
   if ok then
    done+=1
    assert(s.profile.revision==p.revision+1)
-   local delta=if M.prices[id] then -M.prices[id] elseif M.orders[id] then -M.orders[id].price else paid or 0
+   local delta=if M.prices[id] then -M.prices[id] elseif M.orders[id] then -M.orders[id].price else (paid or 0)+(extra or 0)
    assert(s.profile.money==money+delta,"ledger "..id)
    local change=if id=="Dealer" then -1 elseif M.orders[id] and not M.orders[id].supply then 1 else 0
    assert(goods(s.profile)==n+change,"goods "..id)

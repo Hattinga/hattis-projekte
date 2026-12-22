@@ -145,6 +145,17 @@ local rows={
  needInput={"Bring goods from the station before.","Ware der vorigen Station bringen.","Trae piezas de la estación anterior.","Apporte les pièces du poste précédent.","Traga peças da estação anterior.","Porta i pezzi della stazione prima.","Przynieś części z poprzedniej stacji."},
  needSupply={"Material missing. Buy it at the hardware store.","Material fehlt. Im Baumarkt kaufen.","Falta material. Cómpralo en la ferretería.","Matériel manquant. Achète-le au magasin.","Falta material. Compre na loja.","Manca materiale. Compralo in ferramenta.","Brak materiału. Kup w markecie."},
  stocked={"You have enough of this material.","Davon hast du genug Vorrat.","Ya tienes suficiente.","Tu en as assez.","Você já tem o suficiente.","Ne hai già abbastanza.","Masz już wystarczająco."},
+ guide={"Tutorial","Tutorial","Tutorial","Tutoriel","Tutorial","Tutorial","Samouczek"},
+ sellFirst={"Sell","Verkaufen","Vende","Vends","Venda","Vendi","Sprzedaj"},
+ bonus={"Bonus","Bonus","Bono","Bonus","Bônus","Bonus","Bonus"},
+ skipTitle={"Skip tutorial?","Tutorial überspringen?","¿Saltar el tutorial?","Passer le tutoriel ?","Pular o tutorial?","Saltare il tutorial?","Pominąć samouczek?"},
+ skipLoss={"Remaining bonuses are lost:","Restliche Boni verfallen:","Pierdes los bonos restantes:","Bonus restants perdus :","Bônus restantes perdidos:","Perdi i bonus rimanenti:","Stracisz pozostałe bonusy:"},
+ stay={"Keep going","Weitermachen","Continuar","Continuer","Continuar","Continua","Kontynuuj"},
+ skipped={"Tutorial skipped.","Tutorial übersprungen.","Tutorial saltado.","Tutoriel passé.","Tutorial pulado.","Tutorial saltato.","Samouczek pominięty."},
+ guideDone={"Tutorial complete! Name your company.","Tutorial geschafft! Gib deiner Firma einen Namen.","¡Tutorial completado! Nombra tu empresa.","Tutoriel terminé ! Nomme ton entreprise.","Tutorial concluído! Dê um nome à empresa.","Tutorial completato! Dai un nome all’azienda.","Samouczek ukończony! Nazwij firmę."},
+ company={"Your company","Deine Firma","Tu empresa","Ton entreprise","Sua empresa","La tua azienda","Twoja firma"},
+ shuffle={"Shuffle","Mischen","Mezclar","Mélanger","Misturar","Mescola","Losuj"},
+ companySaved={"Company saved.","Firma gespeichert.","Empresa guardada.","Entreprise enregistrée.","Empresa salva.","Azienda salvata.","Firma zapisana."},
  failed={"Save unavailable. Nothing changed. Please rejoin.","Spielstand nicht verfügbar. Alles unverändert. Bitte erneut beitreten.","Datos no disponibles. Sin cambios. Vuelve a entrar.","Données indisponibles. Rien de modifié. Reconnecte-toi.","Dados indisponíveis. Nada mudou. Entre novamente.","Dati non disponibili. Nessuna modifica. Rientra.","Brak dostępu do zapisu. Bez zmian. Dołącz ponownie."},
 }
 function L.detect(locale)

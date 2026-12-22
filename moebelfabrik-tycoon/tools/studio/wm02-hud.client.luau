@@ -8,11 +8,14 @@ local player=game:GetService("Players").LocalPlayer
 local storage=game:GetService("ReplicatedStorage")
 local L=require(game.ReplicatedFirst:WaitForChild("WMText"))
 local Icons=require(game.ReplicatedFirst:WaitForChild("WMIcons"))
+local Company=require(game.ReplicatedFirst:WaitForChild("WMCompany"))
 local map=workspace:WaitForChild("WerkstueckWM02")
 -- Everything that may yield comes before the first connection.
 local route=require(script:WaitForChild("Navigation"))
 local remote=storage:WaitForChild("WMShop")
 local actionEvent=storage:WaitForChild("WMAction")
+local skipRemote=storage:WaitForChild("WMSkipGuide")
+local companyRemote=storage:WaitForChild("WMCompany")
 local lang=player:GetAttribute("WMLanguage") or L.detect(player.LocaleId)
 local function t(key) return L.text(lang,key) end
 local function attr(key) return player:GetAttribute("WM"..key) end
@@ -74,6 +77,12 @@ local function icon(parent,name,x,y,size,id)
  if id then Icons.apply(o,id) end
  return o
 end
+-- Windows that cover the game. Markers and actions pause while one is open.
+local dialogs={}
+local function modal()
+ for _,d in dialogs do if d.Visible then return true end end
+ return false
+end
 local center,right=Enum.TextXAlignment.Center,Enum.TextXAlignment.Right
 local function narrow() return gui.AbsoluteSize.X<620 end
 local function low() return gui.AbsoluteSize.Y<380 end
@@ -129,7 +138,7 @@ local function fillCells(cells,x,list)
  end
 end
 
-local tools=block(gui,"Tools",0,0,96,44,ink,12)
+local tools=block(gui,"Tools",0,0,146,44,ink,12)
 tools.BackgroundTransparency=1
 local recover=block(tools,"Recover",0,0,44,44,ink,12,"TextButton")
 outline(recover,line)
@@ -139,6 +148,22 @@ local settings=block(tools,"Language",50,0,44,44,ink,12,"TextButton")
 outline(settings,line)
 icon(settings,"Globe",9,5,26,"Globe")
 local code=label(settings,"Code",0,30,44,12,10,amber,center)
+
+local firm=block(tools,"Company",100,0,44,44,ink,12,"TextButton")
+outline(firm,line)
+local firmMark=block(firm,"Mark",7,10,30,16,blue,3)
+for _,x in {11,30} do block(firm,"Post",x,26,3,9,ivory,1) end
+
+-- Tutorial: which first sale comes next and its bonus
+local guide=block(gui,"Guide",0,0,340,40,ink,12)
+outline(guide,amber)
+guide.Visible=false
+local guideScale=Instance.new("UIScale",guide)
+local guideIcon=icon(guide,"Icon",7,4,32)
+local guideText=label(guide,"Text",45,9,190,22,14,ivory)
+local guideBonus=label(guide,"Bonus",238,9,58,22,15,green,right)
+local guideSkip=block(guide,"Skip",300,0,40,40,deep,12,"TextButton")
+icon(guideSkip,"X",12,12,16,"Close").ImageColor3=mute
 
 local notice=block(gui,"Notice",0,0,340,40,ink,10)
 outline(notice,line)
@@ -154,7 +179,10 @@ local function layout()
  local w,h=340*scale.Scale,92*scale.Scale
  panel.Position=UDim2.fromOffset(8,top)
  tools.Position=if narrow() then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
- notice.Position=UDim2.fromOffset(8,top+h+(if narrow() then 56 else 6))
+ local below=top+h+(if narrow() then 56 else 6)
+ guideScale.Scale=scale.Scale
+ guide.Position=UDim2.fromOffset(8,below)
+ notice.Position=UDim2.fromOffset(8,below+(if guide.Visible then 40*scale.Scale+5 else 0))
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 layout()
@@ -163,9 +191,11 @@ local function goalText()
  local key,what=attr("Goal"),attr("GoalIcon")
  if key=="working" or key=="process" then return stationName(what).." · "..t(verbs[what] or "saw") end
  if key=="fill" or key=="collect" then return stationName(what).." · "..t(key) end
+ if key=="buildNext" then return t("build").." · "..stationName(what) end
  if key=="buySupply" then return t("market").." · "..t(names[what] or what) end
  return if key then t(key) else ""
 end
+local sales={"Bausatz","Geschliffen","Rohhocker","Fertig","Karton"}
 local shown=0
 local function update()
  local balance=attr("Money") or 0
@@ -179,6 +209,17 @@ local function update()
  panel.Visible=attr("Plot")~=nil
  tools.Visible=panel.Visible
  recover.Visible=attr("Starter")==true
+ local step=attr("Guide")
+ local teaching=step~=nil and step>=1 and step<=5
+ guide.Visible=teaching and panel.Visible
+ firm.Visible=attr("Starter")==true and not teaching
+ firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
+ if teaching then
+  Icons.apply(guideIcon,Icons.stage[sales[step]])
+  guideText.Text=step.."/5 · "..t("sellFirst")..": "..t(names[sales[step]])
+  guideBonus.Text="+$ "..(attr("GuideBonus") or 0)
+ end
+ layout()
  fillCells(handCells,handX,attr("HandItems"))
  fillCells(rackCells,rackX,attr("RackItems"))
  goal.Text=goalText()
@@ -187,7 +228,7 @@ local function update()
  count.Text=built.." / "..total
  TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","Goal","GoalIcon","Starter"} do
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","Goal","GoalIcon","Starter","Guide","Company"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 update()
@@ -306,7 +347,7 @@ RunService.PreRender:Connect(function()
  active=nil
  local best=math.huge
  local taken={}
- local open=(shop and shop.Visible) or (picker and picker.Visible)
+ local open=modal()
  for pr,info in markers do
   if info.tag then info.tag.Visible=false end
   if not (root and cam and pr.Enabled and pr.Parent) then continue end
@@ -427,7 +468,7 @@ RunService.PreRender:Connect(function()
  local metres=(target-root.Position).Magnitude*.28
  range.Text=if compass.Visible then "" else math.round(metres).." m"
  local p,inView=camera:WorldToScreenPoint(target+Vector3.yAxis*7)
- pin.Visible=not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not shop.Visible and not picker.Visible
+ pin.Visible=not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
  if pin.Visible then
   pin.Position=UDim2.fromOffset(p.X,p.Y)
   Icons.apply(pinIcon,pictureOf(attr("GoalIcon") or ""))
@@ -440,6 +481,7 @@ shop.AnchorPoint=Vector2.one*.5
 shop.Position=UDim2.fromScale(.5,.5)
 shop.Visible=false
 shop.Active=true
+table.insert(dialogs,shop)
 outline(shop,line,2)
 local shopScale=Instance.new("UIScale",shop)
 icon(shop,"Icon",18,13,32,"Market").ImageColor3=amber
@@ -565,7 +607,7 @@ RunService.Heartbeat:Connect(function()
  local market=map:FindFirstChild("Market")
  local till=market and market:FindFirstChild("Checkout")
  if shop.Visible and (not root or not till or (root.Position-till.Position).Magnitude>13) then shop.Visible=false end
- local open=shop.Visible or picker.Visible or attr("Running")~=nil
+ local open=modal() or attr("Running")~=nil
  local quadAt=if c and c.Anchored and root then (root.Position-c.Position).Magnitude else math.huge
  local store=f and f:FindFirstChild("Store")
  local shelfAt=if store and root then (root.Position-store.Position).Magnitude else math.huge
@@ -600,7 +642,7 @@ RunService.PreRender:Connect(function()
  local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
  local atStation=active~=nil and active:GetAttribute("WMStation")~=nil
  local carrying=stage~="Holzpaket" and (attr("Hand") or 0)>0 and stage~=nil and (attr("HandItems") or ""):find(stage,1,true)~=nil
- value.Visible=stage~=nil and material~=nil and work~=nil and (atStation or carrying) and not (hum and hum.SeatPart) and not shop.Visible and not picker.Visible
+ value.Visible=stage~=nil and material~=nil and work~=nil and (atStation or carrying) and not (hum and hum.SeatPart) and not modal()
  if not value.Visible then return end
  -- Below the player list on a monitor, under the other panels on a narrow phone.
  value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then 4 else 170)
@@ -617,6 +659,7 @@ picker.AnchorPoint=Vector2.one*.5
 picker.Position=UDim2.fromScale(.5,.5)
 picker.Visible=false
 picker.Active=true
+table.insert(dialogs,picker)
 outline(picker,line,2)
 local fit=Instance.new("UIScale",picker)
 icon(picker,"Globe",16,13,30,"Globe").ImageColor3=amber
@@ -624,12 +667,115 @@ local heading=label(picker,"Title",56,13,210,30,21,ivory)
 local dismiss=closer(picker,274,9)
 local apply=block(picker,"Confirm",16,252,298,48,blue,12,"TextButton")
 local applyText=label(apply,"Text",10,8,278,32,18,ivory,center)
+-- Skipping the tutorial costs the remaining bonuses, so it asks first.
+local ask=block(gui,"SkipGuide",0,0,360,176,ink,18)
+ask.AnchorPoint=Vector2.one*.5
+ask.Position=UDim2.fromScale(.5,.5)
+ask.Visible=false
+ask.Active=true
+table.insert(dialogs,ask)
+outline(ask,line,2)
+local askScale=Instance.new("UIScale",ask)
+local askTitle=label(ask,"Title",20,16,320,30,21,ivory)
+local askLoss=label(ask,"Loss",20,56,232,34,15,mute)
+askLoss.TextWrapped=true
+local askSum=label(ask,"Sum",256,58,84,30,20,red,right)
+local askStay=block(ask,"Stay",20,108,184,50,blue,12,"TextButton")
+local askStayText=label(askStay,"Text",8,9,168,32,17,ivory,center)
+local askSkip=block(ask,"Skip",214,108,126,50,deep,12,"TextButton")
+local askSkipText=label(askSkip,"Text",8,9,110,32,15,mute,center)
+askStay.Activated:Connect(function() ask.Visible=false end)
+askSkip.Activated:Connect(function() ask.Visible=false skipRemote:FireServer() end)
+guideSkip.Activated:Connect(function()
+ if modal() then return end
+ askTitle.Text=t("skipTitle") askLoss.Text=t("skipLoss")
+ askSum.Text="$ "..(attr("GuideLeft") or 0)
+ askStayText.Text=t("stay") askSkipText.Text=t("skip")
+ ask.Visible=true
+end)
+
+-- Company: two words and a colour, shown on the board at the entrance
+local firmBox=block(gui,"CompanyDialog",0,0,392,330,ink,18)
+firmBox.AnchorPoint=Vector2.one*.5
+firmBox.Position=UDim2.fromScale(.5,.5)
+firmBox.Visible=false
+firmBox.Active=true
+table.insert(dialogs,firmBox)
+outline(firmBox,line,2)
+local firmScale=Instance.new("UIScale",firmBox)
+local firmTitle=label(firmBox,"Title",20,13,290,30,21,ivory)
+closer(firmBox,336,9).Activated:Connect(function() firmBox.Visible=false end)
+local board=block(firmBox,"Board",16,58,360,64,blue,10)
+local boardText=label(board,"Text",14,10,332,44,28,ivory,center)
+local pick={1,1,1}
+local words={}
+local swatches={}
+local function drawFirm()
+ board.BackgroundColor3=hex(Company.colors[pick[3]])
+ boardText.Text=Company.name(pick[1],pick[2])
+ boardText.TextColor3=Company.ink(pick[3])
+ words[1].Text=Company.first[pick[1]] words[2].Text=Company.second[pick[2]]
+ for i,s in swatches do s.Color=if i==pick[3] then ivory else ink end
+end
+for i,list in {Company.first,Company.second} do
+ local x=16+(i-1)*184
+ words[i]=label(firmBox,"Word"..i,x+46,132,84,44,16,ivory,center)
+ for side,step in {-1,1} do
+  local b=block(firmBox,"Step"..i..side,if step<0 then x else x+132,132,44,44,deep,11,"TextButton")
+  icon(b,"Arrow",11,11,22,"Arrow").Rotation=step*90
+  b.Activated:Connect(function() pick[i]=(pick[i]-1+step)%#list+1 drawFirm() end)
+ end
+end
+for i,color in Company.colors do
+ local b=block(firmBox,"Color"..i,16+(i-1)*46,188,38,38,hex(color),19,"TextButton")
+ swatches[i]=outline(b,ink,3)
+ b.Activated:Connect(function() pick[3]=i drawFirm() end)
+end
+local random=Random.new()
+local mix=block(firmBox,"Shuffle",16,260,130,52,deep,12,"TextButton")
+icon(mix,"Icon",10,15,22,"Recover").ImageColor3=amber
+local mixText=label(mix,"Text",38,11,84,30,15,ivory)
+local function shuffle()
+ pick[1]=random:NextInteger(1,#Company.first) pick[2]=random:NextInteger(1,#Company.second)
+ drawFirm()
+end
+mix.Activated:Connect(shuffle)
+local firmSave=block(firmBox,"Save",156,260,220,52,blue,12,"TextButton")
+local firmSaveText=label(firmSave,"Text",10,10,200,32,18,ivory,center)
+firmSave.Activated:Connect(function()
+ firmBox.Visible=false
+ companyRemote:FireServer(pick[1],pick[2],pick[3])
+end)
+local function openFirm()
+ if modal() then return end
+ local a,b,c=(attr("Company") or ""):match("^(%d+)|(%d+)|(%d+)$")
+ if a and Company.valid(tonumber(a),tonumber(b),tonumber(c)) then
+  pick={tonumber(a),tonumber(b),tonumber(c)} drawFirm()
+ else shuffle() end
+ firmTitle.Text=t("company") mixText.Text=t("shuffle") firmSaveText.Text=t("confirm")
+ firmBox.Visible=true
+end
+firm.Activated:Connect(openFirm)
+-- Offered once per visit after the tutorial, as long as there is no company yet.
+local offered=false
+local function offerFirm()
+ local step=attr("Guide")
+ if offered or attr("Company") or (step~=0 and step~=6) or attr("LanguageConfirmed")==false then return end
+ offered=true
+ task.wait(2.5)
+ while modal() do task.wait(.5) end
+ if not attr("Company") then openFirm() end
+end
+player:GetAttributeChangedSignal("WMGuide"):Connect(offerFirm)
+task.spawn(offerFirm)
 local selected=lang
 local choices={}
 local function fitDialogs()
  local size=gui.AbsoluteSize
  shopScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/322)
  fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/312)
+ askScale.Scale=math.min(1,(size.X-18)/360)
+ firmScale.Scale=math.min(1,(size.X-18)/392,(size.Y-10)/330)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()

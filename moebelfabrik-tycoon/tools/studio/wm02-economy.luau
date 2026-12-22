@@ -37,6 +37,8 @@ M.stations=table.freeze({
 })
 -- Dealer value per stage for a normal and a large package.
 local values={Bausatz={42,85},Geschliffen={50,100},Rohhocker={62,125},Fertig={80,160},Karton={97,195}}
+-- One-time help for the first sale of each stage in the tutorial. It pays for the next station as long as nothing else is bought.
+M.bonus=table.freeze({10,15,40,35,50})
 local ranks={Holzpaket=1}
 for i,id in M.order do ranks[M.stations[id].to]=i+1 end
 -- State knows no sanded stage and no supplies. The package id carries both: LargeSanded12, NormalScrews7.
@@ -222,6 +224,12 @@ local function goods(p)
  for _,b in p.batches do if ranks[M.stage(b)] then return true end end
  return false
 end
+-- Same rule as in M.act: without goods the reserve stays untouched.
+function M.affordable(s,price)
+ local p=s.profile
+ return p.money>=price and (goods(p) or p.money-price>=M.RESERVE)
+end
+function M.hasGoods(s) return goods(s.profile) end
 -- The package the owner is dealing with: at a station, in the hand, or wood for the next cut.
 function M.info(p)
  local b
@@ -304,6 +312,7 @@ local function supplied(s,kind)
  end
  return n
 end
+function M.supplied(s,kind) return supplied(s,kind) end
 -- What the owner can do at a station. action is the id for M.act, source tells whether the ATV must be near.
 function M.station(s,id)
  local st=M.stations[id]
@@ -335,7 +344,8 @@ function M.act(s,owner,id,now)
  for key,b in s.profile.batches do p.batches[key]=table.clone(b) end
  local stock=table.clone(s.stock)
  local order,job=M.orders[id],jobs[id]
- local payout,due
+ local payout,due,bonus
+ local guide=s.progress.guide
  -- Without goods the money for a large wood package stays untouched.
  local function pay(price)
   if p.money<price then return "Cash" end
@@ -344,6 +354,10 @@ function M.act(s,owner,id,now)
  end
  if id=="Starter" then
   if s.started then return false,"Owned" end
+  guide=1
+ elseif id=="SkipGuide" then
+  if not guide or guide<1 or guide>5 then return false,"Invalid" end
+  guide=0
  elseif not s.started then return false,"Start"
  elseif M.prices[id] then
   if not M.available(s,id) then return false,"Locked" end
@@ -425,16 +439,23 @@ function M.act(s,owner,id,now)
   if not b then return false,"NeedCut" end
   p.batches[b.id]=nil
   payout=value
-  p.money+=payout
+  -- A sale further down the line completes the sales before it. Their bonuses are not paid.
+  local n=ranks[M.stage(b)]-1
+  if guide and guide>=1 and n>=guide then
+   bonus=M.bonus[n]
+   guide=n+1
+  end
+  p.money+=payout+(bonus or 0)
  else return false,"Invalid" end
  p.revision+=1
  local ok,reason=State.validate(p)
  assert(ok,reason)
  s.profile=p
  s.stock=stock
+ s.progress.guide=guide
  if due then s.due=due end
  if id=="Starter" then s.started=true end
  if M.prices[id] then s.built[id]=true s.count+=1 end
- return true,id,payout
+ return true,id,payout,bonus
 end
 return table.freeze(M)

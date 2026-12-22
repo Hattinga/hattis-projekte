@@ -8,7 +8,8 @@ local Equipment = require(script.Parent.Equipment)
 export type WorkerHire = {revision: number, price: number, assigned: boolean?, route: string?}
 export type BeltPermit = {revision: number, price: number, sourceId: string, targetId: string, stopped: boolean?}
 export type Progress = {version: number, selectedRecipeId: string, selectedRecipeVersion: number,
-	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?,
+	guide: number?, company: {first: number, second: number, color: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -19,11 +20,12 @@ Profiles.PROGRESS_VERSION = 1
 local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
-	equipment=true, language=true, buildStage=true, yard=true}
+	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
+local COMPANY_FIELDS = {first=true, second=true, color=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
 	INITIALIZED="Fehlendes Profil bestätigt und Startmuster erstellt; noch nicht gespeichert oder freigegeben.",
@@ -77,6 +79,16 @@ local function validate(data: any, ownerUserId: number): string?
 	-- SYS-01: absent until the starter kit is collected. The build catalogue checks names and order.
 	if progress.language~=nil and not table.find({"en","de","es","fr","pt","it","pl"}, progress.language) then
 		return "INVALID_PROGRESS"
+	end
+	-- R0-02: absent on older saves. 1 to 5 is the tutorial sale that comes next, 6 finished, 0 skipped.
+	local guide=progress.guide
+	if guide~=nil and guide~=0 and (not positiveInteger(guide) or guide>6) then return "INVALID_PROGRESS" end
+	local company=progress.company
+	if company~=nil then
+		if not record(company, COMPANY_FIELDS) then return "INVALID_PROGRESS" end
+		for key in COMPANY_FIELDS do
+			if not positiveInteger(company[key]) or company[key]>99 then return "INVALID_PROGRESS" end
+		end
 	end
 	local yard=progress.yard
 	if yard~=nil then
