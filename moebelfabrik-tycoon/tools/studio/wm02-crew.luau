@@ -137,6 +137,7 @@ local function jack(s,c)
   p.CFrame=c.root.CFrame*at*src.CFrame
   local w=Instance.new("Weld")
   w.Part0=c.root w.Part1=p w.C0=at*src.CFrame w.Parent=p
+  p.CastShadow=false
   p.Parent=group
  end
  local hum=c.model:FindFirstChildOfClass("Humanoid")
@@ -184,6 +185,7 @@ local function dress(s,c,model)
  c.model=model c.root=root
  if M.porters[c.id] then jack(s,c) end
  pose(s,c,c.at)
+ for _,o in model:GetDescendants() do if o:IsA("BasePart") then o.CastShadow=false end end -- they stay under the roof
  model.Parent=s.folder
 end
 -- Figures load one after the other. Until then the station simply waits.

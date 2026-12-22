@@ -15,6 +15,10 @@ local Ranks=require(script.Ranks)
 local sessions,joining,saves={},{},{}
 local order={"West","Heide","Hang","Au","Muehle","Sued"}
 local kit=game.ServerStorage.OP_Plot
+-- The sun hardly reaches anything under the roofs. Only shells, yard, villa and vehicles cast shadows, machines, goods and crew do not.
+local function noShadow(root) for _,o in root:GetDescendants() do if o:IsA("BasePart") then o.CastShadow=false end end end
+noShadow(templates.Cargo) noShadow(templates.Lift)
+local outside={Base=true,Fence=true,Yard=true,Left=true,Right=true,Back=true,Front=true,Roof=true,Gate=true,Posts=true,Plants=true,Trim=true,Skylights=true,Statue=true}
 local markers={
  Starter={-12,-14},
  Base={-24,-16},
@@ -480,6 +484,7 @@ function construct(s,id)
  brand(s,group)
  if id=="Starter" then brand(s,s.rig) end
  if id=="Starter" or id=="KRoof" then signboard(s) end
+ if not (outside[id] or villa[id] or id:match("^H%d%u%l+$") and not id:find("Lights") or id:match("^[ZK]%u%l+$") and (id:find("Walls") or id:find("Roof")) or id:find("^Dock")) then noShadow(group) end
  group.Parent=s.folder
  -- The store shows the best piece the factory makes.
  local fine=id:match("^(%u%l+)Lux$")
