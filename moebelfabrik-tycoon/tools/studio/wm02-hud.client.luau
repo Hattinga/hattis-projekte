@@ -414,7 +414,7 @@ RunService.PreRender:Connect(function()
    table.insert(taken,pt)
    info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
    -- The worker is in the picture, so the sign only names the station.
-   info.heading.Text=(t(pr.Parent.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""))
+   info.heading.Text=(t(pr.Parent.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""):gsub("^"..t("upgrade").." · ",""))
    info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
    info.cost.TextColor3=if info.price>(attr("Money") or 0) then red else amber
    info.tag.Visible=true

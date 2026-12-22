@@ -16,6 +16,7 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 
 - **D08 · Gültig.** [Variante B](ART.md) ist nach der Überarbeitung von Quad und Maschinen am 17.12.2026 für die Serie freigegeben (O01).
 - **D09 · Gültig.** [Mitarbeiter](FERTIGUNG.md) verwenden Freundesavatare. Die Größenfigur bleibt eine reine Maßhilfe.
+- **D10 · Gültig, 22.12.2026.** Halle 1 behält eine automatische Linie. Rückband und Laufwege lassen keinen zweiten Platz, er liegt in [Halle 2](R201.md).
 
 ## Offene Entscheidungen nach spätestem Klärungstermin
 
@@ -25,8 +26,8 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 | O03 | SYS-01 | Profilmigration und Verhalten bei fehlendem Freundesavatar klären. Vorschlag für die Figur ist ein neutrales Ersatzmodell. |
 | O04 | R0-01 | Preise, Verbräuche, Zeit, Belohnungen und Schutz vor Zahlungsunfähigkeit testen. Ziel ist eine spielbare erste Fahrt auch bei übersprungenem Tutorial. |
 | O05 | R1-01 | Restware bei Linienverkauf. Linien sind nicht einzeln verkäuflich, beim Neustart verfällt Ware nach Rückfrage, siehe [RB-01](RB01.md). Vorschlag für umbaubare Linienplätze bleibt ein Verkaufsstopp bis zur Räumung. |
-| O06 | je Lauf | Für R0 festgelegt in [RB-01](RB01.md). Offen sind Pflichtkäufe, Geldziele und Edelsteine der Läufe R1 bis R4. |
-| O07 | R1-01 | Kleiner Lkw vor eigenem Stapler. Vorschlag ist die manuelle Entnahme einzelner Großpakete am Hof mit E und eine eigene Interaktion für die leere Palette. Ganze beladene Paletten erst mit Stapler einlagern. Freischaltung der zweiten Automatik festlegen. |
-| O08 | R1-01 | Vorab prüfen, wie Fertigware bis zum Zentrallager lokal gesammelt wird. Vorläufig lokales Fertigwarenregal bereits in R1 einplanen. Anzahl der Logistikkräfte in Lasttests bestimmen. |
+| O06 | je Lauf | R0 in [RB-01](RB01.md), R1 in [R1-01](R101.md), R2 in [R2-01](R201.md). Offen sind R3 und R4. |
+| O07 | erledigt | Kleiner Lkw entlädt und lädt mit eigener Ladebordwand, siehe [R1-01](R101.md) und [T08](../evidence/R101.md). Zweite Automatik ab Stufe 2 in Halle 2, siehe [R2-01](R201.md). |
+| O08 | erledigt für R1 | Fertigware sammelt sich auf der Palette und im vorhandenen Regal, eine Logistikkraft ist noch nicht nötig. |
 
 Bei Änderungen eine neue ID mit Datum, Anlass, Entscheidung und Folgen anlegen. Den Vorgänger als abgelöst kennzeichnen und verlinken. Fachregel und Tests im selben Schritt aktualisieren. Ein einzelner Antwortbuchstabe ohne zugehörige Frage ist kein Beleg.

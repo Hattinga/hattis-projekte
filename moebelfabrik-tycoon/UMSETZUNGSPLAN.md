@@ -22,8 +22,8 @@
 | R0-02 | Gameplay | Fünf Stationen, Baufortschritt, Tutorial, Firmenidentität | Vom Erstbeitritt bis zum verkauften Hocker einschließlich Überspringen, T05 |
 | R0-03 | Gameplay | Zweite Linie, Stuhl, Mitarbeiter, sichtbare Regale, Pickup und Van | T06, Lagerbestand nach Wiedereinstieg unverändert |
 | RB-01 | Gameplay | Fortschrittsprüfung, Reset, Gems und permanente Freischaltungen | T07 vor und nach gespeichertem Übergang R0 → R1 |
-| R1-01 | Gameplay | Automatik, Tisch, Sammelband, erstes Büro und Palettenbetrieb | T08, erste Palette ohne spätere Freischaltung entladbar |
-| R2-01 | Gameplay | Zweite Halle, Schrank, Maschinen und Büro II, Stapler und Lkw | T09, zwei Hallen gleichzeitig unter Last |
+| [R1-01](docs/evidence/R101.md) | Gameplay | Automatik, Tisch, Sammelband, erstes Büro und Palettenbetrieb | T08, erste Palette ohne spätere Freischaltung entladbar |
+| [R2-01](docs/design/R201.md) | Gameplay | Zweite Halle, Schrank, Maschinen und Büro II, Stapler und Lkw | T09, zwei Hallen gleichzeitig unter Last |
 | R3-01 | Gameplay | Dritte Halle, Sofa, Vitrine, Zentrallager, Docks und Palettierung | T10, Rückstau und Palettenwechsel ohne Warenverlust |
 | R4-01 | Gameplay | Vierte Halle, Möbelmarkt, Lieferungen, Fuhrpark und Fahrer | T11, Wareneingang und Kundenbetrieb parallel |
 | R5-01 | Gameplay | Nachbestellung, Luxusprogramm, Prestige und Ranglisten | T12, Endausbau ohne weiteren Pflichtreset spielbar |
