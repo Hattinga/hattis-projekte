@@ -50,15 +50,19 @@ local function rate(s) -- dollars per second, and what limits it
  end
  return r,car,units/cap
 end
+local out={}
+-- Second pass: two hours a day, every daily and weekly target claimed, one masterpiece in twenty.
+for _,extra in {false,true} do
+table.insert(out,if extra then "with target gems and masterpieces" else "restart gems only")
 local s=M.new(123) s.started=true
-local out,total={},0
+local total=0
 for run=0,5 do
  local time,log=0,{} s.started=true s.profile.money=100
  local longest,what=0,""
  while true do
   local pick for id in M.prices do if M.available(s,id) and (not pick or M.prices[id]<M.prices[pick] or M.prices[id]==M.prices[pick] and id<pick) then pick=id end end
   if not pick then break end
-  local r=rate(s) local wait=math.max(0,M.prices[pick]-s.profile.money)/r
+  local r=rate(s)*(if extra then 1.025 else 1) local wait=math.max(0,M.prices[pick]-s.profile.money)/r
   if wait>longest then longest,what=wait,pick end
   time+=wait s.profile.money=math.max(s.profile.money,M.prices[pick])-M.prices[pick] s.built[pick]=true s.count+=1
  end
@@ -67,9 +71,10 @@ for run=0,5 do
  total+=time
  table.insert(out,("run %d: built %.1f h, restart %.1f h, sum %.1f h | $%d/h with %s %d%% full | longest wait %.0f min %s"):format(run,built/3600,time/3600,total/3600,r*3600,car,full*100,longest/60,what))
  if need then
-  local rb=table.clone(M.legacy(s)) rb.run=run+1 rb.gems+=need.gems rb.goals={} s=M.new(123) s.progress.rebirth=rb s.started=true
+  local rb=table.clone(M.legacy(s)) rb.run=run+1 rb.gems+=need.gems+(if extra and run>0 then math.floor(time/7200)*3*M.targetGems.Day[run]+math.floor(time/50400)*3*M.targetGems.Week[run] else 0) rb.goals={} s=M.new(123) s.progress.rebirth=rb s.started=true
   local more=true while more do more=false for _,id in {"Sale","Crew","Hands","Start"} do local lv=(M.legacy(s).perks[id] or 0)+1 if M.perks[id].cost[lv] and M.perk(s,123,id,lv) then more=true end end end
  end
  task.wait()
+end
 end
 return table.concat(out,"\n")

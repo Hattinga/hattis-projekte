@@ -59,9 +59,9 @@ return function(M,h)
  end
  -- Voluntary targets from the first restart on. Progress is the growth of the totals since the start of the period.
  M.targetKeys=table.freeze({"sold","produced","revenue"})
- -- Goals of a day per run, about half an hour of work. A week asks for five times as much.
+ -- Goals of a day per run, about a quarter of an hour at the average income. A week asks for five times as much.
  -- Before the last run a week brings fewer gems, because the restarts pay gems as well.
- M.targets=table.freeze({{10,20,2000},{20,50,5000},{30,100,12000},{60,200,30000},{100,500,150000}})
+ M.targets=table.freeze({{10,20,4000},{20,50,10000},{30,100,25000},{60,200,60000},{100,500,150000}})
  M.targetGems=table.freeze({Day={1,1,1,1,1},Week={2,2,2,2,5}})
  local field={Day="d",Week="w"}
  -- New day or week in UTC, weeks start on Monday. True when a period began.
