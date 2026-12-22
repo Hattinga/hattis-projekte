@@ -1,6 +1,9 @@
 -- WM-02: reuse the physical chassis and steerable axles. Park until the owner sits.
 local templates=game.ServerStorage.WM02Templates
 local V={}
+-- Hall shelf against the left wall, front towards the hall. Waist height fills first.
+local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
+local levels={1,2,0,3}
 local function weld(p,root)
  p.Massless=true p.CanCollide=false p.CanTouch=false p.CanQuery=false
  p.Anchored=false
@@ -111,6 +114,9 @@ function V.display(s)
   local anchor,cf
   if slot=="Bench" or slot=="Output" then
    cf=s.plot:GetPivot()*CFrame.new((if slot=="Bench" then -36 else -34.15)/.28,(if slot=="Bench" then 1.01 else .85)/.28,6/.28)
+  elseif slot:sub(1,5)=="Shelf" then
+   local n=tonumber(slot:sub(6,6))-1
+   cf=s.plot:GetPivot()*rack*CFrame.new(((n%2-.5)*.76+offset)/.28,(.243+.53*levels[n//2+1])/.28,0)
   elseif slot:sub(1,4)=="Hand" then
    anchor=char and char:FindFirstChild("HumanoidRootPart")
    if not anchor then continue end

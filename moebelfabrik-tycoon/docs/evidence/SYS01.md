@@ -26,6 +26,19 @@ Abbruch während des Zuschnitts und Wiedereinstieg mit 40 Dollar, Normal4 und No
 
 [Zwei-Client-Test](../../tools/studio/wm02-test-multiplayer.luau) im Bereich QA_LANG_MP_2212C bestanden. Player1 konnte am fremden Quad kein Paket nehmen. Player2 entnahm das große Paket und lud es wieder auf. Die Prüfung verglich die Teile mit der Blender-Vorlage und kontrollierte die Befestigung an Figur bzw. Fahrgestell. Bucht und Profil wurden beim Verlassen freigegeben, 40 Dollar gespeichert. Die temporären Skripte wurden entfernt und der normale Speicherbereich wiederhergestellt. Ausgangsversion 194, anschließend privat gespeichert.
 
-Offen bleiben ein eigenständiges Regalfach über die Werkbank hinaus, reale Altprofilkopien, Sprachübernahme beim späteren Rebirth und Geräteprüfung. Die Tests verwendeten isolierte Testprofile und simulierte Altstände. Keine Veröffentlichung.
+## T03 · Regalfach
+
+22.12.2026, Version 209. Das Lagerregal ist der 22. Baukauf (12 $, nach dem Fundament). Modell aus AS-04, bereits früher hochgeladen, jetzt Teil von `ServerStorage.OP_Plot`. Acht Fächer mit je zwei Einheiten, also ein großes oder zwei normale Pakete je Fach. E lagert ein, solange die Hand etwas trägt, sonst nimmt E Ware heraus: Holz, bei belegter Werkbank Bretter. Liegt beides im Regal, bietet ein zweiter Knopf die andere Sorte an.
+
+- [Wirtschaftstest](../../tools/studio/wm02-test-economy.luau): 220 Schritte bestanden, darunter volles Regal, gemischte Größen, fremder Besitzer und Bestandssumme.
+- [Speichertest](../../tools/studio/wm02-test-save.luau) mit simulierten Ausfällen: 19 von 20 Prüfungen im Gesamtlauf bestanden. Die letzte scheiterte an veralteten Testdaten (Regalware ohne Regal, wird richtig abgelehnt). Testdaten korrigiert und diese Prüfung einzeln bestanden, Gesamtlauf danach nicht wiederholt. Profile ohne Regalfächer behalten alles und bekommen leere Fächer.
+- Play-Test im Bereich `QA_T03_1797928771`, Testguthaben 1.000 $: zwei Anfragen mit derselben Revision im Abstand von 620 ms buchen einmal, beim Einlagern wie beim Herausnehmen. Anfrage vom Baumarkt aus und ungültige Werte wirkungslos. Bei 15 von 16 bleibt ein großes Paket in der Hand. Holz per Mausklick entnommen, während E Bretter anbot.
+- Wiedereinstieg mit 14 Einheiten im Regal, 2 in der Hand, fertigem Zuschnitt und 463 $ unverändert, neun Pakete sichtbar. In der gebauten Halle berührt das Regal weder Wand noch Einrichtung.
+
+![Volles Regal mit Auswahl](SYS01-Shelf.jpg)
+
+Für den Test wurde die Figur versetzt, nicht gelaufen. Nicht geprüft: zwei Clients am Regal, Handy. Holz und Bretter sehen als Paket noch gleich aus. Liegen normale und große Holzpakete im Regal, bestimmt die Fachreihenfolge, welches zuerst kommt.
+
+Offen bleiben reale Altprofilkopien, Sprachübernahme beim späteren Rebirth und Geräteprüfung. Die Tests verwendeten isolierte Testprofile und simulierte Altstände. Keine Veröffentlichung.
 
 Neuer Spielstand zum Testen: Attribut `WMSaveScope` am Workspace auf einen neuen Namen setzen.

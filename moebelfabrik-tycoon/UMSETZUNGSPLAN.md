@@ -17,7 +17,7 @@
 | WM-02F | Blender und QA | [Geometrieprüfung](assets/wm02/audit/) | Sichtbare Überschneidungen prüfen und betroffene Modelle ersetzen |
 | WM-02G | Studio und QA | [Mehrspieler und Wegführung](docs/evidence/WM02G.md) | Zwei Clients, Hofrechte, Buchtwechsel, Fahrtrichtung und Restweg |
 | WM-02H | Studio und QA | [Quad und Einparken](docs/evidence/WM02H.md) | Fahrzeitvergleich je Hof, Kurvenstabilität, Bremshinweis und belegte Buchten |
-| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand und Paketübergaben geprüft](docs/evidence/SYS01.md), Regalfach und reale Altprofilkopien offen |
+| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand, Paketübergaben und Regalfach geprüft](docs/evidence/SYS01.md), Regal mit zwei Clients und reale Altprofilkopien offen |
 | R0-01 | Gameplay | Einkauf, Transport, animierter Zuschnitt, Zwischenverkauf | Eine vollständige erste Runde ohne Hilfsbefehle, T04 |
 | R0-02 | Gameplay | Fünf Stationen, Baufortschritt, Tutorial, Firmenidentität | Vom Erstbeitritt bis zum verkauften Hocker einschließlich Überspringen, T05 |
 | R0-03 | Gameplay | Zweite Linie, Stuhl, Mitarbeiter, sichtbare Regale, Pickup und Van | T06, Lagerbestand nach Wiedereinstieg unverändert |

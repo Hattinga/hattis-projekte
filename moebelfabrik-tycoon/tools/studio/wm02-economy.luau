@@ -4,18 +4,26 @@ local M={}
 M.prices=table.freeze({
  Base=15,Left=10,Right=10,Back=12,Front=18,Roof=25,Fence=12,Yard=15,
  LeftGlass=6,RightGlass=6,FrontGlass=6,BackGlass=6,Trim=8,Safety=5,
- Lights=10,Skylights=12,Fans=9,Gate=15,Posts=10,Plants=8,Lines=5
+ Lights=10,Skylights=12,Fans=9,Gate=15,Posts=10,Plants=8,Lines=5,Shelf=12
 })
 local needs={
  Base={},Fence={},Yard={},Left={"Base"},Right={"Base"},Front={"Base"},Back={"Base"},
  Roof={"Left","Right","Front","Back"},LeftGlass={"Left"},RightGlass={"Right"},
  FrontGlass={"Front"},BackGlass={"Back"},Trim={"Front"},Safety={"Front"},
  Gate={"Roof"},Lights={"Roof"},Skylights={"Roof"},Fans={"Roof"},
- Posts={"Yard"},Plants={"Yard"},Lines={"Yard"}
+ Posts={"Yard"},Plants={"Yard"},Lines={"Yard"},Shelf={"Base"}
 }
 M.total=0
 for id in M.prices do assert(needs[id]) M.total+=1 end
 local places={Rack="VehicleSlot",Rack2="VehicleSlot",Hand="Carrier",Hand2="Carrier",Bench="StationProcess",Output="StationOutput"}
+-- A compartment holds two units: one large package or two normal ones, each in its own slot.
+local slots={Hand={{"Hand","Hand2"}},Rack={{"Rack","Rack2"}},Shelf={}}
+for i=1,8 do
+ local pair={"Shelf"..i.."_1","Shelf"..i.."_2"}
+ slots.Shelf[i]=pair
+ for _,id in pair do places[id]="RawStore" end
+end
+M.shelfUnits=#slots.Shelf*2
 function M.new(owner)
  local p=State.newProfile(owner)
  p.money=100
@@ -35,7 +43,12 @@ end
 -- Returns nil for unknown parts or parts without their foundation. The caller must not save then.
 function M.unpack(data,now)
  local p=data.state
- for id in places do if not p.locations[id] then return nil end end
+ for id,kind in places do
+  if p.locations[id] then continue end
+  -- Saves from before the shelf only lack its empty slots.
+  if id:sub(1,5)~="Shelf" then return nil end
+  p.locations[id]=State.newLocation(id,kind,1,{"Holzpaket","Bausatz"})
+ end
  local yard=data.progress.yard
  local s={profile=p,started=yard~=nil,built=if yard then yard.built else {},count=0,progress=data.progress}
  for id in s.built do
@@ -45,33 +58,44 @@ function M.unpack(data,now)
  end
  if not s.started and next(p.batches) then return nil end
  -- An interrupted cut starts again. The wood is still on the bench.
- for _,b in p.batches do if b.locationId=="Bench" then s.due=now+State.SAW.durationSeconds end end
+ for _,b in p.batches do
+  if b.locationId=="Bench" then s.due=now+State.SAW.durationSeconds end
+  if b.locationId:sub(1,5)=="Shelf" and not s.built.Shelf then return nil end
+ end
  return s
 end
 -- Each physical package has one stable id and exactly one State location.
-local slots={Hand={"Hand","Hand2"},Rack={"Rack","Rack2"}}
 local function at(p,slot)
  for _,b in p.batches do if b.locationId==slot then return b end end
 end
 function M.units(b)
  return if b.id:sub(1,6)=="Normal" then 1 else 2
 end
-function M.used(p,place)
+local function filled(p,pair)
  local used=0
- for _,slot in slots[place] do
+ for _,slot in pair do
   local b=at(p,slot)
   if b then used+=M.units(b) end
  end
  return used
 end
-local function free(p,place,units)
- if M.used(p,place)+units>2 then return nil end
- for _,slot in slots[place] do if not at(p,slot) then return slot end end
+function M.used(p,place)
+ local used=0
+ for _,pair in slots[place] do used+=filled(p,pair) end
+ return used
 end
-function M.find(p,place,stage)
- for _,slot in slots[place] do
-  local b=at(p,slot)
-  if b and (not stage or b.stage==stage) then return b end
+local function free(p,place,units)
+ for _,pair in slots[place] do
+  if filled(p,pair)+units>2 then continue end
+  for _,slot in pair do if not at(p,slot) then return slot end end
+ end
+end
+function M.find(p,place,stage,limit)
+ for _,pair in slots[place] do
+  for _,slot in pair do
+   local b=at(p,slot)
+   if b and (not stage or b.stage==stage) and M.units(b)<=(limit or 2) then return b end
+  end
  end
 end
 function M.load(s)
@@ -79,7 +103,19 @@ function M.load(s)
  if at(p,"Bench") then return "Busy" end
  if at(p,"Output") then return "Ready" end
  if M.find(p,"Hand","Holzpaket") or M.find(p,"Rack","Holzpaket") then return "Wood" end
- return if next(p.batches) then "Cut" else "Empty"
+ return if M.find(p,"Hand") or M.find(p,"Rack") then "Cut" else "Empty"
+end
+local takes={ShelfWood="Holzpaket",ShelfCut="Bausatz"}
+-- First and second action at the shelf. Full hands store, a free hand can still take what fits.
+function M.shelf(s)
+ if not s.built.Shelf then return nil,nil end
+ local p=s.profile
+ local room=2-M.used(p,"Hand")
+ local wood=room>0 and M.find(p,"Shelf","Holzpaket",room) and "ShelfWood" or nil
+ local cut=room>0 and M.find(p,"Shelf","Bausatz",room) and "ShelfCut" or nil
+ if at(p,"Bench") or at(p,"Output") then wood,cut=cut,wood end
+ if room<2 then return "ShelfPut",wood or cut end
+ return wood or cut,wood and cut
 end
 function M.available(s,id)
  if s.built[id] then return false end
@@ -121,6 +157,14 @@ function M.act(s,owner,id,now)
   if not b then return false,"Empty" end
   local slot=free(p,target,M.units(b))
   if not slot then return false,"Full" end
+  b.locationId=slot
+ elseif id=="ShelfPut" or takes[id] then
+  if not s.built.Shelf then return false,"Locked" end
+  local put=id=="ShelfPut"
+  local b=if put then M.find(p,"Hand") else M.find(p,"Shelf",takes[id],2-M.used(p,"Hand")) or M.find(p,"Shelf",takes[id])
+  if not b then return false,"Empty" end
+  local slot=free(p,if put then "Shelf" else "Hand",M.units(b))
+  if not slot then return false,if put then "ShelfFull" else "Full" end
   b.locationId=slot
  elseif id=="Saw" then
   if load~="Wood" then return false,"NeedWood" end

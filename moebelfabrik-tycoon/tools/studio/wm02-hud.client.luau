@@ -122,9 +122,10 @@ local function update()
     elseif kind == "Busy" then goal.Text = t("sawing")
     elseif kind == "Cut" and attr("Sale")==0 and (attr("Hand") or 0)>0 then goal.Text=t("stow")
     elseif kind == "Cut" then goal.Text = t("toDealer")
+    elseif (attr("Shelf") or 0) > 0 then goal.Text = t("fromShelf")
     else goal.Text = t("toMarket") end
 end
-for _, key in {"Plot","Money","Count","Total","Hand","Rack","Sale","Bay","Cargo","Starter"} do
+for _, key in {"Plot","Money","Count","Total","Hand","Rack","Shelf","Sale","Bay","Cargo","Starter"} do
     player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 update()
@@ -151,6 +152,7 @@ local function promptText(pr)
     local price=pr:GetAttribute("WMPrice")
     if price then return t(name:sub(1,-4)),if price==0 then t("claim") else t("build").." · $"..price end
     if name=="Work" then return t("bench"),t(if attr("Cargo")=="Ready" then "collect" else "saw") end
+    if name=="Store" then return t("Shelf").." · "..(attr("Shelf") or 0).."/"..(attr("ShelfMax") or 0),t(attr("ShelfMain") or "ShelfEmpty") end
     if name=="Switch" then return t("Gate"),t(if pr.Parent.Parent:GetAttribute("Open") then "close" else "open") end
     if name=="Checkout" then return t("market"),t("buyWood") end
     if pr.Name=="DrivePrompt" then return "Quad",t("ride") end
@@ -400,7 +402,14 @@ RunService.Heartbeat:Connect(function()
  local hand=attr("Hand") or 0
  local rack=attr("Rack") or 0
  transfer.Visible=not shop.Visible and c~=nil and c.Anchored and root~=nil and (root.Position-c.Position).Magnitude<10 and hand+rack>0
- if transfer.Visible then
+ local store=f and f:FindFirstChild("Store")
+ local alt=attr("ShelfAlt")
+ if store and root and alt and not shop.Visible and (root.Position-store.Position).Magnitude<=10
+  and not (transfer.Visible and (root.Position-c.Position).Magnitude<(root.Position-store.Position).Magnitude) then
+  transferId=alt
+  transfer.Text=t(alt)
+  transfer.Visible=true
+ elseif transfer.Visible then
   transferId=if hand>0 then "Stow" else "Take"
   transfer.Text=if hand>0 then (t("stow")) else (t("take"))
  end

@@ -85,6 +85,21 @@ local function run()
  h,d=start()
  check("after crash",h and M.used(d.profile,"Rack")==2)
  h.close()
+ -- Profiles saved before the shelf existed keep everything and gain empty slots.
+ local old=F.db[key].data
+ for id in old.state.locations do if id:sub(1,5)=="Shelf" then old.state.locations[id]=nil end end
+ old.state.money=200
+ h,d=start()
+ check("legacy without shelf",h and M.used(d.profile,"Rack")==2 and d.profile.money==200 and M.used(d.profile,"Shelf")==0)
+ act(d,"Shelf") act(d,"Take") act(d,"ShelfPut") settle(h,d)
+ h.close()
+ h,d=start()
+ check("shelf restored",not lost and d.built.Shelf and M.used(d.profile,"Shelf")==1 and M.used(d.profile,"Rack")==1)
+ F.fault="late" act(d,"ShelfWood") settle(h,d)
+ check("shelf late commit",not lost and M.used(d.profile,"Shelf")==0 and M.used(d.profile,"Hand")==1)
+ act(d,"ShelfPut") h.close()
+ local bad=table.clone(F.db[key].data) bad.progress=table.clone(bad.progress) bad.progress.yard={built={Base=true}}
+ check("goods without shelf",M.unpack(bad,0)==nil)
  -- Failed reads never create or change a profile.
  local writes,raw=F.writes,game.HttpService:JSONEncode(F.db[key])
  F.fault="read"
@@ -97,7 +112,7 @@ local function run()
  e.progress.yard={built={Nope=true}} check("unknown part",M.unpack(e,0)==nil)
  e.progress.yard={built={Base=1}} check("bad value",not P.load(7,function() return e end).ok)
  e.progress.yard=nil check("old profile without yard",P.load(7,function() return e end).ok)
- e.progress.yard={built={Base=true}} check("good yard",P.load(7,function() return e end).ok and M.unpack(e,0).count==1)
+ e.progress.yard={built={Base=true,Shelf=true}} check("good yard",P.load(7,function() return e end).ok and M.unpack(e,0).count==2)
 end
 local ok,err=xpcall(run,debug.traceback)
 root:Destroy()

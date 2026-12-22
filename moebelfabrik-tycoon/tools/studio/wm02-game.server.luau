@@ -33,6 +33,7 @@ local markers={
  Fans={-16,6},
  Gate={-12,-6},
  Fence={-6,-30},
+ Shelf={-36.4,-1.5},
 }
 local solids={
  Base={{-23,2,32,26,.05,-.025}},
@@ -43,6 +44,7 @@ local solids={
  Roof={{-23,2,32.65,26.72,.24,5.96}},
  Fence={{0,44.6,99.2,.12,1.74},{-49.6,0,.12,89.2,1.74},{49.6,0,.12,89.2,1.74},{-14.8,-44.6,69.6,.12,1.74},{38.8,-44.6,21.6,.12,1.74}},
  Yard={{14.8,-44.44,6.6,.53,2.94},{19.55,-44.36,.9,1.25,2.96},{28.45,-44.36,.9,1.25,2.96}},
+ Shelf={{-38.3,-1.5,.7,1.7,2.15}},
  Posts={},
  Plants={{-48.5,0,1.39,83,1.24},{48.5,0,1.39,83,1.24}},
  Starter={{-36,-6,1.68,.94,.9},{-34.19,-6,1.86,.58,.74}},
@@ -245,9 +247,17 @@ local function sync(s)
  for id,pr in s.buttons do showButton(s,id,pr,M.available(s.data,id)) end
  s.saw.Enabled=s.data.started
  s.saw.ActionText=tr(s,if load=="Ready" then "collect" else "saw")
+ local main,alt=M.shelf(s.data)
+ local stock=M.used(s.data.profile,"Shelf")
+ p:SetAttribute("WMShelf",stock)
+ p:SetAttribute("WMShelfMax",M.shelfUnits)
+ p:SetAttribute("WMShelfMain",main)
+ p:SetAttribute("WMShelfAlt",alt)
+ s.shelf.Enabled=s.data.built.Shelf==true
+ s.shelf.ActionText=tr(s,main or "ShelfEmpty")
  local sale=M.find(s.data.profile,"Rack","Bausatz")
  p:SetAttribute("WMSale",if sale then (if M.units(sale)==1 then 42 else 85) else 0)
- local target=if not s.data.started then s.buttons.Starter.Parent.Position elseif load=="Empty" then world.Market.Checkout.Position elseif load=="Cut" and not sale and M.find(s.data.profile,"Hand") then s.rig.Chassis.Position elseif load=="Cut" then world.Dealer:GetAttribute("Bay2") else s.saw.Parent.Position
+ local target=if not s.data.started then s.buttons.Starter.Parent.Position elseif load=="Empty" and stock>0 then s.shelf.Parent.Position elseif load=="Empty" then world.Market.Checkout.Position elseif load=="Cut" and not sale and M.find(s.data.profile,"Hand") then s.rig.Chassis.Position elseif load=="Cut" then world.Dealer:GetAttribute("Bay2") else s.saw.Parent.Position
  p:SetAttribute("WMTarget",target)
  if s.rig then V.display(s) end
  s.last=load
@@ -269,6 +279,7 @@ local function transact(s,id)
   if reason=="Reserve" then say(s.player,"reserve")
   elseif reason=="Cash" then say(s.player,"cash")
   elseif reason=="NeedCut" then say(s.player,"needCut")
+  elseif reason=="ShelfFull" then say(s.player,"shelfFull")
   elseif reason=="Full" then say(s.player,"noRoom")
   else say(s.player,"bring") end
   return
@@ -280,7 +291,8 @@ local function transact(s,id)
   awaitSaw(s)
  elseif id=="Dealer" then say(s.player,"sold",payout)
  elseif id=="Stow" then say(s.player,"loaded")
- elseif id=="Take" or id=="Collect" then say(s.player,"taken")
+ elseif id=="ShelfPut" then say(s.player,"stored")
+ elseif id=="Take" or id=="Collect" or id=="ShelfWood" or id=="ShelfCut" then say(s.player,"taken")
  else say(s.player,"bought") end
  sync(s)
 end
@@ -371,6 +383,12 @@ local function join(p)
   end
   transact(s,if M.load(data)=="Ready" then "Collect" else "Saw")
  end)
+ s.shelf=prompt(folder,"Store",pos(plot,-37.7,-1.5,1.2),tr(s,"Shelf"),"",10)
+ s.shelf:SetAttribute("WMOwner",p.UserId)
+ bind(s.shelf,function(owner)
+  local main=M.shelf(data)
+  if owner==p and main and near(p,s.shelf) then transact(s,main) end
+ end)
  if data.started then construct(s,"Starter") end
  for key in data.built do construct(s,key) end
  sync(s)
@@ -420,6 +438,10 @@ end)
 shopRemote.OnServerEvent:Connect(function(p,id,ticket)
  local s=sessions[p]
  if not s or not s.rig or type(id)~="string" then return end
+ if id=="ShelfPut" or id=="ShelfWood" or id=="ShelfCut" then
+  if type(ticket)=="number" and ticket==p:GetAttribute("WMTransferRevision") and near(p,s.shelf) then transact(s,id) end
+  return
+ end
  if id=="Stow" or id=="Take" then
   if type(ticket)~="number" or ticket~=p:GetAttribute("WMTransferRevision") then return end
   local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")

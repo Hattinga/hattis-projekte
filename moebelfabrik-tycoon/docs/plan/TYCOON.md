@@ -9,6 +9,7 @@ Studio und Gameplay betreuen die Käufe, Blender liefert die einzeln schaltbaren
 | Bedingung | Einzeln kaufbar |
 | --- | --- |
 | Startpaket | Fundament 15, Zaun 12, Hofzufahrt 15 |
+| Fundament | Lagerregal 12 |
 | Fundament | Wand links 10, rechts 10, hinten 12, Torfront 18 |
 | Jeweilige Wand | Fenster pro Seite 6 |
 | Torfront | Holzfassade 8, Schutzpoller 5 |
@@ -16,7 +17,7 @@ Studio und Gameplay betreuen die Käufe, Blender liefert die einzeln schaltbaren
 | Dach | Bedienbares Sektionaltor 15, Hallenlicht 10, Oberlichter 12, Lüfter 9 |
 | Hofzufahrt | Außenlampen 10, Hecken 8, Bodenmarkierungen 5 |
 
-Blau kennzeichnet den Rohbau, Orange die Hallenausstattung und Violett den Hof. Beschriftung und Preis bleiben auch ohne Farberkennung verständlich. Nur verfügbare Schritte erhalten einen Button. E oder Tippen bestätigt am Ort. Der Server prüft Besitzer, Entfernung, Voraussetzungen, Guthaben und Doppelkäufe. Ohne Holzcharge bleiben 60 $ für Nachschub frei. Bei Erfolg verschwinden Button und Preis, das Bauteil erscheint mit passender Kollision. Prüfung mit 21 Käufen, freier Einfahrt und abgewiesenen Fehlkäufen. [Testprotokoll](../evidence/WM02B.md)
+Blau kennzeichnet den Rohbau, Orange die Hallenausstattung und Violett den Hof. Beschriftung und Preis bleiben auch ohne Farberkennung verständlich. Nur verfügbare Schritte erhalten einen Button. E oder Tippen bestätigt am Ort. Der Server prüft Besitzer, Entfernung, Voraussetzungen, Guthaben und Doppelkäufe. Ohne Holzcharge bleiben 60 $ für Nachschub frei. Bei Erfolg verschwinden Button und Preis, das Bauteil erscheint mit passender Kollision. Prüfung mit 21 Käufen, das Lagerregal kam mit SYS-01 dazu, freier Einfahrt und abgewiesenen Fehlkäufen. [Testprotokoll](../evidence/WM02B.md)
 
 ## Weitere Arbeitspakete im Masterplan
 
