@@ -105,6 +105,14 @@ do
  local rb=table.clone(M.legacy(s)) rb.perks={Sale=2} s.progress.rebirth=rb s.mates=1 check("adds to the perk",M.quote(b,s).value==math.floor(plain*1.15+.5))
  reload() check("not saved",s.mates==nil)
 end
+-- First steps for the funnel: every step is reached once and in order.
+do
+ now=0 s=M.new(123) check("step joined",M.step(s)==1) act("Starter",true) check("step kit",M.step(s)==2)
+ act("LargeHand",true) check("step wood",M.step(s)==3)
+ act("Saw",true) check("step still wood",M.step(s)==3) now+=60 assert(M.act(s,123,"Finish",now)) check("step boards",M.step(s)==4)
+ s.profile.batches={} s.progress.life={sold=1} check("step sale",M.step(s)==5) s.progress.life=nil
+ full(0,{ChairSaw=true}) check("step stations",M.step(s)==6) full(0) check("step complete",M.step(s)==8) full(1) check("step restart",M.step(s)==9 and #M.steps==9)
+end
 -- Reorders: below the minimum, never twice, nothing without room or money.
 full(5) s.profile.batches={} fill() act("AutoWood7","Invalid") act("AutoSet4","Invalid") act("AutoNope1","Invalid")
 check("off",select(2,M.autoPlan(s,"Wood"))=="Off" and not M.autoStep(s,now)) act("AutoWood2",true) reload() check("saved",s.auto.Wood==2)

@@ -57,6 +57,19 @@ return function(M,h)
   end
   return done
  end
+ -- First steps of a new player for the Roblox funnel, in the order of the game. Returns the highest one reached.
+ M.steps=table.freeze({"Joined","Starter kit","Wood bought","Boards cut","First sale","All five stations","Chair line","Factory complete","First restart"})
+ function M.step(s)
+  if M.legacy(s).run>0 then return 9 end
+  if not s.started then return 1 end
+  if s.count==M.totalOf(s) then return 8 end
+  if s.built.ChairPack then return 7 end
+  if s.built.Pack then return 6 end
+  if ((s.progress.life or {}).sold or 0)>0 then return 5 end
+  local n=2
+  for _,b in s.profile.batches do n=math.max(n,if M.stage(b)=="Holzpaket" then 3 elseif b.stage~="Holzpaket" then 4 else 2) end
+  return n
+ end
  -- Voluntary targets from the first restart on. Progress is the growth of the totals since the start of the period.
  M.targetKeys=table.freeze({"sold","produced","revenue"})
  -- Goals of a day per run, about a quarter of an hour at the average income. A week asks for five times as much.

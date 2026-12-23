@@ -812,7 +812,17 @@ local function syncFinal(s)
  local r=M.scores(d)
  p:SetAttribute("WMScores",("%d|%d|%d"):format(r.Wealth,r.Revenue,r.Produced))
 end
+-- Tells Roblox how far new players get. Only live servers are recorded, a repeated step counts once per player.
+local analytics=game:GetService("AnalyticsService")
+local function track(s)
+ local n=M.step(s.data)
+ if n<=(s.step or 0) then return end
+ s.step=n
+ s.player:SetAttribute("WMStep",n)
+ pcall(analytics.LogOnboardingFunnelStepEvent,analytics,s.player,n,M.steps[n])
+end
 local function sync(s)
+ track(s)
  local p=s.player
  local profile=s.data.profile
  local load=M.load(s.data)
@@ -944,7 +954,9 @@ local function transact(s,id)
   construct(s,id)
   say(s.player,"unlocked",id)
  elseif M.running(s.data) and (id=="Saw" or id:match("Work$")) then awaitWork(s)
- elseif id=="SkipGuide" then say(s.player,"skipped")
+ elseif id=="SkipGuide" then
+  say(s.player,"skipped")
+  pcall(analytics.LogCustomEvent,analytics,s.player,"TutorialSkipped")
  elseif id=="Dealer" then
   if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,if s.data.found then "masterSold" else "sold",payout,bonus) end
   s.data.found=nil
