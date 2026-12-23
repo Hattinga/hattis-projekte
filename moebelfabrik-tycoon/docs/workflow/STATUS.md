@@ -34,7 +34,9 @@
 
 **[X-06](../evidence/X06.md) eingebaut** (Version 309). Mitfahrersitz in allen Fahrzeugen. Fahrt zu zweit mit allen fünf bestanden.
 
-**[X-07](../evidence/X07.md) eingebaut** (Version 313). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 36 Testfahrten mit Quad, Pickup und Transporter.
+**[X-07](../evidence/X07.md) eingebaut** (Version 313). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen.
+
+**Speicherfehler behoben** (Version 323). Ältere Spielstände flogen nach 30 Sekunden Stillstand raus. [Nachweis](../evidence/QA01.md#ältere-spielstände)
 
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
