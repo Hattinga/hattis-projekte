@@ -36,6 +36,8 @@
 
 **[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
 
+**[Quad springt nicht mehr](../evidence/F1-Quad.md)**: gespeichert, noch nicht veröffentlicht. **Nächster Milestone:** [F2, Böden ohne Plastiklook](../plan/F2-boden.md).
+
 **[F1](../evidence/F1.md) eingebaut** (Version 366, privat veröffentlicht). Funde aus dem Spieltest: Fahrgefühl, neue Karte mit Großstadt, Geschichte mit Kamerafahrt, die Figur Ida als Tutorial, schnellerer Anfang. Ganzes Tutorial und Zwei-Spieler-Test bestanden. Offen: echtes Handy, Test mit echten Neulingen.
 
 **[X-08](../evidence/X08.md) eingebaut** (Version 339). Bodenknöpfe kaufen beim Draufstehen, das Tutorial führt mit Pfeilen am Boden und über dem Ziel. Offen: Test mit zwei Clients und echtes Handy.

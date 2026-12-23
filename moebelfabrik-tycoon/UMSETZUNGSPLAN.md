@@ -36,6 +36,7 @@
 | [X-05](docs/evidence/X05.md) | Gameplay | Schneller erster Verkauf | Rechentest und zwei Spieler bestanden, echte Neulinge offen |
 | [X-06](docs/evidence/X06.md) | Mehrspieler | Mitfahren | Fahrt zu zweit mit allen fünf Fahrzeugen bestanden, Handy offen |
 | [X-07](docs/evidence/X07.md) | Gameplay | Vorsichtig liefern | Rechentests und 60 Testfahrten bestanden, echte Spieler offen |
+| F2 | Studio und Blender | [Böden ohne Plastiklook](docs/plan/F2-boden.md) | Alle Böden so rau wie am Baumarkt, Farben und Bildrate erhalten |
 
 ## So wird eine Phase ausführbar
 

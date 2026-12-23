@@ -49,6 +49,17 @@ function R.build(rig,kind)
   p.Parent=rig
   return p
  end
+ -- The bumper of the ATV is narrower than its tyres and sits above them. Anything low or hit with a corner would touch a
+ -- tyre first, which climbs up and throws the axle into the air. Smooth guards as wide as the tyres meet it before.
+ if kind=="Quad" then
+  for name,at in {GuardFront=Vector3.new(0,-.5,-2.6),GuardRear=Vector3.new(0,-.75,2.6)} do
+   local p=part(name,CFrame.new(at),Vector3.new(4.1,1.4,2),.2)
+   p.CanCollide=true p.Massless=true p.CollisionGroup="WMGuard" -- does not touch the ground, see f1-install/guard.luau
+   p.CustomPhysicalProperties=PhysicalProperties.new(.01,0,0,100,100)
+   local w=Instance.new("WeldConstraint")
+   w.Part0=chassis w.Part1=p w.Parent=p
+  end
+ end
  local solid={}
  for _,p in rig:GetChildren() do
   if p:IsA("BasePart") and p.CanCollide and not p.Name:find("^Wheel") then table.insert(solid,p) end
