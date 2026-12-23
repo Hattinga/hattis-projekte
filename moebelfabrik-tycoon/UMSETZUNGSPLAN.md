@@ -35,7 +35,7 @@
 | [X-04](docs/evidence/X04.md) | Gameplay | Auswertung der ersten Schritte | Rechentest bestanden, echte Zahlen offen |
 | [X-05](docs/evidence/X05.md) | Gameplay | Schneller erster Verkauf | Rechentest und zwei Spieler bestanden, echte Neulinge offen |
 | [X-06](docs/evidence/X06.md) | Mehrspieler | Mitfahren | Fahrt zu zweit mit allen fünf Fahrzeugen bestanden, Handy offen |
-| [X-07](docs/evidence/X07.md) | Gameplay | Vorsichtig liefern | Rechentests und Quad bestanden, große Fahrzeuge offen |
+| [X-07](docs/evidence/X07.md) | Gameplay | Vorsichtig liefern | Rechentests und 36 Testfahrten bestanden, LKW auf ganzer Strecke offen |
 
 ## So wird eine Phase ausführbar
 
