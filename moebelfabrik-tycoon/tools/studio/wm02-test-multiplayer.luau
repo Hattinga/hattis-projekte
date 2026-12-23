@@ -86,17 +86,19 @@ local function main()
  send(q,"buy","Market")
  waitFor("one purchase",function() return q:GetAttribute("WMMoney")==40 and q:GetAttribute("WMRack")==2 end)
  assert(p:GetAttribute("WMMoney")==85 and p:GetAttribute("WMRack")==0)
+ -- One model per package, every part of it hangs on the vehicle or on the player.
  local function verifyCargo(anchor)
   local goods=b.Business.Goods:GetChildren()
-  assert(#goods>0)
+  assert(#goods==1,"packages "..#goods)
   local seen={}
-  for _,o in goods do
-   assert(not seen[o.Name] and o:GetAttribute("Batch")==goods[1]:GetAttribute("Batch"))
+  for _,o in goods[1]:GetChildren() do
+   assert(not seen[o.Name] and o:GetAttribute("Batch")==goods[1].Name,"part "..o.Name)
    seen[o.Name]=true
-   assert(o:FindFirstChildOfClass("WeldConstraint").Part0==anchor)
+   local weld=o:FindFirstChildOfClass("Weld")
+   assert(weld and weld.Part0==anchor,"weld "..o.Name)
   end
   for _,o in game.ServerStorage.WM02Templates.Cargo:GetChildren() do
-   if o.Name:match("^Large_") then assert(seen[o.Name]) end
+   if o.Name:match("^Large_") then assert(seen[o.Name],"missing "..o.Name) end
   end
  end
  local rig=b.Business.Quad
@@ -113,6 +115,42 @@ local function main()
  verifyCargo(rig.Chassis)
  assert(q:GetAttribute("WMHand")==0 and q:GetAttribute("WMRack")==2)
  table.insert(log,"one model per batch")
+ -- Both saw at the same time, each on the own machine, and use their own shelf.
+ local function own(player) return player:GetAttribute("WMHand"),player:GetAttribute("WMShelf"),player:GetAttribute("WMMoney"),player:GetAttribute("WMRunning") end
+ local function untouched(name,player,fn)
+  local before={own(player)} fn() local after={own(player)}
+  for i=1,4 do assert(before[i]==after[i],name.." changed "..player.Name.." "..i.." "..tostring(before[i]).." to "..tostring(after[i])) end
+ end
+ move(q,rig.Seat)
+ send(q,"Take",b.Name)
+ move(p,market.Checkout)
+ untouched("hand purchase",q,function() send(p,"LargeHand","Market") end)
+ assert(p:GetAttribute("WMHand")==2 and q:GetAttribute("WMHand")==2)
+ move(p,a.Business.Work) move(q,b.Business.Work)
+ untouched("first saw",q,function() send(p,"Work",a.Name) end)
+ send(q,"Work",b.Name)
+ assert(p:GetAttribute("WMRunning")=="Saw" and q:GetAttribute("WMRunning")=="Saw","both saws")
+ waitFor("both cut",function() return not p:GetAttribute("WMRunning") and not q:GetAttribute("WMRunning") end,30)
+ untouched("first boards",q,function() send(p,"Work",a.Name) end)
+ send(q,"Work",b.Name)
+ assert(p:GetAttribute("WMHand")==2 and q:GetAttribute("WMHand")==2,"boards in hand")
+ move(q,b.Business.BasePad) send(q,"BasePad",b.Name)
+ for player,plot in {[p]=a,[q]=b} do
+  move(player,plot.Business.ShelfPad) send(player,"ShelfPad",plot.Name)
+  waitFor(player.Name.." shelf",function() return (player:GetAttribute("WMShelfMax") or 0)>0 end)
+  move(player,plot.Business.Store)
+ end
+ untouched("first shelf",q,function() send(p,"Store",a.Name) end)
+ assert(p:GetAttribute("WMHand")==0 and p:GetAttribute("WMShelf")==2,"stored")
+ -- The second player stands at the foreign shelf with full hands.
+ move(q,a.Business.Store)
+ untouched("foreign shelf, owner",p,function() untouched("foreign shelf, guest",q,function() send(q,"steal",a.Name) end) end)
+ move(q,b.Business.Store)
+ send(q,"Store",b.Name)
+ assert(q:GetAttribute("WMHand")==0 and q:GetAttribute("WMShelf")==2)
+ untouched("take from shelf",q,function() send(p,"Store",a.Name) end)
+ assert(p:GetAttribute("WMHand")==2 and p:GetAttribute("WMShelf")==0)
+ local left=q:GetAttribute("WMMoney")
  cmd:FireClient(q,"leave")
  waitFor("release",function() return not b:GetAttribute("Owner") and not b:FindFirstChild("Business") and not bay:GetAttribute("WMReserved") end)
  -- SYS-01: the departed player's last purchase is stored and the lease is free.
@@ -121,7 +159,7 @@ local function main()
  fresh.UseCache=false
  waitFor("saved on leave",function()
   local r=store:GetAsync("Player_"..string.format("%.0f",qid),fresh)
-  return r and r.sessionId=="" and r.data.state.money==40
+  return r and r.sessionId=="" and r.data.state.money==left
  end,40)
 end
 local ok,msg=pcall(main)
@@ -156,13 +194,16 @@ local function act(id,name)
   assert(not pr.Enabled,"foreign prompt active")
   game.ReplicatedStorage.WMAction:FireServer(pr)
   task.wait(1)
+ elseif id=="steal" then
+  game.ReplicatedStorage.WMAction:FireServer(w[name].Business.Store.ProximityPrompt)
+  task.wait(1)
  elseif name=="Market" then
   ticket=nil
   press(w.Market.Checkout.ProximityPrompt)
-  assert(ticket and allowed==(id=="buy"),"checkout access")
-  shop:FireServer("Market",ticket)
+  assert(ticket and (id=="LargeHand" or allowed==(id=="buy")),"checkout access")
+  shop:FireServer(if id=="LargeHand" then id else "Market",ticket)
   task.wait(.55)
-  shop:FireServer("Market",ticket)
+  shop:FireServer(if id=="LargeHand" then id else "Market",ticket)
   task.wait(.3)
  else
   press(w[name].Business[id].ProximityPrompt)
@@ -187,3 +228,5 @@ task.spawn(function()
  c:Destroy()
  workspace:SetAttribute("WM02Result",tostring(ok).." "..tostring(result))
 end)
+
+return "started"
