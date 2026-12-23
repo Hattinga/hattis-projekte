@@ -371,6 +371,7 @@ local rows={
  autoSaved={"Minimum stock saved.","Mindestbestand gespeichert.","Mínimo guardado.","Stock minimal enregistré.","Mínimo salvo.","Scorta minima salvata.","Zapisano minimalny zapas."},
  pallets={"pallets","Paletten","palés","palettes","paletes","pallet","palet"},
  targets={"Targets","Ziele","Objetivos","Objectifs","Metas","Obiettivi","Cele"},
+ mates={"Friends on this server: sale price","Freunde auf dem Server: Verkaufspreis","Amigos en el servidor: precio de venta","Amis sur le serveur : prix de vente","Amigos no servidor: preço de venda","Amici sul server: prezzo di vendita","Znajomi na serwerze: cena sprzedaży"},
  masterpiece={"Masterpiece","Meisterstück","Obra maestra","Chef-d’œuvre","Obra-prima","Capolavoro","Arcydzieło"},
  masterpieces={"Masterpieces","Meisterstücke","Obras maestras","Chefs-d’œuvre","Obras-primas","Capolavori","Arcydzieła"},
  masterMade={"A masterpiece! It sells for 50 % more.","Ein Meisterstück! Es bringt 50 % mehr.","¡Una obra maestra! Se vende un 50 % más cara.","Un chef-d’œuvre ! Il se vend 50 % plus cher.","Uma obra-prima! Vende por 50 % a mais.","Un capolavoro! Si vende al 50 % in più.","Arcydzieło! Sprzedasz je o 50 % drożej."},

@@ -242,6 +242,7 @@ local function say(p,key,arg,bonus)
  local lang=p:GetAttribute("WMLanguage") or "en"
  local msg=L.text(lang,key)
  if key=="unlocked" then msg..=" · "..L.text(lang,arg)
+ elseif key=="mates" then msg..=" +"..arg.." %"
  elseif key=="sold" or key=="masterSold" then msg..=" · +$ "..arg
   if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus end
  end
@@ -1351,6 +1352,25 @@ end
 world.WMEntry.Enabled=true
 workspace.SpawnLocation.Enabled=false
 players.PlayerAdded:Connect(join)
+-- Friends on the server, looked up again every fifteen seconds. Roblox caches the answers.
+task.spawn(function()
+ while task.wait(15) do
+  for p,s in table.clone(sessions) do
+   if sessions[p]~=s then continue end
+   local n=run:IsStudio() and workspace:GetAttribute("WMTestMates") or 0
+   for _,other in players:GetPlayers() do
+    if other==p or other.UserId<=0 or p.UserId<=0 then continue end
+    local ok,yes=pcall(p.IsFriendsWithAsync,p,other.UserId)
+    if ok and yes then n+=1 end
+   end
+   if sessions[p]~=s or n==(s.data.mates or 0) then continue end
+   local before=M.mateGain(s.data)
+   s.data.mates=n
+   sync(s)
+   if M.mateGain(s.data)>before then say(p,"mates",M.mateGain(s.data)) end
+  end
+ end
+end)
 for _,p in players:GetPlayers() do task.spawn(join,p) end
 task.spawn(function()
  while task.wait(.15) do

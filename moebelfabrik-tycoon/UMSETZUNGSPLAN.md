@@ -31,6 +31,7 @@
 | [OPT-01](docs/evidence/OPT01.md) | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |
 | [X-01](docs/evidence/X01.md) | Gameplay | Seltene Meisterstücke mit Sammelseite | Rechentests und Verkauf im Spiel bestanden |
 | [X-02](docs/evidence/X02.md) | Gameplay | Tages- und Wochenziele ab Stufe 1 | Rechentests und Abholen im Spiel bestanden |
+| [X-03](docs/evidence/X03.md) | Gameplay | Verkaufsbonus für Freunde auf dem Server | Rechentest bestanden, echter Freund offen |
 
 ## So wird eine Phase ausführbar
 

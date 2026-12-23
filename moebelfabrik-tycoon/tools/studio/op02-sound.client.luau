@@ -5,7 +5,7 @@ local player=game:GetService("Players").LocalPlayer
 local world=workspace:WaitForChild("WerkstueckWM02",60)
 if not world then return end
 -- Notices of the server carry their text key.
-local tones={masterMade={"done",.6},masterSold={"sale",.6},sold={"sale",.4},unlocked={"buy",.5},targetDone={"done",.4},perkBought={"done",.4},restarted={"done",.4},guideDone={"done",.4},bought={"sale",.2},ordered={"sale",.2}}
+local tones={mates={"done",.4},masterMade={"done",.6},masterSold={"sale",.6},sold={"sale",.4},unlocked={"buy",.5},targetDone={"done",.4},perkBought={"done",.4},restarted={"done",.4},guideDone={"done",.4},bought={"sale",.2},ordered={"sale",.2}}
 player:GetAttributeChangedSignal("WMNotice"):Connect(function() task.defer(function()
  local tone=tones[player:GetAttribute("WMNoticeKey") or ""]
  if tone then A.once(service,tone[1],tone[2]) end

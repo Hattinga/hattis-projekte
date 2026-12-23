@@ -527,6 +527,9 @@ function M.master(b)
  local number=tonumber(b.id:match("%d+$"))
  return M.cartonKind[M.stage(b)]~=nil and number~=nil and Random.new(number):NextInteger(1,20)==1
 end
+-- Friends in the same server raise the sale price. mates lives in the session only.
+M.MATE,M.MATES=5,3
+function M.mateGain(s) return math.min(s.mates or 0,M.MATES)*M.MATE end
 -- What the package costs, what the finished steps add and what the dealer pays. Wood shows the
 -- value it will have after the cut. Supplies have no quote, the dealer does not take them.
 -- With a session the price perk is included.
@@ -540,7 +543,7 @@ function M.quote(b,s)
   if supply then material+=supply.price[1]*st.uses*units/supply.uses[1]*(if basicOf[stage] and st.supply=="Wrap" then 2 else 1)*(if s and st.auto and s.built[id:match("^%u%l+").."Max"] then .5 else 1) end
  end
  local value=(values[stage] or values.Bausatz)[units]
- if s then value=math.floor(value*(100+gain(s,"Sale"))/100+.5) end
+ if s then value=math.floor(value*(100+gain(s,"Sale")+M.mateGain(s))/100+.5) end
  if M.master(b) then value=math.floor(value*M.MASTER+.5) end
  return {material=material,work=value-material,value=value,master=M.master(b)}
 end

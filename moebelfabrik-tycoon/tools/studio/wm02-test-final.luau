@@ -98,6 +98,13 @@ do
  lay("LargeSofaluxe"..other,"Hand") act("Stow",true) s.found=nil act("Dealer",true) check("plain one",s.found==nil and s.progress.life.MasterSofa==3)
  check("bad count",broken(function(d) d.progress.life.MasterNope=1 end)) reload()
 end
+-- Friends on the server: five percent each, three at most, on top of the perk, never saved.
+do
+ full(5) local b={id="LargeSofaluxe9",stage="Karton"} local plain=M.quote(b).value
+ for n,want in {[0]=0,5,10,15,15,15} do s.mates=n local q=M.quote(b,s) check("friends "..n,q.value==math.floor(plain*(100+want)/100+.5) and q.material+q.work==q.value) end
+ local rb=table.clone(M.legacy(s)) rb.perks={Sale=2} s.progress.rebirth=rb s.mates=1 check("adds to the perk",M.quote(b,s).value==math.floor(plain*1.15+.5))
+ reload() check("not saved",s.mates==nil)
+end
 -- Reorders: below the minimum, never twice, nothing without room or money.
 full(5) s.profile.batches={} fill() act("AutoWood7","Invalid") act("AutoSet4","Invalid") act("AutoNope1","Invalid")
 check("off",select(2,M.autoPlan(s,"Wood"))=="Off" and not M.autoStep(s,now)) act("AutoWood2",true) reload() check("saved",s.auto.Wood==2)
