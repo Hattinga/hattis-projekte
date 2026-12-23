@@ -1,5 +1,7 @@
-# Claude Code Einstieg
+@AGENTS.md
 
-Lies [AGENTS.md](AGENTS.md) und folge der dortigen Lesereihenfolge. Öffne anschließend nur den aktuellen Planabschnitt und die passende Rollenkarte.
+## Nur für Claude
 
-Alle verlinkten Dateien sind Wegweiser für gezieltes Nachlesen. Verwende für diese Projektunterlagen normale Links, damit die Referenzen bei Bedarf geöffnet werden.
+- Größere Arbeit an Subagenten geben, damit der Hauptkontext klein bleibt: umsetzen, dann getrennt prüfen (`roblox-qa`), Modelle mit `blender-modeler`. Kurze Berichte verlangen, keine langen Ausgaben.
+- Pro Datei und für Studio immer nur ein Schreiber gleichzeitig.
+- Stand und Entscheidungen von Jonas stehen im Vault, Hub „Möbelfabrik Tycoon“. Subagenten schreiben dort nicht.
