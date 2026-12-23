@@ -30,6 +30,8 @@
 
 **[X-04](../evidence/X04.md) eingebaut** (Version 300). Roblox-Auswertung der ersten neun Schritte. Zahlen erst nach einer Veröffentlichung.
 
+**[X-05](../evidence/X05.md) eingebaut** (Version 305). Startpaket mit Holz, erster Verkauf nach etwa 55 bis 86 Sekunden ohne Umwege. Offen: Zeit mit echten Neulingen.
+
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
 - [IN-01 abgenommen](../evidence/IN01.md) im privaten Place 79033653140107, Version 160. R15-Griff, Regal, Quad, Maß, Kollision, Kamera und Geräteprofil geprüft. Kein Publish.

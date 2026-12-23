@@ -898,7 +898,12 @@ function M.act(s,owner,id,now)
  if id=="Starter" then
   if s.started then return false,"Owned" end
   -- The tutorial and its bonuses belong to the first run.
-  if M.legacy(s).run==0 then guide=1 end
+  if M.legacy(s).run==0 then
+   guide=1
+   -- A first large wood package is included, so a new player saws and sells before the first trip for wood.
+   local uid="Large"..p.revision+1
+   p.batches[uid]=State.newBatch(uid,owner,"Holzpaket",free(c,"Hand",2))
+  end
  elseif id=="SkipGuide" then
   if not guide or guide<1 or guide>5 then return false,"Invalid" end
   guide=0

@@ -6,7 +6,7 @@ Eine leere Fläche wird zur Möbelfabrik. Spieler sehen an ihrer Firma, wo Geld 
 
 ## Die erste Fahrt
 
-Mit **100 Dollar auf einem leeren Grundstück** starten. Werkbank und Quad als kostenloses Startpaket abholen. Fundament, Wände und Dach einzeln kaufen. Zum zentralen Baumarkt fahren, Holz kaufen, aufladen, heimfahren und direkt auf die Werkbank legen. Kein Lager oder Fundament als Voraussetzung. Mit E den Zuschnitt starten. Die Figur arbeitet sichtbar bis zum Ende. Die Bretter zum Händler bringen, verkaufen und die nächste Station finanzieren. Mit jeder Station den Ablauf verlängern, bis der erste verpackte Hocker verkauft ist. Das Gebäude lässt sich währenddessen um die Produktion herum errichten.
+Mit **100 Dollar auf einem leeren Grundstück** starten. Werkbank, Quad und ein großes Holzpaket als kostenloses Startpaket abholen. Fundament, Wände und Dach einzeln kaufen. Zum zentralen Baumarkt fahren, Holz kaufen, aufladen, heimfahren und direkt auf die Werkbank legen. Kein Lager oder Fundament als Voraussetzung. Mit E den Zuschnitt starten. Die Figur arbeitet sichtbar bis zum Ende. Die Bretter zum Händler bringen, verkaufen und die nächste Station finanzieren. Mit jeder Station den Ablauf verlängern, bis der erste verpackte Hocker verkauft ist. Das Gebäude lässt sich währenddessen um die Produktion herum errichten.
 
 ## Wo eine Regel steht
 

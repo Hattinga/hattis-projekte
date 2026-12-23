@@ -25,7 +25,7 @@ end
 local function setup(run,rows)
  now=0 s=M.new(123)
  if run>0 then s.progress.rebirth={run=run,gems=0,perks={},goals={}} end
- act("Starter",true) if run==0 then act("SkipGuide",true) end
+ act("Starter",true) s.profile.batches={} if run==0 then act("SkipGuide",true) end
  s.profile.money=90000
  for _,id in rows do act(id,true) end
 end

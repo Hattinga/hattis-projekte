@@ -18,7 +18,7 @@ local function act(id,expected,now)
 end
 local function fresh(money)
  -- The tutorial bonuses have their own block, prices are checked without them.
- s=M.new(123) act("Starter",true) act("SkipGuide",true)
+ s=M.new(123) act("Starter",true) s.profile.batches={} act("SkipGuide",true)
  if money then s.profile.money=money end
 end
 local function only() local b=select(2,next(s.profile.batches)) return b end
@@ -157,7 +157,11 @@ local function sell(bonus)
  local ok,_,paid,extra=M.act(s,123,"Dealer",0)
  assert(ok and extra==bonus and s.profile.money==money+paid+(bonus or 0))
 end
-s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) assert(s.progress.guide==1)
+-- The kit brings a large wood package. Its boards pay for the next station without a trip for wood.
+s=M.new(123) act("Starter",true) reload() assert(M.stage(only())=="Holzpaket" and M.units(only())==2 and M.used(s,"Hand")==2 and s.profile.money==100)
+act("Saw",true) act("Finish",true,99) act("Collect",true) act("Stow",true) reload()
+do local before=s.profile.money local paid=M.quote(only(),s).value act("Dealer",true) assert(s.profile.money==before+paid+M.bonus[1] and s.progress.guide==2 and M.affordable(s,M.prices.Sand)) table.insert(out,"first sale "..s.profile.money) end
+s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) s.profile.batches={} assert(s.progress.guide==1)
 local trail={}
 for step=1,5 do
  if step>1 then
@@ -172,12 +176,12 @@ end
 act("SkipGuide","Invalid") wood("NormalHand",1) sell(nil) assert(s.progress.guide==6)
 table.insert(out,"tutorial money "..table.concat(trail,", "))
 -- Skipped: no bonus now or after loading. A later stage first: only its own bonus.
-s=M.new(123) act("Starter",true) act("SkipGuide",true) act("SkipGuide","Invalid") reload()
+s=M.new(123) act("Starter",true) s.profile.batches={} act("SkipGuide",true) act("SkipGuide","Invalid") reload()
 assert(s.progress.guide==0) wood("NormalHand",1) sell(nil) assert(s.progress.guide==0)
-s=M.new(123) act("Starter",true) s.profile.money=1000 act("Sand",true)
+s=M.new(123) act("Starter",true) s.profile.batches={} s.profile.money=1000 act("Sand",true)
 wood("NormalHand",2) sell(M.bonus[2]) wood("NormalHand",1) sell(nil) assert(s.progress.guide==3)
 -- Saves from before the tutorial stay without it.
-s=M.new(123) act("Starter",true) s.progress.guide=nil reload() wood("NormalHand",1) sell(nil) assert(s.progress.guide==nil)
+s=M.new(123) act("Starter",true) s.profile.batches={} s.progress.guide=nil reload() wood("NormalHand",1) sell(nil) assert(s.progress.guide==nil)
 -- Second line: chairs, larger profit per package than the finished stool, own ids survive saving.
 local function line2() fresh(9000) for _,id in {"Base","Shelf","Sand","Assemble","Paint","Pack"} do act(id,true) end end
 line2() act("ChairSand","Locked") for _,id in M.chairs do act(id,true) end

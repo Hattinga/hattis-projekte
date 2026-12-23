@@ -57,7 +57,7 @@ local function run()
  -- Fresh profile, purchases, goods in every place, reopen.
  local h,d=start()
  check("start 100",d.profile.money==100 and not d.started and d.count==0)
- act(d,"Starter") act(d,"Base") act(d,"NormalHand") act(d,"NormalRack") act(d,"Saw",0)
+ act(d,"Starter") d.profile.batches={} act(d,"Base") act(d,"NormalHand") act(d,"NormalRack") act(d,"Saw",0)
  h.close()
  check("released",F.db[key].sessionId=="")
  h,d=start()

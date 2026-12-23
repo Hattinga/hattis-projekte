@@ -67,6 +67,15 @@ local function main()
  send(p,"BasePad",a.Name)
  waitFor("single debit",function() return p:GetAttribute("WMMoney")==85 end)
  assert(q:GetAttribute("WMMoney")==100 and b.Business.BasePad.ProximityPrompt.Enabled)
+ -- The wood of the starter kit goes to the own shelf, so the hands are free.
+ assert(p:GetAttribute("WMHand")==2 and q:GetAttribute("WMHand")==2,"wood in the kit")
+ move(q,b.Business.BasePad) send(q,"BasePad",b.Name)
+ for player,plot in {[p]=a,[q]=b} do
+  move(player,plot.Business.ShelfPad) send(player,"ShelfPad",plot.Name)
+  waitFor(player.Name.." shelf",function() return (player:GetAttribute("WMShelfMax") or 0)>0 end)
+  move(player,plot.Business.Store) send(player,"Store",plot.Name)
+  assert(player:GetAttribute("WMHand")==0 and player:GetAttribute("WMShelf")==2 and player:GetAttribute("WMMoney")==73,"kit stored")
+ end
  local market=world.Market
  local bay=market.Bay2
  local function park(site,x)
@@ -80,15 +89,16 @@ local function main()
  table.insert(log,"second vehicle denied")
  move(q,market.Checkout)
  send(q,"denied","Market")
- assert(q:GetAttribute("WMMoney")==100 and q:GetAttribute("WMRack")==0)
+ assert(q:GetAttribute("WMMoney")==73 and q:GetAttribute("WMRack")==0)
  park(a,45)
  waitFor("takeover",function() return bay:GetAttribute("WMReserved")==q.UserId end)
  send(q,"buy","Market")
- waitFor("one purchase",function() return q:GetAttribute("WMMoney")==40 and q:GetAttribute("WMRack")==2 end)
- assert(p:GetAttribute("WMMoney")==85 and p:GetAttribute("WMRack")==0)
+ waitFor("one purchase",function() return q:GetAttribute("WMMoney")==13 and q:GetAttribute("WMRack")==2 end)
+ assert(p:GetAttribute("WMMoney")==73 and p:GetAttribute("WMRack")==0)
  -- One model per package, every part of it hangs on the vehicle or on the player.
  local function verifyCargo(anchor)
-  local goods=b.Business.Goods:GetChildren()
+  local goods={}
+  for _,o in b.Business.Goods:GetChildren() do if not tostring(o:GetAttribute("Slot")):find("^Shelf") then table.insert(goods,o) end end
   assert(#goods==1,"packages "..#goods)
   local seen={}
   for _,o in goods[1]:GetChildren() do
@@ -134,22 +144,17 @@ local function main()
  untouched("first boards",q,function() send(p,"Work",a.Name) end)
  send(q,"Work",b.Name)
  assert(p:GetAttribute("WMHand")==2 and q:GetAttribute("WMHand")==2,"boards in hand")
- move(q,b.Business.BasePad) send(q,"BasePad",b.Name)
- for player,plot in {[p]=a,[q]=b} do
-  move(player,plot.Business.ShelfPad) send(player,"ShelfPad",plot.Name)
-  waitFor(player.Name.." shelf",function() return (player:GetAttribute("WMShelfMax") or 0)>0 end)
-  move(player,plot.Business.Store)
- end
+ move(p,a.Business.Store)
  untouched("first shelf",q,function() send(p,"Store",a.Name) end)
- assert(p:GetAttribute("WMHand")==0 and p:GetAttribute("WMShelf")==2,"stored")
+ assert(p:GetAttribute("WMHand")==0 and p:GetAttribute("WMShelf")==4,"stored")
  -- The second player stands at the foreign shelf with full hands.
  move(q,a.Business.Store)
  untouched("foreign shelf, owner",p,function() untouched("foreign shelf, guest",q,function() send(q,"steal",a.Name) end) end)
  move(q,b.Business.Store)
  send(q,"Store",b.Name)
- assert(q:GetAttribute("WMHand")==0 and q:GetAttribute("WMShelf")==2)
+ assert(q:GetAttribute("WMHand")==0 and q:GetAttribute("WMShelf")==4)
  untouched("take from shelf",q,function() send(p,"Store",a.Name) end)
- assert(p:GetAttribute("WMHand")==2 and p:GetAttribute("WMShelf")==0)
+ assert(p:GetAttribute("WMHand")==2 and p:GetAttribute("WMShelf")==2)
  local left=q:GetAttribute("WMMoney")
  cmd:FireClient(q,"leave")
  waitFor("release",function() return not b:GetAttribute("Owner") and not b:FindFirstChild("Business") and not bay:GetAttribute("WMReserved") end)

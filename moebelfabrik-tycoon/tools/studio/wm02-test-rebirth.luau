@@ -46,7 +46,7 @@ local function run()
  local function act(s,id,now) local ok,why,paid=M.act(s,7,id,now or 0) assert(ok,id.." "..tostring(why)) return paid end
  -- A finished run: every purchase, both cartons sold through the real chain.
  local function finished()
-  local s=M.new(7) act(s,"Starter") act(s,"SkipGuide")
+  local s=M.new(7) act(s,"Starter") s.profile.batches={} act(s,"SkipGuide")
   s.profile.money=60000
   local left=true
   while left do
@@ -100,7 +100,7 @@ local function run()
  s=reload(s)
  check("after loading",M.legacy(s).run==1 and M.legacy(s).gems==10 and not M.restart(s).ready and M.restart(s).money==20000 and not s.started)
  act(s,"Starter")
- check("no second tutorial",s.progress.guide==0)
+ check("no second tutorial, no second gift",s.progress.guide==0 and M.used(s,"Hand")==0)
  -- Perks: paid once, effects, limits.
  check("perk level",not M.perk(s,7,"Sale",2) and not M.perk(s,7,"Nope",1) and not M.perk(s,7,"Sale",0/0) and M.legacy(s).gems==10)
  check("sale perk",M.perk(s,7,"Sale",1) and not M.perk(s,7,"Sale",1) and M.legacy(s).gems==7)

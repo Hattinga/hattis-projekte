@@ -1326,7 +1326,7 @@ for k,span in {"Day","Week"} do
  local y=56+(k-1)*136
  local o={head=label(aims,span,20,y,286,18,14,mute),rows={}}
  for i=1,3 do
-  local r=block(aims,span..i,16,y+20+(i-1)*37,290,34,deep,9)
+  local r=block(aims,span..i,16,y+20+(i-1)*37,290,34,deep,9,"TextButton")
   icon(r,"Icon",5,3,28,pictures[i])
   local bar=block(r,"Bar",40,24,166,5,line,3)
   local a={row=r,name=label(r,"Name",40,3,112,18,13,ivory),count=label(r,"Count",153,4,53,16,12,mute,right),fill=block(bar,"Fill",0,0,0,5,green,3)}
@@ -1335,7 +1335,11 @@ for k,span in {"Day","Week"} do
   a.gem=icon(a.claim,"Gem",38,5,20,"Gem")
   a.check=icon(a.claim,"Check",26,5,20,"Check")
   a.check.ImageColor3=green
-  a.claim.Activated:Connect(function() if a.claim.AutoButtonColor then remote:FireServer("Claim"..span..i) end end)
+  -- The whole row collects, the button alone is small for a thumb.
+  local function collect() if a.claim.AutoButtonColor then remote:FireServer("Claim"..span..i) end end
+  a.claim.Activated:Connect(collect)
+  r.AutoButtonColor=false
+  r.Activated:Connect(collect)
   o.rows[i]=a
  end
  spans[span]=o

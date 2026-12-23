@@ -33,6 +33,7 @@
 | [X-02](docs/evidence/X02.md) | Gameplay | Tages- und Wochenziele ab Stufe 1 | Rechentests und Abholen im Spiel bestanden |
 | [X-03](docs/evidence/X03.md) | Gameplay | Verkaufsbonus für Freunde auf dem Server | Rechentest bestanden, echter Freund offen |
 | [X-04](docs/evidence/X04.md) | Gameplay | Auswertung der ersten Schritte | Rechentest bestanden, echte Zahlen offen |
+| [X-05](docs/evidence/X05.md) | Gameplay | Schneller erster Verkauf | Rechentest und zwei Spieler bestanden, echte Neulinge offen |
 
 ## So wird eine Phase ausführbar
 
