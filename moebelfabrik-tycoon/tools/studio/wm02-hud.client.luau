@@ -216,8 +216,10 @@ outline(guide,amber)
 guide.Visible=false
 local guideScale=Instance.new("UIScale",guide)
 local guideIcon=icon(guide,"Icon",7,4,32)
-local guideText=label(guide,"Text",45,9,190,22,14,ivory)
-local guideBonus=label(guide,"Bonus",238,9,58,22,15,green,right)
+-- One short instruction, chosen by WM02Guide. Step and bonus stand small beside it.
+local guideText=label(guide,"Text",45,8,186,24,17,ivory)
+local guideStep=label(guide,"Step",236,4,58,14,12,mute,right)
+local guideBonus=label(guide,"Bonus",236,18,58,18,15,green,right)
 local guideSkip=block(guide,"Skip",300,0,40,40,deep,12,"TextButton")
 icon(guideSkip,"X",12,12,16,"Close").ImageColor3=mute
 
@@ -252,7 +254,6 @@ local function goalText()
  if key=="buySupply" then return t("market").." · "..t(names[what] or what) end
  return if key then t(key) else ""
 end
-local sales={"Bausatz","Geschliffen","Rohhocker","Fertig","Karton"}
 local shown=0
 local function update()
  local balance=attr("Money") or 0
@@ -268,17 +269,22 @@ local function update()
  recover.Visible=attr("Starter")==true
  local step=attr("Guide")
  local teaching=step~=nil and step>=1 and step<=5
- guide.Visible=teaching and panel.Visible
+ local first=attr("Starter")==false
+ guide.Visible=(teaching or first) and panel.Visible
+ guideSkip.Visible=teaching
  firm.Visible=attr("Starter")==true and not teaching
  again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
  cup.Visible=firm.Visible
  againEdge.Color=if attr("RestartReady") then amber else line
  gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
- if teaching then
-  Icons.apply(guideIcon,Icons.stage[sales[step]])
-  guideText.Text=step.."/5 · "..t("sellFirst")..": "..t(names[sales[step]])
-  guideBonus.Text="+$ "..(attr("GuideBonus") or 0)
+ if guide.Visible then
+  local hint=gui:GetAttribute("Hint")
+  Icons.apply(guideIcon,pictureOf(gui:GetAttribute("HintIcon") or attr("GoalIcon") or ""))
+  guideText.Text=if hint then t(hint) else goalText()
+  guideStep.Position=UDim2.fromOffset(if teaching then 236 else 272,if teaching then 4 else 13)
+  guideStep.Text=if teaching then step.."/5" elseif (attr("Run") or 0)==0 then "1/5" else ""
+  guideBonus.Text=if teaching then "+$ "..(attr("GuideBonus") or 0) else ""
  end
  layout()
  fillCells(handCells,handX,attr("HandItems"))
@@ -299,6 +305,7 @@ end
 for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
+for _,key in {"Hint","HintIcon"} do gui:GetAttributeChangedSignal(key):Connect(update) end
 update()
 
 local token=0
@@ -343,11 +350,6 @@ local active
 local function describe(pr)
  local anchor=pr.Parent
  local name=anchor.Name
- local price=pr:GetAttribute("WMPrice")
- if price then
-  local id=name:sub(1,-4)
-  return t(id),if price==0 then t("claim") else t(if id:sub(1,4)=="Hire" then "hire" elseif id=="Pickup" or id=="Van" or id=="Truck" or id=="TruckBig" or id=="DriverTruck" or id:match("^Lift") or id:match("^PorterJack") then "buy" else "build").." · $ "..price,pictureOf(id),price<=(attr("Money") or 0)
- end
  local station=pr:GetAttribute("WMStation")
  if station then
   local state,stock,limit=(attr("St"..station) or ""):match("^(%a+)|(%d+)|(%d+)$")
@@ -437,29 +439,40 @@ local function sign(pr)
  pr.Style=Enum.ProximityPromptStyle.Custom
  local own=pages[pr.Parent.Name]
  if own then pr.Triggered:Connect(function() action:SetAttribute(own,os.clock()) end) end
- local price=pr:GetAttribute("WMPrice")
- local entry={price=price}
- if price then
+ markers[pr]={}
+end
+-- Name and price above an own pad. The pad itself is no prompt, the server buys what the player stands on.
+local function padSign(pad)
+ if markers[pad] or pad:GetAttribute("WMOwner")~=player.UserId then return end
+ local entry={price=pad:GetAttribute("WMPrice")}
+ markers[pad]=entry
+ local function change()
+  entry.open=pad:GetAttribute("WMOpen")==true
+  if not entry.open or entry.tag then return end
   local tag=block(gui,"Marker",0,0,132,46,ink,11)
   tag.AnchorPoint=Vector2.new(.5,1)
   tag.Visible=false
   tag.ZIndex=0
   outline(tag,line)
-  icon(tag,"Icon",4,4,38,pictureOf(pr.Parent.Name:sub(1,-4)))
+  icon(tag,"Icon",4,4,38,pictureOf(pad.Name:sub(1,-4)))
   entry.heading=label(tag,"Title",46,5,82,17,13,ivory)
   entry.cost=label(tag,"Price",46,23,82,18,15,amber)
   entry.tag=tag
  end
- markers[pr]=entry
+ pad:GetAttributeChangedSignal("WMOpen"):Connect(change)
+ change()
 end
-map.DescendantAdded:Connect(function(o) if o:IsA("ProximityPrompt") then task.defer(function() if o.Parent then sign(o) end end) end end)
+map.DescendantAdded:Connect(function(o)
+ if o:IsA("ProximityPrompt") then task.defer(function() if o.Parent then sign(o) end end)
+ elseif o:IsA("BasePart") and o.Name:sub(-3)=="Pad" then task.defer(function() if o.Parent and o:GetAttribute("WMPrice") then padSign(o) end end) end
+end)
 map.DescendantRemoving:Connect(function(o)
  if markers[o] then
   if markers[o].tag then markers[o].tag:Destroy() end
   markers[o]=nil
  end
 end)
-for _,o in map:GetDescendants() do sign(o) end
+for _,o in map:GetDescendants() do if o:IsA("BasePart") and o:GetAttribute("WMPrice") then padSign(o) else sign(o) end end
 local shop,picker,value
 RunService.PreRender:Connect(function()
  local cam=workspace.CurrentCamera
@@ -468,30 +481,51 @@ RunService.PreRender:Connect(function()
  local best=math.huge
  local taken={}
  local open=modal()
+ local near={}
  for pr,info in markers do
   if info.tag then info.tag.Visible=false end
-  if not (root and cam and pr.Enabled and pr.Parent) then continue end
-  local at=pr.Parent.Position
-  local dist=(at-root.Position).Magnitude
-  if dist<=pr.MaxActivationDistance then
-   if dist<best then active=pr best=dist end
-  elseif dist<92 and info.tag and not open then
-   local pt,visible=cam:WorldToScreenPoint(at+Vector3.yAxis*3)
-   if not visible or pt.Y<54 or (pt.X<460 and pt.Y<170) or pt.X<70 or pt.X>gui.AbsoluteSize.X-70 then continue end
-   -- Not behind the price panel.
-   local overlap=value and value.Visible and pt.X+70>value.AbsolutePosition.X and pt.Y-50<value.AbsolutePosition.Y+value.AbsoluteSize.Y
-   for _,other in taken do
-    if math.abs(other.X-pt.X)<138 and math.abs(other.Y-pt.Y)<50 then overlap=true break end
-   end
-   if overlap then continue end
-   table.insert(taken,pt)
-   info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
-   -- The worker is in the picture, so the sign only names the station.
-   info.heading.Text=(t(pr.Parent.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""):gsub("^"..t("upgrade").." · ",""))
-   info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
-   info.cost.TextColor3=if info.price>(attr("Money") or 0) then red else amber
-   info.tag.Visible=true
+  if not (root and cam and pr.Parent) then continue end
+  if info.price then
+   if not info.open or open then continue end
+   info.dist=(pr.Position-root.Position).Magnitude
+   if info.dist<92 then table.insert(near,pr) end
+  elseif pr.Enabled then
+   local dist=(pr.Parent.Position-root.Position).Magnitude
+   if dist<=pr.MaxActivationDistance and dist<best then active=pr best=dist end
   end
+ end
+ -- The closest sign wins the space on the screen.
+ table.sort(near,function(a,b) return markers[a].dist<markers[b].dist end)
+ local size=gui.AbsoluteSize
+ local thumbs=input.PreferredInput==Enum.PreferredInput.Touch
+ for _,pad in near do
+  local info=markers[pad]
+  -- Beside whoever stands on the pad, so that the figure does not hide it.
+  local pt,visible=cam:WorldToScreenPoint(pad.Position+(if info.dist<4.5 then cam.CFrame.RightVector*6 else Vector3.yAxis*3))
+  if not visible or pt.Y<54 or pt.X<70 or pt.X>size.X-70 then continue end
+  -- A sign behind the panels moves down below them, when that is not far.
+  local top=pt.Y
+  for _,o in {panel,tools,guide,notice} do
+   local bottom=o.AbsolutePosition.Y+o.AbsoluteSize.Y+50
+   if o.Visible and top<bottom and pt.X-70<o.AbsolutePosition.X+(if o==tools then 195 else o.AbsoluteSize.X) then top=bottom end
+  end
+  if top>pt.Y+75 then continue end
+  pt=Vector2.new(pt.X,top)
+  -- Keep the thumbstick and the jump button free.
+  if thumbs and pt.Y>size.Y-110 and (pt.X<205 or pt.X>size.X-205) then continue end
+  -- Not behind the price panel.
+  local overlap=value and value.Visible and pt.X+70>value.AbsolutePosition.X and pt.Y-50<value.AbsolutePosition.Y+value.AbsoluteSize.Y
+  for _,other in taken do
+   if math.abs(other.X-pt.X)<138 and math.abs(other.Y-pt.Y)<50 then overlap=true break end
+  end
+  if overlap then continue end
+  table.insert(taken,pt)
+  info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
+  -- The worker is in the picture, so the sign only names the station.
+  info.heading.Text=(t(pad.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""):gsub("^"..t("upgrade").." · ",""))
+  info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
+  info.cost.TextColor3=if pad:GetAttribute("WMReady") then amber else red
+  info.tag.Visible=true
  end
  action.Visible=active~=nil and not open
  if action.Visible then
@@ -590,7 +624,8 @@ RunService.PreRender:Connect(function()
  local metres=(target-root.Position).Magnitude*.28
  range.Text=if compass.Visible then "" else math.round(metres).." m"
  local p,inView=camera:WorldToScreenPoint(target+Vector3.yAxis*7)
- pin.Visible=not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
+ -- The arrow of the tutorial shows the same place in the world.
+ pin.Visible=not gui:GetAttribute("Arrows") and not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
  if pin.Visible then
   pin.Position=UDim2.fromOffset(p.X,p.Y)
   Icons.apply(pinIcon,pictureOf(attr("GoalIcon") or ""))
