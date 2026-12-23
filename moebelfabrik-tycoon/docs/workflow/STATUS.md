@@ -34,7 +34,7 @@
 
 **[X-06](../evidence/X06.md) eingebaut** (Version 309). Mitfahrersitz in allen Fahrzeugen. Fahrt zu zweit mit allen fünf bestanden.
 
-**[X-07](../evidence/X07.md) eingebaut** (Version 313). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen.
+**[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
 
 **Speicherfehler behoben** (Version 323). Ältere Spielstände flogen nach 30 Sekunden Stillstand raus. [Nachweis](../evidence/QA01.md#ältere-spielstände)
 
