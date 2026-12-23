@@ -517,6 +517,8 @@ function M.unpack(data,now)
  if next(s.prices) and not s.built.KShelf then return nil end
  if next(s.auto) and not s.built.AutoOrder then return nil end
  M.resumeTrips(s,now)
+ -- Loading may bring an older save up to date. Storage refuses changed data under the same revision.
+ p.revision+=1
  return s
 end
 function M.units(b)

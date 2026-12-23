@@ -94,6 +94,12 @@ local function run()
  act(d,"Shelf") act(d,"Take") act(d,"ShelfPut") settle(h,d)
  h.close()
  h,d=start()
+ -- An older save with every empty place in it, loaded and then left alone. The renewed lease must not end the session.
+ h.close()
+ for id,l in d.profile.locations do F.db[key].data.state.locations[id]=l end
+ h,d=start()
+ task.wait(4.5)
+ check("old save left idle",not lost and not h.done)
  check("shelf restored",not lost and d.built.Shelf and M.used(d,"Shelf")==1 and M.used(d,"Rack")==1)
  F.fault="late" act(d,"ShelfWood") settle(h,d)
  check("shelf late commit",not lost and M.used(d,"Shelf")==0 and M.used(d,"Hand")==1)
