@@ -1,0 +1,3810 @@
+{
+ "asset": "F1_Fixes",
+ "files": {
+  "F1_FixesDealer.glb": "89c1b1d1d03bcb0df8c5f8675e42cca2ccb38a9e28ea65541cd379ef4e11f658",
+  "F1_FixesMarket.glb": "608fec56d6ad41fec2f63d142fd34f838cd1528dfdf50a83f4aba3f989bd00e6",
+  "F1_FixesWorld.glb": "d6f9fd1e1d6d0349f8ac567a8a8078eefddf8aa092c0cc13c3a6b86b8a8732d5",
+  "F1_FixesPlot.glb": "5e6707fdc2a308c8cefc9034d20fec43813082d20331e43f7a93c40b9dfa45f9"
+ },
+ "removeOnly": [],
+ "insertOnly": [],
+ "objects": {
+  "DealerGlass_9CC4D0": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    -25.0125,
+    4.985,
+    4.425
+   ],
+   "size": [
+    28.785,
+    47.17,
+    8.45
+   ],
+   "color": [
+    156,
+    196,
+    208
+   ],
+   "transparency": 0.75,
+   "material": "Glass",
+   "triangles": 132,
+   "trianglesOld": 132,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerGlass_9CC4D0",
+     "position": [
+      5610.67,
+      31.404,
+      -574.946
+     ],
+     "size": [
+      102.8036,
+      30.1786,
+      168.4643
+     ]
+    }
+   ]
+  },
+  "DealerYard_077E82": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    12.94,
+    -14.86,
+    5.485
+   ],
+   "size": [
+    62.31,
+    55.4,
+    10.73
+   ],
+   "color": [
+    7,
+    126,
+    130
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 336,
+   "trianglesOld": 336,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerYard_077E82",
+     "position": [
+      5746.214,
+      35.189,
+      -504.071
+     ],
+     "size": [
+      222.5357,
+      38.3214,
+      197.8571
+     ]
+    }
+   ]
+  },
+  "DealerYard_202D38": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    13.277,
+    -14.6875,
+    3.8325
+   ],
+   "size": [
+    61.266,
+    55.125,
+    7.665
+   ],
+   "color": [
+    32,
+    45,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1266,
+   "trianglesOld": 1170,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerYard_202D38",
+     "position": [
+      5747.418,
+      29.287,
+      -504.688
+     ],
+     "size": [
+      218.8071,
+      27.375,
+      196.875
+     ]
+    }
+   ]
+  },
+  "DealerYard_374853": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    -1.2,
+    -22.015,
+    5.5
+   ],
+   "size": [
+    90.82,
+    40.07,
+    11.0
+   ],
+   "color": [
+    55,
+    72,
+    83
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2130,
+   "trianglesOld": 1812,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerYard_374853",
+     "position": [
+      5695.714,
+      35.243,
+      -478.518
+     ],
+     "size": [
+      324.3571,
+      39.2857,
+      143.1071
+     ]
+    }
+   ]
+  },
+  "DealerYard_91A1A7": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    -1.2055,
+    -23.643,
+    1.125
+   ],
+   "size": [
+    90.809,
+    37.914,
+    2.25
+   ],
+   "color": [
+    145,
+    161,
+    167
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2232,
+   "trianglesOld": 2124,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerYard_91A1A7",
+     "position": [
+      5695.695,
+      19.618,
+      -472.704
+     ],
+     "size": [
+      324.3179,
+      8.0357,
+      135.4071
+     ]
+    }
+   ]
+  },
+  "DealerYard_DAD6C8": {
+   "file": "F1_FixesDealer.glb",
+   "center": [
+    -4.5,
+    -26.0,
+    0.024
+   ],
+   "size": [
+    75.6,
+    37.2,
+    0.0
+   ],
+   "color": [
+    218,
+    214,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80,
+   "trianglesOld": 78,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Dealer.DealerYard_DAD6C8",
+     "position": [
+      5683.929,
+      15.686,
+      -464.286
+     ],
+     "size": [
+      270.0,
+      0.0,
+      132.8571
+     ]
+    }
+   ]
+  },
+  "MarketGlass_9CC4D0": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    25.0125,
+    5.335,
+    3.335
+   ],
+   "size": [
+    28.785,
+    47.87,
+    6.27
+   ],
+   "color": [
+    156,
+    196,
+    208
+   ],
+   "transparency": 0.75,
+   "material": "Glass",
+   "triangles": 132,
+   "trianglesOld": 132,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketGlass_9CC4D0",
+     "position": [
+      3384.518,
+      6.411,
+      107.098
+     ],
+     "size": [
+      102.8036,
+      22.3929,
+      170.9643
+     ]
+    }
+   ]
+  },
+  "MarketInside_202D38": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    25.01,
+    20.6545,
+    3.61109
+   ],
+   "size": [
+    28.12,
+    29.981,
+    7.17782
+   ],
+   "color": [
+    32,
+    45,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2832,
+   "trianglesOld": 2784,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketInside_202D38",
+     "position": [
+      3329.805,
+      7.397,
+      107.107
+     ],
+     "size": [
+      100.4286,
+      25.6351,
+      107.075
+     ]
+    }
+   ]
+  },
+  "MarketInside_374853": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    25.01,
+    20.23,
+    3.675
+   ],
+   "size": [
+    28.35,
+    30.66,
+    7.35
+   ],
+   "color": [
+    55,
+    72,
+    83
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1548,
+   "trianglesOld": 1404,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketInside_374853",
+     "position": [
+      3331.321,
+      7.625,
+      107.107
+     ],
+     "size": [
+      101.25,
+      26.25,
+      109.5
+     ]
+    }
+   ]
+  },
+  "MarketInside_91A1A7": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    25.01,
+    18.27446,
+    1.9608
+   ],
+   "size": [
+    28.16,
+    25.19107,
+    3.5316
+   ],
+   "color": [
+    145,
+    161,
+    167
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 1442,
+   "trianglesOld": 1388,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketInside_91A1A7",
+     "position": [
+      3338.305,
+      1.503,
+      107.107
+     ],
+     "size": [
+      100.5714,
+      12.6129,
+      89.9681
+     ]
+    }
+   ]
+  },
+  "MarketInside_E36124": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    25.01,
+    21.1775,
+    3.365
+   ],
+   "size": [
+    28.16,
+    29.185,
+    6.37
+   ],
+   "color": [
+    227,
+    97,
+    36
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1004,
+   "trianglesOld": 1004,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketInside_E36124",
+     "position": [
+      3327.937,
+      6.518,
+      107.107
+     ],
+     "size": [
+      100.5714,
+      22.75,
+      104.2321
+     ]
+    }
+   ]
+  },
+  "MarketYard_202D38": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    0.07,
+    -14.7375,
+    5.0475
+   ],
+   "size": [
+    87.96,
+    55.225,
+    10.095
+   ],
+   "color": [
+    32,
+    45,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1482,
+   "trianglesOld": 1386,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketYard_202D38",
+     "position": [
+      3456.205,
+      12.527,
+      196.179
+     ],
+     "size": [
+      314.1429,
+      36.0536,
+      197.2322
+     ]
+    }
+   ]
+  },
+  "MarketYard_374853": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    1.395,
+    -19.725,
+    5.5
+   ],
+   "size": [
+    91.21,
+    44.65,
+    11.0
+   ],
+   "color": [
+    55,
+    72,
+    83
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2154,
+   "trianglesOld": 1836,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketYard_374853",
+     "position": [
+      3474.018,
+      14.143,
+      191.446
+     ],
+     "size": [
+      325.75,
+      39.2857,
+      159.4643
+     ]
+    }
+   ]
+  },
+  "MarketYard_91A1A7": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    1.2055,
+    -20.175,
+    1.125
+   ],
+   "size": [
+    90.809,
+    44.85,
+    2.25
+   ],
+   "color": [
+    145,
+    161,
+    167
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2412,
+   "trianglesOld": 2304,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketYard_91A1A7",
+     "position": [
+      3475.625,
+      -1.482,
+      192.123
+     ],
+     "size": [
+      324.3179,
+      8.0357,
+      160.1786
+     ]
+    }
+   ]
+  },
+  "MarketYard_DAD6C8": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    4.5,
+    -26.0,
+    0.024
+   ],
+   "size": [
+    75.6,
+    37.2,
+    0.0
+   ],
+   "color": [
+    218,
+    214,
+    200
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80,
+   "trianglesOld": 78,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketYard_DAD6C8",
+     "position": [
+      3496.428,
+      -5.414,
+      180.357
+     ],
+     "size": [
+      270.0,
+      0.0,
+      132.8571
+     ]
+    }
+   ]
+  },
+  "MarketYard_E36124": {
+   "file": "F1_FixesMarket.glb",
+   "center": [
+    1.5275,
+    -14.86,
+    5.485
+   ],
+   "size": [
+    91.245,
+    55.4,
+    10.73
+   ],
+   "color": [
+    227,
+    97,
+    36
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 354,
+   "trianglesOld": 354,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Market.MarketYard_E36124",
+     "position": [
+      3456.643,
+      14.089,
+      190.973
+     ],
+     "size": [
+      325.875,
+      38.3214,
+      197.8571
+     ]
+    }
+   ]
+  },
+  "Factory02_02_04_3B6EA2": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -307.7933,
+    27.44483,
+    6.87714
+   ],
+   "size": [
+    52.26831,
+    42.38226,
+    12.0
+   ],
+   "color": [
+    59,
+    110,
+    162
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 600,
+   "trianglesOld": 646,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_3B6EA2",
+     "position": [
+      3500.738,
+      24.561,
+      -98.017
+     ],
+     "size": [
+      186.6725,
+      42.8571,
+      151.3652
+     ]
+    }
+   ]
+  },
+  "Factory02_02_04_46535F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -307.60577,
+    27.36157,
+    6.67714
+   ],
+   "size": [
+    52.64337,
+    42.12007,
+    11.8
+   ],
+   "color": [
+    70,
+    83,
+    95
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1486,
+   "trianglesOld": 1516,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_46535F",
+     "position": [
+      3501.408,
+      23.847,
+      -97.72
+     ],
+     "size": [
+      188.012,
+      42.1429,
+      150.4288
+     ]
+    }
+   ]
+  },
+  "Factory02_02_04_5F9DB8": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -307.12973,
+    26.80212,
+    5.96214
+   ],
+   "size": [
+    47.2168,
+    39.99712,
+    9.67
+   ],
+   "color": [
+    95,
+    157,
+    184
+   ],
+   "transparency": 0,
+   "material": "Glass",
+   "triangles": 128,
+   "trianglesOld": 130,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_5F9DB8",
+     "position": [
+      3503.108,
+      21.293,
+      -95.722
+     ],
+     "size": [
+      168.6314,
+      34.5357,
+      142.8468
+     ]
+    }
+   ]
+  },
+  "Factory02_02_04_DDA486": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -322.93472,
+    37.799,
+    4.17714
+   ],
+   "size": [
+    16.20966,
+    18.47387,
+    6.8
+   ],
+   "color": [
+    221,
+    164,
+    134
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 206,
+   "trianglesOld": 204,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_DDA486",
+     "position": [
+      3446.662,
+      14.918,
+      -134.996
+     ],
+     "size": [
+      57.8916,
+      24.2857,
+      65.9781
+     ]
+    }
+   ]
+  },
+  "Factory02_02_04_F7F1E3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -307.21732,
+    26.86433,
+    6.02714
+   ],
+   "size": [
+    47.9176,
+    40.64719,
+    10.5
+   ],
+   "color": [
+    247,
+    241,
+    227
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 906,
+   "trianglesOld": 906,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_F7F1E3",
+     "position": [
+      3502.795,
+      21.525,
+      -95.944
+     ],
+     "size": [
+      171.1343,
+      37.5,
+      145.1685
+     ]
+    }
+   ]
+  },
+  "Factory03_07_04_2F827B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    321.23596,
+    8.90787,
+    4.9018
+   ],
+   "size": [
+    37.51758,
+    45.85132,
+    9.25
+   ],
+   "color": [
+    47,
+    130,
+    123
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176,
+   "trianglesOld": 222,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_2F827B",
+     "position": [
+      5747.271,
+      17.506,
+      -31.814
+     ],
+     "size": [
+      133.9914,
+      33.0357,
+      163.7547
+     ]
+    }
+   ]
+  },
+  "Factory03_07_04_46535F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    321.3089,
+    5.52374,
+    5.3518
+   ],
+   "size": [
+    37.28473,
+    52.30933,
+    10.35
+   ],
+   "color": [
+    70,
+    83,
+    95
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1366,
+   "trianglesOld": 1396,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_46535F",
+     "position": [
+      5747.532,
+      19.114,
+      -19.728
+     ],
+     "size": [
+      133.1597,
+      36.9643,
+      186.819
+     ]
+    }
+   ]
+  },
+  "Factory03_07_04_5F9DB8": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    322.1712,
+    4.40091,
+    5.3518
+   ],
+   "size": [
+    34.77753,
+    46.94605,
+    9.65
+   ],
+   "color": [
+    95,
+    157,
+    184
+   ],
+   "transparency": 0,
+   "material": "Glass",
+   "triangles": 176,
+   "trianglesOld": 178,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_5F9DB8",
+     "position": [
+      5750.611,
+      19.114,
+      -15.718
+     ],
+     "size": [
+      124.2055,
+      34.4643,
+      167.6645
+     ]
+    }
+   ]
+  },
+  "Factory03_07_04_EED9AE": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    313.17975,
+    7.0688,
+    3.5768
+   ],
+   "size": [
+    17.11951,
+    52.66152,
+    6.8
+   ],
+   "color": [
+    238,
+    217,
+    174
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 266,
+   "trianglesOld": 264,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_EED9AE",
+     "position": [
+      5718.499,
+      12.774,
+      -25.246
+     ],
+     "size": [
+      61.1411,
+      24.2857,
+      188.0769
+     ]
+    }
+   ]
+  },
+  "Factory03_07_04_F7F1E3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    320.86752,
+    3.42625,
+    9.40013
+   ],
+   "size": [
+    32.78668,
+    46.91938,
+    16.38667
+   ],
+   "color": [
+    247,
+    241,
+    227
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 602,
+   "trianglesOld": 602,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_F7F1E3",
+     "position": [
+      5745.955,
+      33.572,
+      -12.237
+     ],
+     "size": [
+      117.0953,
+      58.5238,
+      167.5692
+     ]
+    }
+   ]
+  },
+  "Factory04_05_03_46535F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    76.29718,
+    -42.76729,
+    5.1418
+   ],
+   "size": [
+    51.89554,
+    48.52712,
+    12.69725
+   ],
+   "color": [
+    70,
+    83,
+    95
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1486,
+   "trianglesOld": 1516,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory04_05_03_46535F",
+     "position": [
+      4872.49,
+      18.364,
+      152.74
+     ],
+     "size": [
+      185.3412,
+      45.3473,
+      173.3112
+     ]
+    }
+   ]
+  },
+  "Factory04_05_03_5F9DB8": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    73.95406,
+    -42.73025,
+    4.97817
+   ],
+   "size": [
+    45.87674,
+    47.12048,
+    11.67
+   ],
+   "color": [
+    95,
+    157,
+    184
+   ],
+   "transparency": 0,
+   "material": "Glass",
+   "triangles": 128,
+   "trianglesOld": 130,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory04_05_03_5F9DB8",
+     "position": [
+      4864.122,
+      17.779,
+      152.608
+     ],
+     "size": [
+      163.8455,
+      41.6786,
+      168.2874
+     ]
+    }
+   ]
+  },
+  "Factory04_05_03_A3C2D3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    88.07658,
+    -56.62948,
+    2.19317
+   ],
+   "size": [
+    18.5811,
+    20.01561,
+    6.8
+   ],
+   "color": [
+    163,
+    194,
+    211
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 206,
+   "trianglesOld": 204,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory04_05_03_A3C2D3",
+     "position": [
+      4914.559,
+      7.833,
+      202.248
+     ],
+     "size": [
+      66.3611,
+      24.2857,
+      71.4843
+     ]
+    }
+   ]
+  },
+  "Factory04_05_03_B4503B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    76.27056,
+    -42.86446,
+    5.25817
+   ],
+   "size": [
+    51.94878,
+    48.82793,
+    12.27
+   ],
+   "color": [
+    180,
+    80,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 590,
+   "trianglesOld": 636,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory04_05_03_B4503B",
+     "position": [
+      4872.395,
+      18.779,
+      153.087
+     ],
+     "size": [
+      185.5313,
+      43.8214,
+      174.3855
+     ]
+    }
+   ]
+  },
+  "Factory04_05_03_F7F1E3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    74.05468,
+    -42.78184,
+    5.04317
+   ],
+   "size": [
+    46.87817,
+    48.02386,
+    12.5
+   ],
+   "color": [
+    247,
+    241,
+    227
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 912,
+   "trianglesOld": 912,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory04_05_03_F7F1E3",
+     "position": [
+      4864.481,
+      18.011,
+      152.792
+     ],
+     "size": [
+      167.422,
+      44.6429,
+      171.5138
+     ]
+    }
+   ]
+  },
+  "Factory05_06_04_46535F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    208.89279,
+    82.80484,
+    8.20783
+   ],
+   "size": [
+    52.45892,
+    43.64523,
+    11.8
+   ],
+   "color": [
+    70,
+    83,
+    95
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1334,
+   "trianglesOld": 1364,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_46535F",
+     "position": [
+      5346.046,
+      29.314,
+      -295.732
+     ],
+     "size": [
+      187.3533,
+      42.1429,
+      155.8758
+     ]
+    }
+   ]
+  },
+  "Factory05_06_04_5F9DB8": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    207.90173,
+    83.25578,
+    6.98283
+   ],
+   "size": [
+    47.12003,
+    41.6657,
+    8.65
+   ],
+   "color": [
+    95,
+    157,
+    184
+   ],
+   "transparency": 0,
+   "material": "Glass",
+   "triangles": 176,
+   "trianglesOld": 178,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_5F9DB8",
+     "position": [
+      5342.506,
+      24.939,
+      -297.342
+     ],
+     "size": [
+      168.2858,
+      30.8929,
+      148.8061
+     ]
+    }
+   ]
+  },
+  "Factory05_06_04_EBC981": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    223.41278,
+    71.60007,
+    5.70783
+   ],
+   "size": [
+    16.77664,
+    18.87395,
+    6.8
+   ],
+   "color": [
+    235,
+    201,
+    129
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 206,
+   "trianglesOld": 204,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_EBC981",
+     "position": [
+      5397.903,
+      20.385,
+      -255.715
+     ],
+     "size": [
+      59.9166,
+      24.2857,
+      67.407
+     ]
+    }
+   ]
+  },
+  "Factory05_06_04_F0B23F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    209.43799,
+    82.71831,
+    8.35783
+   ],
+   "size": [
+    51.36853,
+    43.91665,
+    12.1
+   ],
+   "color": [
+    240,
+    178,
+    63
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 720,
+   "trianglesOld": 766,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_F0B23F",
+     "position": [
+      5347.993,
+      29.849,
+      -295.423
+     ],
+     "size": [
+      183.459,
+      43.2143,
+      156.8452
+     ]
+    }
+   ]
+  },
+  "Factory05_06_04_F7F1E3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    208.37816,
+    80.26923,
+    7.02283
+   ],
+   "size": [
+    47.11588,
+    36.51938,
+    7.37
+   ],
+   "color": [
+    247,
+    241,
+    227
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 410,
+   "trianglesOld": 410,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_F7F1E3",
+     "position": [
+      5344.208,
+      25.082,
+      -286.676
+     ],
+     "size": [
+      168.271,
+      26.3214,
+      130.4264
+     ]
+    }
+   ]
+  },
+  "Factory06_03_03_2F827B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -195.99925,
+    -4.27538,
+    5.91919
+   ],
+   "size": [
+    51.46133,
+    38.03936,
+    12.0
+   ],
+   "color": [
+    47,
+    130,
+    123
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 208,
+   "trianglesOld": 254,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_2F827B",
+     "position": [
+      3900.003,
+      21.14,
+      15.269
+     ],
+     "size": [
+      183.7905,
+      42.8571,
+      135.8549
+     ]
+    }
+   ]
+  },
+  "Factory06_03_03_46535F": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -194.53868,
+    -4.19121,
+    5.91782
+   ],
+   "size": [
+    54.70486,
+    37.76968,
+    12.19725
+   ],
+   "color": [
+    70,
+    83,
+    95
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1518,
+   "trianglesOld": 1548,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_46535F",
+     "position": [
+      3905.219,
+      21.135,
+      14.969
+     ],
+     "size": [
+      195.3745,
+      43.5616,
+      134.8917
+     ]
+    }
+   ]
+  },
+  "Factory06_03_03_5F9DB8": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -194.47333,
+    -3.62374,
+    5.75419
+   ],
+   "size": [
+    53.24667,
+    35.46959,
+    11.17
+   ],
+   "color": [
+    95,
+    157,
+    184
+   ],
+   "transparency": 0,
+   "material": "Glass",
+   "triangles": 128,
+   "trianglesOld": 130,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_5F9DB8",
+     "position": [
+      3905.452,
+      20.551,
+      12.942
+     ],
+     "size": [
+      190.1667,
+      39.8929,
+      126.6771
+     ]
+    }
+   ]
+  },
+  "Factory06_03_03_DDA486": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -176.17786,
+    -6.08106,
+    3.21919
+   ],
+   "size": [
+    17.42584,
+    19.31174,
+    6.8
+   ],
+   "color": [
+    221,
+    164,
+    134
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 206,
+   "trianglesOld": 204,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_DDA486",
+     "position": [
+      3970.793,
+      11.497,
+      21.718
+     ],
+     "size": [
+      62.2352,
+      24.2857,
+      68.9705
+     ]
+    }
+   ]
+  },
+  "Factory06_03_03_F7F1E3": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -194.37907,
+    -4.35608,
+    8.52753
+   ],
+   "size": [
+    54.09363,
+    37.59269,
+    17.41666
+   ],
+   "color": [
+    247,
+    241,
+    227
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1104,
+   "trianglesOld": 1104,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_F7F1E3",
+     "position": [
+      3905.789,
+      30.455,
+      15.557
+     ],
+     "size": [
+      193.1915,
+      62.2024,
+      134.2596
+     ]
+    }
+   ]
+  },
+  "OPS_03_03_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -179.50549,
+    -82.88245,
+    -1.55926
+   ],
+   "size": [
+    78.03183,
+    80.99796,
+    2.88835
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84,
+   "trianglesOld": 40,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_5E8F45",
+     "position": [
+      3958.909,
+      -5.569,
+      296.009
+     ],
+     "size": [
+      278.6851,
+      10.3155,
+      289.2784
+     ]
+    }
+   ]
+  },
+  "OPS_03_03_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -179.55789,
+    -71.29153,
+    -1.92728
+   ],
+   "size": [
+    78.15666,
+    104.16736,
+    3.39231
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 350,
+   "trianglesOld": 306,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_C9C4B4",
+     "position": [
+      3958.722,
+      -6.883,
+      254.613
+     ],
+     "size": [
+      279.1309,
+      12.1154,
+      372.0263
+     ]
+    }
+   ]
+  },
+  "OPS_03_03_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -189.12161,
+    -70.0144,
+    -0.2765
+   ],
+   "size": [
+    113.58595,
+    106.39697,
+    4.93825
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1011,
+   "trianglesOld": 1011,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_F3B53A",
+     "position": [
+      3924.566,
+      -0.988,
+      250.051
+     ],
+     "size": [
+      405.6641,
+      17.6366,
+      379.9892
+     ]
+    }
+   ]
+  },
+  "OPS_03_03_Set_F5F1E6": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -188.09351,
+    -69.93602,
+    0.55498
+   ],
+   "size": [
+    117.07793,
+    108.10857,
+    3.51528
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 519,
+   "trianglesOld": 429,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_F5F1E6",
+     "position": [
+      3928.237,
+      1.982,
+      249.771
+     ],
+     "size": [
+      418.1355,
+      12.5546,
+      386.102
+     ]
+    }
+   ]
+  },
+  "OPS_04_03_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -78.49679,
+    -10.91344,
+    0.38413
+   ],
+   "size": [
+    87.75969,
+    10.47485,
+    0.83736
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120,
+   "trianglesOld": 340,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_5E8F45",
+     "position": [
+      4319.654,
+      1.372,
+      38.977
+     ],
+     "size": [
+      313.4275,
+      2.9906,
+      37.4102
+     ]
+    }
+   ]
+  },
+  "OPS_04_03_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -66.37207,
+    -26.9001,
+    0.32892
+   ],
+   "size": [
+    112.08313,
+    67.66975,
+    4.40113
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 1200,
+   "trianglesOld": 1420,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_C9C4B4",
+     "position": [
+      4362.957,
+      1.175,
+      96.072
+     ],
+     "size": [
+      400.2969,
+      15.7183,
+      241.6777
+     ]
+    }
+   ]
+  },
+  "OPS_04_03_Set_D8483B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -69.36543,
+    -29.19348,
+    0.87435
+   ],
+   "size": [
+    96.04763,
+    58.65501,
+    3.18641
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 464,
+   "trianglesOld": 644,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_D8483B",
+     "position": [
+      4352.266,
+      3.123,
+      104.262
+     ],
+     "size": [
+      343.0273,
+      11.38,
+      209.4822
+     ]
+    }
+   ]
+  },
+  "OPS_04_03_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -63.10941,
+    -41.7659,
+    0.83455
+   ],
+   "size": [
+    118.38036,
+    69.77054,
+    3.83071
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 603,
+   "trianglesOld": 693,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_F3B53A",
+     "position": [
+      4374.609,
+      2.981,
+      149.164
+     ],
+     "size": [
+      422.787,
+      13.6811,
+      249.1805
+     ]
+    }
+   ]
+  },
+  "OPS_04_03_Set_F5F1E6": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -65.06581,
+    -38.17868,
+    0.92142
+   ],
+   "size": [
+    122.42326,
+    77.17915,
+    3.89696
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 560,
+   "trianglesOld": 740,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_F5F1E6",
+     "position": [
+      4367.622,
+      3.291,
+      136.352
+     ],
+     "size": [
+      437.2259,
+      13.9177,
+      275.6398
+     ]
+    }
+   ]
+  },
+  "OPS_04_04_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -41.29739,
+    42.54056,
+    1.97259
+   ],
+   "size": [
+    12.56471,
+    75.94498,
+    2.77286
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120,
+   "trianglesOld": 204,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_5E8F45",
+     "position": [
+      4452.509,
+      7.045,
+      -151.931
+     ],
+     "size": [
+      44.874,
+      9.9031,
+      271.2321
+     ]
+    }
+   ]
+  },
+  "OPS_04_04_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -58.07439,
+    54.66029,
+    1.70645
+   ],
+   "size": [
+    74.67108,
+    119.66698,
+    3.64875
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 608,
+   "trianglesOld": 732,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_C9C4B4",
+     "position": [
+      4392.591,
+      6.094,
+      -195.215
+     ],
+     "size": [
+      266.6824,
+      13.0313,
+      427.3821
+     ]
+    }
+   ]
+  },
+  "OPS_04_04_Set_D8483B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -74.41531,
+    59.18543,
+    3.36921
+   ],
+   "size": [
+    105.15734,
+    114.71323,
+    5.08987
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 220,
+   "trianglesOld": 325,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_D8483B",
+     "position": [
+      4334.231,
+      12.033,
+      -211.377
+     ],
+     "size": [
+      375.5619,
+      18.1781,
+      409.6901
+     ]
+    }
+   ]
+  },
+  "OPS_04_04_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    -66.49603,
+    56.32626,
+    2.67183
+   ],
+   "size": [
+    62.79057,
+    103.38281,
+    3.65573
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 741,
+   "trianglesOld": 831,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_F3B53A",
+     "position": [
+      4362.514,
+      9.542,
+      -201.165
+     ],
+     "size": [
+      224.252,
+      13.0562,
+      369.2243
+     ]
+    }
+   ]
+  },
+  "OPS_05_03_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    64.3085,
+    -83.94296,
+    -1.99439
+   ],
+   "size": [
+    1.58183,
+    1.05824,
+    0.3
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44,
+   "trianglesOld": 176,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_5E8F45",
+     "position": [
+      4829.673,
+      -7.123,
+      299.796
+     ],
+     "size": [
+      5.6494,
+      1.0714,
+      3.7794
+     ]
+    }
+   ]
+  },
+  "OPS_05_03_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    32.84952,
+    -43.46301,
+    -1.42226
+   ],
+   "size": [
+    64.76859,
+    82.27806,
+    2.58425
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 310,
+   "trianglesOld": 442,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_C9C4B4",
+     "position": [
+      4717.32,
+      -5.08,
+      155.225
+     ],
+     "size": [
+      231.3164,
+      9.2295,
+      293.8502
+     ]
+    }
+   ]
+  },
+  "OPS_05_03_Set_D8483B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    41.23728,
+    -38.95004,
+    0.42864
+   ],
+   "size": [
+    80.1463,
+    63.07161,
+    3.62033
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 640,
+   "trianglesOld": 820,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_D8483B",
+     "position": [
+      4747.276,
+      1.531,
+      139.107
+     ],
+     "size": [
+      286.2368,
+      12.9298,
+      225.2558
+     ]
+    }
+   ]
+  },
+  "OPS_05_03_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    65.14732,
+    -60.77556,
+    0.51464
+   ],
+   "size": [
+    103.52134,
+    108.23779,
+    3.95463
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 52,
+   "trianglesOld": 142,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_F3B53A",
+     "position": [
+      4832.669,
+      1.838,
+      217.056
+     ],
+     "size": [
+      369.7191,
+      14.1237,
+      386.5635
+     ]
+    }
+   ]
+  },
+  "OPS_05_03_Set_F5F1E6": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    59.11681,
+    -60.77317,
+    0.36878
+   ],
+   "size": [
+    115.78769,
+    108.48596,
+    4.48634
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1393,
+   "trianglesOld": 1393,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_F5F1E6",
+     "position": [
+      4811.131,
+      1.317,
+      217.047
+     ],
+     "size": [
+      413.5275,
+      16.0226,
+      387.4499
+     ]
+    }
+   ]
+  },
+  "OPS_05_04_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    50.91385,
+    51.89671,
+    2.04798
+   ],
+   "size": [
+    34.19995,
+    97.93279,
+    2.81809
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84,
+   "trianglesOld": 80,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_5E8F45",
+     "position": [
+      4781.835,
+      7.314,
+      -185.345
+     ],
+     "size": [
+      122.1427,
+      10.0646,
+      349.7599
+     ]
+    }
+   ]
+  },
+  "OPS_05_04_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    74.38945,
+    64.30892,
+    1.80958
+   ],
+   "size": [
+    81.37553,
+    122.96715,
+    4.05454
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 544,
+   "trianglesOld": 580,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_C9C4B4",
+     "position": [
+      4865.677,
+      6.463,
+      -229.675
+     ],
+     "size": [
+      290.6269,
+      14.4805,
+      439.1684
+     ]
+    }
+   ]
+  },
+  "OPS_05_04_Set_D8483B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    73.0505,
+    60.94244,
+    3.22203
+   ],
+   "size": [
+    82.01311,
+    115.83528,
+    5.52245
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 410,
+   "trianglesOld": 320,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_D8483B",
+     "position": [
+      4860.895,
+      11.507,
+      -217.652
+     ],
+     "size": [
+      292.904,
+      19.723,
+      413.6974
+     ]
+    }
+   ]
+  },
+  "OPS_05_04_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    55.62586,
+    65.03001,
+    4.17014
+   ],
+   "size": [
+    77.10165,
+    125.89432,
+    3.94022
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 161,
+   "trianglesOld": 266,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_F3B53A",
+     "position": [
+      4798.664,
+      14.893,
+      -232.25
+     ],
+     "size": [
+      275.3631,
+      14.0722,
+      449.6226
+     ]
+    }
+   ]
+  },
+  "OPS_06_04_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    195.92944,
+    43.25233,
+    1.87607
+   ],
+   "size": [
+    1.01822,
+    1.01823,
+    0.53
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "trianglesOld": 40,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_5E8F45",
+     "position": [
+      5299.748,
+      6.7,
+      -154.473
+     ],
+     "size": [
+      3.6365,
+      1.8929,
+      3.6365
+     ]
+    }
+   ]
+  },
+  "OPS_06_04_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    192.88232,
+    30.96104,
+    1.02387
+   ],
+   "size": [
+    7.10025,
+    25.62086,
+    1.37439
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 92,
+   "trianglesOld": 92,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_C9C4B4",
+     "position": [
+      5288.865,
+      3.657,
+      -110.575
+     ],
+     "size": [
+      25.358,
+      4.9085,
+      91.5031
+     ]
+    }
+   ]
+  },
+  "OPS_06_04_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    182.517,
+    25.18444,
+    2.03804
+   ],
+   "size": [
+    102.13055,
+    36.83772,
+    2.7401
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 155,
+   "trianglesOld": 155,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_F3B53A",
+     "position": [
+      5251.846,
+      7.279,
+      -89.944
+     ],
+     "size": [
+      364.752,
+      9.7861,
+      131.5633
+     ]
+    }
+   ]
+  },
+  "OPS_07_04_Set_5E8F45": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    348.08133,
+    48.89549,
+    2.03406
+   ],
+   "size": [
+    1.00104,
+    1.00101,
+    0.53
+   ],
+   "color": [
+    94,
+    143,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "trianglesOld": 120,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_5E8F45",
+     "position": [
+      5843.148,
+      7.265,
+      -174.627
+     ],
+     "size": [
+      3.5751,
+      1.8929,
+      3.575
+     ]
+    }
+   ]
+  },
+  "OPS_07_04_Set_C9C4B4": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    317.92737,
+    50.87272,
+    1.50906
+   ],
+   "size": [
+    61.34158,
+    4.97303,
+    0.72
+   ],
+   "color": [
+    201,
+    196,
+    180
+   ],
+   "transparency": 0,
+   "material": "Concrete",
+   "triangles": 92,
+   "trianglesOld": 252,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_C9C4B4",
+     "position": [
+      5735.455,
+      5.39,
+      -181.688
+     ],
+     "size": [
+      219.0771,
+      2.5714,
+      17.7608
+     ]
+    }
+   ]
+  },
+  "OPS_07_04_Set_D8483B": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    312.08313,
+    40.77384,
+    2.4194
+   ],
+   "size": [
+    72.82822,
+    17.80672,
+    3.1719
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 219,
+   "trianglesOld": 324,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_D8483B",
+     "position": [
+      5714.583,
+      8.641,
+      -145.621
+     ],
+     "size": [
+      260.1008,
+      11.3282,
+      63.5954
+     ]
+    }
+   ]
+  },
+  "OPS_07_04_Set_F3B53A": {
+   "file": "F1_FixesWorld.glb",
+   "center": [
+    291.38544,
+    48.00723,
+    3.77778
+   ],
+   "size": [
+    50.49039,
+    23.96202,
+    1.51796
+   ],
+   "color": [
+    243,
+    181,
+    58
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 6,
+   "trianglesOld": 111,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_F3B53A",
+     "position": [
+      5640.662,
+      13.492,
+      -171.454
+     ],
+     "size": [
+      180.3228,
+      5.4213,
+      85.5787
+     ]
+    }
+   ]
+  },
+  "Ground_A58E6B": {
+   "file": "F1_FixesPlot.glb",
+   "center": [
+    0.01465,
+    0.00528,
+    0.013
+   ],
+   "size": [
+    95.50215,
+    85.76995,
+    0.006
+   ],
+   "color": [
+    165,
+    142,
+    107
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 577,
+   "trianglesOld": 413,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Muehle.OPBase.Ground_A58E6B",
+     "position": [
+      4439.23,
+      -14.154,
+      507.148
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Heide.OPBase.Ground_A58E6B",
+     "position": [
+      4485.758,
+      20.546,
+      -732.177
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.West.OPBase.Ground_A58E6B",
+     "position": [
+      3953.626,
+      11.446,
+      -407.15
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Sued.OPBase.Ground_A58E6B",
+     "position": [
+      5392.86,
+      -8.254,
+      296.484
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Hang.OPBase.Ground_A58E6B",
+     "position": [
+      5114.34,
+      15.146,
+      -539.274
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Au.OPBase.Ground_A58E6B",
+     "position": [
+      3560.696,
+      -17.054,
+      610.662
+     ],
+     "size": [
+      341.0791,
+      0.0214,
+      306.3213
+     ]
+    }
+   ]
+  },
+  "Ground_BBA887": {
+   "file": "F1_FixesPlot.glb",
+   "center": [
+    0.10054,
+    -0.87207,
+    0.013
+   ],
+   "size": [
+    95.84724,
+    88.05586,
+    0.006
+   ],
+   "color": [
+    187,
+    168,
+    135
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1428,
+   "trianglesOld": 1060,
+   "studio": [
+    {
+     "path": "Workspace.WerkstueckWM02.Muehle.OPBase.Ground_BBA887",
+     "position": [
+      4439.745,
+      -14.154,
+      504.042
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Heide.OPBase.Ground_BBA887",
+     "position": [
+      4487.018,
+      20.546,
+      -729.292
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.West.OPBase.Ground_BBA887",
+     "position": [
+      3953.275,
+      11.446,
+      -404.022
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Sued.OPBase.Ground_BBA887",
+     "position": [
+      5389.773,
+      -8.254,
+      295.861
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Hang.OPBase.Ground_BBA887",
+     "position": [
+      5112.94,
+      15.146,
+      -536.454
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    },
+    {
+     "path": "Workspace.WerkstueckWM02.Au.OPBase.Ground_BBA887",
+     "position": [
+      3563.835,
+      -17.054,
+      610.41
+     ],
+     "size": [
+      342.3116,
+      0.0214,
+      314.4852
+     ]
+    }
+   ]
+  }
+ },
+ "collision": {
+  "remove": [
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -16.831,
+     -21.051,
+     -0.497
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -169.73,
+    "studioPosition": [
+     4539.889,
+     -1.775,
+     75.182
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -0.953,
+     -17.927,
+     -0.47
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -168.0,
+    "studioPosition": [
+     4596.596,
+     -1.679,
+     64.025
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     4.25,
+     -4.194,
+     0.418
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": 12.52,
+    "studioPosition": [
+     4615.179,
+     1.493,
+     14.979
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     22.62,
+     -12.59,
+     -0.053
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -166.42,
+    "studioPosition": [
+     4680.786,
+     -0.189,
+     44.964
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     32.394,
+     -10.215,
+     0.014
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -165.88,
+    "studioPosition": [
+     4715.693,
+     0.05,
+     36.482
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -23.174,
+     -7.167,
+     0.255
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -85.5,
+    "studioPosition": [
+     4517.236,
+     0.911,
+     25.596
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -25.529,
+     22.74,
+     1.017
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -85.5,
+    "studioPosition": [
+     4508.825,
+     3.632,
+     -81.214
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -65.503,
+     -25.789,
+     -0.657
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -178.57,
+    "studioPosition": [
+     4366.061,
+     -2.346,
+     92.104
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -89.756,
+     -25.475,
+     -0.417
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": 178.99,
+    "studioPosition": [
+     4279.443,
+     -1.489,
+     90.982
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     19.907,
+     -13.346,
+     -0.074
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -86.11,
+    "studioPosition": [
+     4671.096,
+     -0.264,
+     47.664
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     33.15,
+     67.882,
+     2.353
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": 113.84,
+    "studioPosition": [
+     4718.393,
+     8.404,
+     -242.436
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -221.469,
+     -56.712,
+     -1.521
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -166.14,
+    "studioPosition": [
+     3809.039,
+     -5.432,
+     202.543
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -40.269,
+     53.991,
+     1.892
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": 100.89,
+    "studioPosition": [
+     4456.182,
+     6.757,
+     -192.825
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     361.552,
+     45.877,
+     1.635
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": 167.47,
+    "studioPosition": [
+     5891.257,
+     5.839,
+     -163.846
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -95.773,
+     -25.853,
+     -0.459
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -178.62,
+    "studioPosition": [
+     4257.954,
+     -1.639,
+     92.332
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -40.046,
+     90.561,
+     2.905
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -61.28,
+    "studioPosition": [
+     4456.979,
+     10.375,
+     -323.432
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     263.554,
+     32.119,
+     1.022
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -160.62,
+    "studioPosition": [
+     5541.264,
+     3.65,
+     -114.711
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     58.481,
+     46.771,
+     1.83
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -71.2,
+    "studioPosition": [
+     4808.861,
+     6.536,
+     -167.039
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     296.344,
+     42.427,
+     1.226
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -164.44,
+    "studioPosition": [
+     5658.371,
+     4.379,
+     -151.525
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     178.859,
+     18.107,
+     0.882
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -0.18,
+    "studioPosition": [
+     5238.782,
+     3.15,
+     -64.668
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   }
+  ],
+  "insert": [
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     34.641,
+     3.331,
+     0.569
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": 14.34,
+    "studioPosition": [
+     4723.718,
+     2.032,
+     -11.896
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     195.929,
+     43.252,
+     1.561
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -194.69,
+    "studioPosition": [
+     5299.746,
+     5.575,
+     -154.471
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     64.309,
+     -83.943,
+     -2.214
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": -206.71,
+    "studioPosition": [
+     4829.675,
+     -7.907,
+     299.796
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     67.52,
+     100.37,
+     2.877
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -227.72,
+    "studioPosition": [
+     4841.143,
+     10.275,
+     -358.464
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -121.898,
+     -15.673,
+     -0.085
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": 7.65,
+    "studioPosition": [
+     4164.65,
+     -0.304,
+     55.975
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -140.999,
+     -122.872,
+     -3.053
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -104.73,
+    "studioPosition": [
+     4096.432,
+     -10.904,
+     438.829
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     348.081,
+     48.895,
+     1.719
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -186.35,
+    "studioPosition": [
+     5843.146,
+     6.139,
+     -174.625
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -217.697,
+     -42.799,
+     -0.485
+    ],
+    "size": [
+     1.8,
+     0.6,
+     0.8
+    ],
+    "yaw": 15.66,
+    "studioPosition": [
+     3822.511,
+     -1.732,
+     152.854
+    ],
+    "studioSize": [
+     6.429,
+     2.857,
+     2.143
+    ]
+   },
+   {
+    "path": "Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel",
+    "center": [
+     -35.52,
+     80.008,
+     2.779
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.9
+    ],
+    "yaw": -70.0,
+    "studioPosition": [
+     4473.143,
+     9.925,
+     -285.743
+    ],
+    "studioSize": [
+     3.571,
+     3.214,
+     3.571
+    ]
+   }
+  ]
+ },
+ "planters": {
+  "removedPlanters": [
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -16.83,
+     -21.05
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -0.95,
+     -17.93
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     4.25,
+     -4.19
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     22.62,
+     -12.59
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     32.39,
+     -10.22
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -23.17,
+     -7.17
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -25.53,
+     22.74
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -65.5,
+     -25.79
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     -89.76,
+     -25.47
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkasten",
+    "at": [
+     19.91,
+     -13.35
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     33.15,
+     67.88
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     -221.47,
+     -56.71
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     -40.27,
+     53.99
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     361.55,
+     45.88
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     -95.77,
+     -25.85
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     -40.05,
+     90.56
+    ],
+    "movedAway": true
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     263.55,
+     32.12
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     58.48,
+     46.77
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     296.34,
+     42.43
+    ],
+    "movedAway": false
+   },
+   {
+    "kind": "Blumenkuebel",
+    "at": [
+     178.86,
+     18.11
+    ],
+    "movedAway": true
+   }
+  ],
+  "newPlanters": [
+   {
+    "kind": "Blumenkasten",
+    "frm": [
+     32.39,
+     -10.22
+    ],
+    "to": [
+     34.641,
+     3.331,
+     0.269
+    ],
+    "yaw": 14.34,
+    "beside": "Bank mit Eimer",
+    "colour": "Red"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     178.86,
+     18.11
+    ],
+    "to": [
+     195.929,
+     43.252,
+     1.211
+    ],
+    "yaw": -194.69,
+    "beside": "Bank mit Eimer",
+    "colour": "Yellow"
+   },
+   {
+    "kind": "Blumenkasten",
+    "frm": [
+     22.62,
+     -12.59
+    ],
+    "to": [
+     64.309,
+     -83.943,
+     -2.514
+    ],
+    "yaw": -206.71,
+    "beside": "Bank mit Eimer",
+    "colour": "White"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     33.15,
+     67.88
+    ],
+    "to": [
+     67.52,
+     100.37,
+     2.527
+    ],
+    "yaw": -227.72,
+    "beside": "Bank mit Eimer",
+    "colour": "Yellow"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     -95.77,
+     -25.85
+    ],
+    "to": [
+     -121.898,
+     -15.673,
+     -0.435
+    ],
+    "yaw": 7.65,
+    "beside": "Bank mit Eimer",
+    "colour": "Yellow"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     -221.47,
+     -56.71
+    ],
+    "to": [
+     -140.999,
+     -122.872,
+     -3.403
+    ],
+    "yaw": -104.73,
+    "beside": "Bank mit Eimer",
+    "colour": "Yellow"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     361.55,
+     45.88
+    ],
+    "to": [
+     348.081,
+     48.895,
+     1.369
+    ],
+    "yaw": -186.35,
+    "beside": "Bank mit Eimer",
+    "colour": "Red"
+   },
+   {
+    "kind": "Blumenkasten",
+    "frm": [
+     -89.76,
+     -25.47
+    ],
+    "to": [
+     -217.697,
+     -42.799,
+     -0.785
+    ],
+    "yaw": 15.66,
+    "beside": "Bank mit Eimer",
+    "colour": "White"
+   },
+   {
+    "kind": "Blumenkuebel",
+    "frm": [
+     -40.05,
+     90.56
+    ],
+    "to": [
+     -35.52,
+     80.008,
+     2.429
+    ],
+    "yaw": -70.0,
+    "beside": "Bank mit Eimer",
+    "colour": "Yellow"
+   }
+  ]
+ }
+}

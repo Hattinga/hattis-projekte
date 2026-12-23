@@ -1,0 +1,112 @@
+action	path	position	size	yaw	file
+replace	Workspace.WerkstueckWM02.Dealer.DealerGlass_9CC4D0	5610.67, 31.404, -574.946	102.8036, 30.1786, 168.4643	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Dealer.DealerYard_077E82	5746.214, 35.189, -504.071	222.5357, 38.3214, 197.8571	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Dealer.DealerYard_202D38	5747.418, 29.287, -504.688	218.8071, 27.375, 196.875	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Dealer.DealerYard_374853	5695.714, 35.243, -478.518	324.3571, 39.2857, 143.1071	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Dealer.DealerYard_91A1A7	5695.695, 19.618, -472.704	324.3179, 8.0357, 135.4071	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Dealer.DealerYard_DAD6C8	5683.929, 15.686, -464.286	270.0, 0.0, 132.8571	keep	F1_FixesDealer.glb
+replace	Workspace.WerkstueckWM02.Market.MarketGlass_9CC4D0	3384.518, 6.411, 107.098	102.8036, 22.3929, 170.9643	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketInside_202D38	3329.805, 7.397, 107.107	100.4286, 25.6351, 107.075	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketInside_374853	3331.321, 7.625, 107.107	101.25, 26.25, 109.5	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketInside_91A1A7	3338.305, 1.503, 107.107	100.5714, 12.6129, 89.9681	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketInside_E36124	3327.937, 6.518, 107.107	100.5714, 22.75, 104.2321	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketYard_202D38	3456.205, 12.527, 196.179	314.1429, 36.0536, 197.2322	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketYard_374853	3474.018, 14.143, 191.446	325.75, 39.2857, 159.4643	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketYard_91A1A7	3475.625, -1.482, 192.123	324.3179, 8.0357, 160.1786	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketYard_DAD6C8	3496.428, -5.414, 180.357	270.0, 0.0, 132.8571	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.Market.MarketYard_E36124	3456.643, 14.089, 190.973	325.875, 38.3214, 197.8571	keep	F1_FixesMarket.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory02_02_04_3B6EA2	3500.738, 24.561, -98.017	186.6725, 42.8571, 151.3652	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory02_02_04_46535F	3501.408, 23.847, -97.72	188.012, 42.1429, 150.4288	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory02_02_04_5F9DB8	3503.108, 21.293, -95.722	168.6314, 34.5357, 142.8468	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory02_02_04_DDA486	3446.662, 14.918, -134.996	57.8916, 24.2857, 65.9781	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory02_02_04_F7F1E3	3502.795, 21.525, -95.944	171.1343, 37.5, 145.1685	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory03_07_04_2F827B	5747.271, 17.506, -31.814	133.9914, 33.0357, 163.7547	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory03_07_04_46535F	5747.532, 19.114, -19.728	133.1597, 36.9643, 186.819	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory03_07_04_5F9DB8	5750.611, 19.114, -15.718	124.2055, 34.4643, 167.6645	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory03_07_04_EED9AE	5718.499, 12.774, -25.246	61.1411, 24.2857, 188.0769	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory03_07_04_F7F1E3	5745.955, 33.572, -12.237	117.0953, 58.5238, 167.5692	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory04_05_03_46535F	4872.49, 18.364, 152.74	185.3412, 45.3473, 173.3112	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory04_05_03_5F9DB8	4864.122, 17.779, 152.608	163.8455, 41.6786, 168.2874	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory04_05_03_A3C2D3	4914.559, 7.833, 202.248	66.3611, 24.2857, 71.4843	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory04_05_03_B4503B	4872.395, 18.779, 153.087	185.5313, 43.8214, 174.3855	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory04_05_03_F7F1E3	4864.481, 18.011, 152.792	167.422, 44.6429, 171.5138	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory05_06_04_46535F	5346.046, 29.314, -295.732	187.3533, 42.1429, 155.8758	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory05_06_04_5F9DB8	5342.506, 24.939, -297.342	168.2858, 30.8929, 148.8061	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory05_06_04_EBC981	5397.903, 20.385, -255.715	59.9166, 24.2857, 67.407	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory05_06_04_F0B23F	5347.993, 29.849, -295.423	183.459, 43.2143, 156.8452	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory05_06_04_F7F1E3	5344.208, 25.082, -286.676	168.271, 26.3214, 130.4264	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory06_03_03_2F827B	3900.003, 21.14, 15.269	183.7905, 42.8571, 135.8549	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory06_03_03_46535F	3905.219, 21.135, 14.969	195.3745, 43.5616, 134.8917	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory06_03_03_5F9DB8	3905.452, 20.551, 12.942	190.1667, 39.8929, 126.6771	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory06_03_03_DDA486	3970.793, 11.497, 21.718	62.2352, 24.2857, 68.9705	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPTown.Factory06_03_03_F7F1E3	3905.789, 30.455, 15.557	193.1915, 62.2024, 134.2596	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_5E8F45	3958.909, -5.569, 296.009	278.6851, 10.3155, 289.2784	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_C9C4B4	3958.722, -6.883, 254.613	279.1309, 12.1154, 372.0263	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_F3B53A	3924.566, -0.988, 250.051	405.6641, 17.6366, 379.9892	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_03_03_Set_F5F1E6	3928.237, 1.982, 249.771	418.1355, 12.5546, 386.102	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_5E8F45	4319.654, 1.372, 38.977	313.4275, 2.9906, 37.4102	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_C9C4B4	4362.957, 1.175, 96.072	400.2969, 15.7183, 241.6777	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_D8483B	4352.266, 3.123, 104.262	343.0273, 11.38, 209.4822	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_F3B53A	4374.609, 2.981, 149.164	422.787, 13.6811, 249.1805	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_03_Set_F5F1E6	4367.622, 3.291, 136.352	437.2259, 13.9177, 275.6398	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_5E8F45	4452.509, 7.045, -151.931	44.874, 9.9031, 271.2321	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_C9C4B4	4392.591, 6.094, -195.215	266.6824, 13.0313, 427.3821	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_D8483B	4334.231, 12.033, -211.377	375.5619, 18.1781, 409.6901	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_04_04_Set_F3B53A	4362.514, 9.542, -201.165	224.252, 13.0562, 369.2243	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_5E8F45	4829.673, -7.123, 299.796	5.6494, 1.0714, 3.7794	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_C9C4B4	4717.32, -5.08, 155.225	231.3164, 9.2295, 293.8502	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_D8483B	4747.276, 1.531, 139.107	286.2368, 12.9298, 225.2558	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_F3B53A	4832.669, 1.838, 217.056	369.7191, 14.1237, 386.5635	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_03_Set_F5F1E6	4811.131, 1.317, 217.047	413.5275, 16.0226, 387.4499	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_5E8F45	4781.835, 7.314, -185.345	122.1427, 10.0646, 349.7599	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_C9C4B4	4865.677, 6.463, -229.675	290.6269, 14.4805, 439.1684	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_D8483B	4860.895, 11.507, -217.652	292.904, 19.723, 413.6974	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_05_04_Set_F3B53A	4798.664, 14.893, -232.25	275.3631, 14.0722, 449.6226	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_5E8F45	5299.748, 6.7, -154.473	3.6365, 1.8929, 3.6365	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_C9C4B4	5288.865, 3.657, -110.575	25.358, 4.9085, 91.5031	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_06_04_Set_F3B53A	5251.846, 7.279, -89.944	364.752, 9.7861, 131.5633	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_5E8F45	5843.148, 7.265, -174.627	3.5751, 1.8929, 3.575	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_C9C4B4	5735.455, 5.39, -181.688	219.0771, 2.5714, 17.7608	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_D8483B	5714.583, 8.641, -145.621	260.1008, 11.3282, 63.5954	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.OPStreet.OPS_07_04_Set_F3B53A	5640.662, 13.492, -171.454	180.3228, 5.4213, 85.5787	keep	F1_FixesWorld.glb
+replace	Workspace.WerkstueckWM02.Muehle.OPBase.Ground_A58E6B	4439.23, -14.154, 507.148	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Heide.OPBase.Ground_A58E6B	4485.758, 20.546, -732.177	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.West.OPBase.Ground_A58E6B	3953.626, 11.446, -407.15	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Sued.OPBase.Ground_A58E6B	5392.86, -8.254, 296.484	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Hang.OPBase.Ground_A58E6B	5114.34, 15.146, -539.274	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Au.OPBase.Ground_A58E6B	3560.696, -17.054, 610.662	341.0791, 0.0214, 306.3213	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Muehle.OPBase.Ground_BBA887	4439.745, -14.154, 504.042	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Heide.OPBase.Ground_BBA887	4487.018, 20.546, -729.292	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.West.OPBase.Ground_BBA887	3953.275, 11.446, -404.022	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Sued.OPBase.Ground_BBA887	5389.773, -8.254, 295.861	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Hang.OPBase.Ground_BBA887	5112.94, 15.146, -536.454	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+replace	Workspace.WerkstueckWM02.Au.OPBase.Ground_BBA887	3563.835, -17.054, 610.41	342.3116, 0.0214, 314.4852	keep	F1_FixesPlot.glb
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4539.889, -1.775, 75.182	6.429, 2.857, 2.143	-169.73	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4596.596, -1.679, 64.025	6.429, 2.857, 2.143	-168.0	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4615.179, 1.493, 14.979	6.429, 2.857, 2.143	12.52	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4680.786, -0.189, 44.964	6.429, 2.857, 2.143	-166.42	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4715.693, 0.05, 36.482	6.429, 2.857, 2.143	-165.88	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4517.236, 0.911, 25.596	6.429, 2.857, 2.143	-85.5	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4508.825, 3.632, -81.214	6.429, 2.857, 2.143	-85.5	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4366.061, -2.346, 92.104	6.429, 2.857, 2.143	-178.57	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4279.443, -1.489, 90.982	6.429, 2.857, 2.143	178.99	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4671.096, -0.264, 47.664	6.429, 2.857, 2.143	-86.11	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4718.393, 8.404, -242.436	3.571, 3.214, 3.571	113.84	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	3809.039, -5.432, 202.543	3.571, 3.214, 3.571	-166.14	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4456.182, 6.757, -192.825	3.571, 3.214, 3.571	100.89	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5891.257, 5.839, -163.846	3.571, 3.214, 3.571	167.47	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4257.954, -1.639, 92.332	3.571, 3.214, 3.571	-178.62	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4456.979, 10.375, -323.432	3.571, 3.214, 3.571	-61.28	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5541.264, 3.65, -114.711	3.571, 3.214, 3.571	-160.62	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4808.861, 6.536, -167.039	3.571, 3.214, 3.571	-71.2	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5658.371, 4.379, -151.525	3.571, 3.214, 3.571	-164.44	collision part
+remove	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5238.782, 3.15, -64.668	3.571, 3.214, 3.571	-0.18	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4723.718, 2.032, -11.896	6.429, 2.857, 2.143	14.34	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5299.746, 5.575, -154.471	3.571, 3.214, 3.571	-194.69	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4829.675, -7.907, 299.796	6.429, 2.857, 2.143	-206.71	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4841.143, 10.275, -358.464	3.571, 3.214, 3.571	-227.72	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4164.65, -0.304, 55.975	3.571, 3.214, 3.571	7.65	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4096.432, -10.904, 438.829	3.571, 3.214, 3.571	-104.73	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	5843.146, 6.139, -174.625	3.571, 3.214, 3.571	-186.35	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	3822.511, -1.732, 152.854	6.429, 2.857, 2.143	15.66	collision part
+insert	Workspace.WerkstueckWM02.OPStreet.Hulls.Kuebel	4473.143, 9.925, -285.743	3.571, 3.214, 3.571	-70.0	collision part

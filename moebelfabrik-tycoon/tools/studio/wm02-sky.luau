@@ -7,7 +7,7 @@ local function set(o,t) for k,v in t do o[k]=v end end
 local function get(parent,class) local o=parent:FindFirstChildOfClass(class) if not o then o=Instance.new(class) o.Parent=parent end return o end
 set(L,{LightingStyle=Enum.LightingStyle.Realistic,ClockTime=16.1,GeographicLatitude=28,Brightness=3,ExposureCompensation=.05,
  Ambient=rgb(104,104,116),OutdoorAmbient=rgb(138,140,154),ColorShift_Top=rgb(255,226,186),EnvironmentDiffuseScale=.6,EnvironmentSpecularScale=.5,ShadowSoftness=.25})
-set(get(L,"Atmosphere"),{Density=.29,Offset=.14,Color=rgb(222,224,226),Decay=rgb(150,164,190),Glare=.3,Haze=1.25})
+set(get(L,"Atmosphere"),{Density=.24,Offset=.14,Color=rgb(222,224,226),Decay=rgb(150,164,190),Glare=.3,Haze=.9})
 set(get(L,"SunRaysEffect"),{Intensity=.09,Spread=.7})
 set(get(L,"BloomEffect"),{Intensity=.55,Size=30,Threshold=1.6})
 set(get(L,"ColorCorrectionEffect"),{Brightness=.01,Contrast=.09,Saturation=.05,TintColor=rgb(255,249,240)})
