@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; for f in "$@"; do "/c/Program Files/Blender Foundation/Blender 5.1/blender.exe" -b --factory-startup -t 2 --python-exit-code 1 -P $f 2>&1 | grep -E "^#|^  |Error|error|line" | cut -c1-420; done

@@ -1,0 +1,868 @@
+{
+ "asset": "OP_Quad",
+ "sha256": "a11c99b5022ec37b53c4f2af9fd1eb16487107c3a57eeff555adc2de2164618b",
+ "frame": "plot",
+ "triangles": 23934,
+ "objects": {
+  "ATVBar_1C3A5C": {
+   "center": [
+    -19.0,
+    -15.35272,
+    1.05982
+   ],
+   "size": [
+    0.125,
+    0.05755,
+    0.04218
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "ATVBar_1D2126": {
+   "center": [
+    -19.0,
+    -15.30469,
+    1.00622
+   ],
+   "size": [
+    0.89605,
+    0.19933,
+    0.3774
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1484
+  },
+  "ATVBar_343A41": {
+   "center": [
+    -19.0,
+    -15.3075,
+    1.02841
+   ],
+   "size": [
+    0.59758,
+    0.05789,
+    0.11182
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 228
+  },
+  "ATVBar_B1BFC5": {
+   "center": [
+    -19.0,
+    -15.30729,
+    1.10731
+   ],
+   "size": [
+    0.89472,
+    0.06559,
+    0.16362
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 288
+  },
+  "ATVBar_F4F8FF": {
+   "center": [
+    -19.028,
+    -15.3429,
+    1.07016
+   ],
+   "size": [
+    0.045,
+    0.01715,
+    0.01284
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 12
+  },
+  "ATVLBack_22252A": {
+   "center": [
+    -18.56,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.21535,
+    0.57904,
+    0.57904
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1086
+  },
+  "ATVLBack_343A41": {
+   "center": [
+    -18.56,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.1782,
+    0.3008,
+    0.3008
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 614
+  },
+  "ATVLBack_B1BFC5": {
+   "center": [
+    -18.56,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.1926,
+    0.30832,
+    0.30832
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 528
+  },
+  "ATVLFront_22252A": {
+   "center": [
+    -18.56,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.21535,
+    0.57904,
+    0.57904
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1086
+  },
+  "ATVLFront_343A41": {
+   "center": [
+    -18.56,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.1782,
+    0.3008,
+    0.3008
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 614
+  },
+  "ATVLFront_B1BFC5": {
+   "center": [
+    -18.56,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.1926,
+    0.30832,
+    0.30832
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 528
+  },
+  "ATVRBack_22252A": {
+   "center": [
+    -19.44,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.21535,
+    0.57904,
+    0.57904
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1086
+  },
+  "ATVRBack_343A41": {
+   "center": [
+    -19.44,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.1782,
+    0.3008,
+    0.3008
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 614
+  },
+  "ATVRBack_B1BFC5": {
+   "center": [
+    -19.44,
+    -14.38,
+    0.35
+   ],
+   "size": [
+    0.1926,
+    0.30832,
+    0.30832
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 528
+  },
+  "ATVRFront_22252A": {
+   "center": [
+    -19.44,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.21535,
+    0.57904,
+    0.57904
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1086
+  },
+  "ATVRFront_343A41": {
+   "center": [
+    -19.44,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.1782,
+    0.3008,
+    0.3008
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 614
+  },
+  "ATVRFront_B1BFC5": {
+   "center": [
+    -19.44,
+    -15.62,
+    0.35
+   ],
+   "size": [
+    0.1926,
+    0.30832,
+    0.30832
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 528
+  },
+  "ATV_1D2126": {
+   "center": [
+    -19.0,
+    -15.00652,
+    0.63473
+   ],
+   "size": [
+    1.17368,
+    1.98304,
+    0.71945
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 5024
+  },
+  "ATV_343A41": {
+   "center": [
+    -19.0,
+    -14.9585,
+    0.5409
+   ],
+   "size": [
+    0.895,
+    2.037,
+    0.5578
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 2574
+  },
+  "ATV_3855FA": {
+   "center": [
+    -19.0,
+    -15.0,
+    0.58576
+   ],
+   "size": [
+    0.99782,
+    1.90148,
+    0.33267
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 440
+  },
+  "ATV_B1BFC5": {
+   "center": [
+    -19.0,
+    -14.958,
+    0.50384
+   ],
+   "size": [
+    0.46526,
+    2.042,
+    0.28398
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 620
+  },
+  "ATV_CDB78E": {
+   "center": [
+    -19.0,
+    -15.002,
+    0.59435
+   ],
+   "size": [
+    1.144,
+    1.92,
+    0.46729
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2820
+  },
+  "ATV_F4F8FF": {
+   "center": [
+    -19.0,
+    -15.973,
+    0.59425
+   ],
+   "size": [
+    0.924,
+    0.014,
+    0.0835
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 432
+  },
+  "ATV_FCB739": {
+   "center": [
+    -19.0,
+    -15.002,
+    0.52268
+   ],
+   "size": [
+    0.93,
+    1.942,
+    0.18065
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 832
+  },
+  "ATV_FF3738": {
+   "center": [
+    -19.0,
+    -15.0106,
+    0.47516
+   ],
+   "size": [
+    0.84,
+    1.95919,
+    0.28169
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 224
+  }
+ },
+ "wheels": {
+  "ATVLFront": {
+   "center": [
+    -18.56,
+    -15.62,
+    0.35
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.29,
+   "width": 0.22
+  },
+  "ATVRFront": {
+   "center": [
+    -19.44,
+    -15.62,
+    0.35
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.29,
+   "width": 0.22
+  },
+  "ATVLBack": {
+   "center": [
+    -18.56,
+    -14.38,
+    0.35
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.29,
+   "width": 0.22
+  },
+  "ATVRBack": {
+   "center": [
+    -19.44,
+    -14.38,
+    0.35
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.29,
+   "width": 0.22
+  }
+ },
+ "chassis": {
+  "center": [
+   -19,
+   -15,
+   0.57
+  ],
+  "forward": [
+   0,
+   -1,
+   0
+  ]
+ },
+ "seat": [
+  -19,
+  -14.75,
+  0.82
+ ],
+ "rackTop": 0.836,
+ "cargo": {
+  "center": [
+   -19,
+   -14.265,
+   0.92
+  ]
+ },
+ "hitch": [
+  -19,
+  -13.962,
+  0.47
+ ],
+ "recolor": [
+  "ATV_3855FA"
+ ],
+ "motion": {
+  "ATVBar": {
+   "type": "turn",
+   "base": [
+    -19,
+    -15.42,
+    0.74
+   ],
+   "top": [
+    -19,
+    -15.315,
+    0.985
+   ],
+   "range": [
+    -25,
+    25
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Body",
+   "center": [
+    -19,
+    -15,
+    0.55
+   ],
+   "size": [
+    0.5,
+    1.9,
+    0.5
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "FrontRack",
+   "center": [
+    -19,
+    -15.705,
+    0.8
+   ],
+   "size": [
+    1.1,
+    0.5,
+    0.07
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "RearRack",
+   "center": [
+    -19,
+    -14.265,
+    0.8
+   ],
+   "size": [
+    1.1,
+    0.5,
+    0.07
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": [
+  "West_ATVLFront_Bumper",
+  "West_ATVLFront_Graphite",
+  "West_ATVLFront_Nickel",
+  "West_ATVLFront_Rim",
+  "West_ATVLFront_Rubber",
+  "West_ATVLFront_Tread",
+  "West_ATVRFront_Bumper",
+  "West_ATVRFront_Graphite",
+  "West_ATVRFront_Nickel",
+  "West_ATVRFront_Rim",
+  "West_ATVRFront_Rubber",
+  "West_ATVRFront_Tread",
+  "West_ATVLBack_Bumper",
+  "West_ATVLBack_Graphite",
+  "West_ATVLBack_Nickel",
+  "West_ATVLBack_Rim",
+  "West_ATVLBack_Rubber",
+  "West_ATVLBack_Tread",
+  "West_ATVRBack_Bumper",
+  "West_ATVRBack_Graphite",
+  "West_ATVRBack_Nickel",
+  "West_ATVRBack_Rim",
+  "West_ATVRBack_Rubber",
+  "West_ATVRBack_Tread",
+  "West_ATV_Amber",
+  "West_ATV_Bumper",
+  "West_ATV_Graphite",
+  "West_ATV_Lens",
+  "West_ATV_Nickel",
+  "West_ATV_Rim",
+  "West_ATV_Rubber",
+  "West_ATV_Saddle",
+  "West_ATV_Sand",
+  "West_ATV_Stop",
+  "Heide_ATVLFront_Bumper",
+  "Heide_ATVLFront_Graphite",
+  "Heide_ATVLFront_Nickel",
+  "Heide_ATVLFront_Rim",
+  "Heide_ATVLFront_Rubber",
+  "Heide_ATVLFront_Tread",
+  "Heide_ATVRFront_Bumper",
+  "Heide_ATVRFront_Graphite",
+  "Heide_ATVRFront_Nickel",
+  "Heide_ATVRFront_Rim",
+  "Heide_ATVRFront_Rubber",
+  "Heide_ATVRFront_Tread",
+  "Heide_ATVLBack_Bumper",
+  "Heide_ATVLBack_Graphite",
+  "Heide_ATVLBack_Nickel",
+  "Heide_ATVLBack_Rim",
+  "Heide_ATVLBack_Rubber",
+  "Heide_ATVLBack_Tread",
+  "Heide_ATVRBack_Bumper",
+  "Heide_ATVRBack_Graphite",
+  "Heide_ATVRBack_Nickel",
+  "Heide_ATVRBack_Rim",
+  "Heide_ATVRBack_Rubber",
+  "Heide_ATVRBack_Tread",
+  "Heide_ATV_Amber",
+  "Heide_ATV_Bumper",
+  "Heide_ATV_Graphite",
+  "Heide_ATV_Lens",
+  "Heide_ATV_Nickel",
+  "Heide_ATV_Rim",
+  "Heide_ATV_Rubber",
+  "Heide_ATV_Saddle",
+  "Heide_ATV_Sand",
+  "Heide_ATV_Stop",
+  "Hang_ATVLFront_Bumper",
+  "Hang_ATVLFront_Graphite",
+  "Hang_ATVLFront_Nickel",
+  "Hang_ATVLFront_Rim",
+  "Hang_ATVLFront_Rubber",
+  "Hang_ATVLFront_Tread",
+  "Hang_ATVRFront_Bumper",
+  "Hang_ATVRFront_Graphite",
+  "Hang_ATVRFront_Nickel",
+  "Hang_ATVRFront_Rim",
+  "Hang_ATVRFront_Rubber",
+  "Hang_ATVRFront_Tread",
+  "Hang_ATVLBack_Bumper",
+  "Hang_ATVLBack_Graphite",
+  "Hang_ATVLBack_Nickel",
+  "Hang_ATVLBack_Rim",
+  "Hang_ATVLBack_Rubber",
+  "Hang_ATVLBack_Tread",
+  "Hang_ATVRBack_Bumper",
+  "Hang_ATVRBack_Graphite",
+  "Hang_ATVRBack_Nickel",
+  "Hang_ATVRBack_Rim",
+  "Hang_ATVRBack_Rubber",
+  "Hang_ATVRBack_Tread",
+  "Hang_ATV_Amber",
+  "Hang_ATV_Bumper",
+  "Hang_ATV_Graphite",
+  "Hang_ATV_Lens",
+  "Hang_ATV_Nickel",
+  "Hang_ATV_Rim",
+  "Hang_ATV_Rubber",
+  "Hang_ATV_Saddle",
+  "Hang_ATV_Sand",
+  "Hang_ATV_Stop",
+  "Au_ATVLFront_Bumper",
+  "Au_ATVLFront_Graphite",
+  "Au_ATVLFront_Nickel",
+  "Au_ATVLFront_Rim",
+  "Au_ATVLFront_Rubber",
+  "Au_ATVLFront_Tread",
+  "Au_ATVRFront_Bumper",
+  "Au_ATVRFront_Graphite",
+  "Au_ATVRFront_Nickel",
+  "Au_ATVRFront_Rim",
+  "Au_ATVRFront_Rubber",
+  "Au_ATVRFront_Tread",
+  "Au_ATVLBack_Bumper",
+  "Au_ATVLBack_Graphite",
+  "Au_ATVLBack_Nickel",
+  "Au_ATVLBack_Rim",
+  "Au_ATVLBack_Rubber",
+  "Au_ATVLBack_Tread",
+  "Au_ATVRBack_Bumper",
+  "Au_ATVRBack_Graphite",
+  "Au_ATVRBack_Nickel",
+  "Au_ATVRBack_Rim",
+  "Au_ATVRBack_Rubber",
+  "Au_ATVRBack_Tread",
+  "Au_ATV_Amber",
+  "Au_ATV_Bumper",
+  "Au_ATV_Graphite",
+  "Au_ATV_Lens",
+  "Au_ATV_Nickel",
+  "Au_ATV_Rim",
+  "Au_ATV_Rubber",
+  "Au_ATV_Saddle",
+  "Au_ATV_Sand",
+  "Au_ATV_Stop",
+  "Muehle_ATVLFront_Bumper",
+  "Muehle_ATVLFront_Graphite",
+  "Muehle_ATVLFront_Nickel",
+  "Muehle_ATVLFront_Rim",
+  "Muehle_ATVLFront_Rubber",
+  "Muehle_ATVLFront_Tread",
+  "Muehle_ATVRFront_Bumper",
+  "Muehle_ATVRFront_Graphite",
+  "Muehle_ATVRFront_Nickel",
+  "Muehle_ATVRFront_Rim",
+  "Muehle_ATVRFront_Rubber",
+  "Muehle_ATVRFront_Tread",
+  "Muehle_ATVLBack_Bumper",
+  "Muehle_ATVLBack_Graphite",
+  "Muehle_ATVLBack_Nickel",
+  "Muehle_ATVLBack_Rim",
+  "Muehle_ATVLBack_Rubber",
+  "Muehle_ATVLBack_Tread",
+  "Muehle_ATVRBack_Bumper",
+  "Muehle_ATVRBack_Graphite",
+  "Muehle_ATVRBack_Nickel",
+  "Muehle_ATVRBack_Rim",
+  "Muehle_ATVRBack_Rubber",
+  "Muehle_ATVRBack_Tread",
+  "Muehle_ATV_Amber",
+  "Muehle_ATV_Bumper",
+  "Muehle_ATV_Graphite",
+  "Muehle_ATV_Lens",
+  "Muehle_ATV_Nickel",
+  "Muehle_ATV_Rim",
+  "Muehle_ATV_Rubber",
+  "Muehle_ATV_Saddle",
+  "Muehle_ATV_Sand",
+  "Muehle_ATV_Stop",
+  "Sued_ATVLFront_Bumper",
+  "Sued_ATVLFront_Graphite",
+  "Sued_ATVLFront_Nickel",
+  "Sued_ATVLFront_Rim",
+  "Sued_ATVLFront_Rubber",
+  "Sued_ATVLFront_Tread",
+  "Sued_ATVRFront_Bumper",
+  "Sued_ATVRFront_Graphite",
+  "Sued_ATVRFront_Nickel",
+  "Sued_ATVRFront_Rim",
+  "Sued_ATVRFront_Rubber",
+  "Sued_ATVRFront_Tread",
+  "Sued_ATVLBack_Bumper",
+  "Sued_ATVLBack_Graphite",
+  "Sued_ATVLBack_Nickel",
+  "Sued_ATVLBack_Rim",
+  "Sued_ATVLBack_Rubber",
+  "Sued_ATVLBack_Tread",
+  "Sued_ATVRBack_Bumper",
+  "Sued_ATVRBack_Graphite",
+  "Sued_ATVRBack_Nickel",
+  "Sued_ATVRBack_Rim",
+  "Sued_ATVRBack_Rubber",
+  "Sued_ATVRBack_Tread",
+  "Sued_ATV_Amber",
+  "Sued_ATV_Bumper",
+  "Sued_ATV_Graphite",
+  "Sued_ATV_Lens",
+  "Sued_ATV_Nickel",
+  "Sued_ATV_Rim",
+  "Sued_ATV_Rubber",
+  "Sued_ATV_Saddle",
+  "Sued_ATV_Sand",
+  "Sued_ATV_Stop"
+ ]
+}

@@ -18,3 +18,5 @@ Diese Regeln gelten im Projektordner `moebelfabrik-tycoon` und seinen Unterordne
 - Identifiziere vor einem Studio-Schreibzugriff den Test-Place und einen wiederherstellbaren Stand. Blender- und Studio-Schreibaufgaben haben getrennte Zuständigkeiten.
 - Prüfe vorhandene Git-Änderungen vor der Arbeit. Commit, Push, Merge und Veröffentlichung brauchen einen ausdrücklichen Auftrag. Zugangsdaten bleiben in der lokalen Umgebung.
 - Aktualisiere nach der Abnahme nur den betroffenen Checklistenpunkt und den kurzen Status. Halte Entwurfsentscheidungen in der zuständigen Fachdatei fest.
+
+- Für Produktregeln dem [Kernkonzept](docs/design/CORE.md) folgen. [Entscheidungen und offene Punkte](docs/design/ENTSCHEIDUNGEN.md) von [geprüften Ergebnissen](docs/workflow/WISSEN.md) trennen. Keine Details aus unvollständigen Gesprächsfragmenten oder historischen Startaufträgen ableiten.

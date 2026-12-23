@@ -18,4 +18,4 @@ Ein interaktiver Roblox-Tycoon. Du holst Rohstoffe mit dem Quad, baust Möbel au
 Lies AGENTS.md und docs/workflow/STATUS.md. Bearbeite die nächste freie Aufgabe bis zum dokumentierten Prüfergebnis.
 ```
 
-Der erste Schritt **P00-01** stellt fest, welchen Studio-Teststand und welchen Bearbeitungsweg wir verwenden. Die Vorlage für den Spielablauf, die Art-Abnahme und die technischen Prüfschritte steht bereits im Plan.
+Die erste Phase des neuen Plans ist der [Blender-Meilenstein](docs/plan/AS-blender.md). [Entscheidungen](docs/design/ENTSCHEIDUNGEN.md) und [Prüfregeln](docs/workflow/WISSEN.md) trennen Produktziele vom getesteten Stand.

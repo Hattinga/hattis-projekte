@@ -1,0 +1,631 @@
+{
+ "generated_by": "assets/streets/tools/build_streets.py (layout.py)",
+ "units": "metres; Blender x = city x (east), Blender y = -city z, Blender z = height above CityGreybox origin",
+ "roblox_axes": "Blender (X,Y,Z) -> Roblox (X,Z,-Y) = city (x, h, z); 25/7 studs per metre applied once in Studio",
+ "origin_studs": [
+  430,
+  0,
+  450
+ ],
+ "tiles": 3,
+ "tileBounds": [
+  -121.909,
+  123.59,
+  -98.153,
+  90.908
+ ],
+ "materials": {
+  "Asphalt": {
+   "SurfaceAppearance": true,
+   "Material": "Asphalt"
+  },
+  "Paving": {
+   "SurfaceAppearance": true,
+   "Material": "Pavement"
+  },
+  "Kerb": {
+   "SurfaceAppearance": true,
+   "Material": "Concrete"
+  },
+  "Marking": {
+   "Color": "#E6E6DE",
+   "Material": "SmoothPlastic"
+  }
+ },
+ "textureTiles_m": {
+  "Asphalt": 4.0,
+  "Paving": 2.0,
+  "Kerb": 1.0
+ },
+ "objects": {
+  "Strassenraum01__T00__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 492,
+   "vertices": 306,
+   "min": [
+    -60.25,
+    34.563,
+    2.074
+   ],
+   "max": [
+    -39.346,
+    60.995,
+    3.979
+   ]
+  },
+  "Strassenraum01__T01__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 1380,
+   "vertices": 868,
+   "min": [
+    -121.899,
+    -40.811,
+    -2.834
+   ],
+   "max": [
+    -41.189,
+    35.546,
+    2.321
+   ]
+  },
+  "Strassenraum01__T02__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 70,
+   "vertices": 60,
+   "min": [
+    -108.801,
+    -65.377,
+    -4.868
+   ],
+   "max": [
+    -47.25,
+    -20.876,
+    -1.187
+   ]
+  },
+  "Strassenraum01__T10__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 1032,
+   "vertices": 648,
+   "min": [
+    -41.884,
+    31.723,
+    2.321
+   ],
+   "max": [
+    45.462,
+    98.143,
+    7.805
+   ]
+  },
+  "Strassenraum01__T11__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 1766,
+   "vertices": 1086,
+   "min": [
+    -42.149,
+    -29.536,
+    -0.824
+   ],
+   "max": [
+    42.0,
+    37.582,
+    2.816
+   ]
+  },
+  "Strassenraum01__T12__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 1105,
+   "vertices": 693,
+   "min": [
+    -24.958,
+    -90.898,
+    -4.803
+   ],
+   "max": [
+    42.025,
+    -26.455,
+    0.09
+   ]
+  },
+  "Strassenraum01__T20__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 3,
+   "vertices": 6,
+   "min": [
+    38.891,
+    31.706,
+    3.837
+   ],
+   "max": [
+    58.697,
+    58.001,
+    5.98
+   ]
+  },
+  "Strassenraum01__T21__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 1283,
+   "vertices": 765,
+   "min": [
+    37.565,
+    -28.449,
+    -0.34
+   ],
+   "max": [
+    121.963,
+    35.206,
+    3.837
+   ]
+  },
+  "Strassenraum01__T22__Asphalt": {
+   "material": "Asphalt",
+   "triangles": 937,
+   "vertices": 571,
+   "min": [
+    41.967,
+    -67.0,
+    -2.796
+   ],
+   "max": [
+    118.077,
+    -26.387,
+    0.12
+   ]
+  },
+  "Strassenraum01__T00__Paving": {
+   "material": "Paving",
+   "triangles": 117,
+   "vertices": 95,
+   "min": [
+    -61.75,
+    36.912,
+    1.744
+   ],
+   "max": [
+    -37.496,
+    66.216,
+    4.2
+   ]
+  },
+  "Strassenraum01__T01__Paving": {
+   "material": "Paving",
+   "triangles": 468,
+   "vertices": 396,
+   "min": [
+    -119.139,
+    -29.033,
+    -2.658
+   ],
+   "max": [
+    -42.17,
+    37.219,
+    2.349
+   ]
+  },
+  "Strassenraum01__T02__Paving": {
+   "material": "Paving",
+   "triangles": 48,
+   "vertices": 42,
+   "min": [
+    -63.115,
+    -57.736,
+    -4.748
+   ],
+   "max": [
+    -45.75,
+    -26.341,
+    -2.032
+   ]
+  },
+  "Strassenraum01__T10__Paving": {
+   "material": "Paving",
+   "triangles": 415,
+   "vertices": 340,
+   "min": [
+    -45.234,
+    34.669,
+    1.991
+   ],
+   "max": [
+    42.364,
+    77.657,
+    6.806
+   ]
+  },
+  "Strassenraum01__T11__Paving": {
+   "material": "Paving",
+   "triangles": 738,
+   "vertices": 597,
+   "min": [
+    -46.152,
+    -28.632,
+    -1.154
+   ],
+   "max": [
+    50.487,
+    36.053,
+    2.983
+   ]
+  },
+  "Strassenraum01__T12__Paving": {
+   "material": "Paving",
+   "triangles": 486,
+   "vertices": 398,
+   "min": [
+    -27.755,
+    -89.492,
+    -4.683
+   ],
+   "max": [
+    42.923,
+    -25.394,
+    0.239
+   ]
+  },
+  "Strassenraum01__T20__Paving": {
+   "material": "Paving",
+   "triangles": 19,
+   "vertices": 20,
+   "min": [
+    38.832,
+    30.007,
+    3.005
+   ],
+   "max": [
+    63.338,
+    62.836,
+    6.412
+   ]
+  },
+  "Strassenraum01__T21__Paving": {
+   "material": "Paving",
+   "triangles": 481,
+   "vertices": 394,
+   "min": [
+    37.106,
+    -29.315,
+    -0.67
+   ],
+   "max": [
+    123.58,
+    31.62,
+    3.957
+   ]
+  },
+  "Strassenraum01__T22__Paving": {
+   "material": "Paving",
+   "triangles": 342,
+   "vertices": 282,
+   "min": [
+    41.956,
+    -64.808,
+    -3.126
+   ],
+   "max": [
+    119.57,
+    -25.95,
+    0.24
+   ]
+  },
+  "Strassenraum01__T00__Kerb": {
+   "material": "Kerb",
+   "triangles": 177,
+   "vertices": 129,
+   "min": [
+    -60.41,
+    37.219,
+    1.954
+   ],
+   "max": [
+    -36.392,
+    65.309,
+    4.2
+   ]
+  },
+  "Strassenraum01__T01__Kerb": {
+   "material": "Kerb",
+   "triangles": 796,
+   "vertices": 598,
+   "min": [
+    -118.848,
+    -29.019,
+    -2.272
+   ],
+   "max": [
+    -42.149,
+    37.256,
+    2.349
+   ]
+  },
+  "Strassenraum01__T02__Kerb": {
+   "material": "Kerb",
+   "triangles": 70,
+   "vertices": 58,
+   "min": [
+    -61.773,
+    -57.504,
+    -4.538
+   ],
+   "max": [
+    -47.09,
+    -26.494,
+    -2.032
+   ]
+  },
+  "Strassenraum01__T10__Kerb": {
+   "material": "Kerb",
+   "triangles": 679,
+   "vertices": 488,
+   "min": [
+    -44.148,
+    34.717,
+    2.201
+   ],
+   "max": [
+    42.364,
+    77.372,
+    6.806
+   ]
+  },
+  "Strassenraum01__T11__Kerb": {
+   "material": "Kerb",
+   "triangles": 1103,
+   "vertices": 793,
+   "min": [
+    -46.044,
+    -29.219,
+    -0.944
+   ],
+   "max": [
+    41.687,
+    35.776,
+    2.936
+   ]
+  },
+  "Strassenraum01__T12__Kerb": {
+   "material": "Kerb",
+   "triangles": 725,
+   "vertices": 528,
+   "min": [
+    -26.443,
+    -89.022,
+    -4.473
+   ],
+   "max": [
+    42.885,
+    -26.342,
+    0.239
+   ]
+  },
+  "Strassenraum01__T20__Kerb": {
+   "material": "Kerb",
+   "triangles": 24,
+   "vertices": 24,
+   "min": [
+    39.942,
+    29.921,
+    3.215
+   ],
+   "max": [
+    62.209,
+    60.054,
+    6.279
+   ]
+  },
+  "Strassenraum01__T21__Kerb": {
+   "material": "Kerb",
+   "triangles": 731,
+   "vertices": 530,
+   "min": [
+    37.516,
+    -29.347,
+    -0.641
+   ],
+   "max": [
+    122.136,
+    31.706,
+    3.957
+   ]
+  },
+  "Strassenraum01__T22__Kerb": {
+   "material": "Kerb",
+   "triangles": 507,
+   "vertices": 378,
+   "min": [
+    41.966,
+    -63.558,
+    -2.916
+   ],
+   "max": [
+    118.237,
+    -26.948,
+    0.24
+   ]
+  },
+  "Strassenraum01__T00__Marking": {
+   "material": "Marking",
+   "triangles": 13,
+   "vertices": 27,
+   "min": [
+    -48.268,
+    35.46,
+    2.34
+   ],
+   "max": [
+    -38.114,
+    53.761,
+    3.235
+   ]
+  },
+  "Strassenraum01__T01__Marking": {
+   "material": "Marking",
+   "triangles": 49,
+   "vertices": 99,
+   "min": [
+    -112.644,
+    -22.103,
+    -1.476
+   ],
+   "max": [
+    -38.195,
+    34.962,
+    2.407
+   ]
+  },
+  "Strassenraum01__T10__Marking": {
+   "material": "Marking",
+   "triangles": 51,
+   "vertices": 97,
+   "min": [
+    -41.145,
+    35.218,
+    2.34
+   ],
+   "max": [
+    40.678,
+    77.602,
+    6.764
+   ]
+  },
+  "Strassenraum01__T11__Marking": {
+   "material": "Marking",
+   "triangles": 83,
+   "vertices": 161,
+   "min": [
+    -41.225,
+    -28.02,
+    -0.674
+   ],
+   "max": [
+    40.579,
+    34.72,
+    2.407
+   ]
+  },
+  "Strassenraum01__T12__Marking": {
+   "material": "Marking",
+   "triangles": 42,
+   "vertices": 82,
+   "min": [
+    -19.479,
+    -83.748,
+    -3.916
+   ],
+   "max": [
+    40.608,
+    -27.934,
+    0.046
+   ]
+  },
+  "Strassenraum01__T20__Marking": {
+   "material": "Marking",
+   "triangles": 12,
+   "vertices": 26,
+   "min": [
+    43.256,
+    33.827,
+    3.891
+   ],
+   "max": [
+    57.953,
+    53.292,
+    5.723
+   ]
+  },
+  "Strassenraum01__T21__Marking": {
+   "material": "Marking",
+   "triangles": 50,
+   "vertices": 100,
+   "min": [
+    46.602,
+    -25.187,
+    -0.12
+   ],
+   "max": [
+    94.562,
+    36.624,
+    4.131
+   ]
+  },
+  "Strassenraum01__T22__Marking": {
+   "material": "Marking",
+   "triangles": 92,
+   "vertices": 152,
+   "min": [
+    41.657,
+    -64.343,
+    -2.793
+   ],
+   "max": [
+    85.821,
+    -27.921,
+    -0.003
+   ]
+  }
+ },
+ "report": {
+  "runs": 34,
+  "nodes": 80,
+  "kerbRadiusShrunk": [
+   "6.00,-72.00 Nordstrasse/Hintergasse R 5.0->1.5",
+   "80.00,50.00 Zufahrt_Handel/Suedstrasse R 5.0->4.0",
+   "18.00,72.00 Lindenweg/Zufahrt_Privat R 5.0->4.0"
+  ],
+  "sidewalkTrims": [
+   "Hauptstrasse L side A: 4.84"
+  ],
+  "sidewalkOverlaps": [],
+  "starFailures": [],
+  "ribbons": 31,
+  "bendFills": 40,
+  "strips": 57,
+  "deadEnds": [
+   "-118.00,8.00",
+   "24.00,88.00"
+  ],
+  "clipped": [
+   "Zufahrt_Handel Moebelhandel at 17.76",
+   "Holzweg Holzlieferant at 56.35",
+   "Zufahrt_West Tischlerei_West_Yard at 4.78",
+   "Werkstattgasse Tischlerei_Sued_Yard at 64.98",
+   "Hauptstrasse Tischlerei_Ost_Yard at 71.11",
+   "Hintergasse Tischlerei_Nord_Yard at 27.58",
+   "Zufahrt_Privat Privatkunden at 4.66"
+  ],
+  "dashes": 28,
+  "zebras": 25,
+  "giveWay": 4,
+  "facesClippedByPlates": {
+   "Asphalt": 47,
+   "Marking": 6,
+   "Kerb": 132,
+   "Paving": 99
+  },
+  "discOutside": [],
+  "asphaltOnPlates": [],
+  "bandObstacles": [],
+  "kerbRadius": [
+   0.6,
+   4.74,
+   5.0
+  ],
+  "corners": {
+   "fillet": 53,
+   "straight": 0,
+   "reflex": 6
+  },
+  "junctions": 18,
+  "triangles": {
+   "Asphalt": 8069,
+   "Paving": 3114,
+   "Kerb": 4812,
+   "Marking": 392
+  },
+  "asphaltWithoutCollision": [
+   0
+  ]
+ },
+ "triangles": 16386,
+ "meshParts": 35
+}

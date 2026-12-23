@@ -1,0 +1,15 @@
+{
+  "note": "Upload-Protokoll MA-02b, 9.12.2026. Strassenraum01.glb wurde genau einmal hochgeladen (Open Cloud, assetType Model, Konto users/3493645144). Nicht erneut hochladen, nur die assetId verwenden.",
+  "creator": "users/3493645144",
+  "uploads": {
+    "Strassenraum01": {
+      "file": "exports/Strassenraum01.glb",
+      "bytes": 7050536,
+      "operationId": "eb27ff95-8c97-4bc5-b0ab-cc9c51dfaf80",
+      "assetId": "92769351920643",
+      "moderation": "Approved",
+      "revisionId": "1",
+      "studio": "insert_asset als Paket nach ServerStorage.MA02bImport, Place-Version 140; Hüllen aller 35 MeshParts höchstens 0,75 mm vom Manifest"
+    }
+  }
+}

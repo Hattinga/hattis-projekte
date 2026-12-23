@@ -1,0 +1,665 @@
+{
+ "asset": "OP_Hall4",
+ "sha256": "9f9f20fc322525127675c1da8225eb18512d155e3f3874c5d47ffc018dac5187",
+ "frame": "plot",
+ "triangles": 4274,
+ "groups": {
+  "H4Front": 2432,
+  "H4Right": 1842
+ },
+ "objects": {
+  "H4Front_819298": {
+   "center": [
+    20.015,
+    -8.8719,
+    3.74
+   ],
+   "size": [
+    31.47,
+    2.7038,
+    6.76
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 246,
+   "frame": "plot"
+  },
+  "H4Front_9A6238": {
+   "center": [
+    22.2225,
+    -8.3775,
+    3.73
+   ],
+   "size": [
+    25.865,
+    0.875,
+    6.46
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 218,
+   "frame": "plot"
+  },
+  "H4Front_BE8452": {
+   "center": [
+    16.269,
+    -9.15,
+    3.75
+   ],
+   "size": [
+    23.728,
+    2.42,
+    6.5
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 278,
+   "frame": "plot"
+  },
+  "H4Front_3855FA": {
+   "center": [
+    20.0,
+    -9.07,
+    3.85
+   ],
+   "size": [
+    32.2,
+    2.94,
+    6.3
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176,
+   "frame": "plot"
+  },
+  "H4Front_EBECE4": {
+   "center": [
+    20.0725,
+    -8.35,
+    3.63
+   ],
+   "size": [
+    31.335,
+    1.2,
+    6.36
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 462,
+   "frame": "plot"
+  },
+  "H4Front_749DAC": {
+   "center": [
+    19.8675,
+    -7.87,
+    2.8
+   ],
+   "size": [
+    30.335,
+    0.024,
+    3.87
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 52,
+   "frame": "plot"
+  },
+  "H4Front_FCF6DA": {
+   "center": [
+    20.5712,
+    -8.6761,
+    3.3933
+   ],
+   "size": [
+    22.7424,
+    0.2179,
+    4.1866
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 80,
+   "frame": "plot"
+  },
+  "H4Front_263745": {
+   "center": [
+    19.955,
+    -9.03,
+    3.52
+   ],
+   "size": [
+    31.61,
+    2.78,
+    7.04
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 920,
+   "frame": "plot"
+  },
+  "H4Right_819298": {
+   "center": [
+    36.175,
+    2.0,
+    2.9755
+   ],
+   "size": [
+    0.75,
+    19.68,
+    5.969
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304,
+   "frame": "plot"
+  },
+  "H4Right_BE8452": {
+   "center": [
+    35.98,
+    2.0,
+    3.625
+   ],
+   "size": [
+    0.06,
+    19.35,
+    2.33
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "H4Right_3855FA": {
+   "center": [
+    35.99,
+    2.0,
+    2.22
+   ],
+   "size": [
+    0.08,
+    19.3,
+    0.22
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "H4Right_EBECE4": {
+   "center": [
+    35.885,
+    2.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    19.35,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 400,
+   "frame": "plot"
+  },
+  "H4Right_749DAC": {
+   "center": [
+    35.88,
+    2.0,
+    3.62
+   ],
+   "size": [
+    0.024,
+    18.69,
+    2.23
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "H4Right_263745": {
+   "center": [
+    35.98,
+    2.0,
+    2.9925
+   ],
+   "size": [
+    0.64,
+    20.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 890,
+   "frame": "plot"
+  }
+ },
+ "collisionFormat": "[x,y,width,depth,height,bottom]",
+ "collision": {
+  "H4Front": [
+   [
+    6.87,
+    -7.87,
+    5.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    25.13,
+    -7.87,
+    21.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    12,
+    -8.55,
+    5,
+    2.4,
+    1.31,
+    4.65
+   ]
+  ],
+  "H4Right": [
+   [
+    35.88,
+    2,
+    0.29,
+    20,
+    5.96,
+    0
+   ]
+  ]
+ },
+ "anchors": {
+  "H4Front": {
+   "opening": [
+    12,
+    -7.6,
+    0.025,
+    5.0,
+    4.48
+   ]
+  },
+  "H4Right": {
+   "hatches": [
+    [
+     35.88,
+     -3.8,
+     0.9
+    ],
+    [
+     35.88,
+     -0.4,
+     0.9
+    ],
+    [
+     35.88,
+     5.0,
+     0.9
+    ],
+    [
+     35.88,
+     8.4,
+     0.9
+    ]
+   ],
+   "hatchSize": [
+    0.8,
+    0.7
+   ],
+   "lines": [
+    "Kommode ein",
+    "Kommode aus",
+    "Bett ein",
+    "Bett aus"
+   ],
+   "note": "Luke = Rahmen in der Wand, Flaeche bleibt geschlossen. Blende und Streifen gehoeren zu TSaw0 und TPack0"
+  },
+  "route": {
+   "vehicle": "Lift2",
+   "unit": "Meter auf dem Hof",
+   "heading": "0 = +y, 90 = -x (links)",
+   "loadAhead": 2.07,
+   "carry": 0.3,
+   "lane": 42.1,
+   "alley": -12.3,
+   "exit": [
+    14.2,
+    -12.3
+   ],
+   "storeAisle": -20.5,
+   "truckLane": [
+    42.72,
+    45.4
+   ],
+   "hold": {
+    "point": [
+     39.9,
+     -12.3
+    ],
+    "heading": -90,
+    "note": "Hier oder am Ziel warten, solange ein Lkw zwischen y -16 und 14 faehrt. Drehen auf lane und in der Ecke braucht die Lkw-Spur"
+   },
+   "points": [
+    [
+     14.2,
+     -20.5
+    ],
+    [
+     14.2,
+     -12.3
+    ],
+    [
+     42.1,
+     -12.3
+    ]
+   ],
+   "stops": {
+    "Bett Einlauf": {
+     "pallet": [
+      38.2,
+      3.1,
+      0.302
+     ],
+     "lift": [
+      40.27,
+      3.1
+     ],
+     "heading": 90,
+     "task": "Holz ablegen",
+     "way": [
+      [
+       42.1,
+       3.1
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    },
+    "Bett Fertigpalette": {
+     "pallet": [
+      38.3,
+      8.4,
+      0.022
+     ],
+     "lift": [
+      40.37,
+      8.4
+     ],
+     "heading": 90,
+     "task": "volle Palette holen",
+     "way": [
+      [
+       42.1,
+       8.4
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    },
+    "Bett Magazin": {
+     "pallet": [
+      38.3,
+      10.6,
+      0.024
+     ],
+     "lift": [
+      40.37,
+      10.6
+     ],
+     "heading": 90,
+     "task": "Leerpaletten",
+     "way": [
+      [
+       42.1,
+       10.6
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    },
+    "Kommode Einlauf": {
+     "pallet": [
+      38.2,
+      -5.7,
+      0.302
+     ],
+     "lift": [
+      40.27,
+      -5.7
+     ],
+     "heading": 90,
+     "task": "Holz ablegen",
+     "way": [
+      [
+       42.1,
+       -5.7
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    },
+    "Kommode Fertigpalette": {
+     "pallet": [
+      38.3,
+      -0.4,
+      0.022
+     ],
+     "lift": [
+      40.37,
+      -0.4
+     ],
+     "heading": 90,
+     "task": "volle Palette holen",
+     "way": [
+      [
+       42.1,
+       -0.4
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    },
+    "Kommode Magazin": {
+     "pallet": [
+      38.3,
+      1.8,
+      0.024
+     ],
+     "lift": [
+      40.37,
+      1.8
+     ],
+     "heading": 90,
+     "task": "Leerpaletten",
+     "way": [
+      [
+       42.1,
+       1.8
+      ],
+      [
+       42.1,
+       -12.3
+      ],
+      [
+       14.2,
+       -12.3
+      ],
+      [
+       14.2,
+       -20.5
+      ]
+     ]
+    }
+   },
+   "note": "points = Hinweg ab Lagergasse, danach [lane, y des Ziels], dort auf 90 Grad drehen und gerade einfahren. way = dieselben Ecken vom Ziel zum Lager, wie in wm02-lift.luau. In jeder Ecke auf der Stelle drehen, Last erst nach dem letzten Drehen heben"
+  }
+ },
+ "shift": [
+  0,
+  -27
+ ],
+ "hall2Reuse": [
+  "H2Base",
+  "H2Left",
+  "H2Back",
+  "H2Roof",
+  "H2Gate",
+  "H2Lights",
+  "H2Shelf"
+ ],
+ "lineShift": {
+  "Bett": [
+   43,
+   -3.8
+  ],
+  "Kommode": [
+   43,
+   -12.6
+  ]
+ },
+ "replaces": [
+  "H2Front (nur Halle 4)",
+  "H2Right (nur Halle 4)"
+ ],
+ "frames": {
+  "H4Front": "plot",
+  "H4Right": "plot"
+ }
+}

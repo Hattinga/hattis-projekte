@@ -1,0 +1,947 @@
+{
+ "source": "art-study/08-review/Review.blend",
+ "meshes": 576,
+ "triangles": 355364,
+ "findings": [
+  {
+   "pair": [
+    "IndustrialCut2Supply_Oak",
+    "StartCut0Supply_Oak"
+   ],
+   "area": 1.598208,
+   "pairs": 480,
+   "sample": [
+    [
+     0.09529999643564224,
+     0.019300000742077827,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualCut0Supply_Oak",
+    "StartCut0Supply_Oak"
+   ],
+   "area": 1.598208,
+   "pairs": 480,
+   "sample": [
+    [
+     0.09529999643564224,
+     0.019300000742077827,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Supply_Oak",
+    "ManualCut0Supply_Oak"
+   ],
+   "area": 1.598208,
+   "pairs": 480,
+   "sample": [
+    [
+     0.09529999643564224,
+     0.019300000742077827,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Supply_OakDark",
+    "StartCut0Supply_OakDark"
+   ],
+   "area": 0.799104,
+   "pairs": 240,
+   "sample": [
+    [
+     0.09529999643564224,
+     -0.1046999990940094,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualCut0Supply_OakDark",
+    "StartCut0Supply_OakDark"
+   ],
+   "area": 0.799104,
+   "pairs": 240,
+   "sample": [
+    [
+     0.09529999643564224,
+     -0.1046999990940094,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Supply_OakDark",
+    "ManualCut0Supply_OakDark"
+   ],
+   "area": 0.799104,
+   "pairs": 240,
+   "sample": [
+    [
+     0.09529999643564224,
+     -0.1046999990940094,
+     0.3370000123977661
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "StartHall_Panel",
+    "StartHall_Panel"
+   ],
+   "area": 0.562822,
+   "pairs": 19,
+   "sample": [
+    [
+     -39.17539978027344,
+     7.21999979019165,
+     1.0582000017166138
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialHall_Panel",
+    "IndustrialHall_Panel"
+   ],
+   "area": 0.562822,
+   "pairs": 19,
+   "sample": [
+    [
+     64.82460021972656,
+     7.21999979019165,
+     1.0582000017166138
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualHall_Panel",
+    "ManualHall_Panel"
+   ],
+   "area": 0.5628,
+   "pairs": 19,
+   "sample": [
+    [
+     12.824600219726562,
+     7.21999979019165,
+     1.0582000017166138
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialBridge_Motor",
+    "IndustrialConveyor_Steel"
+   ],
+   "area": 0.205857,
+   "pairs": 6,
+   "sample": [
+    [
+     51.88349914550781,
+     4.438799858093262,
+     2.440000057220459
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "StartHall_Panel",
+    "StartHall_Steel"
+   ],
+   "area": 0.141218,
+   "pairs": 10,
+   "sample": [
+    [
+     -64.3644027709961,
+     7.014900207519531,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialHall_Panel",
+    "IndustrialHall_Steel"
+   ],
+   "area": 0.141218,
+   "pairs": 10,
+   "sample": [
+    [
+     39.63560104370117,
+     7.014900207519531,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualHall_Panel",
+    "ManualHall_Steel"
+   ],
+   "area": 0.141216,
+   "pairs": 10,
+   "sample": [
+    [
+     -12.364399909973145,
+     7.014900207519531,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Supply_Steel",
+    "StartCut0Supply_Steel"
+   ],
+   "area": 0.128678,
+   "pairs": 192,
+   "sample": [
+    [
+     -0.16419999301433563,
+     0.06300000101327896,
+     0.37700000405311584
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualCut0Supply_Steel",
+    "StartCut0Supply_Steel"
+   ],
+   "area": 0.128678,
+   "pairs": 192,
+   "sample": [
+    [
+     -0.16419999301433563,
+     0.06300000101327896,
+     0.37700000405311584
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Supply_Steel",
+    "ManualCut0Supply_Steel"
+   ],
+   "area": 0.128678,
+   "pairs": 192,
+   "sample": [
+    [
+     -0.16419999301433563,
+     0.06300000101327896,
+     0.37700000405311584
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialHall_Steel",
+    "IndustrialHall_Steel"
+   ],
+   "area": 0.065599,
+   "pairs": 39,
+   "sample": [
+    [
+     63.0,
+     7.189300060272217,
+     2.5550999641418457
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualHall_Steel",
+    "ManualHall_Steel"
+   ],
+   "area": 0.065599,
+   "pairs": 39,
+   "sample": [
+    [
+     11.0,
+     7.189300060272217,
+     2.5550999641418457
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "StartHall_Steel",
+    "StartHall_Steel"
+   ],
+   "area": 0.065599,
+   "pairs": 39,
+   "sample": [
+    [
+     -41.0,
+     7.189300060272217,
+     2.5550999641418457
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "ManualQuad_Bumper",
+    "ManualQuad_Sand"
+   ],
+   "area": 0.010804,
+   "pairs": 48,
+   "sample": [
+    [
+     -7.952499866485596,
+     -5.370999813079834,
+     0.6859999895095825
+    ],
+    [
+     0.9997000098228455,
+     -0.023600000888109207,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "StartQuad_Bumper",
+    "StartQuad_Sand"
+   ],
+   "area": 0.010804,
+   "pairs": 48,
+   "sample": [
+    [
+     -59.95249938964844,
+     -5.370999813079834,
+     0.6859999895095825
+    ],
+    [
+     0.9997000098228455,
+     -0.023600000888109207,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialQuad_Bumper",
+    "IndustrialQuad_Sand"
+   ],
+   "area": 0.010804,
+   "pairs": 48,
+   "sample": [
+    [
+     44.04750061035156,
+     -5.370999813079834,
+     0.6859999895095825
+    ],
+    [
+     0.9997000098228455,
+     -0.023600000888109207,
+     0.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialWrap2Ram_Alloy",
+    "IndustrialWrap2Ram_Motor"
+   ],
+   "area": 0.004304,
+   "pairs": 8,
+   "sample": [
+    [
+     59.212100982666016,
+     -0.7609000205993652,
+     1.559999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialJoin2Ram_Alloy",
+    "IndustrialJoin2Ram_Motor"
+   ],
+   "area": 0.004304,
+   "pairs": 8,
+   "sample": [
+    [
+     51.112098693847656,
+     -0.7609000205993652,
+     1.4980000257492065
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCoat2Ram_Alloy",
+    "IndustrialCoat2Ram_Motor"
+   ],
+   "area": 0.004304,
+   "pairs": 8,
+   "sample": [
+    [
+     55.162200927734375,
+     -0.7609000205993652,
+     1.4980000257492065
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Ram_Alloy",
+    "IndustrialCut2Ram_Motor"
+   ],
+   "area": 0.004304,
+   "pairs": 8,
+   "sample": [
+    [
+     43.01210021972656,
+     -0.7609000205993652,
+     1.0980000495910645
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialSand2Ram_Alloy",
+    "IndustrialSand2Ram_Motor"
+   ],
+   "area": 0.004304,
+   "pairs": 8,
+   "sample": [
+    [
+     47.06209945678711,
+     -0.7609000205993652,
+     1.0980000495910645
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Plant_Alloy",
+    "IndustrialCut2Plant_Motor"
+   ],
+   "area": 0.003801,
+   "pairs": 11,
+   "sample": [
+    [
+     42.52479934692383,
+     -0.5508000254631042,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialJoin2Plant_Alloy",
+    "IndustrialJoin2Plant_Motor"
+   ],
+   "area": 0.003801,
+   "pairs": 11,
+   "sample": [
+    [
+     50.62480163574219,
+     -0.5508000254631042,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCoat2Plant_Alloy",
+    "IndustrialCoat2Plant_Motor"
+   ],
+   "area": 0.003801,
+   "pairs": 11,
+   "sample": [
+    [
+     54.674800872802734,
+     -0.5508000254631042,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialSand2Plant_Alloy",
+    "IndustrialSand2Plant_Motor"
+   ],
+   "area": 0.003801,
+   "pairs": 11,
+   "sample": [
+    [
+     46.574798583984375,
+     -0.5508000254631042,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialWrap2Plant_Alloy",
+    "IndustrialWrap2Plant_Motor"
+   ],
+   "area": 0.003801,
+   "pairs": 11,
+   "sample": [
+    [
+     58.72480010986328,
+     -0.5508000254631042,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Plant_Copper",
+    "IndustrialCut2Plant_Motor"
+   ],
+   "area": 0.001212,
+   "pairs": 5,
+   "sample": [
+    [
+     42.518798828125,
+     -0.4171999990940094,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialJoin2Plant_Copper",
+    "IndustrialJoin2Plant_Motor"
+   ],
+   "area": 0.001212,
+   "pairs": 5,
+   "sample": [
+    [
+     50.61880111694336,
+     -0.4171999990940094,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCoat2Plant_Copper",
+    "IndustrialCoat2Plant_Motor"
+   ],
+   "area": 0.001212,
+   "pairs": 5,
+   "sample": [
+    [
+     54.668800354003906,
+     -0.4171999990940094,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialSand2Plant_Copper",
+    "IndustrialSand2Plant_Motor"
+   ],
+   "area": 0.001212,
+   "pairs": 5,
+   "sample": [
+    [
+     46.56880187988281,
+     -0.4171999990940094,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialWrap2Plant_Copper",
+    "IndustrialWrap2Plant_Motor"
+   ],
+   "area": 0.001212,
+   "pairs": 5,
+   "sample": [
+    [
+     58.71879959106445,
+     -0.4171999990940094,
+     2.059999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCoat2Flex0_Hose",
+    "IndustrialCoat2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     54.67879867553711,
+     -0.7965999841690063,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Flex0_Hose",
+    "IndustrialCut2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     42.52320098876953,
+     -0.7833999991416931,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialSand2Flex0_Hose",
+    "IndustrialSand2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     46.57320022583008,
+     -0.7833999991416931,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialJoin2Flex0_Hose",
+    "IndustrialJoin2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     50.623199462890625,
+     -0.7833999991416931,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialWrap2Flex0_Hose",
+    "IndustrialWrap2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     58.723201751708984,
+     -0.7833999991416931,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCut2Flex1_Air",
+    "IndustrialCut2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     43.47679901123047,
+     -0.7965999841690063,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialSand2Flex1_Air",
+    "IndustrialSand2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     47.526798248291016,
+     -0.7965999841690063,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialCoat2Flex1_Air",
+    "IndustrialCoat2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     55.626800537109375,
+     -0.7965999841690063,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialWrap2Flex1_Air",
+    "IndustrialWrap2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     59.67679977416992,
+     -0.7965999841690063,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "IndustrialJoin2Flex1_Air",
+    "IndustrialJoin2Plant_Alloy"
+   ],
+   "area": 0.000698,
+   "pairs": 6,
+   "sample": [
+    [
+     51.57120132446289,
+     -0.7833999991416931,
+     1.8799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

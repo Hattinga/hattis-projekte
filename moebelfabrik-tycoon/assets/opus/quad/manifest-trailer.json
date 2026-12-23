@@ -1,0 +1,525 @@
+{
+ "asset": "OP_Trailer",
+ "sha256": "fe669c73e4283f379d3d07a2727e4b0548f98ecd574c1213e815eabf2beb8596",
+ "frame": "local",
+ "triangles": 6188,
+ "objects": {
+  "TrailerGate_1D2126": {
+   "center": [
+    0.0,
+    2.2765,
+    0.67125
+   ],
+   "size": [
+    0.98,
+    0.033,
+    0.2905
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 116
+  },
+  "TrailerGate_3855FA": {
+   "center": [
+    0.0,
+    2.2845,
+    0.709
+   ],
+   "size": [
+    0.87,
+    0.006,
+    0.05
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12
+  },
+  "TrailerGate_B1BFC5": {
+   "center": [
+    0.0,
+    2.288,
+    0.627
+   ],
+   "size": [
+    0.952,
+    0.028,
+    0.286
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 208
+  },
+  "TrailerGate_CDB78E": {
+   "center": [
+    0.0,
+    2.2725,
+    0.659
+   ],
+   "size": [
+    0.97,
+    0.02,
+    0.258
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "TrailerL_22252A": {
+   "center": [
+    0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.18664,
+    0.49896,
+    0.49896
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 814
+  },
+  "TrailerL_343A41": {
+   "center": [
+    0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.15444,
+    0.2592,
+    0.2592
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "TrailerL_B1BFC5": {
+   "center": [
+    0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.16692,
+    0.26568,
+    0.26568
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 416
+  },
+  "TrailerR_22252A": {
+   "center": [
+    -0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.18664,
+    0.49896,
+    0.49896
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 814
+  },
+  "TrailerR_343A41": {
+   "center": [
+    -0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.15444,
+    0.2592,
+    0.2592
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "TrailerR_B1BFC5": {
+   "center": [
+    -0.655,
+    1.52,
+    0.32
+   ],
+   "size": [
+    0.16692,
+    0.26568,
+    0.26568
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 416
+  },
+  "Trailer_1D2126": {
+   "center": [
+    0.0,
+    1.18,
+    0.55425
+   ],
+   "size": [
+    1.532,
+    2.16,
+    0.5285
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1268
+  },
+  "Trailer_343A41": {
+   "center": [
+    -0.0,
+    0.8835,
+    0.438
+   ],
+   "size": [
+    1.17,
+    1.853,
+    0.284
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 496
+  },
+  "Trailer_3855FA": {
+   "center": [
+    0.0,
+    1.42425,
+    0.709
+   ],
+   "size": [
+    1.053,
+    1.5815,
+    0.05
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "Trailer_B1BFC5": {
+   "center": [
+    -0.00047,
+    1.03241,
+    0.5575
+   ],
+   "size": [
+    1.0895,
+    1.96595,
+    0.315
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 240
+  },
+  "Trailer_C8905B": {
+   "center": [
+    0.0,
+    1.46,
+    0.508
+   ],
+   "size": [
+    0.993,
+    1.6,
+    0.024
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "transparency": 0,
+   "material": "Wood",
+   "triangles": 264
+  },
+  "Trailer_CDB78E": {
+   "center": [
+    0.0,
+    1.44475,
+    0.635
+   ],
+   "size": [
+    1.046,
+    1.6145,
+    0.3
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132
+  },
+  "Trailer_FCB739": {
+   "center": [
+    0.0,
+    1.501,
+    0.48325
+   ],
+   "size": [
+    1.055,
+    1.532,
+    0.1985
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 112
+  },
+  "Trailer_FF3738": {
+   "center": [
+    0.0,
+    1.21536,
+    0.47394
+   ],
+   "size": [
+    0.93,
+    2.10328,
+    0.17988
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108
+  }
+ },
+ "wheels": {
+  "TrailerL": {
+   "center": [
+    0.655,
+    1.52,
+    0.32
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.25,
+   "width": 0.19
+  },
+  "TrailerR": {
+   "center": [
+    -0.655,
+    1.52,
+    0.32
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "tyreRadius": 0.25,
+   "width": 0.19
+  }
+ },
+ "coupling": [
+  0,
+  0,
+  0.47
+ ],
+ "plotPositionWest": [
+  -19,
+  -13.962,
+  0
+ ],
+ "deck": {
+  "center": [
+   0,
+   1.46,
+   0.52
+  ],
+  "size": [
+   1.0,
+   1.5999999999999996
+  ]
+ },
+ "tailgate": {
+  "meshes": "TrailerGate_*",
+  "hinge": [
+   0,
+   2.284,
+   0.494
+  ],
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "open": 170,
+  "note": "open turns the top edge backwards (+Y) and down"
+ },
+ "recolor": [
+  "Trailer_3855FA",
+  "TrailerGate_3855FA"
+ ],
+ "collision": [
+  {
+   "name": "Deck",
+   "center": [
+    0,
+    1.46,
+    0.48000000000000004
+   ],
+   "size": [
+    1.05,
+    1.62,
+    0.08
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SideL",
+   "center": [
+    0.52,
+    1.46,
+    0.655
+   ],
+   "size": [
+    0.05,
+    1.62,
+    0.27
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SideR",
+   "center": [
+    -0.52,
+    1.46,
+    0.655
+   ],
+   "size": [
+    0.05,
+    1.62,
+    0.27
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Front",
+   "center": [
+    0,
+    0.648,
+    0.655
+   ],
+   "size": [
+    1,
+    0.03,
+    0.27
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Gate",
+   "center": [
+    0,
+    2.28,
+    0.655
+   ],
+   "size": [
+    1,
+    0.03,
+    0.27
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Drawbar",
+   "center": [
+    0,
+    0.36,
+    0.445
+   ],
+   "size": [
+    0.08,
+    0.7,
+    0.06
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": []
+}

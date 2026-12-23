@@ -1,0 +1,133 @@
+{
+ "manifest.json": {
+  "meshes": 284,
+  "triangles": 124403,
+  "collision": 145,
+  "replaces": 895
+ },
+ "landmarks_manifest.json": {
+  "meshes": 79,
+  "triangles": 28735,
+  "collision": 17,
+  "replaces": 55
+ },
+ "hits": {},
+ "controlOverlaps": 117522,
+ "testedAgainst": 1730,
+ "ground": {
+  "Paving": [
+   -5.245208740234375e-06,
+   41788
+  ]
+ },
+ "noGround": {
+  "none": 96525
+ },
+ "natureOverlap": {},
+ "collisionCornersOff": [
+  [
+   "House08_bakery_0",
+   3
+  ],
+  [
+   "House08_bakery_1",
+   2
+  ],
+  [
+   "House08_bakery_2",
+   2
+  ],
+  [
+   "House10_bakery_0",
+   3
+  ],
+  [
+   "House10_bakery_1",
+   2
+  ],
+  [
+   "House10_bakery_2",
+   2
+  ],
+  [
+   "House20_bakery_0",
+   3
+  ],
+  [
+   "House20_bakery_1",
+   2
+  ],
+  [
+   "House20_bakery_2",
+   2
+  ],
+  [
+   "House31_bakery_0",
+   3
+  ],
+  [
+   "House31_bakery_1",
+   2
+  ],
+  [
+   "House31_bakery_2",
+   2
+  ],
+  [
+   "House33_bakery_0",
+   3
+  ],
+  [
+   "House33_bakery_1",
+   2
+  ],
+  [
+   "House33_bakery_2",
+   2
+  ],
+  [
+   "House38_bakery_0",
+   3
+  ],
+  [
+   "House38_bakery_1",
+   2
+  ],
+  [
+   "House38_bakery_2",
+   2
+  ],
+  [
+   "House41_bakery_0",
+   3
+  ],
+  [
+   "House41_bakery_1",
+   2
+  ],
+  [
+   "House41_bakery_2",
+   2
+  ],
+  [
+   "Factory02_2",
+   0
+  ],
+  [
+   "Factory03_2",
+   0
+  ],
+  [
+   "Factory04_2",
+   0
+  ],
+  [
+   "Factory05_2",
+   0
+  ],
+  [
+   "Factory06_2",
+   0
+  ]
+ ]
+}

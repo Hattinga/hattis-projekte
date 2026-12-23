@@ -1,0 +1,2141 @@
+{
+ "asset": "OP_Hall2",
+ "sha256": "c003166572737e381f48d8da7ec62f45970dd10b97065ed9b86a7df734361b06",
+ "frame": "plot",
+ "triangles": 18984,
+ "groups": {
+  "H2Back": 1546,
+  "H2Base": 1008,
+  "H2Front": 2448,
+  "H2Gate": 1078,
+  "H2Jack0": 1076,
+  "H2Jack1": 1732,
+  "H2Left": 1642,
+  "H2Lights": 572,
+  "H2Rack": 1252,
+  "H2Right": 1642,
+  "H2Roof": 1926,
+  "H2Shelf": 1600,
+  "TOffice1": 1462
+ },
+ "objects": {
+  "H2Back_263745": {
+   "center": [
+    20.0,
+    38.88,
+    2.9875
+   ],
+   "size": [
+    31.54,
+    0.46,
+    5.975
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 490,
+   "frame": "plot"
+  },
+  "H2Back_3855FA": {
+   "center": [
+    20.0,
+    38.98,
+    2.22
+   ],
+   "size": [
+    30.98,
+    0.08,
+    0.22
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 70,
+   "frame": "plot"
+  },
+  "H2Back_819298": {
+   "center": [
+    20.0,
+    38.975,
+    3.16
+   ],
+   "size": [
+    31.28,
+    0.37,
+    5.6
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 182,
+   "frame": "plot"
+  },
+  "H2Back_BE8452": {
+   "center": [
+    20.0,
+    38.97,
+    3.625
+   ],
+   "size": [
+    22.0929,
+    0.06,
+    2.33
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80,
+   "frame": "plot"
+  },
+  "H2Back_EBECE4": {
+   "center": [
+    20.0,
+    38.875,
+    3.185
+   ],
+   "size": [
+    30.99,
+    0.25,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 700,
+   "frame": "plot"
+  },
+  "H2Back_749DAC": {
+   "center": [
+    20.0,
+    38.87,
+    3.62
+   ],
+   "size": [
+    21.57,
+    0.024,
+    2.23
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 24,
+   "frame": "plot"
+  },
+  "H2Base_263745": {
+   "center": [
+    20.0,
+    31.475,
+    0.145
+   ],
+   "size": [
+    32.18,
+    15.21,
+    0.25
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 456,
+   "frame": "plot"
+  },
+  "H2Base_7E888C": {
+   "center": [
+    20.0,
+    29.0,
+    0.0625
+   ],
+   "size": [
+    32.0,
+    20.0,
+    0.175
+   ],
+   "color": [
+    126,
+    136,
+    140
+   ],
+   "hex": "7E888C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 232,
+   "frame": "plot"
+  },
+  "H2Base_B9C0C2": {
+   "center": [
+    20.0,
+    29.0,
+    0.025
+   ],
+   "size": [
+    31.35,
+    19.35,
+    0.0
+   ],
+   "color": [
+    185,
+    192,
+    194
+   ],
+   "hex": "B9C0C2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 56,
+   "frame": "plot"
+  },
+  "H2Base_F3B62F": {
+   "center": [
+    19.85,
+    28.475,
+    0.029
+   ],
+   "size": [
+    30.7,
+    17.05,
+    0.012
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 114,
+   "frame": "plot"
+  },
+  "H2Base_F4F1E4": {
+   "center": [
+    20.575,
+    24.55,
+    0.029
+   ],
+   "size": [
+    27.25,
+    9.3,
+    0.012
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "hex": "F4F1E4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 150,
+   "frame": "plot"
+  },
+  "H2Front_263745": {
+   "center": [
+    19.955,
+    17.97,
+    3.52
+   ],
+   "size": [
+    31.61,
+    2.78,
+    7.04
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 920,
+   "frame": "plot"
+  },
+  "H2Front_3855FA": {
+   "center": [
+    20.0,
+    17.93,
+    3.85
+   ],
+   "size": [
+    32.2,
+    2.94,
+    6.3
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 196,
+   "frame": "plot"
+  },
+  "H2Front_819298": {
+   "center": [
+    20.015,
+    18.1281,
+    3.74
+   ],
+   "size": [
+    31.47,
+    2.7038,
+    6.76
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 246,
+   "frame": "plot"
+  },
+  "H2Front_9A6238": {
+   "center": [
+    22.2225,
+    18.6225,
+    3.73
+   ],
+   "size": [
+    25.865,
+    0.875,
+    6.46
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "hex": "9A6238",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 218,
+   "frame": "plot"
+  },
+  "H2Front_BE8452": {
+   "center": [
+    16.269,
+    17.85,
+    3.75
+   ],
+   "size": [
+    23.728,
+    2.42,
+    6.5
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 278,
+   "frame": "plot"
+  },
+  "H2Front_EBECE4": {
+   "center": [
+    20.0725,
+    18.65,
+    3.66
+   ],
+   "size": [
+    31.335,
+    1.2,
+    6.42
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 458,
+   "frame": "plot"
+  },
+  "H2Front_FCF6DA": {
+   "center": [
+    20.5712,
+    18.3239,
+    3.3933
+   ],
+   "size": [
+    22.7424,
+    0.2179,
+    4.1866
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 80,
+   "frame": "plot"
+  },
+  "H2Front_749DAC": {
+   "center": [
+    19.8675,
+    19.13,
+    2.8
+   ],
+   "size": [
+    30.335,
+    0.024,
+    3.87
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 52,
+   "frame": "plot"
+  },
+  "H2Gate_263745": {
+   "center": [
+    12.0,
+    17.9165,
+    0.49
+   ],
+   "size": [
+    6.07,
+    0.543,
+    0.98
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 212,
+   "frame": "plot"
+  },
+  "H2Gate_3C515D": {
+   "center": [
+    12.0,
+    22.31,
+    2.99
+   ],
+   "size": [
+    5.378,
+    6.06,
+    5.98
+   ],
+   "color": [
+    60,
+    81,
+    93
+   ],
+   "hex": "3C515D",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 482,
+   "frame": "plot"
+  },
+  "H2Gate_819298": {
+   "center": [
+    12.0,
+    19.54,
+    4.94
+   ],
+   "size": [
+    5.0,
+    0.1016,
+    0.1016
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 16,
+   "frame": "plot"
+  },
+  "H2Gate_CCD4CE": {
+   "center": [
+    12.0,
+    22.83,
+    4.68
+   ],
+   "size": [
+    4.984,
+    4.63,
+    0.064
+   ],
+   "color": [
+    204,
+    212,
+    206
+   ],
+   "hex": "CCD4CE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "H2Gate_F3B62F": {
+   "center": [
+    12.0,
+    18.7025,
+    2.595
+   ],
+   "size": [
+    6.1,
+    2.035,
+    5.07
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "hex": "F3B62F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 208,
+   "frame": "plot"
+  },
+  "H2Jack0_3855FA": {
+   "center": [
+    0.0,
+    -0.0401,
+    0.4226
+   ],
+   "size": [
+    0.566,
+    1.6799,
+    0.7753
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96,
+   "frame": "local"
+  },
+  "H2Jack0_B1BFC5": {
+   "center": [
+    0.0,
+    0.7053,
+    0.5442
+   ],
+   "size": [
+    0.252,
+    0.3746,
+    0.9984
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 140,
+   "frame": "local"
+  },
+  "H2Jack0_FF9A1F": {
+   "center": [
+    0.0,
+    0.0656,
+    0.5785
+   ],
+   "size": [
+    0.51,
+    1.6913,
+    0.9689
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80,
+   "frame": "local"
+  },
+  "H2Jack0_151C27": {
+   "center": [
+    -0.0,
+    0.0993,
+    0.5332
+   ],
+   "size": [
+    0.48,
+    1.6234,
+    1.0664
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 264,
+   "frame": "local"
+  },
+  "H2Jack0_263745": {
+   "center": [
+    0.0002,
+    0.6511,
+    0.5591
+   ],
+   "size": [
+    0.4692,
+    0.5021,
+    0.9942
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 496,
+   "frame": "local"
+  },
+  "H2Jack1_3855FA": {
+   "center": [
+    0.0,
+    0.492,
+    0.47
+   ],
+   "size": [
+    0.734,
+    1.02,
+    0.776
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 340,
+   "frame": "local"
+  },
+  "H2Jack1_FFBF50": {
+   "center": [
+    -0.27,
+    0.12,
+    0.908
+   ],
+   "size": [
+    0.072,
+    0.072,
+    0.074
+   ],
+   "color": [
+    255,
+    191,
+    80
+   ],
+   "hex": "FFBF50",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44,
+   "frame": "local"
+  },
+  "H2Jack1_FF9A1F": {
+   "center": [
+    0.0,
+    0.015,
+    0.6125
+   ],
+   "size": [
+    0.66,
+    2.07,
+    1.085
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 116,
+   "frame": "local"
+  },
+  "H2Jack1_F8FAFC": {
+   "center": [
+    0.0,
+    0.422,
+    0.49
+   ],
+   "size": [
+    0.724,
+    0.956,
+    0.26
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 156,
+   "frame": "local"
+  },
+  "H2Jack1_1C3A5C": {
+   "center": [
+    -0.05,
+    0.2859,
+    1.0989
+   ],
+   "size": [
+    0.2,
+    0.0855,
+    0.0308
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "hex": "1C3A5C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12,
+   "frame": "local"
+  },
+  "H2Jack1_151C27": {
+   "center": [
+    0.0,
+    0.0288,
+    0.573
+   ],
+   "size": [
+    0.75,
+    1.9623,
+    1.146
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 424,
+   "frame": "local"
+  },
+  "H2Jack1_263745": {
+   "center": [
+    -0.001,
+    -0.04,
+    0.5925
+   ],
+   "size": [
+    0.738,
+    2.16,
+    1.105
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 640,
+   "frame": "local"
+  },
+  "H2Left_263745": {
+   "center": [
+    4.02,
+    29.0,
+    2.9925
+   ],
+   "size": [
+    0.64,
+    20.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 690,
+   "frame": "plot"
+  },
+  "H2Left_3855FA": {
+   "center": [
+    4.01,
+    29.0,
+    2.22
+   ],
+   "size": [
+    0.08,
+    19.3,
+    0.22
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "H2Left_819298": {
+   "center": [
+    3.825,
+    29.0,
+    2.9755
+   ],
+   "size": [
+    0.75,
+    19.68,
+    5.969
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304,
+   "frame": "plot"
+  },
+  "H2Left_BE8452": {
+   "center": [
+    4.02,
+    29.0,
+    3.625
+   ],
+   "size": [
+    0.06,
+    19.35,
+    2.33
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "H2Left_EBECE4": {
+   "center": [
+    4.115,
+    29.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    19.35,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 400,
+   "frame": "plot"
+  },
+  "H2Left_749DAC": {
+   "center": [
+    4.12,
+    29.0,
+    3.62
+   ],
+   "size": [
+    0.024,
+    18.69,
+    2.23
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "H2Lights_263745": {
+   "center": [
+    20.2,
+    29.0,
+    4.995
+   ],
+   "size": [
+    27.4,
+    10.34,
+    0.19
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 352,
+   "frame": "plot"
+  },
+  "H2Lights_FCF6DA": {
+   "center": [
+    20.2,
+    29.0,
+    4.8725
+   ],
+   "size": [
+    27.2,
+    10.18,
+    0.075
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "hex": "FCF6DA",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 220,
+   "frame": "plot"
+  },
+  "H2Rack_3855FA": {
+   "center": [
+    37.17,
+    23.5,
+    1.3574
+   ],
+   "size": [
+    1.42,
+    3.2,
+    2.6628
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60,
+   "frame": "plot"
+  },
+  "H2Rack_B1BFC5": {
+   "center": [
+    37.2,
+    23.5,
+    0.585
+   ],
+   "size": [
+    1.06,
+    2.43,
+    0.03
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 72,
+   "frame": "plot"
+  },
+  "H2Rack_FF9A1F": {
+   "center": [
+    37.294,
+    23.5,
+    1.3489
+   ],
+   "size": [
+    1.244,
+    3.01,
+    2.6598
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 212,
+   "frame": "plot"
+  },
+  "H2Rack_F8FAFC": {
+   "center": [
+    37.17,
+    23.5,
+    1.6078
+   ],
+   "size": [
+    1.38,
+    3.14,
+    2.2056
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 180,
+   "frame": "plot"
+  },
+  "H2Rack_151C27": {
+   "center": [
+    37.8035,
+    23.5,
+    1.135
+   ],
+   "size": [
+    0.119,
+    3.014,
+    1.99
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192,
+   "frame": "plot"
+  },
+  "H2Rack_263745": {
+   "center": [
+    37.2325,
+    23.5,
+    1.3724
+   ],
+   "size": [
+    1.355,
+    3.24,
+    2.7128
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 536,
+   "frame": "plot"
+  },
+  "H2Right_263745": {
+   "center": [
+    35.98,
+    29.0,
+    2.9925
+   ],
+   "size": [
+    0.64,
+    20.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 690,
+   "frame": "plot"
+  },
+  "H2Right_3855FA": {
+   "center": [
+    35.99,
+    29.0,
+    2.22
+   ],
+   "size": [
+    0.08,
+    19.3,
+    0.22
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 40,
+   "frame": "plot"
+  },
+  "H2Right_819298": {
+   "center": [
+    36.175,
+    29.0,
+    2.9755
+   ],
+   "size": [
+    0.75,
+    19.68,
+    5.969
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304,
+   "frame": "plot"
+  },
+  "H2Right_BE8452": {
+   "center": [
+    35.98,
+    29.0,
+    3.625
+   ],
+   "size": [
+    0.06,
+    19.35,
+    2.33
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "hex": "BE8452",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160,
+   "frame": "plot"
+  },
+  "H2Right_EBECE4": {
+   "center": [
+    35.885,
+    29.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    19.35,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 400,
+   "frame": "plot"
+  },
+  "H2Right_749DAC": {
+   "center": [
+    35.88,
+    29.0,
+    3.62
+   ],
+   "size": [
+    0.024,
+    18.69,
+    2.23
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 48,
+   "frame": "plot"
+  },
+  "H2Roof_263745": {
+   "center": [
+    20.0,
+    29.0,
+    6.305
+   ],
+   "size": [
+    32.9,
+    20.9,
+    2.49
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 968,
+   "frame": "plot"
+  },
+  "H2Roof_3855FA": {
+   "center": [
+    20.0,
+    29.005,
+    6.985
+   ],
+   "size": [
+    27.57,
+    17.85,
+    1.07
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 128,
+   "frame": "plot"
+  },
+  "H2Roof_819298": {
+   "center": [
+    20.0,
+    29.0,
+    6.672
+   ],
+   "size": [
+    33.54,
+    21.06,
+    1.876
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "hex": "819298",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 598,
+   "frame": "plot"
+  },
+  "H2Roof_9AA8AE": {
+   "center": [
+    20.0,
+    29.0,
+    6.08
+   ],
+   "size": [
+    32.65,
+    20.72,
+    0.24
+   ],
+   "color": [
+    154,
+    168,
+    174
+   ],
+   "hex": "9AA8AE",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 94,
+   "frame": "plot"
+  },
+  "H2Roof_EBECE4": {
+   "center": [
+    20.0,
+    29.04,
+    6.7275
+   ],
+   "size": [
+    31.4,
+    19.24,
+    1.605
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "hex": "EBECE4",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 122,
+   "frame": "plot"
+  },
+  "H2Roof_749DAC": {
+   "center": [
+    20.0,
+    27.64,
+    6.98
+   ],
+   "size": [
+    27.38,
+    15.104,
+    0.86
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "hex": "749DAC",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 16,
+   "frame": "plot"
+  },
+  "H2Shelf_3855FA": {
+   "center": [
+    5.093,
+    25.0,
+    0.956
+   ],
+   "size": [
+    0.018,
+    3.316,
+    1.656
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 352,
+   "frame": "plot"
+  },
+  "H2Shelf_B1BFC5": {
+   "center": [
+    5.0928,
+    25.0,
+    1.095
+   ],
+   "size": [
+    0.0055,
+    3.424,
+    1.47
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 240,
+   "frame": "plot"
+  },
+  "H2Shelf_FF9A1F": {
+   "center": [
+    4.7578,
+    25.0,
+    1.136
+   ],
+   "size": [
+    0.7015,
+    3.484,
+    1.978
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 288,
+   "frame": "plot"
+  },
+  "H2Shelf_F8FAFC": {
+   "center": [
+    4.7725,
+    25.0,
+    0.96
+   ],
+   "size": [
+    0.669,
+    3.32,
+    1.64
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 288,
+   "frame": "plot"
+  },
+  "H2Shelf_151C27": {
+   "center": [
+    4.75,
+    25.0,
+    0.03
+   ],
+   "size": [
+    0.682,
+    3.51,
+    0.02
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96,
+   "frame": "plot"
+  },
+  "H2Shelf_263745": {
+   "center": [
+    4.75,
+    25.0,
+    1.075
+   ],
+   "size": [
+    0.682,
+    3.48,
+    2.09
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 336,
+   "frame": "plot"
+  },
+  "TOffice1_3855FA": {
+   "center": [
+    -7.695,
+    2.375,
+    1.4225
+   ],
+   "size": [
+    0.46,
+    3.21,
+    2.655
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 266,
+   "frame": "plot"
+  },
+  "TOffice1_10B673": {
+   "center": [
+    -7.472,
+    1.0175,
+    2.1915
+   ],
+   "size": [
+    0.014,
+    1.331,
+    1.053
+   ],
+   "color": [
+    16,
+    182,
+    115
+   ],
+   "hex": "10B673",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 228,
+   "frame": "plot"
+  },
+  "TOffice1_FFBF50": {
+   "center": [
+    -7.472,
+    0.775,
+    2.0415
+   ],
+   "size": [
+    0.014,
+    0.376,
+    0.753
+   ],
+   "color": [
+    255,
+    191,
+    80
+   ],
+   "hex": "FFBF50",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 32,
+   "frame": "plot"
+  },
+  "TOffice1_4B7A42": {
+   "center": [
+    -7.612,
+    3.8236,
+    1.4295
+   ],
+   "size": [
+    0.1919,
+    0.2067,
+    0.263
+   ],
+   "color": [
+    75,
+    122,
+    66
+   ],
+   "hex": "4B7A42",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60,
+   "frame": "plot"
+  },
+  "TOffice1_FF9A1F": {
+   "center": [
+    -7.695,
+    2.195,
+    1.7137
+   ],
+   "size": [
+    0.46,
+    3.57,
+    2.1374
+   ],
+   "color": [
+    255,
+    154,
+    31
+   ],
+   "hex": "FF9A1F",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 102,
+   "frame": "plot"
+  },
+  "TOffice1_F8FAFC": {
+   "center": [
+    -7.605,
+    2.075,
+    1.5
+   ],
+   "size": [
+    0.59,
+    3.85,
+    2.86
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 242,
+   "frame": "plot"
+  },
+  "TOffice1_1C3A5C": {
+   "center": [
+    -7.7376,
+    2.5937,
+    1.11
+   ],
+   "size": [
+    0.2053,
+    0.5394,
+    0.37
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "hex": "1C3A5C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12,
+   "frame": "plot"
+  },
+  "TOffice1_151C27": {
+   "center": [
+    -7.6,
+    3.8,
+    1.309
+   ],
+   "size": [
+    0.1255,
+    0.132,
+    0.008
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36,
+   "frame": "plot"
+  },
+  "TOffice1_263745": {
+   "center": [
+    -7.594,
+    2.04,
+    1.5
+   ],
+   "size": [
+    0.702,
+    3.88,
+    2.96
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "hex": "263745",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 484,
+   "frame": "plot"
+  }
+ },
+ "frames": {
+  "H2Back": "plot",
+  "H2Base": "plot",
+  "H2Front": "plot",
+  "H2Gate": "plot",
+  "H2Jack0": "local",
+  "H2Jack1": "local",
+  "H2Left": "plot",
+  "H2Lights": "plot",
+  "H2Rack": "plot",
+  "H2Right": "plot",
+  "H2Roof": "plot",
+  "H2Shelf": "plot",
+  "TOffice1": "plot"
+ },
+ "collisionFormat": "[x,y,width,depth,height,bottom]",
+ "collision": {
+  "H2Base": [
+   [
+    20,
+    29,
+    32,
+    20,
+    0.05,
+    -0.025
+   ]
+  ],
+  "H2Left": [
+   [
+    4.12,
+    29,
+    0.29,
+    20,
+    5.96,
+    0
+   ]
+  ],
+  "H2Right": [
+   [
+    35.88,
+    29,
+    0.29,
+    20,
+    5.96,
+    0
+   ]
+  ],
+  "H2Back": [
+   [
+    20,
+    38.87,
+    31.52,
+    0.32,
+    5.96,
+    0
+   ]
+  ],
+  "H2Front": [
+   [
+    6.87,
+    19.13,
+    5.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    25.13,
+    19.13,
+    21.26,
+    0.35,
+    5.96,
+    0
+   ],
+   [
+    12,
+    18.45,
+    5,
+    2.4,
+    1.31,
+    4.65
+   ]
+  ],
+  "H2Gate": [
+   [
+    9.3,
+    17.79,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ],
+   [
+    14.7,
+    17.79,
+    0.29,
+    0.29,
+    1.16,
+    0
+   ]
+  ],
+  "H2Roof": [
+   [
+    20,
+    29,
+    32.65,
+    20.72,
+    0.24,
+    5.96
+   ]
+  ],
+  "H2Shelf": [
+   [
+    4.75,
+    25,
+    0.7,
+    3.5,
+    2.15,
+    0
+   ]
+  ],
+  "H2Rack": [
+   [
+    37.2,
+    23.5,
+    1.15,
+    3.0,
+    0.6,
+    0
+   ],
+   [
+    37.2,
+    23.5,
+    1.42,
+    3.24,
+    0.4,
+    2.38
+   ],
+   [
+    37.2,
+    22.07,
+    1.15,
+    0.12,
+    2.4,
+    0
+   ],
+   [
+    37.2,
+    24.93,
+    1.15,
+    0.12,
+    2.4,
+    0
+   ],
+   [
+    36.58,
+    23.5,
+    0.05,
+    2.8,
+    1.2,
+    0.6
+   ]
+  ],
+  "H2Jack0": [
+   [
+    0,
+    -0.12,
+    0.56,
+    1.6,
+    0.45,
+    0
+   ]
+  ],
+  "H2Jack1": [
+   [
+    0,
+    -0.55,
+    0.6,
+    1.14,
+    0.12,
+    0
+   ],
+   [
+    0,
+    0.22,
+    0.76,
+    0.52,
+    1.1,
+    0
+   ],
+   [
+    0,
+    0.75,
+    0.72,
+    0.62,
+    0.145,
+    0
+   ]
+  ],
+  "TOffice1": [
+   [
+    -7.62,
+    3.49,
+    0.62,
+    1.02,
+    1.44,
+    0
+   ]
+  ]
+ },
+ "anchors": {
+  "H2Gate": {
+   "opening": [
+    12,
+    19.4,
+    0.025,
+    5.0,
+    4.48
+   ]
+  },
+  "H2Shelf": {
+   "slots": [
+    [
+     4.75,
+     23.72,
+     0.72
+    ],
+    [
+     4.75,
+     24.48,
+     0.72
+    ],
+    [
+     4.75,
+     23.72,
+     1.25
+    ],
+    [
+     4.75,
+     24.48,
+     1.25
+    ],
+    [
+     4.75,
+     23.72,
+     0.19
+    ],
+    [
+     4.75,
+     24.48,
+     0.19
+    ],
+    [
+     4.75,
+     23.72,
+     1.78
+    ],
+    [
+     4.75,
+     24.48,
+     1.78
+    ],
+    [
+     4.75,
+     25.52,
+     0.72
+    ],
+    [
+     4.75,
+     26.28,
+     0.72
+    ],
+    [
+     4.75,
+     25.52,
+     1.25
+    ],
+    [
+     4.75,
+     26.28,
+     1.25
+    ],
+    [
+     4.75,
+     25.52,
+     0.19
+    ],
+    [
+     4.75,
+     26.28,
+     0.19
+    ],
+    [
+     4.75,
+     25.52,
+     1.78
+    ],
+    [
+     4.75,
+     26.28,
+     1.78
+    ]
+   ],
+   "slotSize": [
+    0.68,
+    0.76,
+    0.46
+   ],
+   "slotPitch": 0.76,
+   "levelPitch": 0.53,
+   "modulePitch": 1.8,
+   "rack": [
+    4.75,
+    24.1,
+    0.03,
+    90
+   ],
+   "note": "slots in der Reihenfolge der Plaetze 1 bis 16 aus wm02-quad.luau, Punkt = Auflage Mitte"
+  },
+  "H2Rack": {
+   "pallets": [
+    [
+     37.2,
+     22.6,
+     0.6
+    ],
+    [
+     37.2,
+     23.5,
+     0.6
+    ],
+    [
+     37.2,
+     24.4,
+     0.6
+    ]
+   ],
+   "palletSize": [
+    1.2,
+    0.8,
+    0.144
+   ],
+   "loadHeight": 1.0,
+   "clearHeight": 1.62,
+   "insert": "-x",
+   "note": "Mitte der Palettenunterseite, lange Seite entlang x"
+  },
+  "H2Jack0": {
+   "grips": [
+    [
+     -0.13,
+     0.8863,
+     1.0404
+    ],
+    [
+     0.13,
+     0.8863,
+     1.0404
+    ]
+   ],
+   "driver": [
+    0,
+    1.42,
+    0
+   ],
+   "load": [
+    0,
+    -0.42,
+    0.095
+   ],
+   "loadArea": [
+    0.55,
+    1.0
+   ],
+   "note": "Fahrer schaut nach -y, geht hinter der Deichsel"
+  },
+  "H2Jack1": {
+   "grips": [
+    [
+     -0.155,
+     0.49,
+     1.12
+    ],
+    [
+     0.155,
+     0.49,
+     1.12
+    ]
+   ],
+   "driver": [
+    0,
+    0.8,
+    0.147
+   ],
+   "load": [
+    0,
+    -0.55,
+    0.1
+   ],
+   "loadArea": [
+    0.56,
+    1.0
+   ],
+   "note": "Fahrer steht auf der Plattform und schaut nach -y"
+  },
+  "TOffice1": {
+   "board": [
+    -7.477,
+    1.9,
+    2.22
+   ],
+   "boardSize": [
+    3.5,
+    1.42
+   ],
+   "boardFacing": "-x",
+   "note": "Tafel haengt vor der Tafel von TOffice0 und verdeckt sie"
+  }
+ },
+ "lineShift": [
+  43,
+  23.2
+ ],
+ "replaces": []
+}

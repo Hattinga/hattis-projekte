@@ -1,0 +1,465 @@
+{
+ "asset": "OP_Goods3",
+ "sha256": "663b1155c17096e52ec41dfc9fa0f73df67fe99bc06cad3ed7f857c246c8ad6b",
+ "frame": "local",
+ "triangles": 5656,
+ "groups": {
+  "Chair": 1424,
+  "ChairCarton": 424,
+  "ChairKit": 1100,
+  "ChairPaint": 1424,
+  "ChairSanded": 1284
+ },
+ "objects": {
+  "Chair_E8BF8C": {
+   "center": [
+    -0.1,
+    2.0,
+    0.296
+   ],
+   "size": [
+    0.366,
+    0.366,
+    0.592
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 754
+  },
+  "Chair_C8905B": {
+   "center": [
+    -0.1,
+    2.0,
+    0.296
+   ],
+   "size": [
+    0.366,
+    0.366,
+    0.592
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 252
+  },
+  "Chair_F0CFA0": {
+   "center": [
+    -0.1,
+    1.9894,
+    0.362
+   ],
+   "size": [
+    0.36,
+    0.3368,
+    0.454
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 418
+  },
+  "ChairCarton_D0A273": {
+   "center": [
+    1.0,
+    2.0,
+    0.303
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.606
+   ],
+   "color": [
+    208,
+    162,
+    115
+   ],
+   "hex": "D0A273",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "ChairCarton_151C27": {
+   "center": [
+    1.0,
+    2.0,
+    0.4952
+   ],
+   "size": [
+    0.4228,
+    0.1,
+    0.2224
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 100
+  },
+  "ChairCarton_263045": {
+   "center": [
+    1.0,
+    2.0,
+    0.3175
+   ],
+   "size": [
+    0.281,
+    0.4238,
+    0.365
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 112
+  },
+  "ChairCarton_F3E6C8": {
+   "center": [
+    1.0,
+    2.0,
+    0.5606
+   ],
+   "size": [
+    0.4226,
+    0.052,
+    0.0933
+   ],
+   "color": [
+    243,
+    230,
+    200
+   ],
+   "hex": "F3E6C8",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "ChairCarton_00AEB2": {
+   "center": [
+    1.0,
+    2.0,
+    0.1005
+   ],
+   "size": [
+    0.4226,
+    0.4242,
+    0.153
+   ],
+   "color": [
+    0,
+    174,
+    178
+   ],
+   "hex": "00AEB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132
+  },
+  "ChairKit_E8BF8C": {
+   "center": [
+    -1.5,
+    1.9785,
+    0.0705
+   ],
+   "size": [
+    0.57,
+    0.318,
+    0.14
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304
+  },
+  "ChairKit_C8905B": {
+   "center": [
+    -1.5,
+    2.0,
+    0.0725
+   ],
+   "size": [
+    0.57,
+    0.361,
+    0.136
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 248
+  },
+  "ChairKit_F0CFA0": {
+   "center": [
+    -1.5,
+    2.0185,
+    0.0705
+   ],
+   "size": [
+    0.57,
+    0.324,
+    0.14
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 364
+  },
+  "ChairKit_263045": {
+   "center": [
+    -1.5,
+    1.955,
+    0.1445
+   ],
+   "size": [
+    0.246,
+    0.034,
+    0.006
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  },
+  "ChairKit_00AEB2": {
+   "center": [
+    -1.5,
+    2.0,
+    0.0718
+   ],
+   "size": [
+    0.236,
+    0.295,
+    0.1435
+   ],
+   "color": [
+    0,
+    174,
+    178
+   ],
+   "hex": "00AEB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96
+  },
+  "ChairPaint_00AEB2": {
+   "center": [
+    0.45,
+    2.0,
+    0.296
+   ],
+   "size": [
+    0.366,
+    0.366,
+    0.592
+   ],
+   "color": [
+    0,
+    174,
+    178
+   ],
+   "hex": "00AEB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1424
+  },
+  "ChairSanded_E8BF8C": {
+   "center": [
+    -0.7501,
+    1.9835,
+    0.0655
+   ],
+   "size": [
+    0.5379,
+    0.3549,
+    0.083
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 608
+  },
+  "ChairSanded_F0CFA0": {
+   "center": [
+    -0.7501,
+    2.0215,
+    0.0655
+   ],
+   "size": [
+    0.5379,
+    0.3449,
+    0.083
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 564
+  },
+  "ChairSanded_F8FAFC": {
+   "center": [
+    -0.75,
+    2.0,
+    0.043
+   ],
+   "size": [
+    0.47,
+    0.37,
+    0.059
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  },
+  "ChairSanded_00AEB2": {
+   "center": [
+    -0.75,
+    2.0,
+    0.007
+   ],
+   "size": [
+    0.57,
+    0.41,
+    0.014
+   ],
+   "color": [
+    0,
+    174,
+    178
+   ],
+   "hex": "00AEB2",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  }
+ },
+ "collision": [],
+ "cells": {
+  "ChairKit": {
+   "origin": [
+    -1.5,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.57,
+    0.361,
+    0.1474
+   ]
+  },
+  "ChairSanded": {
+   "origin": [
+    -0.75,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.57,
+    0.41,
+    0.107
+   ]
+  },
+  "Chair": {
+   "origin": [
+    -0.1,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.366,
+    0.366,
+    0.592
+   ]
+  },
+  "ChairPaint": {
+   "origin": [
+    0.45,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.366,
+    0.366,
+    0.592
+   ]
+  },
+  "ChairCarton": {
+   "origin": [
+    1.0,
+    2,
+    0
+   ],
+   "note": "Unterkante Mitte",
+   "size": [
+    0.4228,
+    0.4242,
+    0.6072
+   ]
+  }
+ },
+ "goods": {
+  "note": "Ware mit origin auf Station (0,929 m) oder Ablage (0,769 m) setzen, Vorderseite des Stuhls ist -Y"
+ },
+ "replaces": []
+}

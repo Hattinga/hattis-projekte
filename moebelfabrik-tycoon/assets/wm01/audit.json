@@ -1,0 +1,44 @@
+{
+  "area": 1048320.0002729686,
+  "unpairedEdges": 0,
+  "asphaltPeak": 0.10282726444988206,
+  "buildings": {
+    "church": 1,
+    "tower": 1,
+    "factory": 5,
+    "shop": 18,
+    "home": 69
+  },
+  "trees": 1816,
+  "details": {
+    "grass": 604,
+    "stones": 594,
+    "shrubs": 1829
+  },
+  "gateMetres": {
+    "West": [
+      207.5,
+      621.8
+    ],
+    "Heide": [
+      456.6,
+      423.8
+    ],
+    "Hang": [
+      595.2,
+      305.2
+    ],
+    "Au": [
+      261.6,
+      702.5
+    ],
+    "Muehle": [
+      336.3,
+      537.6
+    ],
+    "Sued": [
+      548.4,
+      346.3
+    ]
+  }
+}

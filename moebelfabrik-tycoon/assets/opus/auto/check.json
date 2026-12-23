@@ -1,0 +1,906 @@
+{
+"errors": 0,
+"checks": 225,
+"results": [
+{
+"check": "Tunnel Linie aussen",
+"hits": 0
+},
+{
+"check": "Tunnel Linie innen",
+"hits": 0
+},
+{
+"check": "Tunnel Wende",
+"hits": 0
+},
+{
+"check": "Tunnel Rueckband innen",
+"hits": 0
+},
+{
+"check": "Tunnel Rueckband aussen",
+"hits": 0
+},
+{
+"check": "Halle",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm1",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0 / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0LampG / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0LampR / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0LampY / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0SpinA / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0SpinB / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm0Supply / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm1 / TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm1 / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TAsm1SpinA / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TPack0",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TLink0 / TSaw0",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack1",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPack1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint1",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TPallet0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand1",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw1",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0 / TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0SpinA / TPack0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPack0SpinB / TPack0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPack1 / TPack1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint0Supply",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint1",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint0 / TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint1 / TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TPaint1 / TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand1",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TSand0 / TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TSand1 / TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TSand1 / TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw0LampG",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw0LampR",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw0LampY",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw1",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw0 / TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Gruppen TSaw1 / TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "Drehung TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TPack0SpinA",
+"hits": 0
+},
+{
+"check": "Drehung TPack0SpinB",
+"hits": 0
+},
+{
+"check": "Drehung TPack1SpinA",
+"hits": 0
+},
+{
+"check": "Hocker Saw",
+"hits": 0
+},
+{
+"check": "Stuhl Saw",
+"hits": 0
+},
+{
+"check": "Hocker Sand",
+"hits": 0
+},
+{
+"check": "Stuhl Sand",
+"hits": 0
+},
+{
+"check": "Hocker Asm",
+"hits": 0
+},
+{
+"check": "Stuhl Asm",
+"hits": 0
+},
+{
+"check": "Hocker Paint",
+"hits": 0
+},
+{
+"check": "Stuhl Paint",
+"hits": 0
+},
+{
+"check": "Hocker Pack",
+"hits": 0
+},
+{
+"check": "Stuhl Pack",
+"hits": 0
+},
+{
+"check": "Boden TOffice0",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0LampG",
+"hits": 0
+},
+{
+"check": "Boden TSaw0LampG",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "Boden TAsm0SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0Supply",
+"hits": 0
+},
+{
+"check": "Boden TAsm0Supply",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0",
+"hits": 0
+},
+{
+"check": "Boden TSaw0",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0",
+"hits": 0
+},
+{
+"check": "Boden TPaint0",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0",
+"hits": 0
+},
+{
+"check": "Boden TSand0",
+"hits": 0
+},
+{
+"check": "Boden TPallet0Supply",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0LampY",
+"hits": 0
+},
+{
+"check": "Boden TSand0LampY",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0LampR",
+"hits": 0
+},
+{
+"check": "Boden TSaw0LampR",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm1",
+"hits": 0
+},
+{
+"check": "Boden TAsm1",
+"hits": 0
+},
+{
+"check": "Boden TLink0",
+"hits": 0
+},
+{
+"check": "Boden TIn0",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Boden TPaint1SpinB",
+"hits": 0
+},
+{
+"check": "Boden TPack0",
+"hits": 0
+},
+{
+"check": "Boden TPack0LampY",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0Supply",
+"hits": 0
+},
+{
+"check": "Boden TPaint0Supply",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0LampY",
+"hits": 0
+},
+{
+"check": "Boden TPaint0LampY",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0",
+"hits": 0
+},
+{
+"check": "Boden TAsm0",
+"hits": 0
+},
+{
+"check": "Hoehe TPack0SpinA",
+"hits": 0
+},
+{
+"check": "Boden TPack0SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw1",
+"hits": 0
+},
+{
+"check": "Boden TSaw1",
+"hits": 0
+},
+{
+"check": "Hoehe TSand1",
+"hits": 0
+},
+{
+"check": "Boden TSand1",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0LampY",
+"hits": 0
+},
+{
+"check": "Boden TAsm0LampY",
+"hits": 0
+},
+{
+"check": "Hoehe TPack1",
+"hits": 0
+},
+{
+"check": "Boden TPack1",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "Boden TPaint0SpinC",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint1",
+"hits": 0
+},
+{
+"check": "Boden TPaint1",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0LampR",
+"hits": 0
+},
+{
+"check": "Boden TAsm0LampR",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "Boden TAsm0SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "Boden TPaint0SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "Boden TPaint0SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Boden TPaint1SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TPack1SpinA",
+"hits": 0
+},
+{
+"check": "Boden TPack1SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0LampY",
+"hits": 0
+},
+{
+"check": "Boden TSaw0LampY",
+"hits": 0
+},
+{
+"check": "Boden TPack0LampR",
+"hits": 0
+},
+{
+"check": "Hoehe TPack0Supply",
+"hits": 0
+},
+{
+"check": "Boden TPack0Supply",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Boden TSand0SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TPack0SpinB",
+"hits": 0
+},
+{
+"check": "Boden TPack0SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0LampR",
+"hits": 0
+},
+{
+"check": "Boden TSand0LampR",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0LampR",
+"hits": 0
+},
+{
+"check": "Boden TPaint0LampR",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Boden TSand0SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm0LampG",
+"hits": 0
+},
+{
+"check": "Boden TAsm0LampG",
+"hits": 0
+},
+{
+"check": "Boden TPack0LampG",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "Boden TSaw0SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TSand0LampG",
+"hits": 0
+},
+{
+"check": "Boden TSand0LampG",
+"hits": 0
+},
+{
+"check": "Hoehe TPaint0LampG",
+"hits": 0
+},
+{
+"check": "Boden TPaint0LampG",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "Boden TSaw0SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Boden TSaw1SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Boden TSand1SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Boden TSand1SpinB",
+"hits": 0
+},
+{
+"check": "Hoehe TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "Boden TAsm1SpinA",
+"hits": 0
+},
+{
+"check": "Hoehe TPack0",
+"hits": 0
+},
+{
+"check": "Fahrgasse",
+"hits": 0
+},
+{
+"check": "Collision-Gruppen",
+"hits": 0
+}
+]
+}

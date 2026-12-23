@@ -1,5 +1,7 @@
 # Projektablauf
 
+[Quellen, Widersprüche und Prüfbelege](WISSEN.md) · Bei reinen Blender-Aufgaben gelten die Modellprüfungen im [AS-Plan](../plan/AS-blender.md). Spieltests folgen erst ab Integration.
+
 ## Aufgabe übernehmen
 
 1. Prüfe den aktuellen Status und die Voraussetzungen der Aufgabe. Lies nur den aktuellen Phasenabschnitt und die dafür benötigte Fachreferenz.
@@ -28,7 +30,7 @@
 | Aufgabe | Nur relevante Fachdatei öffnen |
 |---|---|
 | Spielablauf oder Scope | [Kernkonzept](../design/CORE.md) |
-| Preise, Lager und Verkauf | [Wirtschaft](../design/ECONOMY.md) |
+| Preise, Lager und Verkauf | [Handel](../design/HANDEL.md) |
 | Modelle, Material und Maßstab | [Art Direction](../design/ART.md) |
-| Bestand, Verkäufe und Speichern | [Zustandsregeln](../technical/STATE.md) |
-| Reproduktion und Abnahme | [Testmatrix](../qa/TESTS.md) |
+| Bestand, Verkäufe und Speichern | [Zielmodell](../technical/ZIEL.md) und [bisherige Zustandsregeln](../technical/STATE.md) |
+| Reproduktion und Abnahme | [Abnahmematrix](../qa/ABNAHME.md) |

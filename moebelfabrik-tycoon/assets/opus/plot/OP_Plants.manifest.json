@@ -1,0 +1,128 @@
+{
+ "asset": "OP_Plants",
+ "sha256": "d5b7f7248c3430bda614dccf96279ac6ac5a579662e21f6dc13a2cbede874777",
+ "frame": "plot",
+ "objects": {
+  "Plants_4B7A42": {
+   "center": [
+    0.00143,
+    0.0,
+    0.69993
+   ],
+   "size": [
+    98.23022,
+    83.4,
+    1.09986
+   ],
+   "color": [
+    75,
+    122,
+    66
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 800
+  },
+  "Plants_6A9A45": {
+   "center": [
+    0.0219,
+    -0.18886,
+    0.43319
+   ],
+   "size": [
+    94.55443,
+    81.08737,
+    0.62637
+   ],
+   "color": [
+    106,
+    154,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1332
+  },
+  "Plants_7A5B3E": {
+   "center": [
+    0.0,
+    0.0,
+    0.09
+   ],
+   "size": [
+    98.52,
+    83.72,
+    0.18
+   ],
+   "color": [
+    122,
+    91,
+    62
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 144
+  },
+  "Plants_B4B8B2": {
+   "center": [
+    0.0,
+    0.0,
+    0.13
+   ],
+   "size": [
+    98.8,
+    84.0,
+    0.26
+   ],
+   "color": [
+    180,
+    184,
+    178
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 576
+  },
+  "Plants_CBCCC5": {
+   "center": [
+    46.26,
+    22.725,
+    0.012
+   ],
+   "size": [
+    1.48,
+    10.55,
+    0.024
+   ],
+   "color": [
+    203,
+    204,
+    197
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12
+  },
+  "Plants_F0C34A": {
+   "center": [
+    0.00029,
+    -0.08064,
+    0.24
+   ],
+   "size": [
+    93.61543,
+    78.44528,
+    0.18
+   ],
+   "color": [
+    240,
+    195,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 912
+  }
+ },
+ "collision": []
+}

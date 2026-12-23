@@ -1,0 +1,852 @@
+{
+ "asset": "OP_Cars",
+ "sha256": "9449a8b11452d79fd7c1d811957365bbfc58a92d82cd06333f4bdacfbeb454f6",
+ "frame": "local",
+ "objects": {
+  "Hatch_Body_2F3A44": {
+   "center": [
+    0.0,
+    -0.0075,
+    0.6875
+   ],
+   "size": [
+    1.98,
+    3.835,
+    0.835
+   ],
+   "color": [
+    47,
+    58,
+    68
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 72
+  },
+  "Hatch_Body_8FC3D6": {
+   "center": [
+    0.0001,
+    0.2965,
+    1.1654
+   ],
+   "size": [
+    1.5146,
+    2.5285,
+    0.4278
+   ],
+   "color": [
+    143,
+    195,
+    214
+   ],
+   "transparency": 0.35,
+   "material": "Glass",
+   "triangles": 12
+  },
+  "Hatch_Body_D8483B": {
+   "center": [
+    0.0,
+    -0.0025,
+    0.8675
+   ],
+   "size": [
+    1.72,
+    3.775,
+    1.255
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 404
+  },
+  "Hatch_Body_22262B": {
+   "center": [
+    0.0,
+    -0.1686,
+    0.945
+   ],
+   "size": [
+    1.4976,
+    3.4428,
+    0.89
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 76
+  },
+  "Hatch_Body_F5F1E6": {
+   "center": [
+    0.0,
+    -0.0075,
+    0.531
+   ],
+   "size": [
+    1.3089,
+    3.859,
+    0.452
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Hatch_RimFL_C9D2D6": {
+   "center": [
+    -0.8275,
+    -1.16,
+    0.31
+   ],
+   "size": [
+    0.045,
+    0.3844,
+    0.3844
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Hatch_RimFR_C9D2D6": {
+   "center": [
+    0.8275,
+    -1.16,
+    0.31
+   ],
+   "size": [
+    0.045,
+    0.3844,
+    0.3844
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Hatch_RimRL_C9D2D6": {
+   "center": [
+    -0.8275,
+    1.17,
+    0.31
+   ],
+   "size": [
+    0.045,
+    0.3844,
+    0.3844
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Hatch_RimRR_C9D2D6": {
+   "center": [
+    0.8275,
+    1.17,
+    0.31
+   ],
+   "size": [
+    0.045,
+    0.3844,
+    0.3844
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Hatch_WheelFL_22262B": {
+   "center": [
+    -0.745,
+    -1.16,
+    0.31
+   ],
+   "size": [
+    0.21,
+    0.62,
+    0.62
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Hatch_WheelFR_22262B": {
+   "center": [
+    0.745,
+    -1.16,
+    0.31
+   ],
+   "size": [
+    0.21,
+    0.62,
+    0.62
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Hatch_WheelRL_22262B": {
+   "center": [
+    -0.745,
+    1.17,
+    0.31
+   ],
+   "size": [
+    0.21,
+    0.62,
+    0.62
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Hatch_WheelRR_22262B": {
+   "center": [
+    0.745,
+    1.17,
+    0.31
+   ],
+   "size": [
+    0.21,
+    0.62,
+    0.62
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Van_Body_2F3A44": {
+   "center": [
+    0.0,
+    0.0,
+    1.16
+   ],
+   "size": [
+    2.21,
+    5.1,
+    1.58
+   ],
+   "color": [
+    47,
+    58,
+    68
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 132
+  },
+  "Van_Body_8FC3D6": {
+   "center": [
+    0.0001,
+    0.3105,
+    1.6059
+   ],
+   "size": [
+    1.7669,
+    4.4051,
+    0.9364
+   ],
+   "color": [
+    143,
+    195,
+    214
+   ],
+   "transparency": 0.35,
+   "material": "Glass",
+   "triangles": 30
+  },
+  "Van_Body_D8483B": {
+   "center": [
+    0.0,
+    2.48,
+    1.05
+   ],
+   "size": [
+    1.69,
+    0.09,
+    0.24
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 24
+  },
+  "Van_Body_22262B": {
+   "center": [
+    0.0,
+    -0.0115,
+    1.335
+   ],
+   "size": [
+    1.728,
+    5.007,
+    1.51
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  },
+  "Van_Body_F5F1E6": {
+   "center": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "size": [
+    1.95,
+    5.124,
+    2.12
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 368
+  },
+  "Van_RimFL_C9D2D6": {
+   "center": [
+    -0.9425,
+    -1.62,
+    0.35
+   ],
+   "size": [
+    0.045,
+    0.434,
+    0.434
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Van_RimFR_C9D2D6": {
+   "center": [
+    0.9425,
+    -1.62,
+    0.35
+   ],
+   "size": [
+    0.045,
+    0.434,
+    0.434
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Van_RimRL_C9D2D6": {
+   "center": [
+    -0.9425,
+    1.5,
+    0.35
+   ],
+   "size": [
+    0.045,
+    0.434,
+    0.434
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Van_RimRR_C9D2D6": {
+   "center": [
+    0.9425,
+    1.5,
+    0.35
+   ],
+   "size": [
+    0.045,
+    0.434,
+    0.434
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Van_WheelFL_22262B": {
+   "center": [
+    -0.86,
+    -1.62,
+    0.35
+   ],
+   "size": [
+    0.21,
+    0.7,
+    0.7
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Van_WheelFR_22262B": {
+   "center": [
+    0.86,
+    -1.62,
+    0.35
+   ],
+   "size": [
+    0.21,
+    0.7,
+    0.7
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Van_WheelRL_22262B": {
+   "center": [
+    -0.86,
+    1.5,
+    0.35
+   ],
+   "size": [
+    0.21,
+    0.7,
+    0.7
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Van_WheelRR_22262B": {
+   "center": [
+    0.86,
+    1.5,
+    0.35
+   ],
+   "size": [
+    0.21,
+    0.7,
+    0.7
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Wagon_Body_2F3A44": {
+   "center": [
+    0.0,
+    -0.0075,
+    0.9254
+   ],
+   "size": [
+    2.04,
+    4.685,
+    1.3108
+   ],
+   "color": [
+    47,
+    58,
+    68
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 108
+  },
+  "Wagon_Body_8FC3D6": {
+   "center": [
+    0.0001,
+    0.5394,
+    1.1839
+   ],
+   "size": [
+    1.5746,
+    3.1737,
+    0.4341
+   ],
+   "color": [
+    143,
+    195,
+    214
+   ],
+   "transparency": 0.35,
+   "material": "Glass",
+   "triangles": 16
+  },
+  "Wagon_Body_D8483B": {
+   "center": [
+    0.0,
+    2.265,
+    0.76
+   ],
+   "size": [
+    1.554,
+    0.09,
+    0.24
+   ],
+   "color": [
+    216,
+    72,
+    59
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 24
+  },
+  "Wagon_Body_22262B": {
+   "center": [
+    0.0,
+    -0.1058,
+    0.955
+   ],
+   "size": [
+    1.5552,
+    4.4185,
+    0.91
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  },
+  "Wagon_Body_3B8F84": {
+   "center": [
+    0.0,
+    -0.005,
+    0.8775
+   ],
+   "size": [
+    1.78,
+    4.61,
+    1.275
+   ],
+   "color": [
+    59,
+    143,
+    132
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 438
+  },
+  "Wagon_Body_F5F1E6": {
+   "center": [
+    0.0,
+    -0.0075,
+    0.526
+   ],
+   "size": [
+    1.3461,
+    4.709,
+    0.442
+   ],
+   "color": [
+    245,
+    241,
+    230
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Wagon_RimFL_C9D2D6": {
+   "center": [
+    -0.8575,
+    -1.42,
+    0.33
+   ],
+   "size": [
+    0.045,
+    0.4092,
+    0.4092
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Wagon_RimFR_C9D2D6": {
+   "center": [
+    0.8575,
+    -1.42,
+    0.33
+   ],
+   "size": [
+    0.045,
+    0.4092,
+    0.4092
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Wagon_RimRL_C9D2D6": {
+   "center": [
+    -0.8575,
+    1.36,
+    0.33
+   ],
+   "size": [
+    0.045,
+    0.4092,
+    0.4092
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Wagon_RimRR_C9D2D6": {
+   "center": [
+    0.8575,
+    1.36,
+    0.33
+   ],
+   "size": [
+    0.045,
+    0.4092,
+    0.4092
+   ],
+   "color": [
+    201,
+    210,
+    214
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 36
+  },
+  "Wagon_WheelFL_22262B": {
+   "center": [
+    -0.775,
+    -1.42,
+    0.33
+   ],
+   "size": [
+    0.21,
+    0.66,
+    0.66
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Wagon_WheelFR_22262B": {
+   "center": [
+    0.775,
+    -1.42,
+    0.33
+   ],
+   "size": [
+    0.21,
+    0.66,
+    0.66
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Wagon_WheelRL_22262B": {
+   "center": [
+    -0.775,
+    1.36,
+    0.33
+   ],
+   "size": [
+    0.21,
+    0.66,
+    0.66
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  },
+  "Wagon_WheelRR_22262B": {
+   "center": [
+    0.775,
+    1.36,
+    0.33
+   ],
+   "size": [
+    0.21,
+    0.66,
+    0.66
+   ],
+   "color": [
+    34,
+    38,
+    43
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 82
+  }
+ },
+ "collision": [
+  {
+   "name": "Hatch",
+   "center": [
+    0,
+    0,
+    0.82
+   ],
+   "size": [
+    1.72,
+    3.85,
+    1.32
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Wagon",
+   "center": [
+    0,
+    0,
+    0.855
+   ],
+   "size": [
+    1.78,
+    4.699999999999999,
+    1.3900000000000001
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Van",
+   "center": [
+    0,
+    0,
+    1.27
+   ],
+   "size": [
+    1.95,
+    5.1,
+    2.2199999999999998
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": []
+}
