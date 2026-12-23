@@ -189,6 +189,8 @@ function M.totalOf(s)
  return n
 end
 -- Restart (RB-01): cash, first sales and every purchase of the run. A run without an entry is the last one so far.
+-- Bonus of the dealer for goods that arrive without a hard hit, in percent.
+M.CAREFUL=5
 M.runs=table.freeze({[0]=table.freeze({money=2500,gems=10,goals=table.freeze({"Karton","StuhlKarton"})}),
  [1]=table.freeze({money=20000,gems=15,goals=table.freeze({"TischKarton"})}),
  [2]=table.freeze({money=100000,gems=20,goals=table.freeze({"SchrankKarton"})}),
@@ -996,6 +998,8 @@ function M.act(s,owner,id,now)
   p.batches[sold.id]=nil
   payout=value
   goal=M.stage(sold)
+  -- s.smooth is set by the game script for a trip without a hard hit. Uncut wood only gets its price back.
+  if s.smooth and goal~="Holzpaket" then payout+=value*M.CAREFUL//100 end
   master=M.master(sold)
   -- A sale further down the line completes the sales before it. Their bonuses are not paid.
   local n=ranks[M.stage(sold)]-1

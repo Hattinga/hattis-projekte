@@ -34,6 +34,8 @@
 
 **[X-06](../evidence/X06.md) eingebaut** (Version 309). Mitfahrersitz in allen Fahrzeugen. Fahrt zu zweit mit allen fünf bestanden.
 
+**[X-07](../evidence/X07.md) eingebaut** (Version 313). 5 % Bonus für Lieferungen ohne harten Aufprall. Nur mit dem Quad geprüft.
+
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
 - [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
 - [IN-01 abgenommen](../evidence/IN01.md) im privaten Place 79033653140107, Version 160. R15-Griff, Regal, Quad, Maß, Kollision, Kamera und Geräteprofil geprüft. Kein Publish.

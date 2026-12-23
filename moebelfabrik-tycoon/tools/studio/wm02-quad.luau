@@ -307,13 +307,22 @@ function V.spawn(player,plot,parent,kind)
   park(hum==nil)
  end)
  rig.Parent=parent
- local connection=game:GetService("RunService").Heartbeat:Connect(function()
-  if not seat.Occupant then return end
+ -- A hard hit takes away speed much faster than the brakes can. top follows the speed at the rate of hard braking.
+ local top=0
+ local connection=game:GetService("RunService").Heartbeat:Connect(function(dt)
+  if not seat.Occupant then top=0 return end
   V.drive(rig,seat.ThrottleFloat,seat.SteerFloat)
+  local speed=(chassis.AssemblyLinearVelocity*Vector3.new(1,0,1)).Magnitude
+  top=math.max(speed,top-V.BRAKE*dt)
+  if top-speed>V.HIT then
+   top=speed
+   rig:SetAttribute("Hit",(rig:GetAttribute("Hit") or 0)+1)
+  end
  end)
  rig.Destroying:Connect(function() connection:Disconnect() end)
  return rig
 end
+V.BRAKE,V.HIT=60,18
 function V.drive(rig,throttle,steer)
  local joints=rig.Constraints
  local speed=rig.Seat.AssemblyLinearVelocity.Magnitude

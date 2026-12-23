@@ -161,6 +161,13 @@ end
 s=M.new(123) act("Starter",true) reload() assert(M.stage(only())=="Holzpaket" and M.units(only())==2 and M.used(s,"Hand")==2 and s.profile.money==100)
 act("Saw",true) act("Finish",true,99) act("Collect",true) act("Stow",true) reload()
 do local before=s.profile.money local paid=M.quote(only(),s).value act("Dealer",true) assert(s.profile.money==before+paid+M.bonus[1] and s.progress.guide==2 and M.affordable(s,M.prices.Sand)) table.insert(out,"first sale "..s.profile.money) end
+-- A trip without a hard hit brings five percent more, but not for uncut wood.
+do
+ fresh(1000) act("Sand",true) act("LargeHand",true) act("Saw",true) act("Finish",true,99) act("Collect",true) act("Stow",true)
+ local worth=M.quote(only(),s).value local ok,_,paid=nil,nil,nil s.smooth=true ok,_,paid=M.act(s,123,"Dealer",0) assert(ok and paid==worth+worth*5//100,"careful "..tostring(paid))
+ act("LargeHand",true) act("Stow",true) worth=M.quote(only(),s).material act("NormalHand",true) act("Saw",true)
+ ok,_,paid=M.act(s,123,"Dealer",0) assert(ok and paid==worth,"wood "..tostring(paid)) s.smooth=nil
+end
 s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) s.profile.batches={} assert(s.progress.guide==1)
 local trail={}
 for step=1,5 do

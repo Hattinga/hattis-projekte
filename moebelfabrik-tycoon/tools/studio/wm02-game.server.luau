@@ -238,13 +238,14 @@ local L=require(game.ReplicatedFirst.WMText)
 local function tr(s,key)
  return L.text(s.player:GetAttribute("WMLanguage"),key)
 end
-local function say(p,key,arg,bonus)
+local function say(p,key,arg,bonus,careful)
  local lang=p:GetAttribute("WMLanguage") or "en"
  local msg=L.text(lang,key)
  if key=="unlocked" then msg..=" · "..L.text(lang,arg)
  elseif key=="mates" then msg..=" +"..arg.." %"
  elseif key=="sold" or key=="masterSold" then msg..=" · +$ "..arg
-  if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus end
+  if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus
+  elseif careful then msg..=" · "..L.text(lang,"careful").." +"..M.CAREFUL.." %" end
  end
  p:SetAttribute("WMHint",msg)
  p:SetAttribute("WMNoticeKey",key)
@@ -420,6 +421,16 @@ local function display(s,group)
  return gui
 end
 local indoor={"Base","Left","Right","Back","Front","Roof","Lights"}
+-- Goods on a vehicle that hit something hard bring no bonus. The next load starts fresh.
+local function watchHits(s,rig)
+ rig:GetAttributeChangedSignal("Hit"):Connect(function()
+  if sessions[s.player]~=s or s.rig~=rig or rig:GetAttribute("Rough") then return end
+  local load=M.sale(s.data)
+  if not load or M.stage(load)=="Holzpaket" then return end
+  rig:SetAttribute("Rough",true)
+  say(s.player,"bumped")
+ end)
+end
 local construct
 function construct(s,id)
  local station=id:match("^Hire(%a+)$")
@@ -429,6 +440,7 @@ function construct(s,id)
  if V.park[id] then
   s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
   brand(s,s.rigs[id])
+  watchHits(s,s.rigs[id])
   return
  end
  if id=="DriverTruck" or id=="AutoOrder" then return end
@@ -445,6 +457,7 @@ function construct(s,id)
   end
   s.rig=V.spawn(s.player,s.plot,s.folder,"Quad")
   s.rigs.Quad=s.rig
+  watchHits(s,s.rig)
  elseif id=="ChairSaw" then
   local pivot=s.plot:GetPivot()
   for _,o in templates[s.plot.Name]:GetChildren() do
@@ -823,6 +836,7 @@ local function track(s)
 end
 local function sync(s)
  track(s)
+ if s.rig and s.rig:GetAttribute("Rough") and M.used(s.data,"Rack")==0 then s.rig:SetAttribute("Rough",nil) end
  local p=s.player
  local profile=s.data.profile
  local load=M.load(s.data)
@@ -935,6 +949,10 @@ local refusals={
 local function transact(s,id)
  if sessions[s.player]~=s or os.clock()<(s.cooldown or 0) then return end
  s.cooldown=os.clock()+.4
+ local careful=id=="Dealer" and s.rig~=nil and not s.rig:GetAttribute("Rough")
+ local fine=careful and M.sale(s.data)
+ fine=fine and M.stage(fine)~="Holzpaket"
+ s.data.smooth=careful
  local success,reason,payout,bonus=M.act(s.data,s.owner,id,time())
  -- One press at the dealer sells the whole load. Uncut wood only goes on its own.
  while success and id=="Dealer" do
@@ -958,7 +976,7 @@ local function transact(s,id)
   say(s.player,"skipped")
   pcall(analytics.LogCustomEvent,analytics,s.player,"TutorialSkipped")
  elseif id=="Dealer" then
-  if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,if s.data.found then "masterSold" else "sold",payout,bonus) end
+  if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,if s.data.found then "masterSold" else "sold",payout,bonus,fine) end
   s.data.found=nil
  elseif id=="MarketPay" then say(s.player,if s.data.found then "masterSold" else "sold",payout) s.data.found=nil
  elseif id=="MarketHand" then say(s.player,"handedOut")
