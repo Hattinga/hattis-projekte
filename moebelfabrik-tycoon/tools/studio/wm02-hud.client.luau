@@ -1329,7 +1329,7 @@ for k,span in {"Day","Week"} do
   local r=block(aims,span..i,16,y+20+(i-1)*37,290,34,deep,9)
   icon(r,"Icon",5,3,28,pictures[i])
   local bar=block(r,"Bar",40,24,166,5,line,3)
-  local a={row=r,name=label(r,"Name",40,3,96,18,13,ivory),count=label(r,"Count",132,4,74,16,12,mute,right),fill=block(bar,"Fill",0,0,0,5,green,3)}
+  local a={row=r,name=label(r,"Name",40,3,112,18,13,ivory),count=label(r,"Count",153,4,53,16,12,mute,right),fill=block(bar,"Fill",0,0,0,5,green,3)}
   a.claim=block(r,"Claim",214,2,72,30,blue,8,"TextButton")
   a.gems=label(a.claim,"Gems",8,5,26,20,15,ivory,right)
   a.gem=icon(a.claim,"Gem",38,5,20,"Gem")
@@ -1379,7 +1379,7 @@ local function draw()
   if not aims.Visible then continue end
   local a=spans[span].rows[tonumber(i)]
   a.name.Text=t("target"..keys[tonumber(i)])
-  a.count.Text=if #want>5 then short(tonumber(have)//1000).."/"..tonumber(want)//1000 .."K" else have.."/"..want
+  a.count.Text=if #want>4 then short(tonumber(have)//1000).."/"..tonumber(want)//1000 .."K" else have.."/"..want
   a.fill.Size=UDim2.fromScale(tonumber(have)/tonumber(want),1)
   a.gems.Text=gems
   local able=done=="0" and have==want
