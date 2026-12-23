@@ -1,0 +1,686 @@
+{
+ "asset": "OP_Saw",
+ "sha256": "cb754ab8f71c030ba505e872f4b4890ff36add771f3c377698b9143dc620f69a",
+ "frame": "local",
+ "triangles": 10826,
+ "groups": {
+  "Saw": 7710,
+  "SawBlade": 388,
+  "SawDoor": 356,
+  "SawHead": 2108,
+  "SawWork": 264
+ },
+ "objects": {
+  "Saw_3855FA": {
+   "center": [
+    -0.0891,
+    -0.1738,
+    1.5825
+   ],
+   "size": [
+    1.8083,
+    0.9477,
+    1.685
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 704
+  },
+  "Saw_C8763C": {
+   "center": [
+    0.48,
+    0.185,
+    2.3217
+   ],
+   "size": [
+    0.387,
+    0.197,
+    0.4435
+   ],
+   "color": [
+    200,
+    118,
+    60
+   ],
+   "hex": "C8763C",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 280
+  },
+  "Saw_83B4CB": {
+   "center": [
+    0.0,
+    0.02,
+    1.495
+   ],
+   "size": [
+    1.589,
+    0.446,
+    0.426
+   ],
+   "color": [
+    131,
+    180,
+    203
+   ],
+   "hex": "83B4CB",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 24
+  },
+  "Saw_343A41": {
+   "center": [
+    -0.7235,
+    0.08,
+    2.196
+   ],
+   "size": [
+    0.187,
+    0.124,
+    0.272
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "hex": "343A41",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 284
+  },
+  "Saw_F4F8FF": {
+   "center": [
+    -0.224,
+    -0.4807,
+    1.5658
+   ],
+   "size": [
+    1.5481,
+    0.3615,
+    0.5925
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "hex": "F4F8FF",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 64
+  },
+  "Saw_B1BFC5": {
+   "center": [
+    -0.1313,
+    -0.1439,
+    1.227
+   ],
+   "size": [
+    1.7766,
+    1.0199,
+    2.414
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 1320
+  },
+  "Saw_F8FAFC": {
+   "center": [
+    -0.1118,
+    -0.1093,
+    1.2915
+   ],
+   "size": [
+    1.8636,
+    1.1186,
+    2.253
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 792
+  },
+  "Saw_09CF69": {
+   "center": [
+    -0.1196,
+    -0.4619,
+    1.7548
+   ],
+   "size": [
+    1.7912,
+    0.3859,
+    0.9705
+   ],
+   "color": [
+    9,
+    207,
+    105
+   ],
+   "hex": "09CF69",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 84
+  },
+  "Saw_FCB739": {
+   "center": [
+    -0.0978,
+    -0.5506,
+    1.0973
+   ],
+   "size": [
+    1.5955,
+    0.2333,
+    0.4386
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 152
+  },
+  "Saw_1C3A5C": {
+   "center": [
+    -0.9232,
+    -0.6264,
+    1.4207
+   ],
+   "size": [
+    0.182,
+    0.0485,
+    0.1334
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "hex": "1C3A5C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12
+  },
+  "Saw_151C27": {
+   "center": [
+    -0.1108,
+    -0.1278,
+    1.025
+   ],
+   "size": [
+    1.8266,
+    1.0476,
+    2.05
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 764
+  },
+  "Saw_263045": {
+   "center": [
+    -0.089,
+    -0.0628,
+    1.2675
+   ],
+   "size": [
+    1.8581,
+    1.0955,
+    2.395
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3026
+  },
+  "Saw_FF3738": {
+   "center": [
+    -0.0562,
+    -0.3727,
+    1.8061
+   ],
+   "size": [
+    1.6643,
+    0.6374,
+    1.0919
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "hex": "FF3738",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 160
+  },
+  "Saw_FFBF1B": {
+   "center": [
+    0.745,
+    -0.3,
+    2.272
+   ],
+   "size": [
+    0.062,
+    0.062,
+    0.048
+   ],
+   "color": [
+    255,
+    191,
+    27
+   ],
+   "hex": "FFBF1B",
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 44
+  },
+  "SawBlade_B1BFC5": {
+   "center": [
+    -0.1295,
+    0.05,
+    1.05
+   ],
+   "size": [
+    0.023,
+    0.3294,
+    0.3294
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 344
+  },
+  "SawBlade_263045": {
+   "center": [
+    -0.068,
+    0.05,
+    1.05
+   ],
+   "size": [
+    0.136,
+    0.072,
+    0.072
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 44
+  },
+  "SawDoor_3855FA": {
+   "center": [
+    0.0,
+    -0.4617,
+    0.948
+   ],
+   "size": [
+    0.541,
+    0.0475,
+    0.021
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 124
+  },
+  "SawDoor_83B4CB": {
+   "center": [
+    0.0,
+    -0.432,
+    1.385
+   ],
+   "size": [
+    1.36,
+    0.008,
+    0.87
+   ],
+   "color": [
+    131,
+    180,
+    203
+   ],
+   "hex": "83B4CB",
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 12
+  },
+  "SawDoor_263045": {
+   "center": [
+    0.0,
+    -0.432,
+    1.387
+   ],
+   "size": [
+    1.44,
+    0.022,
+    0.93
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 220
+  },
+  "SawHead_3855FA": {
+   "center": [
+    0.0176,
+    0.1535,
+    1.626
+   ],
+   "size": [
+    0.5053,
+    0.263,
+    0.608
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 324
+  },
+  "SawHead_343A41": {
+   "center": [
+    -0.3313,
+    0.1504,
+    1.5506
+   ],
+   "size": [
+    0.3683,
+    0.1712,
+    0.7671
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "hex": "343A41",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 508
+  },
+  "SawHead_B1BFC5": {
+   "center": [
+    -0.1,
+    0.088,
+    1.588
+   ],
+   "size": [
+    0.2291,
+    0.194,
+    0.436
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 124
+  },
+  "SawHead_FCB739": {
+   "center": [
+    -0.118,
+    0.0502,
+    1.1548
+   ],
+   "size": [
+    0.088,
+    0.4001,
+    0.1891
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 460
+  },
+  "SawHead_263045": {
+   "center": [
+    -0.045,
+    0.1,
+    1.42
+   ],
+   "size": [
+    0.28,
+    0.19,
+    0.64
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 692
+  },
+  "SawWork_E8BF8C": {
+   "center": [
+    -0.07,
+    0.045,
+    0.9095
+   ],
+   "size": [
+    0.77,
+    0.2975,
+    0.05
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "SawWork_C8905B": {
+   "center": [
+    -0.07,
+    0.045,
+    0.9095
+   ],
+   "size": [
+    0.77,
+    0.2895,
+    0.042
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 24
+  },
+  "SawWork_F0CFA0": {
+   "center": [
+    -0.07,
+    0.045,
+    0.9095
+   ],
+   "size": [
+    0.77,
+    0.0975,
+    0.05
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80
+  }
+ },
+ "collision": [
+  {
+   "name": "SawBody",
+   "center": [
+    0,
+    0,
+    1.0375
+   ],
+   "size": [
+    1.68,
+    0.95,
+    2.075
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SawPanel",
+   "center": [
+    -0.92,
+    -0.58,
+    1.4
+   ],
+   "size": [
+    0.28,
+    0.22,
+    0.44
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "SawRoof",
+   "center": [
+    -0.05,
+    0.08,
+    2.32
+   ],
+   "size": [
+    1.54,
+    0.5,
+    0.48
+   ],
+   "yaw": 0
+  }
+ ],
+ "motion": {
+  "SawBlade": {
+   "type": "spin",
+   "pivot": [
+    -0.12,
+    0.05,
+    1.05
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "parent": "SawHead"
+  },
+  "SawHead": {
+   "type": "slide",
+   "carries": [
+    "SawBlade"
+   ],
+   "lift": {
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.09
+    ]
+   },
+   "traverse": {
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -0.1,
+     0.1
+    ],
+    "onlyWhenLift": 0.09
+   },
+   "rest": "Modelllage = abgesenkt im Schnitt"
+  },
+  "SawDoor": {
+   "type": "slide",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "range": [
+    0,
+    0.6
+   ],
+   "rest": "Modelllage = geschlossen"
+  }
+ },
+ "replaces": []
+}

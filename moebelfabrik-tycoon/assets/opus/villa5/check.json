@@ -1,0 +1,1417 @@
+{
+"sha256": "963e5205ee1312011c377d027b7a7f11bddaaac52bbd317e3494649427304e56",
+"errors": 0,
+"checks": 326,
+"info": {
+"Meshes": 83,
+"Dreiecke": 13945,
+"Gruppen": {
+"Board": 806,
+"Statue": 726,
+"VBase": 1665,
+"VCar": 1798,
+"VGarden": 2842,
+"VHouse": 5066,
+"VPool": 1042
+},
+"Kollisionsquader": 88,
+"Grenzen": {
+"Board": [
+[
+46.8,
+-0.58,
+-0.15
+],
+[
+53.2,
+0.35,
+4.16
+]
+],
+"Statue": [
+[
+39.2,
+-0.8,
+0.0
+],
+[
+40.8,
+0.8,
+3.1
+]
+],
+"VBase": [
+[
+-13.0,
+-17.93,
+-3.0
+],
+[
+13.0,
+13.0,
+1.4
+]
+],
+"VCar": [
+[
+6.55,
+2.51,
+-0.0
+],
+[
+11.95,
+9.65,
+3.01
+]
+],
+"VGarden": [
+[
+-12.4,
+-12.4,
+0.01
+],
+[
+12.4,
+12.4,
+4.44
+]
+],
+"VHouse": [
+[
+-8.4,
+0.45,
+-0.0
+],
+[
+6.0,
+11.0,
+7.21
+]
+],
+"VPool": [
+[
+-11.15,
+-11.05,
+0.01
+],
+[
+-3.3,
+-1.85,
+2.72
+]
+]
+},
+"Wege m": 121,
+"Farben": 28,
+"neue Farben": [
+"4CC3E0"
+],
+"Einzelteile": 965
+},
+"results": [
+{
+"check": "Budget",
+"hits": 0
+},
+{
+"check": "Masse Board_F3B62F",
+"hits": 0
+},
+{
+"check": "Masse Board_3855FA",
+"hits": 0
+},
+{
+"check": "Masse Board_D0A273",
+"hits": 0
+},
+{
+"check": "Masse Board_F0B23F",
+"hits": 0
+},
+{
+"check": "Masse Board_FCF6DA",
+"hits": 0
+},
+{
+"check": "Masse Board_C8905B",
+"hits": 0
+},
+{
+"check": "Masse Board_1C3A5C",
+"hits": 0
+},
+{
+"check": "Masse Board_263745",
+"hits": 0
+},
+{
+"check": "Masse Board_B9B4A6",
+"hits": 0
+},
+{
+"check": "Masse Board_F3E6C8",
+"hits": 0
+},
+{
+"check": "Masse Board_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse Statue_3855FA",
+"hits": 0
+},
+{
+"check": "Masse Statue_F0B23F",
+"hits": 0
+},
+{
+"check": "Masse Statue_B1BFC5",
+"hits": 0
+},
+{
+"check": "Masse Statue_263745",
+"hits": 0
+},
+{
+"check": "Masse Statue_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VBase_749DAC",
+"hits": 0
+},
+{
+"check": "Masse VBase_84AB52",
+"hits": 0
+},
+{
+"check": "Masse VBase_7E888C",
+"hits": 0
+},
+{
+"check": "Masse VBase_FCF6DA",
+"hits": 0
+},
+{
+"check": "Masse VBase_4B7A42",
+"hits": 0
+},
+{
+"check": "Masse VBase_263745",
+"hits": 0
+},
+{
+"check": "Masse VBase_B9B4A6",
+"hits": 0
+},
+{
+"check": "Masse VBase_CBCCC5",
+"hits": 0
+},
+{
+"check": "Masse VBase_7A5B3E",
+"hits": 0
+},
+{
+"check": "Masse VBase_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VCar_1D2126",
+"hits": 0
+},
+{
+"check": "Masse VCar_3855FA",
+"hits": 0
+},
+{
+"check": "Masse VCar_7E888C",
+"hits": 0
+},
+{
+"check": "Masse VCar_FCF6DA",
+"hits": 0
+},
+{
+"check": "Masse VCar_10B673",
+"hits": 0
+},
+{
+"check": "Masse VCar_B1BFC5",
+"hits": 0
+},
+{
+"check": "Masse VCar_D43A2F",
+"hits": 0
+},
+{
+"check": "Masse VCar_1C3A5C",
+"hits": 0
+},
+{
+"check": "Masse VCar_263745",
+"hits": 0
+},
+{
+"check": "Masse VCar_CBCCC5",
+"hits": 0
+},
+{
+"check": "Masse VCar_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VCar_BE8452",
+"hits": 0
+},
+{
+"check": "Masse VCar_9A6238",
+"hits": 0
+},
+{
+"check": "Masse VGarden_F3B62F",
+"hits": 0
+},
+{
+"check": "Masse VGarden_3855FA",
+"hits": 0
+},
+{
+"check": "Masse VGarden_FCF6DA",
+"hits": 0
+},
+{
+"check": "Masse VGarden_4B7A42",
+"hits": 0
+},
+{
+"check": "Masse VGarden_629F4A",
+"hits": 0
+},
+{
+"check": "Masse VGarden_B1BFC5",
+"hits": 0
+},
+{
+"check": "Masse VGarden_D43A2F",
+"hits": 0
+},
+{
+"check": "Masse VGarden_263745",
+"hits": 0
+},
+{
+"check": "Masse VGarden_B9B4A6",
+"hits": 0
+},
+{
+"check": "Masse VGarden_CBCCC5",
+"hits": 0
+},
+{
+"check": "Masse VGarden_7A5B3E",
+"hits": 0
+},
+{
+"check": "Masse VGarden_9270C8",
+"hits": 0
+},
+{
+"check": "Masse VGarden_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VGarden_BE8452",
+"hits": 0
+},
+{
+"check": "Masse VGarden_9A6238",
+"hits": 0
+},
+{
+"check": "Masse VHouse_F3B62F",
+"hits": 0
+},
+{
+"check": "Masse VHouse_1D2126",
+"hits": 0
+},
+{
+"check": "Masse VHouse_3855FA",
+"hits": 0
+},
+{
+"check": "Masse VHouse_749DAC",
+"hits": 0
+},
+{
+"check": "Masse VHouse_7E888C",
+"hits": 0
+},
+{
+"check": "Masse VHouse_FCF6DA",
+"hits": 0
+},
+{
+"check": "Masse VHouse_4B7A42",
+"hits": 0
+},
+{
+"check": "Masse VHouse_B1BFC5",
+"hits": 0
+},
+{
+"check": "Masse VHouse_E8BF8C",
+"hits": 0
+},
+{
+"check": "Masse VHouse_C8905B",
+"hits": 0
+},
+{
+"check": "Masse VHouse_F0CFA0",
+"hits": 0
+},
+{
+"check": "Masse VHouse_1C3A5C",
+"hits": 0
+},
+{
+"check": "Masse VHouse_263745",
+"hits": 0
+},
+{
+"check": "Masse VHouse_B9B4A6",
+"hits": 0
+},
+{
+"check": "Masse VHouse_CBCCC5",
+"hits": 0
+},
+{
+"check": "Masse VHouse_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VHouse_BE8452",
+"hits": 0
+},
+{
+"check": "Masse VHouse_9A6238",
+"hits": 0
+},
+{
+"check": "Masse VPool_F3B62F",
+"hits": 0
+},
+{
+"check": "Masse VPool_3855FA",
+"hits": 0
+},
+{
+"check": "Masse VPool_B1BFC5",
+"hits": 0
+},
+{
+"check": "Masse VPool_D43A2F",
+"hits": 0
+},
+{
+"check": "Masse VPool_1C3A5C",
+"hits": 0
+},
+{
+"check": "Masse VPool_263745",
+"hits": 0
+},
+{
+"check": "Masse VPool_CBCCC5",
+"hits": 0
+},
+{
+"check": "Masse VPool_4CC3E0",
+"hits": 0
+},
+{
+"check": "Masse VPool_F4F1E4",
+"hits": 0
+},
+{
+"check": "Masse VPool_BE8452",
+"hits": 0
+},
+{
+"check": "Masse VPool_9A6238",
+"hits": 0
+},
+{
+"check": "Namen",
+"hits": 0
+},
+{
+"check": "Gruppen",
+"hits": 0
+},
+{
+"check": "Sockel 26 m",
+"hits": 0
+},
+{
+"check": "Sockel bis -3",
+"hits": 0
+},
+{
+"check": "Treppe bis y -18",
+"hits": 0
+},
+{
+"check": "nur Treppe vor dem Sockel",
+"hits": 0
+},
+{
+"check": "auf dem Sockel VHouse",
+"hits": 0
+},
+{
+"check": "auf dem Sockel VGarden",
+"hits": 0
+},
+{
+"check": "auf dem Sockel VPool",
+"hits": 0
+},
+{
+"check": "auf dem Sockel VCar",
+"hits": 0
+},
+{
+"check": "Denkmal 1,6 m, bis 3,2 m",
+"hits": 0
+},
+{
+"check": "Board / Statue",
+"hits": 0
+},
+{
+"check": "Board / VBase",
+"hits": 0
+},
+{
+"check": "Board / VCar",
+"hits": 0
+},
+{
+"check": "Board / VGarden",
+"hits": 0
+},
+{
+"check": "Board / VHouse",
+"hits": 0
+},
+{
+"check": "Board / VPool",
+"hits": 0
+},
+{
+"check": "Statue / VBase",
+"hits": 0
+},
+{
+"check": "Statue / VCar",
+"hits": 0
+},
+{
+"check": "Statue / VGarden",
+"hits": 0
+},
+{
+"check": "Statue / VHouse",
+"hits": 0
+},
+{
+"check": "Statue / VPool",
+"hits": 0
+},
+{
+"check": "VBase / VCar",
+"hits": 0
+},
+{
+"check": "VBase / VGarden",
+"hits": 0
+},
+{
+"check": "VBase / VHouse",
+"hits": 0
+},
+{
+"check": "VBase / VPool",
+"hits": 0
+},
+{
+"check": "VCar / VGarden",
+"hits": 0
+},
+{
+"check": "VCar / VHouse",
+"hits": 0
+},
+{
+"check": "VCar / VPool",
+"hits": 0
+},
+{
+"check": "VGarden / VHouse",
+"hits": 0
+},
+{
+"check": "VGarden / VPool",
+"hits": 0
+},
+{
+"check": "VHouse / VPool",
+"hits": 0
+},
+{
+"check": "Eingang 2,0 x 2,4 m",
+"hits": 0
+},
+{
+"check": "Kollision Eingang 2,0 x 2,4 m",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 1",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 1",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 2",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 2",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 3",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 3",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 4",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 4",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 5",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 5",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 6",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 6",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 7",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 7",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 8",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 8",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 9",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 9",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 10",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 10",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 11",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 11",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 12",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 12",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 13",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 13",
+"hits": 0
+},
+{
+"check": "Treppe Stufe 14",
+"hits": 0
+},
+{
+"check": "Kollision Treppe Stufe 14",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 1",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 2",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 3",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 4",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 5",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 6",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 7",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 8",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 9",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 10",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 11",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 12",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 13",
+"hits": 0
+},
+{
+"check": "Stufenhoehe 14",
+"hits": 0
+},
+{
+"check": "Weg Vorplatz (0, -13) (0, -1)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Vorplatz (0, -13) (0, -1)",
+"hits": 0
+},
+{
+"check": "Weg Vorplatz (0, -1) (0, 3.5)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Vorplatz (0, -1) (0, 3.5)",
+"hits": 0
+},
+{
+"check": "Weg Vorplatz (0, 3.5) (0, 9.3)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Vorplatz (0, 3.5) (0, 9.3)",
+"hits": 0
+},
+{
+"check": "Weg Wohnen (0, 4.4) (-3.6, 4.4)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Wohnen (0, 4.4) (-3.6, 4.4)",
+"hits": 0
+},
+{
+"check": "Weg Wohnen (-3.6, 4.4) (-3.6, 9.2)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Wohnen (-3.6, 4.4) (-3.6, 9.2)",
+"hits": 0
+},
+{
+"check": "Weg Wohnen (-3.6, 9.2) (-6.4, 8.9)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Wohnen (-3.6, 9.2) (-6.4, 8.9)",
+"hits": 0
+},
+{
+"check": "Weg Kueche (0, 4.75) (3.07, 4.75)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Kueche (0, 4.75) (3.07, 4.75)",
+"hits": 0
+},
+{
+"check": "Weg Kueche (3.07, 4.75) (3.07, 9.2)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Kueche (3.07, 4.75) (3.07, 9.2)",
+"hits": 0
+},
+{
+"check": "Weg Pool (0, -5.5) (-6, -5.5)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Pool (0, -5.5) (-6, -5.5)",
+"hits": 0
+},
+{
+"check": "Weg Liegen (-5.2, -5.0) (-5.2, -2.7)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Liegen (-5.2, -5.0) (-5.2, -2.7)",
+"hits": 0
+},
+{
+"check": "Weg Liegen (-5.2, -2.7) (-7.4, -2.7)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Liegen (-5.2, -2.7) (-7.4, -2.7)",
+"hits": 0
+},
+{
+"check": "Weg Liegen (-7.4, -2.7) (-7.4, -5.6)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Liegen (-7.4, -2.7) (-7.4, -5.6)",
+"hits": 0
+},
+{
+"check": "Weg Garten (1.4, -4.3) (2.75, -4.3)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (1.4, -4.3) (2.75, -4.3)",
+"hits": 0
+},
+{
+"check": "Weg Garten (2.75, -4.3) (3.75, -4.45)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (2.75, -4.3) (3.75, -4.45)",
+"hits": 0
+},
+{
+"check": "Weg Garten (3.75, -4.45) (4.65, -4.85)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (3.75, -4.45) (4.65, -4.85)",
+"hits": 0
+},
+{
+"check": "Weg Garten (4.65, -4.85) (9.0, -4.8)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (4.65, -4.85) (9.0, -4.8)",
+"hits": 0
+},
+{
+"check": "Weg Garten (9.0, -4.8) (9.0, -7)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (9.0, -4.8) (9.0, -7)",
+"hits": 0
+},
+{
+"check": "Weg Garten (9.0, -7) (8.5, -7)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Garten (9.0, -7) (8.5, -7)",
+"hits": 0
+},
+{
+"check": "Weg Auto (0, -0.4) (9.25, 0.6)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Auto (0, -0.4) (9.25, 0.6)",
+"hits": 0
+},
+{
+"check": "Weg Auto (9.25, 0.6) (7.35, 2.2)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Auto (9.25, 0.6) (7.35, 2.2)",
+"hits": 0
+},
+{
+"check": "Weg Auto (7.35, 2.2) (7.35, 8.5)",
+"hits": 0
+},
+{
+"check": "Kollision Weg Auto (7.35, 2.2) (7.35, 8.5)",
+"hits": 0
+},
+{
+"check": "Weg links am Haus (-9.2, -1) (-9.2, 11.2)",
+"hits": 0
+},
+{
+"check": "Kollision Weg links am Haus (-9.2, -1) (-9.2, 11.2)",
+"hits": 0
+},
+{
+"check": "Weg links am Haus (-9.2, 11.2) (5.3, 11.2)",
+"hits": 0
+},
+{
+"check": "Kollision Weg links am Haus (-9.2, 11.2) (5.3, 11.2)",
+"hits": 0
+},
+{
+"check": "Weg links am Haus (5.3, 11.2) (6.0, 10.4)",
+"hits": 0
+},
+{
+"check": "Kollision Weg links am Haus (5.3, 11.2) (6.0, 10.4)",
+"hits": 0
+},
+{
+"check": "Weg rechts am Haus (6.0, 0) (6.0, 10.4)",
+"hits": 0
+},
+{
+"check": "Kollision Weg rechts am Haus (6.0, 0) (6.0, 10.4)",
+"hits": 0
+},
+{
+"check": "Einstieg Pool",
+"hits": 0
+},
+{
+"check": "Kollision Einstieg Pool",
+"hits": 0
+},
+{
+"check": "Kaufschild vor der Treppe",
+"hits": 0
+},
+{
+"check": "Kaufschild VHouse",
+"hits": 0
+},
+{
+"check": "Standhoehe Kaufschild VHouse",
+"hits": 0
+},
+{
+"check": "Kaufschild VGarden",
+"hits": 0
+},
+{
+"check": "Standhoehe Kaufschild VGarden",
+"hits": 0
+},
+{
+"check": "Kaufschild VPool",
+"hits": 0
+},
+{
+"check": "Standhoehe Kaufschild VPool",
+"hits": 0
+},
+{
+"check": "Kaufschild VCar",
+"hits": 0
+},
+{
+"check": "Standhoehe Kaufschild VCar",
+"hits": 0
+},
+{
+"check": "Kaufschild Statue",
+"hits": 0
+},
+{
+"check": "Anzeige 1 leer",
+"hits": 0
+},
+{
+"check": "Anzeige 1 Groesse",
+"hits": 0
+},
+{
+"check": "Anzeige 2 leer",
+"hits": 0
+},
+{
+"check": "Anzeige 2 Groesse",
+"hits": 0
+},
+{
+"check": "Anzeige 3 leer",
+"hits": 0
+},
+{
+"check": "Anzeige 3 Groesse",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_WangeL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_ZaunVL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_ZaunL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_GelaenderL1",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_GelaenderL2",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_WangeR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_ZaunVR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_ZaunR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_GelaenderR1",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_GelaenderR2",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_ZaunH",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Platte",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe01",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe02",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe03",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe04",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe05",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe06",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe07",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe08",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe09",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe10",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe11",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe12",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe13",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_Stufe14",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_KuebelL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VBase_KuebelR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_WandVL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_WandVR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_WandH",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_WandL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_WandR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Sturz",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Boden",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Decke",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Oben",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Dach",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Scheibe",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_SaeuleL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_SaeuleR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Sofa",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Tisch",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Regal",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Kueche",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Insel",
+"hits": 0
+},
+{
+"check": "Quader im Modell VHouse_Pflanze",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Hecke47",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Hecke48",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Hecke49",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Hecke50",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Hecke51",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Baum52",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Baum53",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Baum54",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Baum55",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Beet1",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Beet2",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Beet3",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Beet4",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Beet5",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Tisch",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_BankH",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_Sessel",
+"hits": 0
+},
+{
+"check": "Quader im Modell VGarden_BankV",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_Tritt1",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_Tritt2",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_Deck",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_RandV",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_RandH",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_RandL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_RandR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_LiegeL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_LiegeR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_Schirm",
+"hits": 0
+},
+{
+"check": "Quader im Modell VPool_Tischchen",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Dach",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Wand",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_PfostenL",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_PfostenR",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Saeule",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Drehteller",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Wagen",
+"hits": 0
+},
+{
+"check": "Quader im Modell VCar_Kabine",
+"hits": 0
+},
+{
+"check": "Quader im Modell Statue_Sockel",
+"hits": 0
+},
+{
+"check": "Quader im Modell Statue_Figur",
+"hits": 0
+},
+{
+"check": "Quader im Modell Board_Tafel",
+"hits": 0
+},
+{
+"check": "Quader im Modell Board_Fuss",
+"hits": 0
+},
+{
+"check": "Quadernamen eindeutig",
+"hits": 0
+},
+{
+"check": "Gruppe ohne Kollision",
+"hits": 0
+},
+{
+"check": "Flackern",
+"hits": 0
+},
+{
+"check": "Schwebt Board",
+"hits": 0
+},
+{
+"check": "Schwebt Statue",
+"hits": 0
+},
+{
+"check": "Schwebt VBase",
+"hits": 0
+},
+{
+"check": "Schwebt VCar",
+"hits": 0
+},
+{
+"check": "Schwebt VGarden",
+"hits": 0
+},
+{
+"check": "Schwebt VHouse",
+"hits": 0
+},
+{
+"check": "Schwebt VPool",
+"hits": 0
+}
+]
+}

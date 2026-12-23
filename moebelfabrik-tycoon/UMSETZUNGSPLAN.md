@@ -1,32 +1,44 @@
-# Umsetzungsplan für Möbelfabrik Tycoon
+# Werkstück · Masterplan ab 17.12.2026
 
-Planstand 9. November 2026. Grundlage ist [Konzept v1.1](docs/archive/Moebelfabrik_Konzept_v1.1.md). Die Checklisten in den Phasendateien sind der verbindliche Aufgabenstand. [STATUS.md](docs/workflow/STATUS.md) nennt genau den nächsten bearbeitbaren Schritt.
+[Status und nächster Auftrag](docs/workflow/STATUS.md) · [Spielkonzept](docs/design/CORE.md) · [Entscheidungen und offene Fragen](docs/design/ENTSCHEIDUNGEN.md) · [Arbeitsweise](docs/workflow/WISSEN.md)
 
-## Reihenfolge
+**AS bis QA sind Entwicklungsphasen. R0 bis R5 sind Durchläufe der Spieler.** Die Phasen folgen der Tabellenreihenfolge. Jede beginnt nach Abnahme des Vorgängers. Der Status führt genau einen nächsten Auftrag. Innerhalb von AS gilt die [detaillierte Checkliste](docs/plan/AS-blender.md).
 
-| Meilenstein | Phasen | Sichtbares Ergebnis |
-|---|---|---|
-| M0 Arbeitsgrundlage | [P00–P02](docs/plan/00-start.md) | Testumgebung, gemeinsamer Maßstab und kompakte, befahrbare Testwelt. |
-| M-Art Muster | [P03](docs/plan/00-start.md) | Hocker, Maschine und Gebäudekante überzeugen aus der tatsächlichen Spielkamera. Maßstab für Quad, Anhänger und Ladung passt. |
-| M1 Handbetrieb | [P04–P07](docs/plan/01-handbetrieb.md) | Holz abholen, Hocker auf Lager herstellen, am Ziel abladen und über beide Wege verkaufen. Bestand und Spielstand bleiben bei Fehlern konsistent. |
-| M2 Automation | [P08–P09](docs/plan/02-automatisierung.md) | Ein Mitarbeiter und später ein festes Band übernehmen bekannte Wege. |
-| M3 Abgenommener Kern | [P10–P11](docs/plan/03-prototyp-abnahme.md) | Zweites Möbel mit eigener Betriebsentscheidung, stimmige Art, Bedienbarkeit und reproduzierbare Tests. |
-| M4 Erweiterungen | [P12–P13](docs/plan/04-fahrzeuge-rebirth.md) | Nutzbarer Lkw und zusätzlicher Fertigungszweig mit freiwilligem Rebirth. |
-| M5 Spieltest und Veröffentlichung | [P14–P15](docs/plan/05-release.md) | Geprüfter Mehrspielerstand und eine vorbereitete Veröffentlichung. |
+| ID | Verantwortlich | Lieferumfang | Abnahme |
+|---|---|---|---|
+| AS-01 bis AS-08 | Blender, Lead | [Stil und Referenzmodelle](docs/plan/AS-blender.md) | Vergleichsszenen, Rückimporte und dokumentierte Stilfreigabe |
+| [IN-01 ✓](docs/evidence/IN01.md) | Studio | Referenzpaket in wiederherstellbaren privaten Teststand übernehmen | Avatar greift korrekt, Paket passt auf Quad und Regal, Maß, Kollision, Kamera und Geräteprofil dokumentiert |
+| [WM-01 ✓](docs/evidence/WM01.md) | Blender | [Gesamte Karte](docs/design/WELT.md) und Serienmodule für den Start bauen | Durchgehendes Gelände, Fahrbahnen, Höfe und Platz für Endausbau auf jedem Grundstück |
+| WM-02 | Studio | Fahrbare Karte mit Grundstücken, Baumarkt und Abnehmer integrieren | Streckenvergleich, Stellplätze und Rettungsfunktion gemäß T02 |
+| WM-02B | Studio und Gameplay | [Bodenbuttons, 21 Baukäufe und Ausbauplan für SYS-01 bis R5](docs/plan/TYCOON.md) | [Einzelkäufe und Kollisionen](docs/evidence/WM02B.md), [Kaufrechte mit zwei Clients](docs/evidence/WM02G.md) |
+| WM-02C | Studio | [Fahrten, Bergung und überspringbarer Ladebildschirm](docs/evidence/WM02C-F.md) | Zeiten je Hof, belegte Buchten, Kaltstart |
+| WM-02D | Gameplay | [Begehbarer Baumarkt und Kasse](docs/design/HANDEL.md) | Zwei normale Pakete oder ein großes in der Hand, Übergabe ans geparkte Fahrzeug |
+| WM-02E | Studio | Bedienbares Sektionaltor und durchsichtige Fenster | Freie Sicht, Kollision geschlossen, Hindernis stoppt Schließen |
+| WM-02F | Blender und QA | [Geometrieprüfung](assets/wm02/audit/) | Sichtbare Überschneidungen prüfen und betroffene Modelle ersetzen |
+| WM-02G | Studio und QA | [Mehrspieler und Wegführung](docs/evidence/WM02G.md) | Zwei Clients, Hofrechte, Buchtwechsel, Fahrtrichtung und Restweg |
+| WM-02H | Studio und QA | [Quad und Einparken](docs/evidence/WM02H.md) | Fahrzeitvergleich je Hof, Kurvenstabilität, Bremshinweis und belegte Buchten |
+| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand, Paketübergaben und Regalfach geprüft](docs/evidence/SYS01.md), Regal mit zwei Clients und reale Altprofilkopien offen |
+| R0-01 | Gameplay | Einkauf, Transport, animierter Zuschnitt, Zwischenverkauf | Eine vollständige erste Runde ohne Hilfsbefehle, T04 |
+| R0-02 | Gameplay | Fünf Stationen, Baufortschritt, Tutorial, Firmenidentität | Vom Erstbeitritt bis zum verkauften Hocker einschließlich Überspringen, T05 |
+| R0-03 | Gameplay | Zweite Linie, Stuhl, Mitarbeiter, sichtbare Regale, Pickup und Van | T06, Lagerbestand nach Wiedereinstieg unverändert |
+| RB-01 | Gameplay | Fortschrittsprüfung, Reset, Gems und permanente Freischaltungen | T07 vor und nach gespeichertem Übergang R0 → R1 |
+| [R1-01](docs/evidence/R101.md) | Gameplay | Automatik, Tisch, Sammelband, erstes Büro und Palettenbetrieb | T08, erste Palette ohne spätere Freischaltung entladbar |
+| [R2-01](docs/evidence/R201.md) | Gameplay | Zweite Halle, Schrank, Maschinen und Büro II, Stapler und Lkw | T09, zwei Hallen gleichzeitig unter Last |
+| [R3-01](docs/evidence/R301.md) | Gameplay | Dritte Halle, Sofa, Vitrine, Zentrallager, Docks und Palettierung | T10, Rückstau und Palettenwechsel ohne Warenverlust |
+| [R4-01](docs/evidence/R401.md) | Gameplay | Vierte Halle, Möbelmarkt, Lieferungen, Fuhrpark und Fahrer | T11, Wareneingang und Kundenbetrieb parallel |
+| [R5-01](docs/evidence/R501.md) | Gameplay | Nachbestellung, Luxusprogramm, Prestige und Ranglisten | T12, Endausbau ohne weiteren Pflichtreset spielbar |
+| [QA-01](docs/evidence/QA01.md) | QA | Vollständigen Durchlauf, Geräte, Sprachen und Mehrspielerbetrieb prüfen | [Testmatrix](docs/qa/ABNAHME.md) mit Belegen, Restfehlern und Freigabeentscheidung |
+| [OPT-01](docs/evidence/OPT01.md) | Studio, Gameplay und QA | [Optimierung des vollständigen Spiels](docs/plan/OPT-01.md) | Vergleichsmessungen auf PC und Mobilgerät, Regressionstest und dokumentierte Restkosten |
+| [X-01](docs/evidence/X01.md) | Gameplay | Seltene Meisterstücke mit Sammelseite | Rechentests und Verkauf im Spiel bestanden |
+| [X-02](docs/evidence/X02.md) | Gameplay | Tages- und Wochenziele ab Stufe 1 | Rechentests und Abholen im Spiel bestanden |
+| [X-03](docs/evidence/X03.md) | Gameplay | Verkaufsbonus für Freunde auf dem Server | Rechentest bestanden, echter Freund offen |
+| [X-04](docs/evidence/X04.md) | Gameplay | Auswertung der ersten Schritte | Rechentest bestanden, echte Zahlen offen |
+| [X-05](docs/evidence/X05.md) | Gameplay | Schneller erster Verkauf | Rechentest und zwei Spieler bestanden, echte Neulinge offen |
+| [X-06](docs/evidence/X06.md) | Mehrspieler | Mitfahren | Fahrt zu zweit mit allen fünf Fahrzeugen bestanden, Handy offen |
+| [X-07](docs/evidence/X07.md) | Gameplay | Vorsichtig liefern | Rechentests und 60 Testfahrten bestanden, echte Spieler offen |
 
-**Kritischer Pfad.** P00 → P01. Danach können P02, P03 und P04 parallel beginnen, sobald ihre jeweiligen Voraussetzungen erfüllt sind. P05 benötigt P02 und P04. P06 → P07 → P08 → P09 → P10 folgen aufeinander. P11 setzt auch die Art-Abnahme aus P03 voraus. P12 und P13 erweitern erst den abgenommenen Kern.
+## So wird eine Phase ausführbar
 
-## Umfang der ersten spielbaren Probe
+Vor jeder späteren Phase zerlegt der Lead den Eintrag bei Bedarf in getrennte Modell-, Integrations-, Code- und Prüfaufträge mit eigenen IDs, konkreten Pfaden und Abhängigkeiten. Fehlende Serienmodelle nach dem freigegebenen Baukasten vor der jeweiligen Integration erstellen. Jede Spielphase liefert lokalisierte Texte, Speicherverhalten und Fehlerfälle mit. Die [Testmatrix](docs/qa/ABNAHME.md) beschreibt erwartete Ergebnisse. Eine Veröffentlichung braucht einen eigenen Auftrag.
 
-Eine Werkstatt, ein Holzhocker, vier Stationen, Roh- und Fertiglager, ein Lieferant, ein Händler, ein Privatkunde sowie ein Quad mit kleinem Anhänger. Die Route verbindet alle vier Orte. Der Fertigungsablauf ist zuerst von Hand spielbar. Mitarbeiter, Band und zweites Möbel kommen in getrennten Arbeitspaketen hinzu.
-
-## Entscheidungen und Nachweise
-
-- [Kernkonzept](docs/design/CORE.md) hält Nutzerentscheidungen und vorläufige Prototypwerte auseinander.
-- [Testmatrix](docs/qa/TESTS.md) beschreibt die Prüfungen für Warenfluss, Fahrten, Verkäufe, Art, Wiederbeitritt und Spielerlebnis.
-- [Workflow](docs/workflow/WORKFLOW.md) regelt Zuständigkeit, Bearbeitung, Abnahme und Übergabe.
-- [Council-Archiv](docs/archive/README.md) enthält Konzept und Hintergründe für gezielte Rückfragen.
-
-## Start
-
-Beginne bei **P00-01** im [Startplan](docs/plan/00-start.md). Beende den Schritt mit einer benannten Testumgebung und einer nachvollziehbaren Wahl des Bearbeitungswegs. Danach bestimmt die Checkliste den nächsten Schritt.
+[Prototypplan bis 16.12.](PLAN-PROTOTYP.md) für frühere IDs, Tests und wiederverwendbare Technik. Offene Altaufgaben bei Bedarf neu zuordnen.

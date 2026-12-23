@@ -1,0 +1,663 @@
+{
+ "asset": "OP_Bench",
+ "sha256": "1aa825e900ad4d1d40e32a01bcdd6c9d581452c3b2404f249fd18ec8db8c7fab",
+ "frame": "plot",
+ "triangles": 7076,
+ "groups": {
+  "Cut0": 4584,
+  "Cut0Slot0": 584,
+  "Cut0Slot1": 176,
+  "Cut0Slot2": 584,
+  "Cut0Supply": 748,
+  "Cut0Tool": 400
+ },
+ "objects": {
+  "Cut0_3855FA": {
+   "center": [
+    -34.9777,
+    -6.0275,
+    0.737
+   ],
+   "size": [
+    3.3954,
+    0.8836,
+    0.25
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 432
+  },
+  "Cut0_B1BFC5": {
+   "center": [
+    -36.0,
+    -6.022,
+    0.771
+   ],
+   "size": [
+    1.4191,
+    0.882,
+    0.284
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 520
+  },
+  "Cut0_E8BF8C": {
+   "center": [
+    -36.0,
+    -5.9675,
+    0.8355
+   ],
+   "size": [
+    1.68,
+    0.865,
+    0.203
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 276
+  },
+  "Cut0_C8905B": {
+   "center": [
+    -36.0,
+    -5.9655,
+    0.8435
+   ],
+   "size": [
+    1.68,
+    0.871,
+    0.235
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 508
+  },
+  "Cut0_F0CFA0": {
+   "center": [
+    -36.0175,
+    -6.0703,
+    0.887
+   ],
+   "size": [
+    1.535,
+    0.6565,
+    0.154
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 400
+  },
+  "Cut0_F8FAFC": {
+   "center": [
+    -34.955,
+    -6.0,
+    0.4651
+   ],
+   "size": [
+    3.39,
+    0.654,
+    0.5498
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 328
+  },
+  "Cut0_FCB739": {
+   "center": [
+    -35.3855,
+    -6.1351,
+    0.9055
+   ],
+   "size": [
+    0.1064,
+    0.1003,
+    0.013
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20
+  },
+  "Cut0_151C27": {
+   "center": [
+    -35.0535,
+    -6.0,
+    0.4644
+   ],
+   "size": [
+    3.405,
+    0.798,
+    0.9288
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 900
+  },
+  "Cut0_263045": {
+   "center": [
+    -35.0525,
+    -6.011,
+    0.4127
+   ],
+   "size": [
+    3.385,
+    0.802,
+    0.7965
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1200
+  },
+  "Cut0Slot0_E8BF8C": {
+   "center": [
+    -34.7565,
+    -6.0,
+    0.764
+   ],
+   "size": [
+    0.477,
+    0.38,
+    0.041
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 168
+  },
+  "Cut0Slot0_C8905B": {
+   "center": [
+    -34.7535,
+    -6.0,
+    0.7625
+   ],
+   "size": [
+    0.477,
+    0.38,
+    0.038
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108
+  },
+  "Cut0Slot0_F0CFA0": {
+   "center": [
+    -34.84,
+    -6.0,
+    0.764
+   ],
+   "size": [
+    0.27,
+    0.37,
+    0.041
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120
+  },
+  "Cut0Slot0_151C27": {
+   "center": [
+    -34.755,
+    -6.0,
+    0.7429
+   ],
+   "size": [
+    0.518,
+    0.414,
+    0.004
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12
+  },
+  "Cut0Slot0_263045": {
+   "center": [
+    -34.755,
+    -6.0,
+    0.7557
+   ],
+   "size": [
+    0.54,
+    0.436,
+    0.03
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176
+  },
+  "Cut0Slot1_263045": {
+   "center": [
+    -34.15,
+    -6.0,
+    0.7527
+   ],
+   "size": [
+    0.634,
+    0.436,
+    0.024
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176
+  },
+  "Cut0Slot2_E8BF8C": {
+   "center": [
+    -33.5465,
+    -6.0,
+    0.764
+   ],
+   "size": [
+    0.477,
+    0.38,
+    0.041
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 168
+  },
+  "Cut0Slot2_C8905B": {
+   "center": [
+    -33.5435,
+    -6.0,
+    0.7625
+   ],
+   "size": [
+    0.477,
+    0.38,
+    0.038
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108
+  },
+  "Cut0Slot2_F0CFA0": {
+   "center": [
+    -33.63,
+    -6.0,
+    0.764
+   ],
+   "size": [
+    0.27,
+    0.37,
+    0.041
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120
+  },
+  "Cut0Slot2_151C27": {
+   "center": [
+    -33.545,
+    -6.0,
+    0.7429
+   ],
+   "size": [
+    0.518,
+    0.414,
+    0.004
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 12
+  },
+  "Cut0Slot2_263045": {
+   "center": [
+    -33.545,
+    -6.0,
+    0.7557
+   ],
+   "size": [
+    0.54,
+    0.436,
+    0.03
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176
+  },
+  "Cut0Supply_E8BF8C": {
+   "center": [
+    -36.0,
+    -6.0,
+    0.297
+   ],
+   "size": [
+    0.58,
+    0.372,
+    0.16
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 268
+  },
+  "Cut0Supply_C8905B": {
+   "center": [
+    -36.0,
+    -6.0,
+    0.297
+   ],
+   "size": [
+    0.58,
+    0.372,
+    0.16
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 216
+  },
+  "Cut0Supply_F0CFA0": {
+   "center": [
+    -36.0,
+    -6.0627,
+    0.297
+   ],
+   "size": [
+    0.5784,
+    0.2465,
+    0.084
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 80
+  },
+  "Cut0Supply_263045": {
+   "center": [
+    -36.0,
+    -6.0,
+    0.297
+   ],
+   "size": [
+    0.362,
+    0.38,
+    0.168
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 184
+  },
+  "Cut0Tool_3855FA": {
+   "center": [
+    -36.57,
+    -6.2711,
+    1.0659
+   ],
+   "size": [
+    0.025,
+    0.1474,
+    0.1861
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Cut0Tool_B1BFC5": {
+   "center": [
+    -36.57,
+    -6.0051,
+    1.0196
+   ],
+   "size": [
+    0.03,
+    0.448,
+    0.1842
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 240
+  }
+ },
+ "collision": [
+  {
+   "name": "Cut0",
+   "center": [
+    -36,
+    -6,
+    0.45
+   ],
+   "size": [
+    1.68,
+    0.94,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Cut0Output",
+   "center": [
+    -34.19,
+    -6,
+    0.37
+   ],
+   "size": [
+    1.86,
+    0.58,
+    0.74
+   ],
+   "yaw": 0
+  }
+ ],
+ "sockets": {
+  "Bench": {
+   "center": [
+    -36,
+    -6,
+    1.01
+   ],
+   "clear": [
+    0.58,
+    0.38,
+    0.168
+   ]
+  },
+  "Output": {
+   "center": [
+    -34.15,
+    -6,
+    0.85
+   ],
+   "clear": [
+    0.62,
+    0.38,
+    0.168
+   ]
+  },
+  "SupplyCenter": [
+   -36,
+   -6,
+   0.297
+  ]
+ },
+ "motion": {
+  "Cut0Tool": {
+   "type": "stroke",
+   "direction": [
+    0,
+    0.99281,
+    -0.11971
+   ],
+   "directionRoblox": [
+    0,
+    -0.11971,
+    -0.99281
+   ],
+   "amplitude": 0.06,
+   "space": "plot",
+   "rest": "Modelllage = Mitte des Hubs"
+  }
+ },
+ "replaces": [
+  "West_Cut0_Oak",
+  "West_Cut0_Panel",
+  "West_Cut0_Steel",
+  "West_Cut0_Nickel",
+  "West_Cut0_Brand",
+  "West_Cut0Tool_Brand",
+  "West_Cut0Tool_Nickel",
+  "West_Cut0Tool_Steel",
+  "West_Cut0Supply_Oak",
+  "West_Cut0Supply_OakDark",
+  "West_Cut0Supply_Steel",
+  "West_Cut0Slot0_Oak",
+  "West_Cut0Slot0_OakDark",
+  "West_Cut0Slot0_Steel",
+  "West_Cut0Slot1_Oak",
+  "West_Cut0Slot1_OakDark",
+  "West_Cut0Slot1_Steel",
+  "West_Cut0Slot2_Oak",
+  "West_Cut0Slot2_OakDark",
+  "West_Cut0Slot2_Steel"
+ ]
+}

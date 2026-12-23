@@ -1,0 +1,517 @@
+{
+ "asset": "OP_Sand",
+ "sha256": "42971f664d9f66c340318c463d7c6732c0dfe53c052effed9d23887320c35148",
+ "frame": "plot",
+ "triangles": 7690,
+ "groups": {
+  "Sand0": 6184,
+  "Sand0Supply": 624,
+  "Sand0Tool": 882
+ },
+ "objects": {
+  "Sand0_3855FA": {
+   "center": [
+    -31.0285,
+    -5.923,
+    1.2
+   ],
+   "size": [
+    3.567,
+    0.882,
+    1.16
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 620
+  },
+  "Sand0_B1BFC5": {
+   "center": [
+    -31.7477,
+    -5.9227,
+    1.185
+   ],
+   "size": [
+    1.1145,
+    0.9165,
+    1.112
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 512
+  },
+  "Sand0_E8BF8C": {
+   "center": [
+    -31.74,
+    -5.985,
+    0.8755
+   ],
+   "size": [
+    1.2475,
+    0.838,
+    0.131
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 176
+  },
+  "Sand0_C8905B": {
+   "center": [
+    -31.74,
+    -5.985,
+    0.8837
+   ],
+   "size": [
+    1.2595,
+    0.838,
+    0.4795
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 304
+  },
+  "Sand0_F0CFA0": {
+   "center": [
+    -31.9195,
+    -6.1233,
+    0.5967
+   ],
+   "size": [
+    1.499,
+    0.5483,
+    0.6885
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 196
+  },
+  "Sand0_F8FAFC": {
+   "center": [
+    -31.03,
+    -6.0085,
+    0.635
+   ],
+   "size": [
+    3.64,
+    0.743,
+    1.03
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 604
+  },
+  "Sand0_FCB739": {
+   "center": [
+    -32.1301,
+    -5.9915,
+    0.8548
+   ],
+   "size": [
+    1.4401,
+    0.797,
+    0.5607
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 272
+  },
+  "Sand0_151C27": {
+   "center": [
+    -31.039,
+    -5.9277,
+    0.8455
+   ],
+   "size": [
+    3.5,
+    0.9145,
+    1.691
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1232
+  },
+  "Sand0_263045": {
+   "center": [
+    -31.05,
+    -5.939,
+    0.8947
+   ],
+   "size": [
+    3.63,
+    0.918,
+    1.7605
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2268
+  },
+  "Sand0Supply_E8BF8C": {
+   "center": [
+    -31.7419,
+    -6.0,
+    0.3216
+   ],
+   "size": [
+    0.7621,
+    0.484,
+    0.2182
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 240
+  },
+  "Sand0Supply_C8905B": {
+   "center": [
+    -31.7419,
+    -6.0,
+    0.3196
+   ],
+   "size": [
+    0.7621,
+    0.484,
+    0.2142
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 232
+  },
+  "Sand0Supply_F0CFA0": {
+   "center": [
+    -31.7471,
+    -6.0,
+    0.3321
+   ],
+   "size": [
+    0.7505,
+    0.484,
+    0.1972
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 152
+  },
+  "Sand0Tool_3855FA": {
+   "center": [
+    -31.39,
+    -6.16,
+    0.9965
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.08
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 188
+  },
+  "Sand0Tool_FCB739": {
+   "center": [
+    -31.39,
+    -6.1602,
+    0.9735
+   ],
+   "size": [
+    0.148,
+    0.1485,
+    0.062
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 72
+  },
+  "Sand0Tool_151C27": {
+   "center": [
+    -31.39,
+    -5.9385,
+    1.0138
+   ],
+   "size": [
+    0.154,
+    0.597,
+    0.1355
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 534
+  },
+  "Sand0Tool_263045": {
+   "center": [
+    -31.39,
+    -6.1255,
+    0.9895
+   ],
+   "size": [
+    0.053,
+    0.211,
+    0.053
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  }
+ },
+ "collision": [
+  {
+   "name": "Sand0",
+   "center": [
+    -31.74,
+    -5.97,
+    0.47
+   ],
+   "size": [
+    1.26,
+    0.86,
+    0.94
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Sand0Extractor",
+   "center": [
+    -32.64,
+    -5.95,
+    0.76
+   ],
+   "size": [
+    0.46,
+    0.46,
+    1.52
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Sand0Output",
+   "center": [
+    -30.11,
+    -6,
+    0.37
+   ],
+   "size": [
+    1.8,
+    0.58,
+    0.74
+   ],
+   "yaw": 0
+  }
+ ],
+ "goods": {
+  "note": "Punkt = Unterkante Mitte der Ware, Hofkoordinaten. Large und Small haben ihren Ursprung in der Mitte, dort 0,084 m addieren.",
+  "Station": {
+   "point": [
+    -31.95,
+    -6.0,
+    0.929
+   ],
+   "clear": [
+    0.6,
+    0.38,
+    0.44
+   ],
+   "accepts": [
+    "Boards",
+    "Kit",
+    "Stool",
+    "Large",
+    "Small"
+   ]
+  },
+  "Output": {
+   "point": [
+    -30.1,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.6,
+    0.38,
+    0.44
+   ],
+   "accepts": [
+    "Boards",
+    "Kit",
+    "Stool",
+    "Large",
+    "Small"
+   ]
+  },
+  "OutputLeft": {
+   "point": [
+    -30.695,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.5,
+    0.4,
+    0.44
+   ],
+   "accepts": [
+    "Kit",
+    "Stool",
+    "Small"
+   ]
+  },
+  "OutputRight": {
+   "point": [
+    -29.505,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.5,
+    0.4,
+    0.44
+   ],
+   "accepts": [
+    "Kit",
+    "Stool",
+    "Small"
+   ]
+  }
+ },
+ "motion": {
+  "space": "plot",
+  "Sand0Tool": {
+   "type": "stroke",
+   "rest": [
+    -31.39,
+    -6.16,
+    0.9425
+   ],
+   "restNote": "Modelllage = Mitte des Hubs, Punkt = Mitte Schleifteller unten",
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "directionRoblox": [
+    0,
+    0,
+    -1
+   ],
+   "range": [
+    -0.07,
+    0.07
+   ],
+   "amplitude": 0.07,
+   "gripRight": [
+    -31.39,
+    -6.16,
+    1.0675
+   ],
+   "gripNote": "Handflaeche von oben auf den Knauf, wandert mit dem Hub"
+  },
+  "leftHand": [
+   -32.25,
+   -6.32,
+   0.902
+  ],
+  "stand": [
+   -31.81,
+   -6.6,
+   0
+  ],
+  "lookAt": [
+   0,
+   1,
+   0
+  ]
+ },
+ "replaces": []
+}

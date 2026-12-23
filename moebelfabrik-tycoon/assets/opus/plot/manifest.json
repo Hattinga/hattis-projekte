@@ -1,0 +1,2305 @@
+{
+ "asset": "OP_Plot",
+ "sha256": "877cdc5de27a9d12c82b066e9d4588fd770a08c5826a9bcd1f9f31ad290dfc39",
+ "frame": "plot",
+ "objects": {
+  "BackGlass_749DAC": {
+   "center": [
+    -23.0,
+    14.87,
+    4.09
+   ],
+   "size": [
+    30.78,
+    0.024,
+    1.6
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 128
+  },
+  "BackGlass_EBECE4": {
+   "center": [
+    -23.0,
+    15.1575,
+    4.1325
+   ],
+   "size": [
+    30.88,
+    0.665,
+    1.835
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 688
+  },
+  "Back_263745": {
+   "center": [
+    -23.0,
+    14.85,
+    2.9875
+   ],
+   "size": [
+    31.66,
+    0.54,
+    5.975
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 932
+  },
+  "Back_819298": {
+   "center": [
+    -23.0,
+    14.965,
+    3.16
+   ],
+   "size": [
+    31.5,
+    0.35,
+    5.6
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 122
+  },
+  "Back_EBECE4": {
+   "center": [
+    -23.0,
+    14.885,
+    3.185
+   ],
+   "size": [
+    30.98,
+    0.27,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 560
+  },
+  "Base_263745": {
+   "center": [
+    -23.0,
+    4.155,
+    0.145
+   ],
+   "size": [
+    32.18,
+    21.85,
+    0.25
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 646
+  },
+  "Base_7E888C": {
+   "center": [
+    -23.0,
+    2.0,
+    0.0625
+   ],
+   "size": [
+    32.0,
+    26.0,
+    0.175
+   ],
+   "color": [
+    126,
+    136,
+    140
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 260
+  },
+  "Base_B9C0C2": {
+   "center": [
+    -23.0,
+    2.0,
+    0.025
+   ],
+   "size": [
+    31.35,
+    25.35,
+    0.0
+   ],
+   "color": [
+    185,
+    192,
+    194
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84
+  },
+  "Base_F3B62F": {
+   "center": [
+    -21.6,
+    1.125,
+    0.029
+   ],
+   "size": [
+    25.3,
+    22.55,
+    0.012
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 94
+  },
+  "Base_F4F1E4": {
+   "center": [
+    -21.21,
+    0.25,
+    0.029
+   ],
+   "size": [
+    24.62,
+    20.9,
+    0.012
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 500
+  },
+  "Button_10B673": {
+   "center": [
+    0.0,
+    0.0,
+    0.098
+   ],
+   "size": [
+    1.214,
+    1.214,
+    0.018
+   ],
+   "color": [
+    16,
+    182,
+    115
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 98
+  },
+  "Button_1E3041": {
+   "center": [
+    0.0,
+    0.0,
+    0.0465
+   ],
+   "size": [
+    1.65,
+    1.65,
+    0.093
+   ],
+   "color": [
+    30,
+    48,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 276
+  },
+  "Button_3A5167": {
+   "center": [
+    0.0,
+    0.0,
+    0.086
+   ],
+   "size": [
+    1.42351,
+    1.41896,
+    0.007
+   ],
+   "color": [
+    58,
+    81,
+    103
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Button_52FFAF": {
+   "center": [
+    0.0,
+    0.0,
+    0.085
+   ],
+   "size": [
+    1.434,
+    1.434,
+    0.022
+   ],
+   "color": [
+    82,
+    255,
+    175
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 240
+  },
+  "Button_97ADBC": {
+   "center": [
+    0.0,
+    0.0,
+    0.0785
+   ],
+   "size": [
+    1.576,
+    1.576,
+    0.015
+   ],
+   "color": [
+    151,
+    173,
+    188
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 200
+  },
+  "Button_FFFFFF": {
+   "center": [
+    0.0,
+    0.0,
+    0.116
+   ],
+   "size": [
+    0.74,
+    0.74,
+    0.018
+   ],
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 58
+  },
+  "Fans_263745": {
+   "center": [
+    -23.0,
+    11.90204,
+    7.015
+   ],
+   "size": [
+    24.04,
+    2.05409,
+    1.65
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 618
+  },
+  "Fans_819298": {
+   "center": [
+    -23.0,
+    11.925,
+    6.87
+   ],
+   "size": [
+    24.2,
+    2.05,
+    1.36
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 918
+  },
+  "Fence_263745": {
+   "center": [
+    0.0,
+    0.0,
+    0.95
+   ],
+   "size": [
+    99.32,
+    89.32,
+    1.7
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2992
+  },
+  "Fence_B4B8B2": {
+   "center": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "size": [
+    99.38,
+    89.38,
+    0.2
+   ],
+   "color": [
+    180,
+    184,
+    178
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 90
+  },
+  "FrontGlass_185ACE": {
+   "center": [
+    -24.435,
+    -11.51,
+    3.66
+   ],
+   "size": [
+    15.77,
+    1.02,
+    0.72
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 218
+  },
+  "FrontGlass_749DAC": {
+   "center": [
+    -24.115,
+    -10.938,
+    2.47
+   ],
+   "size": [
+    16.01,
+    0.024,
+    2.1
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 32
+  },
+  "FrontGlass_EBECE4": {
+   "center": [
+    -24.045,
+    -11.45,
+    2.69
+   ],
+   "size": [
+    16.27,
+    1.14,
+    2.66
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 410
+  },
+  "Front_185ACE": {
+   "center": [
+    -23.0,
+    -12.07,
+    3.85
+   ],
+   "size": [
+    32.2,
+    2.94,
+    6.3
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 210
+  },
+  "Front_263745": {
+   "center": [
+    -23.0,
+    -12.03,
+    3.52
+   ],
+   "size": [
+    31.52,
+    2.78,
+    7.04
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 579
+  },
+  "Front_819298": {
+   "center": [
+    -23.0,
+    -11.87192,
+    3.71
+   ],
+   "size": [
+    31.5,
+    2.70384,
+    6.82
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 148
+  },
+  "Front_EBECE4": {
+   "center": [
+    -23.0,
+    -11.31,
+    3.675
+   ],
+   "size": [
+    31.44,
+    1.12,
+    6.45
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 608
+  },
+  "Front_FCF6DA": {
+   "center": [
+    -18.45081,
+    -12.25,
+    3.66324
+   ],
+   "size": [
+    18.50163,
+    1.0,
+    4.72649
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 138
+  },
+  "Gate_3C515D": {
+   "center": [
+    -11.9245,
+    -8.2725,
+    2.99
+   ],
+   "size": [
+    5.529,
+    7.225,
+    5.98
+   ],
+   "color": [
+    60,
+    81,
+    93
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 574
+  },
+  "Gate_F3B62F": {
+   "center": [
+    -9.2,
+    -11.0825,
+    3.255
+   ],
+   "size": [
+    0.44,
+    1.605,
+    3.75
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 46
+  },
+  "Interior_185ACE": {
+   "center": [
+    -23.015,
+    3.4515,
+    1.555
+   ],
+   "size": [
+    31.146,
+    22.253,
+    3.07
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1096
+  },
+  "Interior_263745": {
+   "center": [
+    -22.995,
+    3.26,
+    2.555
+   ],
+   "size": [
+    31.306,
+    23.08,
+    5.07
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 659
+  },
+  "Interior_819298": {
+   "center": [
+    -23.0,
+    3.4765,
+    2.44853
+   ],
+   "size": [
+    31.276,
+    22.303,
+    4.85706
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 789
+  },
+  "Interior_BE8452": {
+   "center": [
+    -23.045,
+    3.4315,
+    1.535
+   ],
+   "size": [
+    31.106,
+    22.313,
+    2.23
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 488
+  },
+  "Interior_D43A2F": {
+   "center": [
+    -22.9649,
+    3.8616,
+    1.355
+   ],
+   "size": [
+    31.2458,
+    21.5728,
+    1.47
+   ],
+   "color": [
+    212,
+    58,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 220
+  },
+  "Interior_E8BF8C": {
+   "center": [
+    -23.075,
+    3.199,
+    1.585
+   ],
+   "size": [
+    31.166,
+    22.898,
+    2.33
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 418
+  },
+  "Interior_F3B62F": {
+   "center": [
+    -23.3425,
+    3.5915,
+    1.27
+   ],
+   "size": [
+    30.491,
+    21.973,
+    1.9
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 288
+  },
+  "Interior_FCF6DA": {
+   "center": [
+    -34.45,
+    3.695,
+    2.7325
+   ],
+   "size": [
+    7.2,
+    20.76981,
+    0.055
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 160
+  },
+  "LeftGlass_749DAC": {
+   "center": [
+    -38.88,
+    2.0,
+    4.09
+   ],
+   "size": [
+    0.024,
+    25.1,
+    1.6
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 96
+  },
+  "LeftGlass_EBECE4": {
+   "center": [
+    -39.1675,
+    2.0,
+    4.1325
+   ],
+   "size": [
+    0.665,
+    25.2,
+    1.835
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 516
+  },
+  "Left_185ACE": {
+   "center": [
+    -38.99,
+    2.0,
+    5.235
+   ],
+   "size": [
+    0.08,
+    25.3,
+    0.33
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Left_263745": {
+   "center": [
+    -38.945,
+    2.0,
+    2.9925
+   ],
+   "size": [
+    0.71,
+    26.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 708
+  },
+  "Left_819298": {
+   "center": [
+    -39.175,
+    2.0,
+    2.97548
+   ],
+   "size": [
+    0.75,
+    25.98,
+    5.96903
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 138
+  },
+  "Left_EBECE4": {
+   "center": [
+    -38.885,
+    2.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    25.3,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 360
+  },
+  "Lights_263745": {
+   "center": [
+    -23.5,
+    2.0,
+    4.995
+   ],
+   "size": [
+    24.0,
+    17.62,
+    0.19
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 288
+  },
+  "Lights_FCF6DA": {
+   "center": [
+    -23.5,
+    2.0,
+    4.8725
+   ],
+   "size": [
+    23.8,
+    17.46,
+    0.075
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 240
+  },
+  "Lines_F3B62F": {
+   "center": [
+    5.225,
+    -25.44,
+    0.027
+   ],
+   "size": [
+    41.65,
+    25.72,
+    0.014
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 122
+  },
+  "Lines_F4F1E4": {
+   "center": [
+    -5.49,
+    -28.325,
+    0.027
+   ],
+   "size": [
+    65.12,
+    32.95,
+    0.014
+   ],
+   "color": [
+    244,
+    241,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 296
+  },
+  "Plants_4B7A42": {
+   "center": [
+    0.00143,
+    0.0,
+    0.69993
+   ],
+   "size": [
+    98.23022,
+    83.4,
+    1.09986
+   ],
+   "color": [
+    75,
+    122,
+    66
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 680
+  },
+  "Plants_6A9A45": {
+   "center": [
+    0.03434,
+    -0.18886,
+    0.43319
+   ],
+   "size": [
+    94.5793,
+    81.08737,
+    0.62637
+   ],
+   "color": [
+    106,
+    154,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1320
+  },
+  "Plants_7A5B3E": {
+   "center": [
+    0.0,
+    0.0,
+    0.09
+   ],
+   "size": [
+    98.52,
+    83.72,
+    0.18
+   ],
+   "color": [
+    122,
+    91,
+    62
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Plants_B4B8B2": {
+   "center": [
+    0.0,
+    0.0,
+    0.13
+   ],
+   "size": [
+    98.8,
+    84.0,
+    0.26
+   ],
+   "color": [
+    180,
+    184,
+    178
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 320
+  },
+  "Plants_F0C34A": {
+   "center": [
+    0.00029,
+    -0.08064,
+    0.24
+   ],
+   "size": [
+    93.61543,
+    78.44528,
+    0.18
+   ],
+   "color": [
+    240,
+    195,
+    74
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 780
+  },
+  "Posts_263745": {
+   "center": [
+    0.0,
+    0.0,
+    3.89
+   ],
+   "size": [
+    93.51569,
+    68.48,
+    7.78
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 860
+  },
+  "Posts_FCF6DA": {
+   "center": [
+    0.0,
+    0.0,
+    7.595
+   ],
+   "size": [
+    91.5,
+    68.26,
+    0.05
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 100
+  },
+  "RightGlass_749DAC": {
+   "center": [
+    -7.12,
+    2.0,
+    4.09
+   ],
+   "size": [
+    0.024,
+    25.1,
+    1.6
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 96
+  },
+  "RightGlass_EBECE4": {
+   "center": [
+    -6.8325,
+    2.0,
+    4.1325
+   ],
+   "size": [
+    0.665,
+    25.2,
+    1.835
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 516
+  },
+  "Right_185ACE": {
+   "center": [
+    -7.01,
+    2.0,
+    5.235
+   ],
+   "size": [
+    0.08,
+    25.3,
+    0.33
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Right_263745": {
+   "center": [
+    -7.055,
+    2.0,
+    2.9925
+   ],
+   "size": [
+    0.71,
+    26.02,
+    5.985
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 708
+  },
+  "Right_819298": {
+   "center": [
+    -6.825,
+    2.0,
+    2.97548
+   ],
+   "size": [
+    0.75,
+    25.98,
+    5.96903
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 138
+  },
+  "Right_EBECE4": {
+   "center": [
+    -7.115,
+    2.0,
+    3.185
+   ],
+   "size": [
+    0.25,
+    25.3,
+    5.47
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 360
+  },
+  "Roof_263745": {
+   "center": [
+    -23.0,
+    2.0,
+    5.84
+   ],
+   "size": [
+    32.9,
+    26.9,
+    1.56
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 946
+  },
+  "Roof_819298": {
+   "center": [
+    -23.0,
+    2.0,
+    6.222
+   ],
+   "size": [
+    33.54,
+    27.06,
+    0.976
+   ],
+   "color": [
+    129,
+    146,
+    152
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 680
+  },
+  "Roof_9AA8AE": {
+   "center": [
+    -23.0,
+    2.0,
+    6.08
+   ],
+   "size": [
+    32.65,
+    26.72,
+    0.24
+   ],
+   "color": [
+    154,
+    168,
+    174
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 66
+  },
+  "Roof_EBECE4": {
+   "center": [
+    -23.0,
+    2.04,
+    5.91
+   ],
+   "size": [
+    31.4,
+    25.24,
+    0.1
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 734
+  },
+  "Safety_263745": {
+   "center": [
+    -12.0,
+    -12.0835,
+    0.49
+   ],
+   "size": [
+    6.07,
+    0.543,
+    0.98
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 212
+  },
+  "Safety_F3B62F": {
+   "center": [
+    -12.0,
+    -12.065,
+    0.61
+   ],
+   "size": [
+    6.1,
+    0.5,
+    1.1
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 180
+  },
+  "Skylights_749DAC": {
+   "center": [
+    -23.0,
+    0.525,
+    6.96
+   ],
+   "size": [
+    23.24,
+    17.03,
+    0.9
+   ],
+   "color": [
+    116,
+    157,
+    172
+   ],
+   "transparency": 0.72,
+   "material": "Glass",
+   "triangles": 168
+  },
+  "Skylights_EBECE4": {
+   "center": [
+    -23.0,
+    0.525,
+    6.96
+   ],
+   "size": [
+    23.48,
+    17.21,
+    1.1
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 888
+  },
+  "Slat_CCD4CE": {
+   "center": [
+    0.0,
+    0.0095,
+    0.0065
+   ],
+   "size": [
+    4.984,
+    0.087,
+    0.567
+   ],
+   "color": [
+    204,
+    212,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 92
+  },
+  "Trim_9A6238": {
+   "center": [
+    -35.53,
+    -11.1275,
+    2.74
+   ],
+   "size": [
+    6.34,
+    0.295,
+    4.48
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120
+  },
+  "Trim_BE8452": {
+   "center": [
+    -35.54,
+    -11.135,
+    2.74
+   ],
+   "size": [
+    6.27,
+    0.13,
+    4.48
+   ],
+   "color": [
+    190,
+    132,
+    82
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 168
+  },
+  "Yard_185ACE": {
+   "center": [
+    20.355,
+    -44.36,
+    1.72
+   ],
+   "size": [
+    17.03,
+    1.18,
+    2.0
+   ],
+   "color": [
+    24,
+    90,
+    206
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 62
+  },
+  "Yard_263745": {
+   "center": [
+    -3.835,
+    -42.7045,
+    1.48
+   ],
+   "size": [
+    65.47,
+    4.561,
+    2.96
+   ],
+   "color": [
+    38,
+    55,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 230
+  },
+  "Yard_93989A": {
+   "center": [
+    0.0,
+    -1.37,
+    0.05
+   ],
+   "size": [
+    91.04,
+    87.06,
+    0.1
+   ],
+   "color": [
+    147,
+    152,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 688
+  },
+  "Yard_CBCCC5": {
+   "center": [
+    0.0,
+    -1.4525,
+    0.022
+   ],
+   "size": [
+    90.7,
+    86.805,
+    0.0
+   ],
+   "color": [
+    203,
+    204,
+    197
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 528
+  },
+  "Yard_EBECE4": {
+   "center": [
+    20.32,
+    -44.36,
+    1.55
+   ],
+   "size": [
+    17.04,
+    1.12,
+    2.42
+   ],
+   "color": [
+    235,
+    236,
+    228
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84
+  },
+  "Yard_F3B62F": {
+   "center": [
+    -29.0,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    16.82,
+    0.22,
+    0.16
+   ],
+   "color": [
+    243,
+    182,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 108
+  },
+  "Yard_FCF6DA": {
+   "center": [
+    24.0,
+    -44.9325,
+    2.04
+   ],
+   "size": [
+    9.42,
+    0.045,
+    0.18
+   ],
+   "color": [
+    252,
+    246,
+    218
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 36
+  }
+ },
+ "collision": [
+  {
+   "name": "Base",
+   "center": [
+    -23,
+    2,
+    0.0
+   ],
+   "size": [
+    32,
+    26,
+    0.05
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Left",
+   "center": [
+    -38.88,
+    2,
+    2.98
+   ],
+   "size": [
+    0.29,
+    26,
+    5.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Right",
+   "center": [
+    -7.12,
+    2,
+    2.98
+   ],
+   "size": [
+    0.29,
+    26,
+    5.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Back",
+   "center": [
+    -23,
+    14.87,
+    2.98
+   ],
+   "size": [
+    31.52,
+    0.32,
+    5.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Front",
+   "center": [
+    -26.63,
+    -10.87,
+    2.98
+   ],
+   "size": [
+    24.26,
+    0.35,
+    5.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Front",
+   "center": [
+    -8.37,
+    -10.87,
+    2.98
+   ],
+   "size": [
+    2.26,
+    0.35,
+    5.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Front",
+   "center": [
+    -12,
+    -11.55,
+    5.305
+   ],
+   "size": [
+    5,
+    2.4,
+    1.31
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Safety",
+   "center": [
+    -14.7,
+    -12.21,
+    0.58
+   ],
+   "size": [
+    0.29,
+    0.29,
+    1.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Safety",
+   "center": [
+    -9.3,
+    -12.21,
+    0.58
+   ],
+   "size": [
+    0.29,
+    0.29,
+    1.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Roof",
+   "center": [
+    -23,
+    2,
+    6.08
+   ],
+   "size": [
+    32.65,
+    26.72,
+    0.24
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Fence",
+   "center": [
+    0,
+    44.6,
+    0.87
+   ],
+   "size": [
+    99.2,
+    0.12,
+    1.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Fence",
+   "center": [
+    -49.6,
+    0,
+    0.87
+   ],
+   "size": [
+    0.12,
+    89.2,
+    1.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Fence",
+   "center": [
+    49.6,
+    0,
+    0.87
+   ],
+   "size": [
+    0.12,
+    89.2,
+    1.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Fence",
+   "center": [
+    -14.8,
+    -44.6,
+    0.87
+   ],
+   "size": [
+    69.6,
+    0.12,
+    1.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Fence",
+   "center": [
+    38.8,
+    -44.6,
+    0.87
+   ],
+   "size": [
+    21.6,
+    0.12,
+    1.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    14.8,
+    -44.44,
+    1.47
+   ],
+   "size": [
+    6.6,
+    0.53,
+    2.94
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    19.55,
+    -44.36,
+    1.48
+   ],
+   "size": [
+    0.9,
+    1.25,
+    2.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    28.45,
+    -44.36,
+    1.48
+   ],
+   "size": [
+    0.9,
+    1.25,
+    2.96
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -36.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -33.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -30.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -27.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -24.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Yard",
+   "center": [
+    -21.5,
+    -40.54,
+    0.08
+   ],
+   "size": [
+    1.82,
+    0.21,
+    0.16
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    -46.55,
+    -34,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    -46.55,
+    -17,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    -46.55,
+    0,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    -46.55,
+    17,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    -46.55,
+    34,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    46.55,
+    -34,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    46.55,
+    -17,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    46.55,
+    0,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    46.55,
+    17,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Posts",
+   "center": [
+    46.55,
+    34,
+    3.8
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.6
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Plants",
+   "center": [
+    -48.5,
+    0,
+    0.62
+   ],
+   "size": [
+    1.39,
+    83,
+    1.24
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Plants",
+   "center": [
+    48.5,
+    0,
+    0.62
+   ],
+   "size": [
+    1.39,
+    83,
+    1.24
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -32.4,
+    14.3,
+    0.46
+   ],
+   "size": [
+    4.6,
+    0.7,
+    0.92
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -25.5,
+    14.28,
+    1.5
+   ],
+   "size": [
+    5.5,
+    0.75,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -21,
+    14.45,
+    1.06
+   ],
+   "size": [
+    2.3,
+    0.55,
+    2.12
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -15.6,
+    14.28,
+    1.5
+   ],
+   "size": [
+    3.7,
+    0.75,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -38.32,
+    3.6,
+    0.46
+   ],
+   "size": [
+    0.7,
+    3.2,
+    0.92
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -38.5,
+    9.4,
+    1.06
+   ],
+   "size": [
+    0.55,
+    2.3,
+    2.12
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -7.7,
+    6,
+    1.5
+   ],
+   "size": [
+    0.75,
+    3.7,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -7.5,
+    -1.2,
+    1.06
+   ],
+   "size": [
+    0.55,
+    1.1,
+    2.12
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Interior",
+   "center": [
+    -38.05,
+    13.1,
+    1.15
+   ],
+   "size": [
+    0.9,
+    1.0,
+    2.3
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": [
+  "WM02_Buttons/BackGlass_749DAC",
+  "WM02_Buttons/Back_263745",
+  "WM02_Buttons/Back_EBECE4",
+  "WM02_Buttons/Base_A5AFB4",
+  "WM02_Buttons/Fans_263745",
+  "WM02_Buttons/Fans_819298",
+  "WM02_Buttons/Fence_263745",
+  "WM02_Buttons/FrontGlass_749DAC",
+  "WM02_Buttons/Front_185ACE",
+  "WM02_Buttons/Front_263745",
+  "WM02_Buttons/Front_819298",
+  "WM02_Buttons/Front_EBECE4",
+  "WM02_Buttons/Front_FCF6DA",
+  "WM02_Buttons/Gate_185ACE",
+  "WM02_Buttons/Gate_3C515D",
+  "WM02_Buttons/Gate_819298",
+  "WM02_Buttons/Gate_CCD4CE",
+  "WM02_Buttons/LeftGlass_749DAC",
+  "WM02_Buttons/Left_185ACE",
+  "WM02_Buttons/Left_263745",
+  "WM02_Buttons/Left_819298",
+  "WM02_Buttons/Left_EBECE4",
+  "WM02_Buttons/Lights_819298",
+  "WM02_Buttons/Lights_FCF6DA",
+  "WM02_Buttons/Lines_F3B62F",
+  "WM02_Buttons/Lines_FCF6DA",
+  "WM02_Buttons/PadBase_1E3041",
+  "WM02_Buttons/PadBase_3A5167",
+  "WM02_Buttons/PadBase_97ADBC",
+  "WM02_Buttons/PadColor_10B673",
+  "WM02_Buttons/PadColor_52FFAF",
+  "WM02_Buttons/PadIcon_FFFFFF",
+  "WM02_Buttons/Plants_456C45",
+  "WM02_Buttons/Plants_587F44",
+  "WM02_Buttons/Plants_688647",
+  "WM02_Buttons/Posts_263745",
+  "WM02_Buttons/Posts_FCF6DA",
+  "WM02_Buttons/RightGlass_749DAC",
+  "WM02_Buttons/Right_185ACE",
+  "WM02_Buttons/Right_263745",
+  "WM02_Buttons/Right_819298",
+  "WM02_Buttons/Right_EBECE4",
+  "WM02_Buttons/Roof_263745",
+  "WM02_Buttons/Roof_819298",
+  "WM02_Buttons/Safety_263745",
+  "WM02_Buttons/Safety_F3B62F",
+  "WM02_Buttons/Skylights_263745",
+  "WM02_Buttons/Skylights_749DAC",
+  "WM02_Buttons/Skylights_EBECE4",
+  "WM02_Buttons/Trim_BE8452",
+  "WM02_Buttons/Yard_185ACE",
+  "WM02_Buttons/Yard_263745",
+  "WM02_Buttons/Yard_EBECE4",
+  "WM02_Buttons/Yard_F3B62F",
+  "WM02_Buttons/Yard_FCF6DA",
+  "WM02_Finish/Left_185ACE",
+  "WM02_Finish/Left_263745",
+  "WM02_Finish/Left_819298",
+  "WM02_Finish/Left_EBECE4",
+  "WM02_Finish/Right_185ACE",
+  "WM02_Finish/Right_263745",
+  "WM02_Finish/Right_819298",
+  "WM02_Finish/Right_EBECE4",
+  "WM02_Finish/Yard_185ACE",
+  "WM02_Finish/Yard_263745",
+  "WM02_Finish/Yard_EBECE4",
+  "WM02_Finish/Yard_F3B62F",
+  "WM02_Finish/Yard_FCF6DA",
+  "WM02_Portal/FrontGlass_749DAC",
+  "WM02_Portal/Front_185ACE",
+  "WM02_Portal/Front_263745",
+  "WM02_Portal/Front_819298",
+  "WM02_Portal/Front_EBECE4",
+  "WM02_Portal/Front_FCF6DA",
+  "WM02_Portal/Gate_3C515D",
+  "WM02_Portal/Gate_819298",
+  "WM02_Portal/Roof_263745",
+  "WM02_Portal/Roof_819298",
+  "WM02_Portal/Skylights_263745",
+  "WM02_Portal/Skylights_749DAC",
+  "WM02_Portal/Skylights_EBECE4",
+  "WM02_Portal/Slat_3C515D",
+  "WM02_Portal/Slat_819298",
+  "WM02_Portal/Slat_CCD4CE"
+ ]
+}

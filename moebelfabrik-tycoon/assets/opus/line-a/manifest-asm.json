@@ -1,0 +1,606 @@
+{
+ "asset": "OP_Asm",
+ "sha256": "36d72418c50d452decc4cc54523e1553a946c5fcc27a16dbcb2b5f7313c8dd3b",
+ "frame": "plot",
+ "triangles": 7368,
+ "groups": {
+  "Asm0": 4632,
+  "Asm0Supply": 2128,
+  "Asm0Tool": 608
+ },
+ "objects": {
+  "Asm0_3855FA": {
+   "center": [
+    -26.9425,
+    -5.9265,
+    1.1802
+   ],
+   "size": [
+    3.495,
+    0.845,
+    0.9755
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1084
+  },
+  "Asm0_B1BFC5": {
+   "center": [
+    -27.8704,
+    -6.1008,
+    1.0521
+   ],
+   "size": [
+    1.4418,
+    0.3736,
+    0.7298
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 344
+  },
+  "Asm0_E8BF8C": {
+   "center": [
+    -27.88,
+    -5.985,
+    1.0115
+   ],
+   "size": [
+    1.6275,
+    0.838,
+    0.403
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 248
+  },
+  "Asm0_C8905B": {
+   "center": [
+    -27.88,
+    -5.985,
+    1.0105
+   ],
+   "size": [
+    1.6395,
+    0.838,
+    0.405
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 132
+  },
+  "Asm0_F0CFA0": {
+   "center": [
+    -27.88,
+    -6.1233,
+    0.982
+   ],
+   "size": [
+    1.52,
+    0.5483,
+    0.344
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 96
+  },
+  "Asm0_F8FAFC": {
+   "center": [
+    -26.8875,
+    -5.903,
+    0.8951
+   ],
+   "size": [
+    3.455,
+    0.764,
+    1.4098
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "hex": "F8FAFC",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Asm0_FCB739": {
+   "center": [
+    -27.8855,
+    -5.7785,
+    1.2104
+   ],
+   "size": [
+    1.411,
+    0.474,
+    0.5689
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 428
+  },
+  "Asm0_151C27": {
+   "center": [
+    -26.937,
+    -6.0,
+    0.693
+   ],
+   "size": [
+    3.396,
+    0.839,
+    1.386
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 340
+  },
+  "Asm0_263045": {
+   "center": [
+    -26.9265,
+    -5.9573,
+    0.8573
+   ],
+   "size": [
+    3.483,
+    0.8945,
+    1.6855
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1800
+  },
+  "Asm0Supply_B1BFC5": {
+   "center": [
+    -27.88,
+    -5.6446,
+    1.2849
+   ],
+   "size": [
+    1.4,
+    0.1554,
+    0.3211
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 648
+  },
+  "Asm0Supply_E8BF8C": {
+   "center": [
+    -27.9324,
+    -5.8792,
+    0.8185
+   ],
+   "size": [
+    1.2748,
+    0.5991,
+    1.2116
+   ],
+   "color": [
+    232,
+    191,
+    140
+   ],
+   "hex": "E8BF8C",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 444
+  },
+  "Asm0Supply_C8905B": {
+   "center": [
+    -27.8775,
+    -6.0,
+    0.2792
+   ],
+   "size": [
+    1.165,
+    0.3575,
+    0.133
+   ],
+   "color": [
+    200,
+    144,
+    91
+   ],
+   "hex": "C8905B",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 316
+  },
+  "Asm0Supply_F0CFA0": {
+   "center": [
+    -27.9135,
+    -5.8786,
+    0.8245
+   ],
+   "size": [
+    1.237,
+    0.6003,
+    1.2236
+   ],
+   "color": [
+    240,
+    207,
+    160
+   ],
+   "hex": "F0CFA0",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 336
+  },
+  "Asm0Supply_151C27": {
+   "center": [
+    -27.7455,
+    -5.6407,
+    1.3016
+   ],
+   "size": [
+    1.0842,
+    0.1109,
+    0.2876
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192
+  },
+  "Asm0Supply_263045": {
+   "center": [
+    -27.76,
+    -5.8665,
+    0.8212
+   ],
+   "size": [
+    1.16,
+    0.5991,
+    1.2166
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192
+  },
+  "Asm0Tool_3855FA": {
+   "center": [
+    -27.33,
+    -6.2935,
+    1.0578
+   ],
+   "size": [
+    0.078,
+    0.157,
+    0.2185
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "hex": "3855FA",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Asm0Tool_B1BFC5": {
+   "center": [
+    -27.33,
+    -6.086,
+    1.128
+   ],
+   "size": [
+    0.0113,
+    0.084,
+    0.013
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "hex": "B1BFC5",
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 40
+  },
+  "Asm0Tool_FCB739": {
+   "center": [
+    -27.33,
+    -6.3077,
+    1.0062
+   ],
+   "size": [
+    0.04,
+    0.1175,
+    0.1715
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "hex": "FCB739",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 56
+  },
+  "Asm0Tool_151C27": {
+   "center": [
+    -27.33,
+    -6.245,
+    1.035
+   ],
+   "size": [
+    0.081,
+    0.238,
+    0.267
+   ],
+   "color": [
+    21,
+    28,
+    39
+   ],
+   "hex": "151C27",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 284
+  },
+  "Asm0Tool_263045": {
+   "center": [
+    -27.33,
+    -6.201,
+    1.128
+   ],
+   "size": [
+    0.072,
+    0.03,
+    0.072
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "hex": "263045",
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 68
+  }
+ },
+ "collision": [
+  {
+   "name": "Asm0",
+   "center": [
+    -27.88,
+    -5.97,
+    0.47
+   ],
+   "size": [
+    1.64,
+    0.86,
+    0.94
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Asm0Bins",
+   "center": [
+    -27.88,
+    -5.62,
+    1.3
+   ],
+   "size": [
+    1.62,
+    0.24,
+    0.74
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Asm0Output",
+   "center": [
+    -26.06,
+    -6,
+    0.37
+   ],
+   "size": [
+    1.8,
+    0.58,
+    0.74
+   ],
+   "yaw": 0
+  }
+ ],
+ "goods": {
+  "note": "Punkt = Unterkante Mitte der Ware, Hofkoordinaten. Large und Small haben ihren Ursprung in der Mitte, dort 0,084 m addieren.",
+  "Station": {
+   "point": [
+    -27.9,
+    -6.0,
+    0.929
+   ],
+   "clear": [
+    0.6,
+    0.38,
+    0.44
+   ],
+   "accepts": [
+    "Boards",
+    "Kit",
+    "Stool",
+    "Large",
+    "Small"
+   ]
+  },
+  "Output": {
+   "point": [
+    -26.05,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.6,
+    0.38,
+    0.44
+   ],
+   "accepts": [
+    "Boards",
+    "Kit",
+    "Stool",
+    "Large",
+    "Small"
+   ]
+  },
+  "OutputLeft": {
+   "point": [
+    -26.645,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.5,
+    0.4,
+    0.44
+   ],
+   "accepts": [
+    "Kit",
+    "Stool",
+    "Small"
+   ]
+  },
+  "OutputRight": {
+   "point": [
+    -25.455,
+    -6.0,
+    0.769
+   ],
+   "clear": [
+    0.5,
+    0.4,
+    0.44
+   ],
+   "accepts": [
+    "Kit",
+    "Stool",
+    "Small"
+   ]
+  }
+ },
+ "motion": {
+  "space": "plot",
+  "Asm0Tool": {
+   "type": "stroke",
+   "rest": [
+    -27.33,
+    -6.044,
+    1.128
+   ],
+   "restNote": "Modelllage = hinterer Umkehrpunkt, Punkt = Bitspitze",
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "directionRoblox": [
+    0,
+    0,
+    -1
+   ],
+   "range": [
+    0,
+    0.036
+   ],
+   "amplitude": 0.018,
+   "spinAxis": [
+    0,
+    1,
+    0
+   ],
+   "gripRight": [
+    -27.33,
+    -6.297,
+    1.02
+   ],
+   "gripNote": "Pistolengriff, wandert mit dem Hub"
+  },
+  "leftHand": [
+   -28.18,
+   -6.32,
+   0.902
+  ],
+  "stand": [
+   -27.75,
+   -6.72,
+   0
+  ],
+  "lookAt": [
+   0,
+   1,
+   0
+  ]
+ },
+ "replaces": []
+}

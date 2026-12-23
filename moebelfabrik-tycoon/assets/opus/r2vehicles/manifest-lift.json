@@ -1,0 +1,596 @@
+{
+ "asset": "OP_Lift",
+ "sha256": "a968f170fd2663a96f9bcdea2f24611d71ac38225fa2efa33768e0c76836b8e5",
+ "frame": "local",
+ "triangles": 4102,
+ "forward": [
+  0,
+  -1,
+  0
+ ],
+ "bounds": {
+  "min": [
+   -0.545,
+   -2.3,
+   0.0
+  ],
+  "max": [
+   0.545,
+   0.88,
+   2.62
+  ],
+  "size": [
+   1.09,
+   3.18,
+   2.62
+  ]
+ },
+ "objects": {
+  "LiftFork_1D2126": {
+   "center": [
+    0.0,
+    -0.9825,
+    0.6375
+   ],
+   "size": [
+    0.88,
+    0.035,
+    1.035
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 84
+  },
+  "LiftFork_263045": {
+   "center": [
+    0.0,
+    -1.63,
+    0.275
+   ],
+   "size": [
+    0.55,
+    1.34,
+    0.49
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 104
+  },
+  "LiftFork_343A41": {
+   "center": [
+    0.0,
+    -0.899,
+    0.29
+   ],
+   "size": [
+    0.8,
+    0.208,
+    0.4
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 136
+  },
+  "LiftFork_B1BFC5": {
+   "center": [
+    0.0,
+    -0.832,
+    0.29
+   ],
+   "size": [
+    0.475,
+    0.06,
+    0.34
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 112
+  },
+  "LiftWheelLBack_22252A": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.16,
+    0.42,
+    0.42
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 188
+  },
+  "LiftWheelLBack_B1BFC5": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.152,
+    0.2784,
+    0.2784
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 212
+  },
+  "LiftWheelLFront_22252A": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.19,
+    0.52,
+    0.52
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 188
+  },
+  "LiftWheelLFront_B1BFC5": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.1805,
+    0.3384,
+    0.3384
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 212
+  },
+  "LiftWheelRBack_22252A": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.16,
+    0.42,
+    0.42
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 188
+  },
+  "LiftWheelRBack_B1BFC5": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.152,
+    0.2784,
+    0.2784
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 212
+  },
+  "LiftWheelRFront_22252A": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.19,
+    0.52,
+    0.52
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 188
+  },
+  "LiftWheelRFront_B1BFC5": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.1805,
+    0.3384,
+    0.3384
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 212
+  },
+  "Lift_1D2126": {
+   "center": [
+    0.0,
+    0.0046,
+    1.3375
+   ],
+   "size": [
+    1.01,
+    1.7508,
+    2.475
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1208
+  },
+  "Lift_343A41": {
+   "center": [
+    0.0,
+    -0.04,
+    1.3375
+   ],
+   "size": [
+    1.0,
+    1.68,
+    2.565
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 284
+  },
+  "Lift_B1BFC5": {
+   "center": [
+    0.0,
+    -0.6688,
+    1.3375
+   ],
+   "size": [
+    0.556,
+    0.42741,
+    2.525
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 140
+  },
+  "Lift_F4F8FF": {
+   "center": [
+    0.0,
+    0.178,
+    1.285
+   ],
+   "size": [
+    0.99,
+    1.398,
+    1.27
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 84
+  },
+  "Lift_FCB739": {
+   "center": [
+    0.0,
+    -0.00446,
+    1.196
+   ],
+   "size": [
+    1.09,
+    1.74892,
+    1.852
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 232
+  },
+  "Lift_FF3738": {
+   "center": [
+    0.0,
+    0.198,
+    0.8955
+   ],
+   "size": [
+    0.79,
+    1.358,
+    0.491
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 60
+  },
+  "Lift_FFBF1B": {
+   "center": [
+    0.3,
+    0.38,
+    2.175
+   ],
+   "size": [
+    0.1,
+    0.09511,
+    0.09
+   ],
+   "color": [
+    255,
+    191,
+    27
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 58
+  }
+ },
+ "wheels": {
+  "LiftWheelLFront": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.26,
+   "width": 0.19
+  },
+  "LiftWheelRFront": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.26,
+   "width": 0.19
+  },
+  "LiftWheelLBack": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.21,
+   "width": 0.16
+  },
+  "LiftWheelRBack": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.21,
+   "width": 0.16
+  }
+ },
+ "steer": "Hinterr\u00e4der, gepr\u00fcft bis 30 Grad",
+ "anchors": {
+  "seat": {
+   "point": [
+    0.0,
+    0.14,
+    0.8
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "note": "Oberkante Sitz unter der H\u00fcfte"
+  },
+  "hands": {
+   "L": [
+    0.15,
+    -0.275,
+    1.135
+   ],
+   "R": [
+    -0.15,
+    -0.275,
+    1.135
+   ],
+   "note": "Lenkradkranz; L = +X"
+  },
+  "lever": [
+   -0.19,
+   -0.465,
+   1.12
+  ],
+  "feet": {
+   "L": [
+    0.14,
+    -0.26,
+    0.556
+   ],
+   "R": [
+    -0.14,
+    -0.26,
+    0.556
+   ]
+  },
+  "exit": [
+   0.95,
+   0.05,
+   0
+  ]
+ },
+ "fork": {
+  "group": "LiftFork",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "travel": [
+   0,
+   2.1
+  ],
+  "top": 0.07,
+  "bottom": 0.03,
+  "heel": -1.05,
+  "tip": -2.3,
+  "x": 0.225,
+  "width": 0.1,
+  "load": [
+   0,
+   -2.07,
+   0
+  ],
+  "contact": {
+   "long": 0.122,
+   "short": 0.1
+  },
+  "note": "load = Palettenmitte vor dem Ursprung, gleich auf Lkw, Boden und Regal. Einfahren bei Hub = Palettenunterkante, Palette hebt ab Hub + contact - top. long = Einfahrt in die 1,2-m-Seite, short = in die 0,8-m-Seite"
+ },
+ "mast": {
+  "front": -0.88,
+  "top": 2.62
+ },
+ "collision": [
+  {
+   "name": "Body",
+   "center": [
+    0.0,
+    -0.005,
+    0.54
+   ],
+   "size": [
+    1.04,
+    1.75,
+    0.88
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Guard",
+   "center": [
+    0.0,
+    0.065,
+    1.555
+   ],
+   "size": [
+    1.0,
+    1.23,
+    1.15
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Mast",
+   "center": [
+    0.0,
+    -0.81,
+    1.8
+   ],
+   "size": [
+    0.62,
+    0.14,
+    1.64
+   ],
+   "yaw": 0
+  }
+ ],
+ "replaces": []
+}
