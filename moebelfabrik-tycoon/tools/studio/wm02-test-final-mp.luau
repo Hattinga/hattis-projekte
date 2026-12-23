@@ -68,6 +68,32 @@ local function main()
  local auto=q:GetAttribute("WMAuto") q.Character:PivotTo(folder:FindFirstChild("AutoOrder",true) and folder.AutoOrder:GetPivot() or q.Character:GetPivot()) task.wait(.3)
  send(q,"trade","AutoWood3") send(q,"trade","OrderDeliverWood3") task.wait(.5)
  assert(q:GetAttribute("WMAuto")==auto,"remote office")
+ -- The second player rides along in every vehicle of the first one: straight on, then a curve.
+ local road,best=nil,math.huge
+ for _,cf in world.RoadCandidates:GetAttributes() do local d=(cf.Position-folder.Quad.Chassis.Position).Magnitude if d>150 and d<best then road,best=cf,d end end
+ for _,kind in {"Quad","Pickup","Van","Truck","TruckBig"} do
+  local car=folder:FindFirstChild(kind) if not car then table.insert(log,"no "..kind) continue end
+  local back=car:GetPivot()
+  car:PivotTo(road*CFrame.new(0,.62+(car:GetAttribute("Height") or 1.785714),0)) task.wait(.5)
+  for i,name in {"Mate","Seat"} do
+   local who=if i==1 then q else a
+   who.Character:PivotTo(car[name].CFrame*CFrame.new(if i==1 then 6 else -6,1.5,0)) task.wait(1.5)
+   send(who,"sit",car[name])
+   assert(car[name].Occupant and car[name].Occupant.Parent==who.Character,kind.." "..name)
+  end
+  local from,low,far=car.Chassis.Position,1,0
+  local look=car.Chassis.CFrame.LookVector
+  cmd:FireClient(a,"gas",car.Seat)
+  local t0=os.clock() while os.clock()-t0<5 do low=math.min(low,car.Chassis.CFrame.UpVector.Y) far=math.max(far,(q.Character.PrimaryPart.Position-car.Mate.Position).Magnitude) task.wait() end
+  local turn=math.deg(math.acos(math.clamp(look:Dot(car.Chassis.CFrame.LookVector),-1,1)))
+  table.insert(log,("%s ride %.0f studs, turned %.0f, upright %.2f, friend %.1f"):format(kind,(car.Chassis.Position-from).Magnitude,turn,low,far))
+  assert((car.Chassis.Position-from).Magnitude>20 and low>.9 and far<5,kind.." ride")
+  send(q,"stand") send(a,"stand") task.wait(.5)
+  assert(not car.Mate.Occupant and not car.Seat.Occupant,kind.." empty")
+  local out=car.Chassis.CFrame:PointToObjectSpace(q.Character.PrimaryPart.Position)
+  assert(out.X>2,kind.." out at "..tostring(out))
+  car:PivotTo(back)
+ end
  -- Everybody leaves except the first one. Plots are free, profiles saved.
  local store=game:GetService("DataStoreService"):GetDataStore("Werkstueck_Test",workspace:GetAttribute("WMSaveScope"))
  local fresh=Instance.new("DataStoreGetOptions") fresh.UseCache=false
@@ -92,6 +118,12 @@ local cmd=game.ReplicatedStorage:WaitForChild("TestFinalMP",250)
 if not cmd then return end
 cmd.OnClientEvent:Connect(function(id,x)
  if id=="leave" then game:GetService("StudioTestService"):LeaveTest() return end
+ if id=="sit" then
+  local pr=x:FindFirstChildOfClass("ProximityPrompt") pr:InputHoldBegin() task.wait(.2) pr:InputHoldEnd() task.wait(1.2) cmd:FireServer("ok") return
+ elseif id=="gas" then
+  local t=os.clock() while os.clock()-t<4.5 do x.ThrottleFloat=1 x.SteerFloat=if os.clock()-t>2 then .5 else 0 game:GetService("RunService").Heartbeat:Wait() end
+  x.ThrottleFloat=0 x.SteerFloat=0 return
+ elseif id=="stand" then p.Character.Humanoid.Sit=false task.wait(1.2) cmd:FireServer("ok") return end
  if id=="press" then if x then game.ReplicatedStorage.WMAction:FireServer(x) end return end
  if id=="trade" then game.ReplicatedStorage.WMTrade:FireServer(x) task.wait(.5) cmd:FireServer("ok") return end
  local t,n,worst=0,0,0
