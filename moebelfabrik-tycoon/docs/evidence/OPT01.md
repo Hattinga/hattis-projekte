@@ -30,8 +30,10 @@ Nur ein bis zwei Starts je Profil und in Studio, wo der Cache schon gefüllt war
 
 Rund 25.000 Objekte, Skripte 2,9 MB im Client und 3,5 MB im Server, keine verwaisten Objekte gefunden.
 
+**Kein Wachstum in 13 Minuten** mit voller Fabrik, einem Client und laufender Produktion (Version 295). Server-Skriptspeicher zwischen 9,4 und 13,8 MB, am Ende 9,4 MB. Objekte in der Welt 32.587 am Anfang und 32.496 am Ende. 59 bis 60 Schritte je Sekunde. Der Gesamtspeicher enthält Studio selbst und ist deshalb nicht verwertbar.
+
 ## Offen
 
 - Bildzeiten und Start auf einem echten schwächeren Handy.
 - Sechs belegte Höfe gleichzeitig.
-- Speicherwachstum in einer längeren Sitzung.
+- Speicher bei wiederholtem Beitritt, Hofwechsel und Fahrzeugbergung über längere Zeit.
