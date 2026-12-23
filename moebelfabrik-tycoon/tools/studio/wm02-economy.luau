@@ -5,7 +5,7 @@ local prices={
  Base=15,Left=10,Right=10,Back=12,Front=18,Roof=25,Fence=12,Yard=15,
  LeftGlass=6,RightGlass=6,FrontGlass=6,BackGlass=6,Trim=8,Safety=5,
  Lights=10,Skylights=12,Fans=9,Gate=15,Posts=10,Plants=8,Lines=5,Shelf=12,
- Sand=30,Assemble=45,Paint=60,Pack=75,
+ Sand=25,Assemble=35,Paint=45,Pack=60,
  Shelf2=40,Pickup=180,Van=420,
  ChairSaw=60,ChairSand=70,ChairAssemble=90,ChairPaint=120,ChairPack=150,
  TableSaw=400,TableSand=350,TableAssemble=500,TablePaint=550,TablePack=600,
@@ -223,6 +223,12 @@ end
 M.luxuryOf,M.basicOf=table.freeze(luxuryOf),table.freeze(basicOf)
 -- One-time help for the first sale of each stage in the tutorial. It pays for the next station as long as nothing else is bought.
 M.bonus=table.freeze({10,15,40,35,50})
+-- Faster start (F1), only in the tutorial and so only in the first run: the sales up to GIFTS bring the next wood package
+-- along, a new station comes with supplies for two large packages, and every lesson opens a few parts of the hall.
+M.GIFTS=4
+M.extras=table.freeze({{"Base"},{"Left","Right"},{"Back","Front"},{"Roof","Shelf"},{"Yard","Fence"}})
+-- Parts only open while this much stays: a large wood package and the dearest small supply.
+M.KEEP=80
 -- Position of a stage in its line, the stations before it, and the stage State knows for it.
 local ranks,made,raw={Holzpaket=1},{Holzpaket={}},{Holzpaket="Holzpaket"}
 local plain={"Bausatz","Bausatz","Rohhocker","Fertig","Karton"}
@@ -598,6 +604,25 @@ function M.affordable(s,price)
  return p.money>=price and (goods(p) or p.money-price>=M.RESERVE)
 end
 function M.hasGoods(s) return goods(s.profile) end
+local function teaching(s)
+ local step=s.progress.guide
+ return s.started and step~=nil and step>=1 and step<=5
+end
+-- The only open pad of the tutorial and whether the tutorial runs: the station of the lesson first, then the parts of the hall.
+function M.lesson(s)
+ if not teaching(s) then return nil,false end
+ local step=s.progress.guide
+ for i=2,step do
+  local id=M.order[i]
+  if not s.built[id] then return if M.available(s,id) then id else nil,true end
+ end
+ for i=1,step do
+  for _,id in M.extras[i] do
+   if M.available(s,id) and s.profile.money-M.prices[id]>=M.KEEP then return id,true end
+  end
+ end
+ return nil,true
+end
 -- The package the owner is dealing with: at an own station, in the hand, or wood for the next cut.
 function M.info(s)
  local b
@@ -918,6 +943,8 @@ function M.act(s,owner,id,now)
   if station and M.stations[station] and at(p,M.stations[station].work) then return false,"Busy" end
   local reason=pay(M.prices[id])
   if reason then return false,reason end
+  -- One revision more, Profiles wants one per saved entry.
+  if teaching(s) and table.find(M.order,id) and M.stations[id].supply then c.stock[id]=M.stations[id].uses*4 p.revision+=1 end
  elseif order and order.count then
   if not s.built[order.vehicle] then return false,"Locked" end
   if s.vehicle~=order.vehicle then return false,"Need"..order.vehicle end
@@ -1008,6 +1035,12 @@ function M.act(s,owner,id,now)
   if guide and guide>=1 and n>=guide then
    bonus=M.bonus[n]
    guide=n+1
+   local slot=n<=M.GIFTS and free(c,"Rack",2)
+   if slot then
+    local uid="Large"..p.revision+1
+    p.batches[uid]=State.newBatch(uid,owner,"Holzpaket",slot)
+    s.gift=true
+   end
   end
   p.money+=payout+(bonus or 0)
  else

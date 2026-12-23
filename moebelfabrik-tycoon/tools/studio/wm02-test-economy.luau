@@ -28,7 +28,7 @@ fresh()
 for _,id in {"Assemble","Paint","Pack"} do act(id,"Locked") end
 act("SandWork","Locked") act("ScrewsNormalHand","Locked") act("AssembleFill","Locked")
 act("Sand",true) act("Sand","Locked")
-assert(s.profile.money==70 and M.total==44 and next(s.built)=="Sand")
+assert(s.profile.money==75 and M.total==44 and next(s.built)=="Sand")
 act("Assemble","Reserve")
 -- Whole chain with both sizes. Every stage sells for exactly its quote and beats the stage before.
 local names={"Bausatz","Geschliffen","Rohhocker","Fertig","Karton"}
@@ -159,6 +159,8 @@ local function sell(bonus)
 end
 -- The kit brings a large wood package. Its boards pay for the next station without a trip for wood.
 s=M.new(123) act("Starter",true) reload() assert(M.stage(only())=="Holzpaket" and M.units(only())==2 and M.used(s,"Hand")==2 and s.profile.money==100)
+-- The foundation is the first pad, before the first trip. Nothing else is open until the first sale.
+assert(M.lesson(s)=="Base") act("Base",true) assert(M.lesson(s)==nil and select(2,M.lesson(s)))
 act("Saw",true) act("Finish",true,99) act("Collect",true) act("Stow",true) reload()
 do local before=s.profile.money local paid=M.quote(only(),s).value act("Dealer",true) assert(s.profile.money==before+paid+M.bonus[1] and s.progress.guide==2 and M.affordable(s,M.prices.Sand)) table.insert(out,"first sale "..s.profile.money) end
 -- A trip without a hard hit brings five percent more, but not for uncut wood.
@@ -168,25 +170,50 @@ do
  act("LargeHand",true) act("Stow",true) worth=M.quote(only(),s).material act("NormalHand",true) act("Saw",true)
  ok,_,paid=M.act(s,123,"Dealer",0) assert(ok and paid==worth,"wood "..tostring(paid)) s.smooth=nil
 end
-s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) s.profile.batches={} assert(s.progress.guide==1)
-local trail={}
-for step=1,5 do
- if step>1 then
-  assert(M.affordable(s,M.prices[M.order[step]])) act(M.order[step],true)
-  local kind=M.stations[M.order[step]].supply
-  if kind then act(kind.."NormalRack",true) act(M.order[step].."Fill",true) end
- end
- wood("NormalHand",step) reload() sell(M.bonus[step]) reload()
- assert(s.progress.guide==step+1)
- table.insert(trail,s.profile.money)
+-- The gift of the firm lies on the ATV after the first sales and never replaces other goods.
+local function gifted(step)
+ local b=M.find(s,"Rack","Holzpaket")
+ assert((b~=nil)==(step<=M.GIFTS) and s.gift==(if b then true else nil),"gift "..step) s.gift=nil
+ return b
 end
-act("SkipGuide","Invalid") wood("NormalHand",1) sell(nil) assert(s.progress.guide==6)
-table.insert(out,"tutorial money "..table.concat(trail,", "))
+-- greedy buys every pad of the lesson, small wood packages only. Otherwise only the stations and the gifts.
+for _,greedy in {false,true} do
+ s=M.new(123) act("SkipGuide","Invalid") act("Starter",true) assert(s.progress.guide==1)
+ if greedy then s.profile.batches={} end
+ local trail,parts={},0
+ for step=1,5 do
+  if step>1 then assert(M.lesson(s)==M.order[step] and M.affordable(s,M.prices[M.order[step]])) act(M.order[step],true)
+   if M.stations[M.order[step]].supply then assert(s.stock[M.order[step]]==2*2*2) end
+  end
+  while greedy and M.lesson(s) do local id=M.lesson(s) act(id,true) parts+=1 assert(s.profile.money>=M.KEEP) end
+  if greedy then
+   s.profile.batches={}
+   wood("NormalHand",step)
+  else
+   if step==5 then for _,id in {"Assemble","Paint"} do if (s.stock[id] or 0)<4 then act(M.stations[id].supply.."NormalHand",true) act(id.."Fill",true) end end end
+   for i=1,step do act(if i==1 then "Saw" else M.order[i].."Work",true) act("Finish",true,99) act(if i==1 then "Collect" else M.order[i].."Collect",true) end
+  end
+  reload() sell(M.bonus[step]) gifted(step) reload()
+  assert(s.progress.guide==step+1)
+  table.insert(trail,s.profile.money)
+ end
+ assert(not greedy or parts>=5,"parts "..parts) assert(M.lesson(s)==nil and not select(2,M.lesson(s)))
+ table.insert(out,(if greedy then "tutorial, small packages and "..parts.." parts " else "tutorial, stations only ")..table.concat(trail,", "))
+end
+-- A full ATV gets no gift, and a second run knows neither gifts nor fillings.
+s=M.new(123) act("Starter",true) s.profile.batches={} for _=1,2 do wood("NormalHand",1) act("Stow",true) end
+do local _,_,_,extra=M.act(s,123,"Dealer",0) assert(extra==M.bonus[1] and s.gift==nil and M.used(s,"Rack")==1) end
+s=M.new(123) s.progress.rebirth={run=1,gems=0,perks={},goals={}} act("Starter",true) s.profile.money=1000 assert(s.progress.guide==nil and M.lesson(s)==nil)
+act("Sand",true) act("Assemble",true) assert(not s.stock.Assemble) wood("NormalHand",1) sell(nil) assert(s.gift==nil and M.used(s,"Rack")==0)
+-- A save from the old tutorial: stations bought at the old prices, no part of the hall. It goes on with the lesson.
+s=M.new(123) act("Starter",true) s.profile.batches={} s.profile.money=1000 act("Sand",true) s.progress.guide=3 s.profile.money=80 reload()
+assert(M.lesson(s)=="Assemble" and s.built.Sand) act("Assemble","Reserve") wood("NormalHand",1) act("Assemble",true) assert(M.lesson(s)==nil)
+s=M.new(123) act("Starter",true) s.profile.batches={} s.progress.guide=6 wood("NormalHand",1) sell(nil) assert(s.progress.guide==6)
 -- Skipped: no bonus now or after loading. A later stage first: only its own bonus.
 s=M.new(123) act("Starter",true) s.profile.batches={} act("SkipGuide",true) act("SkipGuide","Invalid") reload()
 assert(s.progress.guide==0) wood("NormalHand",1) sell(nil) assert(s.progress.guide==0)
 s=M.new(123) act("Starter",true) s.profile.batches={} s.profile.money=1000 act("Sand",true)
-wood("NormalHand",2) sell(M.bonus[2]) wood("NormalHand",1) sell(nil) assert(s.progress.guide==3)
+wood("NormalHand",2) sell(M.bonus[2]) gifted(2) s.profile.batches={} wood("NormalHand",1) sell(nil) assert(s.progress.guide==3)
 -- Saves from before the tutorial stay without it.
 s=M.new(123) act("Starter",true) s.profile.batches={} s.progress.guide=nil reload() wood("NormalHand",1) sell(nil) assert(s.progress.guide==nil)
 -- Second line: chairs, larger profit per package than the finished stool, own ids survive saving.
@@ -346,16 +373,18 @@ for run=1,240 do
   end
   local p,stock,money=s.profile,s.stock,s.profile.money
   local n=goods(p)
+  local learning=select(2,M.lesson(s))
+  s.gift=nil
   local ok,_,paid,extra=M.act(s,123,id,now)
   steps+=1
   -- The crew acts between the steps of the owner.
   local member=M.all[random:NextInteger(1,10)]
   if ok then
    done+=1
-   assert(s.profile.revision==p.revision+(if id=="WoodPallet" then 12 elseif id=="TablePack" then 2 else 1))
+   assert(s.profile.revision==p.revision+(if id=="WoodPallet" then 12 elseif id=="TablePack" or learning and (id=="Assemble" or id=="Paint" or id=="Pack") then 2 else 1))
    local delta=if M.prices[id] then -M.prices[id] elseif M.orders[id] then -M.orders[id].price else (paid or 0)+(extra or 0)
    assert(s.profile.money==money+delta,"ledger "..id)
-   local change=if id=="Dealer" then -1 elseif M.orders[id] and not M.orders[id].supply then M.orders[id].count or 1 else 0
+   local change=if id=="Dealer" then (if s.gift then 0 else -1) elseif M.orders[id] and not M.orders[id].supply then M.orders[id].count or 1 else 0
    assert(goods(s.profile)==n+change,"goods "..id)
    if paid==97 or paid==195 or paid==130 or paid==261 then packed+=1 end
   else assert(p==s.profile and stock==s.stock) end

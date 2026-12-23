@@ -544,8 +544,9 @@ run.PreRender:Connect(function(dt)
  drawPads(dt)
  local root,hum=body()
  local camera=workspace.CurrentCamera
- if not root or not camera then
-  if step then step=nil clearWay() hideArrow() drawWay(Vector3.zero,false,true) end
+ -- Nothing to show during the opening flight either.
+ if not root or not camera or attr("Flight") then
+  if step then step=nil clearWay() hideArrow() drawWay(Vector3.zero,false,true) far.Enabled=false mark.Enabled=false zone.CFrame=HIDDEN end
   return
  end
  if os.clock()>=nextLook then nextLook=os.clock()+.2 think(root,hum) end

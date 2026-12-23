@@ -281,7 +281,7 @@ local function update()
  if guide.Visible then
   local hint=gui:GetAttribute("Hint")
   Icons.apply(guideIcon,pictureOf(gui:GetAttribute("HintIcon") or attr("GoalIcon") or ""))
-  guideText.Text=if hint then t(hint) else goalText()
+  guideText.Text=if attr("Mentor") and teaching then "" elseif hint then t(hint) else goalText()
   guideStep.Position=UDim2.fromOffset(if teaching then 236 else 272,if teaching then 4 else 13)
   guideStep.Text=if teaching then step.."/5" elseif (attr("Run") or 0)==0 then "1/5" else ""
   guideBonus.Text=if teaching then "+$ "..(attr("GuideBonus") or 0) else ""
@@ -302,7 +302,7 @@ local function update()
  count.Text=built.." / "..total
  TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady","Mentor"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 for _,key in {"Hint","HintIcon"} do gui:GetAttributeChangedSignal(key):Connect(update) end

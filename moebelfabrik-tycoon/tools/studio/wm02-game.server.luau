@@ -261,6 +261,54 @@ local function say(p,key,arg,bonus,careful)
  p:SetAttribute("WMNoticeKey",key)
  p:SetAttribute("WMNotice",(p:GetAttribute("WMNotice") or 0)+1)
 end
+-- Story (F1): a small message of the firm, drawn by WM02Intro. Every caller is a moment that happens once, so nothing is saved.
+local function tell(s,...)
+ s.told=(s.told or 0)+1
+ s.player:SetAttribute("WMStory",s.told.."|"..table.concat({...},","))
+end
+-- Which message a purchase brings. Each belongs to one run.
+local function story(d,id)
+ local now=M.legacy(d).run
+ if now==0 and id:match("^Hire%u") then
+  local n=0
+  for _,at in M.all do if M.hired(d,at) then n+=1 end end
+  return if n==1 then "storyWorker" else nil
+ end
+ return if now==1 and id=="TablePack" then "storyLine" elseif now==2 and id=="H2Roof" then "storyHall" elseif now==5 and id=="VHouse" then "storyVilla" else nil
+end
+-- Opening flight (F1): streams the places ahead of the camera of WM02Intro. The character stays the main focus, so nobody is paused.
+-- The city from the join on, the shops during the flight. Seconds count from the choice of the language.
+local SCOUT={{"City",0,7},{"Market",0,12},{"Dealer",4,17}}
+local CITY=Vector3.new(4600,100,-1100)
+local function scout(p)
+ local parts={}
+ local function add(name)
+  local o=Instance.new("Part")
+  o.Name="WMScout" o.Anchored=true o.CanCollide=false o.CanTouch=false o.CanQuery=false o.Transparency=1 o.Size=Vector3.one
+  o.Position=if name=="City" then CITY else world[name]:GetPivot().Position
+  o.Parent=workspace
+  parts[name]=o
+  pcall(p.AddReplicationFocus,p,o)
+ end
+ local function drop(name)
+  if p.Parent then pcall(p.RemoveReplicationFocus,p,parts[name]) end
+  parts[name]:Destroy() parts[name]=nil
+ end
+ task.spawn(function()
+  add("City")
+  local limit=os.clock()+90
+  while p.Parent and not p:GetAttribute("WMIntro") and not p:GetAttribute("WMStarter") and os.clock()<limit do task.wait(.1) end
+  local start=os.clock()
+  while p.Parent and p:GetAttribute("WMIntro") and os.clock()-start<17 do
+   for _,row in SCOUT do
+    local at=os.clock()-start
+    if at>=row[2] and at<row[3] and not parts[row[1]] then add(row[1]) elseif at>=row[3] and parts[row[1]] then drop(row[1]) end
+   end
+   task.wait(.2)
+  end
+  for name in parts do drop(name) end
+ end)
+end
 local art=V.art
 -- Touch and desktop prompts share a server handler, including all range and ownership checks.
 local actions=setmetatable({},{__mode="k"})
@@ -533,19 +581,9 @@ local function over(at,spot)
  local d=at-spot
  return d.X*d.X+d.Z*d.Z<=DISC*DISC
 end
--- Next station of the tutorial. Its pad is the only one until the tutorial is over.
-local function lesson(d)
- local step=d.progress.guide
- if not d.started or not step or step<1 or step>5 then return nil,false end
- for i=2,step do
-  local id=M.order[i]
-  if not d.built[id] then return if M.available(d,id) then id else nil,true end
- end
- return nil,true
-end
--- Open pads. Of several purchases on one spot only the cheapest is offered.
+-- Open pads. Of several purchases on one spot only the cheapest is offered. In the tutorial M.lesson names the only one.
 local function offered(d)
- local only,teaching=lesson(d)
+ local only,teaching=M.lesson(d)
  if teaching then return if only then {[only]=true} else {} end
  local first,list={},{}
  for id in markers do
@@ -629,9 +667,10 @@ local function plan(s)
  for _,id in {"VBase","VHouse","VGarden","VPool","VCar","Statue"} do
   if s.open[id] and d.profile.money>=M.prices[id] then return "buildNext",id,s.buttons[id].Position,home end
  end
- -- In the tutorial the next station is bought as soon as the last sale has paid for it.
- local nextStation=lesson(d)
- if nextStation and M.affordable(d,M.prices[nextStation]) then
+ -- In the tutorial the next pad comes as soon as the last sale has paid for it. Without any goods, but with money for
+ -- both, the hardware store comes first: that saves driving home and back.
+ local nextStation=M.lesson(d)
+ if nextStation and M.affordable(d,M.prices[nextStation]) and (M.hasGoods(d) or d.profile.money-M.prices[nextStation]<M.KEEP) then
   return "buildNext",nextStation,s.buttons[nextStation].Position,home
  end
  local ready,fill,work,carried,need
@@ -879,7 +918,11 @@ local function track(s)
 end
 local function sync(s)
  track(s)
- if s.rig and s.rig:GetAttribute("Rough") and M.used(s.data,"Rack")==0 then s.rig:SetAttribute("Rough",nil) end
+ if s.rig and s.rig:GetAttribute("Rough") then
+  -- Wood alone is a fresh start, too: the gift of the firm lies on the vehicle right after a sale.
+  local goods=M.sale(s.data)
+  if not goods or M.stage(goods)=="Holzpaket" then s.rig:SetAttribute("Rough",nil) end
+ end
  local p=s.player
  local profile=s.data.profile
  local load=M.load(s.data)
@@ -997,6 +1040,7 @@ local function transact(s,id)
  local fine=careful and M.sale(s.data)
  fine=fine and M.stage(fine)~="Holzpaket"
  s.data.smooth=careful
+ local first=id=="Dealer" and M.legacy(s.data).run==0 and not (s.data.progress.life or {}).sold
  local success,reason,payout,bonus=M.act(s.data,s.owner,id,time())
  -- One press at the dealer sells the whole load. Uncut wood only goes on its own.
  while success and id=="Dealer" do
@@ -1015,6 +1059,8 @@ local function transact(s,id)
  if markers[id] then
   construct(s,id)
   say(s.player,"unlocked",id)
+  local news=story(s.data,id)
+  if news then tell(s,news) end
  elseif M.running(s.data) and (id=="Saw" or id:match("Work$")) then awaitWork(s)
  elseif id=="SkipGuide" then
   say(s.player,"skipped")
@@ -1022,6 +1068,8 @@ local function transact(s,id)
  elseif id=="Dealer" then
   if bonus and s.data.progress.guide==6 then say(s.player,"guideDone") else say(s.player,if s.data.found then "masterSold" else "sold",payout,bonus,fine) end
   s.data.found=nil
+  if first and s.data.gift then tell(s,"storySale","storyWood") elseif first then tell(s,"storySale") elseif s.data.gift then tell(s,"storyWood") end
+  s.data.gift=nil
  elseif id=="MarketPay" then say(s.player,if s.data.found then "masterSold" else "sold",payout) s.data.found=nil
  elseif id=="MarketHand" then say(s.player,"handedOut")
  elseif id:match("^Price%u") then say(s.player,"priceSet")
@@ -1087,6 +1135,8 @@ language.OnServerEvent:Connect(function(p,code)
   s.data.profile.revision+=1
  end
  p:SetAttribute("WMLanguage",code)
+ -- The very first choice of a new save starts the opening flight. It is saved with the language, so it never comes again.
+ if s.first then s.first=nil if not s.data.started then p:SetAttribute("WMIntro",true) end end
  for _,rig in s.rigs do rig.Seat.DrivePrompt.ActionText=tr(s,"ride") end
  p:SetAttribute("WMLanguageConfirmed",true)
 end)
@@ -1153,6 +1203,7 @@ restartRemote.OnServerEvent:Connect(function(p,what,a,b)
  clearPlot(s)
  sync(s)
  say(p,"restarted")
+ if M.legacy(s.data).run==1 then tell(s,"storyRestart") end
  task.wait(.1)
  if sessions[p]==s and c and c==p.Character then c:PivotTo(pos(s.plot,-13.6,-16,1.2)) end
 end)
@@ -1186,6 +1237,9 @@ local function join(p)
  folder.Name="Business" folder.Parent=plot
  local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={},open={}}
  Visitors.clear(s)
+ -- A new save has neither a language nor a starter kit. Older saves without a language have the kit.
+ s.first=data.progress.language==nil and not data.started and data.count==0 and M.legacy(data).run==0 and not data.progress.life
+ if s.first then scout(p) end
  sessions[p]=s
  p:SetAttribute("WMLanguage",data.progress.language or L.detect(p.LocaleId))
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)

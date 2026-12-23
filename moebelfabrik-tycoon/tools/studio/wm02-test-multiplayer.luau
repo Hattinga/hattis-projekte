@@ -65,7 +65,7 @@ local function main()
  waitFor("both starter kits",function() return a.Business:FindFirstChild("Quad") and b.Business:FindFirstChild("Quad") end)
  home=a.Business.Quad:GetPivot()
  -- In the tutorial only the pad of the lesson is open, so both skip it.
- assert(not a.Business.BasePad:GetAttribute("WMOpen") and not b.Business.BasePad:GetAttribute("WMOpen"),"pads hidden in the tutorial")
+ assert(not a.Business.SandPad:GetAttribute("WMOpen") and not b.Business.SandPad:GetAttribute("WMOpen"),"pads hidden in the tutorial")
  send(p,"skip",a.Name) send(q,"skip",b.Name)
  waitFor("pads after the tutorial",function() return a.Business.BasePad:GetAttribute("WMOpen") and b.Business.BasePad:GetAttribute("WMOpen") end)
  move(q,a.Business.BasePad)
