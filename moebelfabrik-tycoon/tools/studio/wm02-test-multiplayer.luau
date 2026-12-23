@@ -43,6 +43,7 @@ local function main()
   return p.Character and p.Character.PrimaryPart and q.Character and q.Character.PrimaryPart
  end,90)
  task.wait(2)
+ -- Next to a pad, not on it: the client walks onto it by itself.
  local function move(player,pad)
   player.Character:PivotTo(pad.CFrame*CFrame.new(0,1.3,4))
   task.wait(3.5)
@@ -55,6 +56,7 @@ local function main()
  end
  ready(p,a)
  ready(q,b)
+ assert(not a.Business.StarterPad:FindFirstChildOfClass("ProximityPrompt"),"pads are no prompts")
  send(p,"StarterPad",a.Name)
  send(q,"StarterPad",b.Name)
  task.wait(1)
@@ -62,13 +64,17 @@ local function main()
  local home=nil
  waitFor("both starter kits",function() return a.Business:FindFirstChild("Quad") and b.Business:FindFirstChild("Quad") end)
  home=a.Business.Quad:GetPivot()
+ -- In the tutorial only the pad of the lesson is open, so both skip it.
+ assert(not a.Business.BasePad:GetAttribute("WMOpen") and not b.Business.BasePad:GetAttribute("WMOpen"),"pads hidden in the tutorial")
+ send(p,"skip",a.Name) send(q,"skip",b.Name)
+ waitFor("pads after the tutorial",function() return a.Business.BasePad:GetAttribute("WMOpen") and b.Business.BasePad:GetAttribute("WMOpen") end)
  move(q,a.Business.BasePad)
  send(q,"foreign",a.Name)
  assert(p:GetAttribute("WMMoney")==100 and q:GetAttribute("WMMoney")==100 and not a.Business:FindFirstChild("Base"))
  move(p,a.Business.BasePad)
  send(p,"BasePad",a.Name)
  waitFor("single debit",function() return p:GetAttribute("WMMoney")==85 end)
- assert(q:GetAttribute("WMMoney")==100 and b.Business.BasePad.ProximityPrompt.Enabled)
+ assert(q:GetAttribute("WMMoney")==100 and b.Business.BasePad:GetAttribute("WMOpen"))
  -- The wood of the starter kit goes to the own shelf, so the hands are free.
  assert(p:GetAttribute("WMHand")==2 and q:GetAttribute("WMHand")==2,"wood in the kit")
  move(q,b.Business.BasePad) send(q,"BasePad",b.Name)
@@ -210,6 +216,15 @@ local function press(pr)
  game.ReplicatedStorage.WMAction:FireServer(pr)
  task.wait(1.2)
 end
+-- Walks onto a pad and stays there, longer than one purchase takes.
+local function step(pad)
+ local root=p.Character.PrimaryPart
+ local function away() return ((root.Position-pad.Position)*Vector3.new(1,0,1)).Magnitude end
+ local t=os.clock()
+ repeat p.Character.Humanoid:MoveTo(pad.Position) task.wait(.1) until away()<1 or os.clock()-t>5
+ assert(away()<2.5,"did not reach the pad "..away())
+ task.wait(1.6)
+end
 local function act(id,name)
  if id=="leave" then game:GetService("StudioTestService"):LeaveTest() return end
  if id=="Take" or id=="Stow" then
@@ -218,11 +233,11 @@ local function act(id,name)
   task.wait(.65)
   shop:FireServer(id,version)
   task.wait(.45)
+ elseif id=="skip" then
+  game.ReplicatedStorage.WMSkipGuide:FireServer()
+  task.wait(.6)
  elseif id=="foreign" then
-  local pr=w[name]:WaitForChild("Business",5):WaitForChild("BasePad",5).ProximityPrompt
-  assert(not pr.Enabled,"foreign prompt active")
-  game.ReplicatedStorage.WMAction:FireServer(pr)
-  task.wait(1)
+  step(w[name]:WaitForChild("Business",5):WaitForChild("BasePad",5))
  elseif id:match("^seat ") then
   local pr=w[name].Business.Quad:WaitForChild(id:sub(6),5):FindFirstChildOfClass("ProximityPrompt")
   if pr.Enabled then pr:InputHoldBegin() task.wait(.2) pr:InputHoldEnd() end
@@ -244,6 +259,9 @@ local function act(id,name)
   task.wait(.55)
   shop:FireServer(if id=="LargeHand" then id else "Market",ticket)
   task.wait(.3)
+ elseif id:match("Pad$") then
+  assert(w[name].Business[id]:GetAttribute("WMOpen"),"pad closed")
+  step(w[name].Business[id])
  else
   press(w[name].Business[id].ProximityPrompt)
  end

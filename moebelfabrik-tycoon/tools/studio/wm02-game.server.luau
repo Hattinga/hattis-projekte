@@ -65,10 +65,10 @@ markers.TableLink={-15.7,0}
 markers.Office={-10.4,1.9}
 -- Second hall (R2-01). The line in there stands where the table line stands, moved by V.lines.
 for id,at in {H2Base={20,17},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2Back={20,36.9},H2Roof={20,27},H2Gate={15.6,21.5},H2Lights={20,23.5},
- ClosetIn={40.4,30.1},HallShelf={6.4,25},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={39.4,23.5},Lift={43.2,34.5},TruckBig={43,15.5},Office2={-10.4,1.9}} do markers[id]=at end
+ ClosetIn={40.4,30.1},HallShelf={6.4,26},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={39.4,23.5},Lift={43.2,34.5},TruckBig={43,15.5},Office2={-10.4,1.9}} do markers[id]=at end
 -- Third hall, central storage and docks (R3-01).
 for id,at in {H3Base={-23,17},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
- SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,25},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
+ SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,26},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
  ZBase={20,-12.2},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
 -- Fourth hall (R4-01): the third one moved by V.hall4.
 for from,to in {SofaIn="BedIn",VitrineIn="DresserIn",HallShelfB="HallShelfC",HirePorterB="HirePorterC",PorterJackB="PorterJackC"} do markers[to]=markers[from] end
@@ -220,6 +220,9 @@ local function part(parent,name,cf,size,solid)
  p.Size=size/.28 p.CFrame=cf p.Parent=parent
  return p
 end
+-- Purchases that follow each other on the same spot share one pad.
+local spots={}
+for id,at in markers do spots[id]=(if villa[id] then "V" else "")..at[1].."|"..at[2] end
 local function padAt(plot,id,z)
  local t=markers[id]
  if villa[id] then
@@ -229,8 +232,15 @@ local function padAt(plot,id,z)
   local only=RaycastParams.new()
   only.FilterType=Enum.RaycastFilterType.Include
   only.FilterDescendantsInstances={world.WMGround}
-  local hit=workspace:Raycast(cf.Position+Vector3.new(0,40,0),Vector3.new(0,-100,0),only)
-  return if hit then cf+Vector3.new(0,hit.Position.Y+(z+.12)/.28-cf.Y,0) else cf
+  local function ground(x,y)
+   local hit=workspace:Raycast((cf*CFrame.new(x,40,y)).Position,Vector3.new(0,-100,0),only)
+   return if hit then hit.Position else nil
+  end
+  -- Four points at the edge give the slope, so no side of the disc sinks into the grass.
+  local left,right,front,back,middle=ground(-2.6,0),ground(2.6,0),ground(0,-2.6),ground(0,2.6),ground(0,0)
+  if not (left and right and front and back and middle) then return cf end
+  local height=math.max(middle.Y,(left.Y+right.Y)*.5,(front.Y+back.Y)*.5)+(z+.02)/.28
+  return CFrame.fromMatrix(Vector3.new(cf.X,height,cf.Z),(right-left).Unit,(back-front):Cross(right-left).Unit)
  end
  return pos(plot,t[1],t[2],z)
 end
@@ -517,15 +527,49 @@ function construct(s,id)
  end
 end
 local outside={Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Dock1=true,Dock2=true,DriverTruck=true,KBase=true,VBase=true,VHouse=true,VGarden=true,VPool=true,VCar=true,Statue=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true}
-local function showButton(s,id,pr,enabled)
- local anchor=pr.Parent
- pr.Enabled=enabled
+-- Pads (X-08): standing on one for a moment buys it. The measures are used by the look in WM02Guide, too.
+local DISC,DWELL=2.95,.35
+local function over(at,spot)
+ local d=at-spot
+ return d.X*d.X+d.Z*d.Z<=DISC*DISC
+end
+-- Next station of the tutorial. Its pad is the only one until the tutorial is over.
+local function lesson(d)
+ local step=d.progress.guide
+ if not d.started or not step or step<1 or step>5 then return nil,false end
+ for i=2,step do
+  local id=M.order[i]
+  if not d.built[id] then return if M.available(d,id) then id else nil,true end
+ end
+ return nil,true
+end
+-- Open pads. Of several purchases on one spot only the cheapest is offered.
+local function offered(d)
+ local only,teaching=lesson(d)
+ if teaching then return if only then {[only]=true} else {} end
+ local first,list={},{}
+ for id in markers do
+  if not M.available(d,id) then continue end
+  local other=first[spots[id]]
+  local a,b=M.prices[id] or 0,other and M.prices[other] or 0
+  if not other or a<b or a==b and id<other then first[spots[id]]=id end
+ end
+ for _,id in first do list[id]=true end
+ return list
+end
+local function showButton(s,id,anchor,enabled)
+ if enabled then anchor:SetAttribute("WMReady",M.affordable(s.data,M.prices[id] or 0)) end
+ if (anchor:GetAttribute("WMOpen")==true)==enabled then return end
+ anchor:SetAttribute("WMOpen",enabled)
  local pad=anchor:FindFirstChild("Disc")
  if not enabled then
   if pad then pad:Destroy() end
   return
  end
- if pad then return end
+ -- A pad that appears under the player waits until he has stepped off.
+ local c=s.player.Character
+ local root=c and c:FindFirstChild("HumanoidRootPart")
+ if root and over(root.Position,anchor.Position) then s.block=anchor.Position end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
   elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]") or id:match("^K")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
@@ -575,21 +619,20 @@ end
 -- Next sensible step: goal key, icon, position and road destination.
 local function plan(s)
  local d=s.data
- if not d.started then return "getKit","Starter",s.buttons.Starter.Parent.Position end
+ if not d.started then return "getKit","Starter",s.buttons.Starter.Position end
  local home=s.plot.Name
  local busy=M.running(d)
  if busy then return "working",busy,stationAt(s,busy),home end
  local next=M.restart(d)
- if next and next.ready then return "restartReady","Gem",s.buttons.Starter.Parent.Position,home end
+ if next and next.ready then return "restartReady","Gem",s.buttons.Starter.Position,home end
  -- The villa stands outside of the yard, so its pad needs a guide once the money is there.
  for _,id in {"VBase","VHouse","VGarden","VPool","VCar","Statue"} do
-  if M.available(d,id) and d.profile.money>=M.prices[id] then return "buildNext",id,s.buttons[id].Parent.Position,home end
+  if s.open[id] and d.profile.money>=M.prices[id] then return "buildNext",id,s.buttons[id].Position,home end
  end
  -- In the tutorial the next station is bought as soon as the last sale has paid for it.
- local step=d.progress.guide
- local nextStation=if step and step>=2 and step<=5 then M.order[step] else nil
- if nextStation and not d.built[nextStation] and M.available(d,nextStation) and M.affordable(d,M.prices[nextStation]) then
-  return "buildNext",nextStation,s.buttons[nextStation].Parent.Position,home
+ local nextStation=lesson(d)
+ if nextStation and M.affordable(d,M.prices[nextStation]) then
+  return "buildNext",nextStation,s.buttons[nextStation].Position,home
  end
  local ready,fill,work,carried,need
  for i=#M.all,1,-1 do
@@ -862,7 +905,8 @@ local function sync(s)
  p:SetAttribute("WMVehicle",s.data.vehicle)
  p:SetAttribute("WMHandItems",items(s.data,"Hand"))
  p:SetAttribute("WMRackItems",items(s.data,"Rack"))
- for id,pr in s.buttons do showButton(s,id,pr,M.available(s.data,id)) end
+ s.open=offered(s.data)
+ for id,pad in s.buttons do showButton(s,id,pad,s.open[id]==true) end
  for id,pr in s.stations do
   local r=M.station(s.data,id,time())
   pr.Enabled=r~=nil
@@ -1079,7 +1123,8 @@ companyRemote.Parent=game.ReplicatedStorage
 -- New run: the plot becomes the empty site again, the prompts stay.
 local function clearPlot(s)
  local keep={[s.shelf.Parent]=true,[s.desk.Parent]=true,[s.orders.Parent]=true,[s.prices.Parent]=true}
- for _,list in {s.buttons,s.stations} do for _,pr in list do keep[pr.Parent]=true end end
+ for _,pad in s.buttons do keep[pad]=true end
+ for _,pr in s.stations do keep[pr.Parent]=true end
  for _,o in s.folder:GetChildren() do if not keep[o] then o:Destroy() end end
  for id in s.crew do s.player:SetAttribute("WMCrew"..id,nil) end
  s.lift=nil s.lift2=nil s.tags={} Visitors.clear(s)
@@ -1139,7 +1184,7 @@ local function join(p)
  p:SetAttribute("WMLoad",nil)
  local folder=Instance.new("Folder")
  folder.Name="Business" folder.Parent=plot
- local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={}}
+ local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={},open={}}
  Visitors.clear(s)
  sessions[p]=s
  p:SetAttribute("WMLanguage",data.progress.language or L.detect(p.LocaleId))
@@ -1155,16 +1200,10 @@ local function join(p)
  p.CharacterAdded:Connect(spawnAtPlot)
  if p.Character then task.spawn(spawnAtPlot,p.Character) end
  for action in markers do
-  local title=tr(s,action)
-  local buy=if action=="Starter" then tr(s,"claim") else tr(s,"build").." · $"..M.prices[action]
-  local pr=prompt(folder,action.."Pad",padAt(plot,action,.85),title,buy,10)
-  pr.Enabled=false
-  pr:SetAttribute("WMOwner",p.UserId)
-  pr:SetAttribute("WMPrice",M.prices[action] or 0)
-  s.buttons[action]=pr
-  bind(pr,function(owner)
-   if owner==p and near(p,pr) then transact(s,action) end
-  end)
+  local pad=part(folder,action.."Pad",padAt(plot,action,.85),Vector3.one*.1,false)
+  pad:SetAttribute("WMOwner",p.UserId)
+  pad:SetAttribute("WMPrice",M.prices[action] or 0)
+  s.buttons[action]=pad
  end
  for id,at in line do
   local pr=prompt(folder,if id=="Saw" then "Work" else "Work"..id,pos(plot,at.x,at.y,1.2),tr(s,if id=="Saw" then "bench" else id),"",10)
@@ -1205,6 +1244,33 @@ local function join(p)
  sync(s)
  if M.running(data) then awaitWork(s) end
 end
+-- Buys what the owner stands on. Each step on a pad counts once: after a purchase, a refusal, a ride or a spawn he has to step off first.
+local function step(s)
+ local c=s.player.Character
+ local root=c and c:FindFirstChild("HumanoidRootPart")
+ local hum=c and c:FindFirstChildOfClass("Humanoid")
+ if not root or not hum or hum.Health<=0 then s.fresh=true s.on=nil return end
+ local at=root.Position
+ if s.block then
+  if over(at,s.block) then return end
+  s.block=nil
+ end
+ local id
+ for key in s.open do
+  local spot=s.buttons[key].Position
+  if over(at,spot) and math.abs(at.Y-spot.Y)<3.5 then id=key break end
+ end
+ local free=not hum.SeatPart and not hum.Sit and not root.Anchored
+ if id and (s.fresh or not free) then s.block=s.buttons[id].Position id=nil end
+ s.fresh=not free
+ if s.on~=id then s.on=id s.since=os.clock() return end
+ if not id or os.clock()-s.since<DWELL or os.clock()<(s.cooldown or 0) then return end
+ s.block=s.buttons[id].Position s.on=nil
+ transact(s,id)
+end
+task.spawn(function()
+ while task.wait(.1) do for _,s in sessions do task.spawn(step,s) end end
+end)
 local tradeRemote=Instance.new("RemoteEvent")
 tradeRemote.Name="WMTrade"
 tradeRemote.OnServerEvent:Connect(function(p,id)

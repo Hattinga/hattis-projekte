@@ -36,6 +36,8 @@
 
 **[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
 
+**[X-08](../evidence/X08.md) eingebaut** (Version 339). Bodenknöpfe kaufen beim Draufstehen, das Tutorial führt mit Pfeilen am Boden und über dem Ziel. Offen: Test mit zwei Clients und echtes Handy.
+
 **Speicherfehler behoben** (Version 323). Ältere Spielstände flogen nach 30 Sekunden Stillstand raus. [Nachweis](../evidence/QA01.md#ältere-spielstände)
 
 - [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
