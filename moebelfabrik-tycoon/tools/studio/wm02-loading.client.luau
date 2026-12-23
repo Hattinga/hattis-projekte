@@ -17,98 +17,313 @@ task.spawn(function()
  game:GetService("ContentProvider"):PreloadAsync(list)
 end)
 local function t(key) return L.text(player:GetAttribute("WMLanguage") or L.detect(player.LocaleId),key) end
-local gui=Instance.new("ScreenGui")
-gui.AutoLocalize=false
-gui.Name="WerkLoading"
-gui.ResetOnSpawn=false
-gui.IgnoreGuiInset=true
-gui.DisplayOrder=500
-gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+-- The picture fills the whole screen, the empty second gui only measures the notch and the rounded corners.
+local function screen(name,insets)
+ local g=Instance.new("ScreenGui")
+ g.AutoLocalize=false
+ g.Name=name
+ g.ResetOnSpawn=false
+ g.ScreenInsets=insets
+ g.ClipToDeviceSafeArea=false
+ g.DisplayOrder=500
+ g.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+ return g
+end
+local gui=screen("WerkLoading",Enum.ScreenInsets.None)
+local safe=screen("WerkLoadingSafe",Enum.ScreenInsets.DeviceSafeInsets)
 local rgb=Color3.fromHex
-local function rect(parent,x,y,w,h,color,kind)
+local function rect(parent,x,y,w,h,color,radius,kind)
  local f=Instance.new(kind or "Frame")
  f.BorderSizePixel=0
- f.BackgroundColor3=rgb(color)
+ if color then f.BackgroundColor3=rgb(color) else f.BackgroundTransparency=1 end
  f.Position=UDim2.fromOffset(x,y)
  f.Size=UDim2.fromOffset(w,h)
+ if radius then Instance.new("UICorner",f).CornerRadius=UDim.new(0,radius) end
  f.Parent=parent
  return f
 end
-local function round(f,n)
- local u=Instance.new("UICorner")
- u.CornerRadius=UDim.new(0,n)
- u.Parent=f
-end
-local bg=rect(gui,0,0,1,1,"102840")
-bg.Size=UDim2.fromScale(1,1)
-bg.Active=true
-local grad=Instance.new("UIGradient")
-grad.Color=ColorSequence.new(rgb("FFFFFF"),rgb("6590B8"))
-grad.Rotation=75
-grad.Parent=bg
-local center=rect(bg,0,0,540,470,"102840")
-center.BackgroundTransparency=1
-center.AnchorPoint=Vector2.one*.5
-center.Position=UDim2.fromScale(.5,.5)
-local scale=Instance.new("UIScale",center)
-local function resize()
- local size=gui.AbsoluteSize
- scale.Scale=math.min(1.25,(size.X-18)/540,(size.Y-28)/470)
-end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
-resize()
-local function label(y,h,msg,size,color)
- local l=rect(center,0,y,540,h,"102840","TextLabel")
- l.BackgroundTransparency=1
+local function label(parent,x,y,w,h,msg,size,color,align,font)
+ local l=rect(parent,x,y,w,h,nil,nil,"TextLabel")
  l.Text=msg
- l.Font=Enum.Font.GothamBold
- l.TextColor3=rgb(color)
+ l.Font=font or Enum.Font.GothamBold
  l.TextSize=size
+ l.TextColor3=rgb(color)
+ l.TextXAlignment=align or Enum.TextXAlignment.Center
  return l
 end
--- A skyline, sawtooth workshop and a stack of timber drawn entirely with UI.
-round(rect(center,316,10,106,106,"FFBD56"),60)
-for i,h in {30,56,48,90,68,34,44,72,48,36,55,78,40,67,36} do
- rect(center,25+i*29,145-h,25,h,"2D536E")
+local LEFT,RIGHT=Enum.TextXAlignment.Left,Enum.TextXAlignment.Right
+local PANEL=158
+local root=rect(gui,0,0,0,0,"FFFFFF")
+root.Active=true
+local grad=Instance.new("UIGradient",root)
+grad.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("2583E6")),ColorSequenceKeypoint.new(.6,rgb("8FD0FF")),ColorSequenceKeypoint.new(1,rgb("DDF4FF"))})
+grad.Rotation=90
+local scale=Instance.new("UIScale",root)
+
+-- The factory, drawn entirely with UI. Zero is the middle of the belt, up is negative.
+local scene=rect(root,0,0,0,0)
+local zoom=Instance.new("UIScale",scene)
+local function disc(x,y,d,color,clear)
+ local f=rect(scene,x-d/2,y-d/2,d,d,color,d/2)
+ f.BackgroundTransparency=clear or 0
+ return f
 end
-rect(center,119,38,19,104,"7096AD")
-rect(center,116,32,25,9,"A3C9D7")
-rect(center,99,94,340,65,"E7F1EB")
-for i=0,2 do
- local x=99+i*112
- rect(center,x,77,112,22,"E7F1EB")
- rect(center,x,66,114,13,"4183F8").Rotation=-10
- rect(center,x+9,84,95,13,"284C62")
- for j=1,3 do rect(center,x+9+j*23,84,3,13,"A3C9D7") end
+disc(360,-250,190,"FFF3C4",.65)
+disc(360,-250,130,"FFE08A")
+local clouds={}
+for i,c in {{-470,-265,1},{560,-185,.8},{-690,-190,.7}} do
+ local k=c[3]
+ local g=rect(scene,c[1],c[2],0,0)
+ for _,p in {{0,0,130,34},{20,-24,56,56},{63,-13,42,42}} do rect(g,p[1]*k,p[2]*k,p[3]*k,p[4]*k,"FFFFFF",math.min(p[3],p[4])*k/2).BackgroundTransparency=.08 end
+ clouds[i]={g,c[1],c[2]}
 end
-for i=0,3 do rect(center,115+38*i,114,30,31,"4183F8") end
-rect(center,301,108,116,51,"193852")
-for i=0,2 do rect(center,311,146-i*12,95,9,"F4B85A") end
-round(rect(center,28,158,484,5,"9EBBC4"),3)
-label(178,72,"WERKSTÜCK",62,"FFFAEE")
-label(245,30,t("factory"),17,"FFBF50")
-local track=rect(center,48,308,444,10,"294A67")
-round(track,5)
-local fill=rect(track,0,0,10,10,"5195FF")
-round(fill,5)
-local status=label(326,38,"",19,"E2ECF3")
-local skip=rect(center,150,390,240,64,"244D71","TextButton")
-round(skip,14)
+disc(-620,330,860,"8CD05F") disc(640,400,960,"8CD05F") disc(-250,480,1160,"6DBE4B") disc(330,560,1300,"5FB145")
+for _,c in {{-545,-30,1},{-625,-14,1.25},{-480,-10,.8},{520,-22,1.1},{600,-8,.85},{690,-16,1.2}} do
+ local x,y,k=table.unpack(c)
+ rect(scene,x-5*k,y-40*k,10*k,70*k,"8A5A38",3)
+ disc(x,y-62*k,66*k,"2F8F4E")
+ disc(x-12*k,y-72*k,36*k,"47AB5F")
+end
+local smoke={}
+for i=1,4 do smoke[i]=rect(scene,0,0,20,20,"FFFFFF",40) end
+rect(scene,-334,-250,32,110,"C9573F",3)
+rect(scene,-340,-258,44,14,"A9432F",4)
+rect(scene,-334,-222,32,10,"F4EFE2")
+-- Sawtooth roof: turned slabs whose lower half lies behind the wall.
+local w,h=160*math.cos(math.rad(22)),160*math.sin(math.rad(22))
+for i=0,4 do
+ local tooth=rect(scene,-320+160*i-w/2,-168-h/2,w,h,"17897B")
+ tooth.Rotation=-22
+ rect(tooth,w-13,8,8,h-14,"BFE9FF",2)
+end
+rect(scene,-400,-176,800,176,"F6F0E1")
+rect(scene,-410,-178,820,20,"1FA592",4)
+rect(scene,-376,-146,752,146,"1D3A58",6)
+for i=0,3 do
+ rect(scene,-301.5+i*200,-146,3,16,"0D1F35")
+ rect(scene,-320+i*200,-131,40,8,"FFD27A",4)
+end
+for i=0,8 do rect(scene,-362+i*82,-112,66,34,"2C5478",4) end
+rect(scene,-1000,0,2000,17,"0D1F35")
+rect(scene,-1000,2,2000,5,"3B5A7D")
+local tread=rect(scene,0,0,0,0)
+for x=-960,960,60 do rect(tread,x,2,5,5,"0D1F35") end
+-- Goods on the belt: boards, the piece in wood, the painted piece, the carton. They change inside the machines.
+local WOOD,GAP,COUNT,SPEED=rgb("E7B36A"),160,9,70
+local paints={rgb("FF5A52"),rgb("19B8A6"),rgb("FFBF50"),rgb("C75BE0")}
+local kinds={
+ {{-26,-50,52,9},{-22,-41,7,41},{15,-41,7,41},{-15,-22,30,5}},
+ {{-24,-34,48,8},{-24,-74,7,74},{17,-26,7,26},{-24,-74,30,8},{-24,-58,24,6}},
+ {{-38,-46,76,9},{-32,-37,8,37},{24,-37,8,37},{-24,-34,48,6}},
+}
+local goods={}
+for i=1,COUNT do
+ local g=rect(scene,0,0,0,0)
+ local boards,piece,box=rect(g,0,0,0,0),rect(g,0,0,0,0),rect(g,0,0,0,0)
+ for k=0,2 do rect(boards,-34+k*3,-9-k*9,64,7,if k==1 then "D79C50" else "E7B36A",2) end
+ local parts={}
+ for _,r in kinds[(i-1)%3+1] do table.insert(parts,rect(piece,r[1],r[2],r[3],r[4],"E7B36A",2)) end
+ rect(box,-30,-50,60,50,"D9A066",3)
+ rect(box,-6,-50,12,50,"C48747")
+ rect(box,8,-22,14,10,"FFFCF1",2)
+ goods[i]={at=g,boards=boards,piece=piece,box=box,parts=parts,paint=paints[(i-1)%4+1]}
+end
+local machines={}
+for i,color in {"2B66E0","19B877","F28B19"} do
+ local m=rect(scene,0,0,0,0)
+ rect(m,-50,-104,100,104,color,10)
+ rect(m,-50,-104,100,16,"FFFFFF",8).BackgroundTransparency=.78
+ rect(m,-38,-82,76,44,"0D1F35",8)
+ rect(m,-58,-12,116,12,"0D1F35",4)
+ rect(m,30,-118,14,16,"142B47",3)
+ machines[i]={at=m,lamp=rect(m,31,-126,12,12,"FF8A3C",6),parts={}}
+end
+local saw,paint,pack=machines[1],machines[2],machines[3]
+for i=1,3 do saw.parts[i]=rect(saw.at,-17,-77,34,34,"C9D6E4",3) end
+rect(saw.at,-5,-65,10,10,"2B66E0",5)
+for i=1,4 do
+ local p=rect(paint.at,-47.5+i*16.5,-56,12,12,"FFFFFF",3)
+ p.BackgroundColor3=paints[i]
+ paint.parts[i]=p
+end
+rect(pack.at,-20,-62,40,18,"D9A066",3)
+pack.parts[1]=rect(pack.at,-24,-80,48,7,"C9D6E4",2)
+pack.parts[2]=rect(pack.at,-3,-82,6,8,"C9D6E4")
+
+-- Below the belt: state, progress, tip and the way out.
+local panel=rect(root,0,0,0,PANEL,"142B47")
+local content=rect(panel,0,0,0,PANEL)
+local status=label(content,0,10,0,24,"",20,"FFFCF1",LEFT)
+local percent=label(content,0,10,90,24,"0 %",20,"FFBF50",RIGHT)
+local track=rect(content,0,38,0,14,"0D1F35",7)
+local fill=rect(track,2,2,0,10,"FFFFFF",5)
+local shine=Instance.new("UIGradient",fill)
+shine.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("FF9A2E")),ColorSequenceKeypoint.new(.5,rgb("FFE2A6")),ColorSequenceKeypoint.new(1,rgb("FF9A2E"))})
+local badge=rect(content,0,78,34,34,"FFBF50",17)
+label(badge,0,0,34,34,"!",25,"142B47",nil,Enum.Font.GothamBlack)
+local tip=label(content,46,62,0,66,"",21,"DCE8F4",LEFT)
+tip.TextWrapped=true
+local skip=rect(content,0,62,170,66,"24476F",14,"TextButton")
 skip.Font=Enum.Font.GothamBold
-skip.TextColor3=rgb("FFFFFF")
-skip.TextSize=22
-skip.Text=t("skip").."  ›"
+skip.TextColor3=rgb("FFFCF1")
+skip.TextSize=20
+local skipEdge=Instance.new("UIStroke",skip)
+skipEdge.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+skipEdge.Color=rgb("4A6E9A")
+skipEdge.Thickness=2
+
+local title=rect(root,0,0,0,0)
+local names,strokes={},{}
+for i,color in {"142B47","FFFCF1"} do
+ local l=label(title,0,if i==1 then 5 else 0,0,0,"",60,color,nil,Enum.Font.GothamBlack)
+ local s=Instance.new("UIStroke",l)
+ s.Color=rgb("142B47")
+ s.LineJoinMode=Enum.LineJoinMode.Round
+ names[i]=l strokes[i]=s
+end
+local plates={rect(title,-105,0,210,46,"142B47",12),rect(title,-105,0,210,46,"FFBF50",12)}
+for _,p in plates do p.Rotation=-3 end
+label(plates[2],0,0,210,46,"TYCOON",40,"142B47",nil,Enum.Font.GothamBlack)
+
+-- Everything is laid out in a picture at least 540 high and 600 wide, then scaled to the screen.
+local barWidth,spacing=0,260
+local function layout()
+ local size=gui.AbsoluteSize
+ if size.X<1 or size.Y<1 then return end
+ local s=math.min(size.Y/540,size.X/600,1.6)
+ local W,H=size.X/s,size.Y/s
+ local from,to=safe.AbsolutePosition-gui.AbsolutePosition,safe.AbsolutePosition+safe.AbsoluteSize-gui.AbsolutePosition
+ local left,right=math.max(0,from.X/s),math.max(0,W-to.X/s)
+ local top,bottom=math.max(0,from.Y/s),math.max(0,H-to.Y/s)
+ if safe.AbsoluteSize.X<1 then left,right,top,bottom=0,0,0,0 end
+ local below=PANEL+bottom
+ scale.Scale=s
+ root.Size=UDim2.fromOffset(W,H)
+ local z=math.clamp(math.min((H-below-160)/240,W/900),1,1.7)
+ zoom.Scale=z
+ scene.Position=UDim2.fromOffset(W/2,H-below)
+ spacing=math.min(260,W/z*.31)
+ panel.Position=UDim2.fromOffset(0,H-below+16*z)
+ panel.Size=UDim2.fromOffset(W,below)
+ local inner=math.min(W-2*math.max(left,right)-48,900)
+ content.Position=UDim2.fromOffset((W-inner)/2,0)
+ content.Size=UDim2.fromOffset(inner,PANEL)
+ status.Size=UDim2.fromOffset(inner-90,24)
+ percent.Position=UDim2.fromOffset(inner-90,10)
+ track.Size=UDim2.fromOffset(inner,14)
+ barWidth=inner-4
+ tip.Size=UDim2.fromOffset(inner-236,66)
+ skip.Position=UDim2.fromOffset(inner-170,62)
+ local two=W<760 and H>640
+ local tall,wide=if two then 148 else 72,math.min(W-30,840)
+ title.Position=UDim2.fromOffset(W/2,math.max(top+8,(H-below-250*z-tall-44)/2))
+ for i,l in names do
+  l.Text=if two then "FURNITURE\nFACTORY" else "FURNITURE FACTORY"
+  l.TextSize=if two then 84 else wide/11.1
+  l.Position=UDim2.fromOffset(-wide/2,if i==1 then 5 else 0)
+  l.Size=UDim2.fromOffset(wide,tall)
+  -- Strokes are measured in pixels of the screen.
+  strokes[i].Thickness=5*s
+ end
+ plates[1].Position=UDim2.fromOffset(-105,tall+1)
+ plates[2].Position=UDim2.fromOffset(-105,tall-3)
+end
+for _,g in {gui,safe} do
+ g:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+ g:GetPropertyChangedSignal("AbsolutePosition"):Connect(layout)
+end
+
+local start=os.clock()
+local tween=game:GetService("TweenService")
+local input=game:GetService("UserInputService")
 local closed=false
+local phase,since,shown=1,start,0
+local waited=0
+local motion=run.PreRender:Connect(function(dt)
+ -- Thirty pictures a second are enough, the phone is busy loading.
+ waited+=dt
+ if waited<.03 then return end
+ dt=waited waited=0
+ local now=os.clock()-start
+ -- Every finished step counts a quarter. Within a step the bar only creeps on, so it never looks stuck.
+ local goal=if phase>=5 then 1 else (phase-1+.8*(1-math.exp((since-os.clock())/5)))/4
+ shown+=(goal-shown)*math.min(1,dt*(if phase>=5 then 14 else 5))
+ fill.Size=UDim2.fromOffset(math.max(10,barWidth*shown),10)
+ percent.Text=math.round(shown*100).." %"
+ shine.Offset=Vector2.new(now*.7%2-1,0)
+ for i,c in clouds do c[1].Position=UDim2.fromOffset(c[2]+30*math.sin(now*.12+i),c[3]) end
+ for i,p in smoke do
+  local f=(now*.35+i/4)%1
+  local d=20+f*34
+  p.Size=UDim2.fromOffset(d,d)
+  p.Position=UDim2.fromOffset(-318+f*46-d/2,-262-f*62-d/2)
+  p.BackgroundTransparency=.15+.85*f
+ end
+ tread.Position=UDim2.fromOffset(now*SPEED%60,0)
+ for i,g in goods do
+  local x=(now*SPEED+i*GAP)%(COUNT*GAP)-COUNT*GAP/2
+  g.at.Position=UDim2.fromOffset(x,0)
+  local stage=if x<-spacing then 1 elseif x<0 then 2 elseif x<spacing then 3 else 4
+  if stage~=g.stage then
+   g.stage=stage
+   g.boards.Visible=stage==1
+   g.piece.Visible=stage==2 or stage==3
+   g.box.Visible=stage==4
+   for _,p in g.parts do p.BackgroundColor3=if stage==3 then g.paint else WOOD end
+  end
+ end
+ for i,m in machines do
+  m.at.Position=UDim2.fromOffset((i-2)*spacing,.8*math.sin(now*22+i))
+  m.lamp.BackgroundColor3=if math.sin(now*8+i*2)>0 then rgb("FFE08A") else rgb("FF8A3C")
+ end
+ for i,p in saw.parts do p.Rotation=(i-1)*30+now*400%360 end
+ for i,p in paint.parts do
+  local tall=12+10*(1+math.sin(now*4+i*1.6))
+  p.Size=UDim2.fromOffset(12,tall)
+  p.Position=UDim2.fromOffset(-47.5+i*16.5,-44-tall)
+ end
+ local press=8*(1+math.sin(now*5))
+ pack.parts[1].Position=UDim2.fromOffset(-24,-80+press)
+ pack.parts[2].Size=UDim2.fromOffset(6,8+press)
+end)
 local function close()
  if closed then return end
  closed=true
- gui:Destroy()
+ root.Active=false
+ skip.Interactable=false
+ -- The picture slides up and shows the yard behind it.
+ local out=tween:Create(root,TweenInfo.new(.35,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.fromScale(0,-1.05)})
+ out.Completed:Once(function()
+  motion:Disconnect()
+  gui:Destroy()
+  safe:Destroy()
+ end)
+ out:Play()
 end
 skip.Activated:Connect(close)
+safe.Parent=pg
 gui.Parent=pg
+layout()
 first:RemoveDefaultLoadingScreen()
-local start=os.clock()
-local tween=game:GetService("TweenService")
+-- Short tips in random order. The names of the keys follow the device.
+task.spawn(function()
+ local tips={"tipPad","tipSprint","tipLoad","tipDrive","tipRefine","tipMaster","tipFriends"}
+ Random.new():Shuffle(tips)
+ local index=0
+ while not closed do
+  index=index%#tips+1
+  local key=tips[index]
+  if key=="tipSprint" or key=="tipLoad" then
+   local kind=input.PreferredInput
+   key..=if kind==Enum.PreferredInput.Touch then "Touch" elseif kind==Enum.PreferredInput.Gamepad then "Pad" else "Key"
+  end
+  tip.Text=t(key)
+  tween:Create(tip,TweenInfo.new(.3),{TextTransparency=0}):Play()
+  task.wait(5)
+  tween:Create(tip,TweenInfo.new(.25),{TextTransparency=1}):Play()
+  task.wait(.27)
+ end
+end)
 local last=0
 local function step()
  if not game:IsLoaded() then return 1,t("map") end
@@ -133,13 +348,11 @@ local function step()
  return 5,t("plot").." "..name.." · "..t("Ready")
 end
 while not closed do
- local phase,msg=step()
- if phase~=last then
-  last=phase
-  tween:Create(fill,TweenInfo.new(.24),{Size=UDim2.fromScale(phase/5,1)}):Play()
- end
+ local now,msg=step()
+ if now~=last then last=now phase=now since=os.clock() end
  local elapsed=os.clock()-start
  status.Text=msg..(phase<5 and string.rep(".",1+math.floor(elapsed*2)%3) or "")
+ skip.Text=t("skip").."  ›"
  if phase==5 and elapsed>1.6 then task.wait(.25) close() break end
  if elapsed>(if player:GetAttribute("WMLoad") then 130 else 30) then close() break end
  task.wait(.1)

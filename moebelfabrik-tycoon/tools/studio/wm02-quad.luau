@@ -1,6 +1,7 @@
 -- WM-02: vehicles and visible goods. Reuses the physical chassis and steerable axles, parked until the owner sits.
 local templates=game.ServerStorage.WM02Templates
 local M=require(script.Parent.Economy)
+local R=require(game.ReplicatedFirst.WMRigs)
 local V={}
 -- Stage to template. Stools, cartons and supplies stand on their base, one per unit.
 local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap",
@@ -227,11 +228,20 @@ local function mateSeat(player,rig,kind)
  end)
  seat.Parent=rig
 end
+-- Who simulates the vehicle, nil is the server. Every moving part belongs to it.
+function V.own(rig,player)
+ for _,p in rig:GetChildren() do
+  if p:IsA("BasePart") and (p.Name=="Chassis" or p.Name:find("^Wheel") or p.Name:find("^Knuckle") or p.Name:find("^Hub")) and p:CanSetNetworkOwnership() then
+   p:SetNetworkOwner(player)
+  end
+ end
+end
 function V.spawn(player,plot,parent,kind)
  -- Pickup and van are complete templates, the ATV gets the art of its plot.
  local rig=(if kind=="Quad" then templates.Rig else templates["Rig"..kind]):Clone()
  rig.Name=kind
  rig:SetAttribute("Owner",player.UserId)
+ R.build(rig,kind)
  local seat=rig.Seat
  local chassis=rig.Chassis
  for _,p in rig:GetDescendants() do
@@ -288,11 +298,7 @@ function V.spawn(player,plot,parent,kind)
     p.Anchored=value
    end
   end
-  if not value then
-   for _,p in {chassis,rig.WheelFL,rig.WheelFR,rig.WheelRL,rig.WheelRR} do
-    if p:CanSetNetworkOwnership() then p:SetNetworkOwner(player) end
-   end
-  end
+  if not value then V.own(rig,player) end
  end
  local driver
  seat:GetPropertyChangedSignal("Occupant"):Connect(function()
@@ -310,7 +316,12 @@ function V.spawn(player,plot,parent,kind)
  -- A hard hit takes away speed much faster than the brakes can. top follows the speed at the rate of hard braking.
  -- A device that hangs looks the same, but its vehicle is back at full speed at once. low follows the speed at the
  -- rate of hard pulling away, so a hit only counts when the speed does not jump back for a moment.
+ -- After a gap in the connection the new speed may be lower by all the braking since the last one: idle is that time.
+ -- The normal tenth of a second between two updates does not count.
  local top,low,since=0,0,nil
+ local idle,move,spin=0,nil,nil
+ -- The driver's device decides about the speed. Far above the top speed the server takes the vehicle over and stops it.
+ local fast,held=0,nil
  local function hit()
   since=nil
   rig:SetAttribute("Hit",(rig:GetAttribute("Hit") or 0)+1)
@@ -318,12 +329,28 @@ function V.spawn(player,plot,parent,kind)
  local connection=game:GetService("RunService").Heartbeat:Connect(function(dt)
   if not seat.Occupant then
    if since then hit() end
-   top=0
+   top=0 idle=0 fast=0 held=nil
    return
   end
-  V.drive(rig,seat.ThrottleFloat,seat.SteerFloat)
-  local speed=(chassis.AssemblyLinearVelocity*Vector3.new(1,0,1)).Magnitude
-  top=math.max(speed,top-V.BRAKE*dt)
+  local v,turn=chassis.AssemblyLinearVelocity,chassis.AssemblyAngularVelocity
+  local speed=(v*Vector3.new(1,0,1)).Magnitude
+  if held then
+   if time()>held then held=nil V.own(rig,player) end
+  else
+   fast=if speed>rig:GetAttribute("Top")*1.5+15 then fast+dt else 0
+   if fast>.75 then
+    fast=0 held=time()+2
+    V.own(rig,nil)
+    for _,p in rig:GetChildren() do if p:IsA("BasePart") then p.AssemblyLinearVelocity=Vector3.zero p.AssemblyAngularVelocity=Vector3.zero end end
+   end
+  end
+  if speed>1 and v==move and turn==spin then
+   idle=math.min(idle+dt,1)
+   top=math.max(speed,top-V.BRAKE*dt)
+  else
+   top=math.max(speed,top-V.BRAKE*(dt+math.max(0,idle-.1)))
+   idle=0 move=v spin=turn
+  end
   if since then
    low=math.min(speed,low+V.PULL*dt)
    if speed-low>V.HIT then since=nil top=speed
@@ -335,19 +362,10 @@ function V.spawn(player,plot,parent,kind)
  rig.Destroying:Connect(function() connection:Disconnect() end)
  return rig
 end
-V.BRAKE,V.PULL,V.HIT,V.WAIT=60,40,18,1.2
-function V.drive(rig,throttle,steer)
- local joints=rig.Constraints
- local speed=rig.Seat.AssemblyLinearVelocity.Magnitude
- local turn=math.clamp(math.abs(steer),0,1)
- -- Same road speed for every wheel size, heavier vehicles are a little slower.
- local radius=rig:GetAttribute("Radius") or 1
- local limit=((rig:GetAttribute("Top") or 48)-22*math.min(1,turn*2))/radius
- local spin=-throttle*(if throttle>=0 then limit else 10/radius)
- local angle=-steer*(rig:GetAttribute("Steer") or 32)/(1+1.6*(speed/40)^2)
- joints.DriveRL.AngularVelocity=spin joints.DriveRR.AngularVelocity=spin
- joints.SteerFL.TargetAngle=angle joints.SteerFR.TargetAngle=angle
-end
+-- Brakes reach 75, a slide across about 105. The quad pulls away with 46.
+V.BRAKE,V.PULL,V.HIT,V.WAIT=110,70,18,2
+-- A player's vehicle is driven by WM02Drive on his device. This is for tests that drive on the server.
+V.drive,V.lock=R.drive,R.lock
 -- Height of a package on the truck in metres. The upper layer rests on what lies below it.
 local heights={}
 local function tall(b,width)

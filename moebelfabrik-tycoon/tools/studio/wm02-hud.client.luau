@@ -632,6 +632,70 @@ RunService.PreRender:Connect(function()
  end
 end)
 
+-- Speedometer: only for whoever drives. 1 stud is 0.28 m.
+do
+ local FULL,COUNT=80,21
+ local dial=block(gui,"Speed",0,0,108,108,ink,54)
+ dial.AnchorPoint=Vector2.one
+ dial.Visible=false
+ outline(dial,line,2)
+ local dialScale=Instance.new("UIScale",dial)
+ block(dial,"Disc",22,22,64,64,deep,32)
+ local ticks={}
+ for i=1,COUNT do
+  local angle=-125+250*(i-1)/(COUNT-1)
+  local a=math.rad(angle)
+  local mark=block(dial,"Tick",54+43*math.sin(a),54-43*math.cos(a),4,if i%5==1 then 13 else 9,line,2)
+  mark.AnchorPoint=Vector2.one*.5
+  mark.Rotation=angle
+  ticks[i]=mark
+ end
+ local number=label(dial,"Number",24,34,60,32,28,ivory,center)
+ local unit=label(dial,"Unit",34,66,40,13,11,mute,center)
+ unit.Text="km/h"
+ local shown,lit,clock=0,0,0
+ -- Bottom right. On touch above the jump button, which has another size on a tablet.
+ local function put()
+  local size=gui.AbsoluteSize
+  local s=if low() then .85 else 1
+  dialScale.Scale=s
+  local x,y=size.X-14,size.Y-14
+  if input.PreferredInput==Enum.PreferredInput.Touch then
+   local small=math.min(size.X,size.Y)<=500
+   local touch=player.PlayerGui:FindFirstChild("TouchGui")
+   local jump=touch and touch:FindFirstChild("JumpButton",true)
+   local top=if jump then jump.AbsolutePosition.Y-gui.AbsolutePosition.Y else size.Y-(if small then 90 else 210)
+   local middle=if jump then jump.AbsolutePosition.X-gui.AbsolutePosition.X+jump.AbsoluteSize.X*.5 else size.X-(if small then 60 else 110)
+   x,y=math.min(size.X-8,middle+54*s),top-8
+   -- A very small phone has the road guide there: go beside the jump button.
+   if compass.Visible and compass.AbsolutePosition.X+compass.AbsoluteSize.X>gui.AbsolutePosition.X+x-108*s and y-108*s<compass.AbsolutePosition.Y-gui.AbsolutePosition.Y+compass.AbsoluteSize.Y then
+    x,y=middle-(if small then 45 else 70),size.Y-10
+   end
+  end
+  dial.Position=UDim2.fromOffset(x,y)
+ end
+ RunService.Heartbeat:Connect(function(dt)
+  clock+=dt
+  if clock<1/15 then return end
+  clock=0
+  local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+  local seat=hum and hum.SeatPart
+  local on=seat~=nil and seat:IsA("VehicleSeat") and not modal()
+  if not on then dial.Visible=false shown=0 return end
+  put()
+  local speed=seat.AssemblyLinearVelocity.Magnitude*.28*3.6
+  shown+=(speed-shown)*.45
+  if shown<.5 then shown=0 end
+  number.Text=tostring(math.round(shown))
+  local n=math.clamp(math.round(shown/FULL*COUNT),0,COUNT)
+  if n~=lit then
+   for i=math.min(n,lit)+1,math.max(n,lit) do ticks[i].BackgroundColor3=if i>n then line elseif i>17 then red elseif i>11 then amber else green end
+   lit=n
+  end
+  dial.Visible=true
+ end)
+end
+
 -- Hardware store: one card per product, two sizes, delivery to the hands or the parked ATV
 shop=block(gui,"Shop",0,0,624,322,ink,20)
 shop.AnchorPoint=Vector2.one*.5
@@ -765,6 +829,45 @@ for i,id in {"Stow","Take"} do
  if id=="Stow" then moveIcon=head end
  moves[id]=label(b,"Text",50,8,120,32,15,ivory)
  b.Activated:Connect(function() request(id) end)
+end
+-- The same two moves with one key. It keeps its direction while more goods fit, so unloading does not flip back.
+do
+ local KEY,PAD=Enum.KeyCode.R,Enum.KeyCode.ButtonY
+ local badges={}
+ for id in moves do
+  local b=label(extras[id],"Key",174,9,30,30,16,ink,center)
+  b.BackgroundColor3=amber
+  b.BackgroundTransparency=0
+  b.Text=KEY.Name
+  Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
+  badges[id]={b,icon(b,"Pad",3,3,24)}
+ end
+ local way,last,lastAt=nil,nil,0
+ local function draw()
+  local stow,take=extras.Stow.Visible,extras.Take.Visible
+  if not (stow and way=="Stow" or take and way=="Take") then way=if stow then "Stow" elseif take then "Take" else nil end
+  local kind=input.PreferredInput
+  local touch,pad=kind==Enum.PreferredInput.Touch,kind==Enum.PreferredInput.Gamepad
+  for id,b in badges do
+   local on=id==way and not touch
+   b[1].Visible=on
+   b[1].TextTransparency=if pad then 1 else 0
+   b[2].Visible=on and pad
+   if b[2].Visible then b[2].Image=input:GetImageForKeyCode(PAD) end
+   extras[id].Size=UDim2.fromOffset(if on then 212 else 176,48)
+  end
+ end
+ for id in moves do extras[id]:GetPropertyChangedSignal("Visible"):Connect(draw) end
+ input:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
+ draw()
+ input.InputBegan:Connect(function(o,processed)
+  if processed or (o.KeyCode~=KEY and o.KeyCode~=PAD) or not way or not extras[way].Visible then return end
+  -- One press too many must not undo the last one.
+  local now=os.clock()
+  if now-lastAt<(if way==last then .2 else .8) then return end
+  last,lastAt=way,now
+  request(way)
+ end)
 end
 local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="Stool",ShelfPainted="StoolPaint",ShelfPacked="Carton",
  ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfSofaPacked="SofaCarton",ShelfVitrinePacked="VitrineCarton",ShelfBedPacked="BedCarton",ShelfDresserPacked="DresserCarton",ShelfTableLux="TableLux",ShelfClosetLux="ClosetLux",ShelfSofaLux="SofaLux",ShelfVitrineLux="VitrineLux",ShelfBedLux="BedLux",ShelfDresserLux="DresserLux",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}

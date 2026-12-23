@@ -14,9 +14,9 @@ local function follow(q,pts,drive)
   if (v-line[#line]).Magnitude>1 then table.insert(line,v) end
  end
  local base=(q.WheelFL.Position-q.WheelRL.Position).Magnitude
- local lock=q:GetAttribute("Steer") or 32
+ local fast=q:GetAttribute("Top")
  local big=q.Name:find("Truck")~=nil
- local seg,start,still,last,back,backs=1,time(),time(),c.Position,0,0
+ local seg,start,still,last,back,backs,round=1,time(),time(),c.Position,0,0,nil
  -- Point on the route a given distance after the closest one, and how far the route bends until there.
  local function ahead(p,far)
   local a,b=line[seg],line[seg+1]
@@ -70,14 +70,17 @@ local function follow(q,pts,drive)
   local goal=ahead(p,(if big then 14 else 9)+speed*.35)
   local a=c.CFrame:VectorToObjectSpace(goal-p)
   local angle=math.atan2(a.X,-a.Z)
+  -- A point inside the turning circle is never reached, a person backs up then.
+  if math.abs(angle)<.9 or time()<back then round=nil else round=round or time() end
+  if round and time()-round>2.5 then backs+=1 back=time()+1.6 still=back round=nil end
   if time()<back then
    drive(-1,-math.clamp(angle*2,-1,1))
   else
    local need=if math.abs(angle)>1.4 then 90*math.sign(angle) else math.deg(math.atan(2*base*math.sin(angle)/(goal-p).Magnitude))
-   local _,bend=ahead(p,20+speed*.9)
-   local target=math.max(if big then 11 else 14,50-38*math.max(bend,math.abs(angle)))
+   local _,bend=ahead(p,25+speed*1.1)
+   local target=math.max(if big then 9 else 12,fast*(1-1.1*math.max(bend,math.abs(angle))))
    if left<60 and seg>=#line-2 then target=math.min(target,math.max(8,left*.6)) end
-   drive(if speed>target+7 then -.6 elseif speed>target then 0 else 1,math.clamp(need*1.15*(1+1.6*(speed/40)^2)/lock,-1,1))
+   drive(if speed>target+7 then -.6 elseif speed>target then 0 else 1,math.clamp(need*1.15/math.deg(V.lock(q,speed)),-1,1))
   end
   game:GetService("RunService").Heartbeat:Wait()
  end
@@ -95,7 +98,7 @@ for _,kind in kinds do for half=0,1 do
    local rig=V.spawn(p,site,f,kind)
    rig:PivotTo(V.place(site,"Quad",rig))
    for _,o in rig:GetDescendants() do if o:IsA("BasePart") then o.Anchored=false end if o:IsA("ProximityPrompt") then o.Enabled=false end end
-   for _,o in {rig.Chassis,rig.WheelFL,rig.WheelFR,rig.WheelRL,rig.WheelRR} do o:SetNetworkOwner(nil) end
+   V.own(rig,nil)
    local top,peak,where=0,0,nil
    local con=game:GetService("RunService").Heartbeat:Connect(function(dt)
     local v=(rig.Chassis.AssemblyLinearVelocity*Vector3.new(1,0,1)).Magnitude

@@ -8,7 +8,13 @@ local M=.28
 local REACH=160 -- studs, no motion beyond
 local function ease(t) t=math.clamp(t,0,1) return t*t*(3-2*t) end
 local A=require(game.ReplicatedFirst:WaitForChild("WMAudio"))
+-- Seats, steering and goods in the hands (op01-pose.luau).
+local module=script:WaitForChild("Pose",20)
+local Pose=if module then require(module) else nil
 local plots={}
+-- True place of the parts that are just dropping in. Nobody may take a part in the air for its rest.
+local home={}
+local function restOf(o) return home[o] or o.CFrame end
 
 -- Per station, plot metres as (x, height, -y): tool meshes, both hands, stroke, strokes per second.
 -- shift lifts the tool out of its rest and over the goods first. Figures from the manifests in assets/opus.
@@ -41,6 +47,7 @@ local function grip(st,c)
  local handle
  for o in st.tool do if o.Name:find("3855FA") then handle=o end end
  if not handle or not c:FindFirstChild("RightHand") or not c:FindFirstChild("LeftHand") or not c:FindFirstChild("HumanoidRootPart") then return end
+ if Pose then Pose.free(c) end
  local ik={}
  for side,place in {Right=if def.right then st.pivot*CFrame.new(def.right/M) else handle.CFrame,Left=st.pivot*CFrame.new(def.left/M)} do
   local goal=Instance.new("Attachment")
@@ -82,7 +89,7 @@ end
 local function addTool(st,o)
  local id=toolOf(o)
  local list=id and st.subs[id].tool
- if list and not list[o] then list[o]=o.CFrame end
+ if list and not list[o] then list[o]=restOf(o) end
 end
 local function dust(st,def)
  local a=Instance.new("Part")
@@ -135,7 +142,7 @@ local function gripper(st)
  end
  for _,o in group:GetChildren() do
   local kind=o.Name:match("^R3Pal(Grip)_") or o.Name:match("^R3Pal(Beam)_")
-  if kind and not g.parts[o] then g.parts[o]={o.CFrame,kind=="Beam"} end
+  if kind and not g.parts[o] then g.parts[o]={restOf(o),kind=="Beam"} end
  end
  return g
 end
@@ -143,7 +150,7 @@ local function moveGrip(g,off)
  off=Vector3.new(math.clamp(off.X,-1.69,.3),math.clamp(off.Y,-1.28,0),if off.X>-.35 then math.clamp(off.Z,-.2,.2) else 0)
  g.off=off
  local all,beam=g.pivot:VectorToWorldSpace(off/M),g.pivot:VectorToWorldSpace(Vector3.new(off.X/M,0,0))
- for o,row in g.parts do o.CFrame=row[1]+(if row[2] then beam else all) end
+ for o,row in g.parts do if home[o] then continue end o.CFrame=row[1]+(if row[2] then beam else all) end
 end
 local lifts={
  {Vector3.new(-17.3,.984,5.2),Vector3.new(-17.3,2.684,5.2),Vector3.new(-15.2,2.684,5.2)},
@@ -226,11 +233,16 @@ local function watchBatch(st,model)
  end)
 end
 local function watchGoods(st,group)
- group.ChildAdded:Connect(function(model) watchBatch(st,model) end)
- for _,model in group:GetChildren() do watchBatch(st,model) end
+ local function add(model)
+  if Pose then Pose.track(model) end
+  watchBatch(st,model)
+ end
+ group.ChildAdded:Connect(add)
+ for _,model in group:GetChildren() do add(model) end
 end
 
--- Bought parts rise out of the floor and settle. Skipped while a saved plot is being restored.
+-- Bought parts drop in one after another like building bricks. Skipped while a saved plot is being restored.
+local FALL,TOUCH=.42,.62 -- seconds per piece and the share of it until the first contact
 local rises={}
 local skip={Goods=true,Quad=true,Pickup=true,Van=true,Truck=true,TruckBig=true,Lift=true,Lift2=true,Gate=true,SupplyDeliver=true,SupplyFetch=true}
 local function watchBuild(st,group)
@@ -238,15 +250,78 @@ local function watchBuild(st,group)
  local root=players.LocalPlayer.Character and players.LocalPlayer.Character.PrimaryPart
  if not root or (st.pivot.Position-root.Position).Magnitude>REACH*2 then return end
  -- Streaming delivers the model first and its meshes later.
- local r={t=0,parts={},drop=1.2,group=group}
+ local r={born=os.clock(),parts={},group=group,clicks=0,last=0}
  local function add(o)
-  if not o:IsA("MeshPart") or not o.Anchored then return end
-  table.insert(r.parts,{o,o.CFrame})
-  r.drop=math.clamp(math.max(r.drop,o.Size.Y*.35),1.2,8)
+  if not o:IsA("MeshPart") or not o.Anchored or o.CanCollide or home[o] then return end
+  local row={o=o,home=o.CFrame}
+  home[o]=row.home
+  table.insert(r.parts,row)
+  r.first=r.first or os.clock()
+  -- A late one joins the pieces that still wait.
+  if r.start then row.at=math.min(os.clock()-r.start,r.span) end
+  o.LocalTransparencyModifier=1
  end
  for _,o in group:GetDescendants() do add(o) end
  r.link=group.DescendantAdded:Connect(add)
  table.insert(rises,r)
+end
+-- From the bottom to the top. The whole build takes 1.2 to 1.8 seconds with any number of pieces.
+local function startBuild(r)
+ local low,top=math.huge,-math.huge
+ for _,row in r.parts do
+  local y,h=row.home.Position.Y,row.o.Size.Y*.5
+  low=math.min(low,y-h) top=math.max(top,y+h)
+ end
+ table.sort(r.parts,function(a,b)
+  local x,y=a.home.Position.Y,b.home.Position.Y
+  if x~=y then return x<y end
+  return a.o.Size.Magnitude>b.o.Size.Magnitude
+ end)
+ r.start=os.clock()
+ r.drop=math.clamp((top-low)*.6,5,13)
+ r.span=math.clamp(.9+.07*#r.parts,1.2,1.8)-FALL
+ for i,row in r.parts do row.at=if #r.parts>1 then (i-1)/(#r.parts-1)*r.span else 0 end
+end
+-- Always gives every part back, also those that were streamed out or destroyed meanwhile.
+local function finishBuild(r)
+ r.link:Disconnect()
+ for _,row in r.parts do
+  row.o.CFrame=row.home
+  row.o.LocalTransparencyModifier=0
+  home[row.o]=nil
+ end
+end
+local function stepBuild(r)
+ local now=os.clock()
+ if not r.group.Parent or now-r.born>5 then return true end
+ if not r.start then
+  -- The meshes of one purchase arrive together or shortly after each other.
+  if r.first and now-r.first>.1 then startBuild(r) end
+  return false
+ end
+ local t=now-r.start
+ local done=true
+ for i,row in r.parts do
+  if row.down then continue end
+  local u=(t-row.at)/FALL
+  if u<1 then done=false end
+  if u<0 then continue end
+  if not row.shown then row.shown=true row.o.LocalTransparencyModifier=0 end
+  local y=0
+  if u<TOUCH then y=r.drop*(1-(u/TOUCH)^2)
+  else
+   if u<1 then local v=(u-TOUCH)/(1-TOUCH) y=v*(1-v)*1.6 else row.down=true end
+   if not row.hit then
+    row.hit=true
+    if r.clicks<10 and now-r.last>.08 and row.o.Parent then
+     r.clicks+=1 r.last=now
+     A.once(row.o,"click",.3,80).PlaybackSpeed=.8+.4*i/#r.parts
+    end
+   end
+  end
+  row.o.CFrame=row.home+Vector3.new(0,y,0)
+ end
+ return done
 end
 
 -- Handlebar and steering wheels turn with the front axle around their column. Studs from the chassis.
@@ -489,7 +564,7 @@ local function lamps(group)
    -- A round part has two equal sides, the third one is its axis.
    local x,y,z=o.Size.X,o.Size.Y,o.Size.Z
    local dx,dy,dz=math.abs(y-z),math.abs(x-z),math.abs(x-y)
-   m.spins[o]={o.CFrame,if dx<=dy and dx<=dz then Vector3.xAxis elseif dy<=dz then Vector3.yAxis else Vector3.zAxis}
+   m.spins[o]={restOf(o),if dx<=dy and dx<=dz then Vector3.xAxis elseif dy<=dz then Vector3.yAxis else Vector3.zAxis}
   end
  end
 end
@@ -514,6 +589,17 @@ local function finishFlight(f,i)
  end
 end
 
+-- Hands of a figure that works at a station belong to its tool.
+local function atStation(c)
+ for _,st in plots do
+  for _,sub in st.subs do if sub.body==c then return true end end
+ end
+ return false
+end
+local function quadOf(rig)
+ for _,st in plots do if st.quads[rig] then return st.quads[rig] end end
+ return nil
+end
 run.RenderStepped:Connect(function(dt)
  dt=math.min(dt,.1)
  local camera=workspace.CurrentCamera
@@ -561,7 +647,7 @@ run.RenderStepped:Connect(function(dt)
    elseif def.shift then move+=def.shift*b end
    local shift=st.pivot:VectorToWorldSpace(move/M)
    for o,rest in sub.tool do
-    if o.Parent then o.CFrame=rest+shift else sub.tool[o]=nil end
+    if not o.Parent then sub.tool[o]=nil elseif not home[o] then o.CFrame=rest+shift end
    end
    if d and def.mist then d.part.CFrame=st.pivot*CFrame.new((def.mist+move)/M) end
    for _,o in sub.ik or {} do if o:IsA("IKControl") then o.Weight=ease(b*2) end end
@@ -590,7 +676,7 @@ run.RenderStepped:Connect(function(dt)
   if not m.run or not group.Parent then continue end
   for o,row in m.spins do
    if not o.Parent then m.spins[o]=nil
-   elseif (row[1].Position-eye).Magnitude<REACH then o.CFrame=row[1]*CFrame.fromAxisAngle(row[2],angle) end
+   elseif not home[o] and (row[1].Position-eye).Magnitude<REACH then o.CFrame=row[1]*CFrame.fromAxisAngle(row[2],angle) end
   end
  end
  for i=#flights,1,-1 do
@@ -614,15 +700,7 @@ run.RenderStepped:Connect(function(dt)
   end
  end
  for i=#rises,1,-1 do
-  local r=rises[i]
-  if #r.parts>0 or not r.group.Parent then r.t+=dt/.7 end
-  local done=r.t>=1 or not r.group.Parent
-  local t=math.min(r.t,1)-1
-  local settle=1+2.2*t^3+1.2*t^2 -- ease out with a slight overshoot
-  local y=if done then 0 else -r.drop*(1-settle)
-  for _,row in r.parts do
-   if row[1].Parent then row[1].CFrame=row[2]+Vector3.new(0,y,0) end
-  end
-  if done then r.link:Disconnect() table.remove(rises,i) end
+  if stepBuild(rises[i]) then finishBuild(rises[i]) table.remove(rises,i) end
  end
+ if Pose then Pose.step(dt,eye,REACH,atStation,quadOf) end
 end)

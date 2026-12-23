@@ -39,6 +39,7 @@ Erledigt heißt im Spiel geprüft. Beleg: `docs/evidence/F1.md`.
 | C3 | Geschichte: große Firma schickt dich in den Bezirk | Sieben Sprachen |
 | C4 | Kamerafahrt beim ersten Start | Überspringbar, alte Spielstände sehen sie nicht |
 | C5 | Ladebildschirm überarbeiten | PC und Galaxy A06 |
+| C6 | Figur statt Texttutorial (Jonas: „interactive npc guides“): Die Kontaktperson der Firma läuft oder fährt mit, zeigt, macht vor, reagiert auf Handlungen und Fehler | Alle Tutorial-Schritte ohne Lesen verständlich, Reaktion auf richtig, falsch, Stillstand, überspringbar, sieben Sprachen |
 
 ## Block D · Welt
 
