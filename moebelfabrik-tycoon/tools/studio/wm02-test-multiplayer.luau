@@ -59,7 +59,9 @@ local function main()
  send(q,"StarterPad",b.Name)
  task.wait(1)
  table.insert(log,"kits "..tostring(p:GetAttribute("WMStarter")).."/"..tostring(q:GetAttribute("WMStarter")))
+ local home=nil
  waitFor("both starter kits",function() return a.Business:FindFirstChild("Quad") and b.Business:FindFirstChild("Quad") end)
+ home=a.Business.Quad:GetPivot()
  move(q,a.Business.BasePad)
  send(q,"foreign",a.Name)
  assert(p:GetAttribute("WMMoney")==100 and q:GetAttribute("WMMoney")==100 and not a.Business:FindFirstChild("Base"))
@@ -155,6 +157,28 @@ local function main()
  assert(q:GetAttribute("WMHand")==0 and q:GetAttribute("WMShelf")==4)
  untouched("take from shelf",q,function() send(p,"Store",a.Name) end)
  assert(p:GetAttribute("WMHand")==2 and p:GetAttribute("WMShelf")==2)
+ -- A friend rides along: only the owner drives, only others take the second seat.
+ local car=a.Business.Quad
+ car:PivotTo(home) task.wait(1)
+ local function beside(player) player.Character:PivotTo(car.Chassis.CFrame*CFrame.new(4,1.5,0)) task.wait(2) end
+ beside(q) send(q,"seat Seat",a.Name) assert(not car.Seat.Occupant,"stranger drives")
+ send(q,"seat Mate",a.Name) assert(car.Mate.Occupant and car.Mate.Occupant.Parent==q.Character,"friend sits")
+ send(q,"stand",a.Name)
+ local off=car.Chassis.CFrame:PointToObjectSpace(q.Character.PrimaryPart.Position)
+ table.insert(log,("friend out at %.1f %.1f %.1f"):format(off.X,off.Y,off.Z))
+ assert(not car.Mate.Occupant and math.abs(off.X)>2,"friend out while parked")
+ beside(q) send(q,"seat Mate",a.Name) assert(car.Mate.Occupant,"friend sits again")
+ beside(p) send(p,"seat Mate",a.Name) assert(car.Mate.Occupant.Parent==q.Character,"seat taken")
+ send(p,"seat Seat",a.Name) assert(car.Seat.Occupant and car.Seat.Occupant.Parent==p.Character,"owner drives")
+ local from,low=car.Chassis.Position,1
+ cmd:FireClient(p,"gas",a.Name)
+ local start=os.clock() while os.clock()-start<3.5 do low=math.min(low,car.Chassis.CFrame.UpVector.Y) task.wait() end
+ local way=(car.Chassis.Position-from).Magnitude
+ local apart=(q.Character.PrimaryPart.Position-car.Mate.Position).Magnitude
+ table.insert(log,("ride %.0f studs, upright %.2f, friend %.1f from the seat"):format(way,low,apart))
+ assert(way>15 and low>.9 and apart<5,"ride")
+ send(q,"stand",a.Name) assert(not car.Mate.Occupant,"friend out")
+ send(p,"stand",a.Name) task.wait(1) assert(not car.Seat.Occupant and car.Chassis.Anchored,"parked")
  local left=q:GetAttribute("WMMoney")
  cmd:FireClient(q,"leave")
  waitFor("release",function() return not b:GetAttribute("Owner") and not b:FindFirstChild("Business") and not bay:GetAttribute("WMReserved") end)
@@ -199,6 +223,16 @@ local function act(id,name)
   assert(not pr.Enabled,"foreign prompt active")
   game.ReplicatedStorage.WMAction:FireServer(pr)
   task.wait(1)
+ elseif id:match("^seat ") then
+  local pr=w[name].Business.Quad:WaitForChild(id:sub(6),5):FindFirstChildOfClass("ProximityPrompt")
+  if pr.Enabled then pr:InputHoldBegin() task.wait(.2) pr:InputHoldEnd() end
+  task.wait(1.2)
+ elseif id=="gas" then
+  local seat=w[name].Business.Quad.Seat local t=os.clock()
+  while os.clock()-t<3 do seat.ThrottleFloat=1 game:GetService("RunService").Heartbeat:Wait() end
+  seat.ThrottleFloat=0
+ elseif id=="stand" then
+  p.Character.Humanoid.Sit=false task.wait(1.2)
  elseif id=="steal" then
   game.ReplicatedStorage.WMAction:FireServer(w[name].Business.Store.ProximityPrompt)
   task.wait(1)

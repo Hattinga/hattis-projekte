@@ -36,6 +36,7 @@ local rows={
  hands={"Hands","Hand","Manos","Mains","Mãos","Mani","Ręce"},
  missing={"Vehicle not parked","Fahrzeug nicht geparkt","Vehículo sin aparcar","Véhicule non garé","Veículo fora da vaga","Veicolo non parcheggiato","Pojazd poza miejscem"},
  take={"Take package","Paket nehmen","Tomar paquete","Prendre le colis","Pegar pacote","Prendi pacco","Weź paczkę"},
+ rideAlong={"Ride along","Mitfahren","Ir de copiloto","Monter avec","Pegar carona","Sali a bordo","Jedź razem"},
  ride={"Ride","Aufsteigen","Subir","Monter","Subir","Sali","Wsiądź"},
  build={"Build","Bauen","Construir","Construire","Construir","Costruisci","Buduj"},
  claim={"Claim for free","Gratis abholen","Recoger gratis","Obtenir gratuitement","Pegar grátis","Ritira gratis","Odbierz za darmo"},

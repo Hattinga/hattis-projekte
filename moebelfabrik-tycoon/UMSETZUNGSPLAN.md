@@ -34,6 +34,7 @@
 | [X-03](docs/evidence/X03.md) | Gameplay | Verkaufsbonus für Freunde auf dem Server | Rechentest bestanden, echter Freund offen |
 | [X-04](docs/evidence/X04.md) | Gameplay | Auswertung der ersten Schritte | Rechentest bestanden, echte Zahlen offen |
 | [X-05](docs/evidence/X05.md) | Gameplay | Schneller erster Verkauf | Rechentest und zwei Spieler bestanden, echte Neulinge offen |
+| [X-06](docs/evidence/X06.md) | Mehrspieler | Mitfahren | Quad mit zwei Spielern bestanden, übrige Fahrzeuge nur Sitzprobe |
 
 ## So wird eine Phase ausführbar
 

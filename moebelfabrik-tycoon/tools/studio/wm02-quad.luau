@@ -188,6 +188,45 @@ function V.place(plot,kind,rig,place)
  place=place or V.park[kind]
  return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)
 end
+-- Seat for a friend, metres are studs from the middle of the chassis. On the ATV it is the front rack.
+local mates={Quad=Vector3.new(0,.75,-2.45),Pickup=Vector3.new(1.05,.214,.607),Van=Vector3.new(1.1,.964,.464),Truck=Vector3.new(1.45,2.107,-5.786),TruckBig=Vector3.new(1.9,2.714,-10.536)}
+local function mateSeat(player,rig,kind)
+ local chassis=rig.Chassis
+ local seat=Instance.new("Seat")
+ seat.Name="Mate"
+ seat.Size=Vector3.new(1.4,.2,1.4)
+ seat.CFrame=chassis.CFrame*CFrame.new(mates[kind])
+ seat.Transparency=1
+ seat.CanTouch=false
+ weld(seat,chassis)
+ local prompt=Instance.new("ProximityPrompt")
+ prompt.Name="MatePrompt"
+ prompt.AutoLocalize=false
+ prompt.MaxActivationDistance=9
+ prompt.RequiresLineOfSight=false
+ prompt.KeyboardKeyCode=Enum.KeyCode.F
+ prompt:SetAttribute("WMRide","mate")
+ prompt:SetAttribute("WMRider",player.UserId)
+ prompt.Parent=seat
+ prompt.Triggered:Connect(function(p)
+  if p==player or seat.Occupant then return end
+  local char=p.Character
+  local body=char and char:FindFirstChild("HumanoidRootPart")
+  local hum=char and char:FindFirstChildOfClass("Humanoid")
+  if hum and hum.Health>0 and not hum.SeatPart and body and (body.Position-seat.Position).Magnitude<10 then seat:Sit(hum) end
+ end)
+ local guest
+ seat:GetPropertyChangedSignal("Occupant"):Connect(function()
+  local hum=seat.Occupant
+  -- Out on the other side than the driver.
+  local door=rig:GetAttribute("Door") or Vector3.new(-3.2,1,0)
+  local body=not hum and guest and guest:FindFirstChild("HumanoidRootPart")
+  if body then body.CFrame=chassis.CFrame*CFrame.new(-door.X,door.Y,door.Z) end
+  guest=hum and hum.Parent
+  prompt.Enabled=not hum
+ end)
+ seat.Parent=rig
+end
 function V.spawn(player,plot,parent,kind)
  -- Pickup and van are complete templates, the ATV gets the art of its plot.
  local rig=(if kind=="Quad" then templates.Rig else templates["Rig"..kind]):Clone()
@@ -229,6 +268,9 @@ function V.spawn(player,plot,parent,kind)
  prompt.MaxActivationDistance=9
  prompt.RequiresLineOfSight=false
  prompt.KeyboardKeyCode=Enum.KeyCode.F
+ prompt:SetAttribute("WMRide","driver")
+ prompt:SetAttribute("WMRider",player.UserId)
+ mateSeat(player,rig,kind)
  seat.CanTouch=false
  seat.Disabled=false
  prompt.Triggered:Connect(function(p)
@@ -240,7 +282,7 @@ function V.spawn(player,plot,parent,kind)
  end)
  local function park(value)
   for _,p in rig:GetDescendants() do
-   if p:IsA("BasePart") and not p.Name:find("_ATV") and not p:GetAttribute("Art") then
+   if p:IsA("BasePart") and p.Name~="Mate" and not p.Name:find("_ATV") and not p:GetAttribute("Art") then
     p.AssemblyLinearVelocity=Vector3.zero
     p.AssemblyAngularVelocity=Vector3.zero
     p.Anchored=value

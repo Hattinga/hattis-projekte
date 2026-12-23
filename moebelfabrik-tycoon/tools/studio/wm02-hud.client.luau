@@ -409,6 +409,24 @@ end
 local pages={Desk="Desk",Orders="Orders",Prices="Prices"}
 local function sign(pr)
  if not pr:IsA("ProximityPrompt") or markers[pr] then return end
+ -- Vehicles: the owner drives, everybody else can ride along.
+ local ride=pr:GetAttribute("WMRide")
+ if ride then
+  if (ride=="driver")~=(pr:GetAttribute("WMRider")==player.UserId) then
+   pr.Enabled=false
+   pr:GetPropertyChangedSignal("Enabled"):Connect(function() if pr.Enabled then pr.Enabled=false end end)
+  elseif ride=="mate" then
+   local function name()
+    local kind=pr.Parent and pr.Parent.Parent and pr.Parent.Parent.Name
+    if not kind then return end
+    pr.ActionText=L.text(attr("Language"),"rideAlong") pr.ObjectText=if kind=="Quad" then "Quad" else L.text(attr("Language"),kind)
+   end
+   name()
+   local con=player:GetAttributeChangedSignal("WMLanguage"):Connect(name)
+   pr.Destroying:Once(function() con:Disconnect() end)
+  end
+  return
+ end
  local owner=pr:GetAttribute("WMOwner")
  if not owner and not pr.Parent:GetAttribute("WMTrade") then return end
  if owner and owner~=player.UserId then
@@ -518,7 +536,7 @@ local function guidance(root,camera,target)
  local hum=root.Parent:FindFirstChildOfClass("Humanoid")
  local seat=hum and hum.SeatPart
  local destination=attr("Destination")
- if not seat or not destination or (attr("Bay") or ""):sub(1,-2)==destination then
+ if not seat or not seat:IsA("VehicleSeat") or not destination or (attr("Bay") or ""):sub(1,-2)==destination then
   compass.Visible=false guidePoint=nil nextGuide=0
   return
  end
