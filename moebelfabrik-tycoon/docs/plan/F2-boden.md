@@ -2,7 +2,7 @@
 
 Auftrag von Jonas am 23.12.2026: Der Boden sieht aus wie Plastik und braucht etwas Rauheit. Am Baumarkt ist es schon richtig, der Rest fehlt.
 
-**Status: offen.**
+**Status: eingebaut am 24.12.2026**, [Beleg](../evidence/F2.md). Offen: echtes Handy.
 
 **Befund im Place (23.12.2026):** Die Hofflächen `MarketYard_*` und `DealerYard_*` haben überwiegend das Roblox-Material `Concrete`. Die übrigen bisher geprüften Bodenflächen sind `SmoothPlastic`. Vorbild ist der Hof am Baumarkt.
 

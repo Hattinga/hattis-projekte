@@ -1,4 +1,4 @@
-# Projektstatus · 23.12.2026
+# Projektstatus · 24.12.2026
 
 **WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
 
@@ -36,7 +36,9 @@
 
 **[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
 
-**[Quad springt nicht mehr](../evidence/F1-Quad.md)**: gespeichert, noch nicht veröffentlicht. **Nächster Milestone:** [F2, Böden ohne Plastiklook](../plan/F2-boden.md).
+**[Quad springt nicht mehr](../evidence/F1-Quad.md)**: gespeichert, noch nicht veröffentlicht.
+
+**[F2](../evidence/F2.md) eingebaut** (Version 378, noch nicht veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.
 
 **[F1](../evidence/F1.md) eingebaut** (Version 366, privat veröffentlicht). Funde aus dem Spieltest: Fahrgefühl, neue Karte mit Großstadt, Geschichte mit Kamerafahrt, die Figur Ida als Tutorial, schnellerer Anfang. Ganzes Tutorial und Zwei-Spieler-Test bestanden. Offen: echtes Handy, Test mit echten Neulingen.
 
