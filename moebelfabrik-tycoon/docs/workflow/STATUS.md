@@ -2,7 +2,7 @@
 
 **WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
 
-**Privat veröffentlicht** am 23.12.2026 auf Auftrag von Jonas, zuletzt am 24.12.2026 um 11:43 nach Speicherstand 379 (Quad und F2). Alle aktiven Spielskripte stimmten vorher mit dem Repo überein, ein neuer Spieltest lief dabei nicht. Nur Jonas und Mitwirkende können beitreten. Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Start auf einem echten Server. Handy und Tablet sind in den Spieleinstellungen noch ausgeschaltet. Zugang für Tester und öffentliche Freigabe erst durch Jonas.
+**Privat veröffentlicht** am 23.12.2026 auf Auftrag von Jonas, zuletzt am 24.12.2026 um 14:02 nach Speicherstand 386 (F3, neues Tutorial). Alle aktiven Spielskripte stimmten vorher mit dem Repo überein, ein neuer Spieltest lief dabei nicht. Nur Jonas und Mitwirkende können beitreten. Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Start auf einem echten Server. Handy und Tablet sind in den Spieleinstellungen noch ausgeschaltet. Zugang für Tester und öffentliche Freigabe erst durch Jonas.
 
 **[R0-02](../evidence/R002.md) spielbar** (Version 225). Fünf Handstationen vom Holz bis zum verpackten Hocker und eine neue Oberfläche mit eigenen Icons. Ganze Kette, Tutorial, Überspringen und Firmenwahl (T05) mit einem Client bestanden, 24 echte Spielstände laden. Offen: gefahrene Runde, zwei Clients, Geräusche der neuen Stationen.
 
@@ -38,7 +38,7 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
-**[F3](../evidence/F3.md) eingebaut** (Version 386, noch nicht veröffentlicht). Große Aufgabenkarte im Tutorial: was, wo und warum, bleibt bis der Schritt fertig ist. Offen: echte Neulinge, echtes Handy.
+**[F3](../evidence/F3.md) eingebaut** (Version 386, privat veröffentlicht). Große Aufgabenkarte im Tutorial: was, wo und warum, bleibt bis der Schritt fertig ist. Offen: echte Neulinge, echtes Handy.
 
 **[F2](../evidence/F2.md) eingebaut** (Version 379, privat veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.
 
