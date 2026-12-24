@@ -6,6 +6,7 @@ local run=game:GetService("RunService")
 local tweens=game:GetService("TweenService")
 local input=game:GetService("UserInputService")
 local prompts=game:GetService("ProximityPromptService")
+local touch=game:GetService("GuiService")
 local player=game:GetService("Players").LocalPlayer
 local pg=player:WaitForChild("PlayerGui")
 local L=require(game.ReplicatedFirst:WaitForChild("WMText"))
@@ -132,6 +133,7 @@ local function fly(plot)
   over=true
   for _,link in links do link:Disconnect() end
   player:SetAttribute("WMFlight",nil)
+  touch.TouchControlsEnabled=true
   prompts.Enabled=true
   for other,on in hidden do other.Enabled=on end
   local camera=workspace.CurrentCamera
@@ -173,6 +175,8 @@ local function fly(plot)
   if hum then table.insert(links,hum.Died:Connect(finish)) end
   task.delay(LONGEST,finish)
   player:SetAttribute("WMFlight",true)
+  -- Stick and jump button would lie on the text.
+  touch.TouchControlsEnabled=false
   prompts.Enabled=false
   for _,other in pg:GetChildren() do
    if other:IsA("ScreenGui") and other~=gui and other~=safe and other.Name~="TouchGui" and other.Enabled then hidden[other]=true other.Enabled=false end

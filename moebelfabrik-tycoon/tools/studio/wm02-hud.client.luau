@@ -1383,7 +1383,7 @@ for i=1,5 do
  local r=block(desk,"Machine"..i,318,78+(i-1)*49,290,45,deep,10)
  local picture=icon(r,"Icon",6,5,35,"AutoSaw")
  local lamp=block(r,"Lamp",262,14,17,17,line,9)
- machines[i]={label(r,"Name",48,3,150,20,14,ivory),label(r,"State",48,23,208,18,13,mute),lamp,label(r,"Stock",196,3,58,20,13,mute,right),r,picture}
+ machines[i]={label(r,"Name",48,3,142,20,14,ivory),label(r,"State",48,23,208,18,13,mute),lamp,label(r,"Stock",196,3,58,20,13,mute,right),r,picture}
 end
 -- The second office switches the right side: the lines, income per furniture, workers that wait.
 local views={

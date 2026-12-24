@@ -8,9 +8,9 @@ local far=workspace:WaitForChild("WerkstueckWM02"):WaitForChild("F1Far",60)
 if not far then return end
 local LOW=3        -- up to this graphics level
 -- Level 1 draws up to about 500 studs, measured on the Galaxy A06 simulator.
-local TOWERS=480    -- the city shares one scale, so its houses keep their order. This is the nearest tower
-local LAST=490      -- houses that would still be too far stand here
-local RIDGE=495     -- the mountains stand behind it
+local TOWERS=440    -- the city shares one scale, so its houses keep their order. This is the nearest tower
+local LAST=450      -- houses that would still be too far stand here
+local RIDGE=460     -- the mountains stand behind it
 local STEP=1.06    -- a new size only after this much change
 local settings=UserSettings():GetService("UserGameSettings")
 local function low()

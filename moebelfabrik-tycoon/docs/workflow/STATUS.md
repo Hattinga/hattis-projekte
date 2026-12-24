@@ -38,6 +38,8 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
+**[F6](../evidence/F6.md) eingebaut** (Version 395, noch nicht veröffentlicht). Ganzes Spiel geprüft und Fehler behoben: Speichern, Fahrzeuge, Geld, Linien, Aufgaben, Oberfläche. Dazu 20 Wegweiser. Offen: Test mit mehreren Spielern, echtes Handy.
+
 **[F4](../evidence/F4.md) eingebaut** (Version 389, privat veröffentlicht). 20 Agenten haben die Karte geprüft. Behoben: Loch im Boden am Südrand, unsichtbare Wand, durchsichtige Ladenwände und mehr. Offene Funde im Beleg.
 
 **[F3](../evidence/F3.md) eingebaut** (Version 386, privat veröffentlicht). Große Aufgabenkarte im Tutorial: was, wo und warum, bleibt bis der Schritt fertig ist. Offen: echte Neulinge, echtes Handy.
