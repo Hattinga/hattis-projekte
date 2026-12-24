@@ -339,7 +339,13 @@ end
 local actionEvent=Instance.new("RemoteEvent")
 actionEvent.Name="WMAction"
 actionEvent.OnServerEvent:Connect(function(player,pr)
- if typeof(pr)~="Instance" or not actions[pr] or not pr:IsDescendantOf(world) then return end
+ if typeof(pr)~="Instance" or not pr:IsDescendantOf(world) then return end
+ -- Roblox ignores a held prompt that is out of the picture, so the button of the HUD comes this way.
+ if pr:IsA("ProximityPrompt") and pr:GetAttribute("WMRide")=="driver" then
+  if sessions[player] then V.ride(pr,player) end
+  return
+ end
+ if not actions[pr] then return end
  if not sessions[player] or not near(player,pr) then return end
  local owner=pr:GetAttribute("WMOwner")
  if owner~=nil and owner~=player.UserId then return end
@@ -706,14 +712,14 @@ local function plan(s)
    -- Wood on the big truck is up to the forklift of the hall.
    local lifted=d.vehicle=="TruckBig" and not M.stations[id] and not M.fills[id] and (L.store and s.lift2 or L.name=="Closet" and s.lift)
    if r.state=="Fill" then
-    if not lifted and not (porter and M.stations[id]) then fill=id starved=M.stations[id]~=nil and M.machine(d,id,time())=="NeedSupply" end
+    if not lifted and not (porter and M.stations[id]) and not (fill and starved) then fill=id starved=M.stations[id]~=nil and M.machine(d,id,time())=="NeedSupply" end
    elseif r.state=="NeedSupply" then if not (porter and M.used(d,porter)>0) then need=id end
    elseif id==L.out and r.state=="NeedPallet" and not (L.mix and d.built.Palletizer) then need=L.pallet end
   end
  end
  if d.built.Palletizer and M.station(d,"MixOut",time()).state=="NeedPallet" then need="SofaPallet" end
  for who,row in M.porters do
-  if M.hired(d,who) and M.station(d,row.shelf).state=="Fill" then fill=row.shelf starved=false end
+  if M.hired(d,who) and M.station(d,row.shelf).state=="Fill" and not (fill and starved) then fill=row.shelf starved=false end
  end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
@@ -790,9 +796,9 @@ local function plan(s)
  -- Finished pallets wait for the big truck while another vehicle is in use.
  local big=d.vehicle~="TruckBig" and s.rigs.TruckBig
  if big then
-  local trip=s.lift2 and d.built.Dock2 and M.used(d,"TruckBig")==0 and M.storePlan(d,2)
+  local trip=s.lift2 and d.built.Dock2 and M.used(d,"TruckBig")==0 and Lift.dock(s)~=2 and M.storePlan(d,2)
   if trip and trip.to=="TruckBig" then return "parkDock2","Dock",big.Chassis.Position,home end
-  if s.lift and M.used(d,"ClosetOut")>=24 then return "parkBig","Lift",big.Chassis.Position,home end
+  if s.lift and not Lift.docked(s) and M.used(d,"ClosetOut")>=23 then return "parkBig","Lift",big.Chassis.Position,home end
  end
  local _,_,stored=M.shelf(d)
  for _,id in stored do
@@ -811,7 +817,7 @@ local function plan(s)
  if not busy and office("Wood") then
   local way,why=M.autoPlan(d,"Wood")
   if way then busy=true
-  elseif why~="Cash" then return "autoEnough","OrderDesk",desk,home end
+  elseif why=="Enough" or why=="StoreFull" then return "autoEnough","OrderDesk",desk,home end
  end
  if busy then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
  return "toMarket","Holzpaket",till,"Market"
@@ -826,7 +832,8 @@ local function syncRestart(s)
  for _,id in M.perkOrder do
   local perk=M.perks[id]
   local level=past.perks[id] or 0
-  table.insert(perks,("%s:%d:%d:%d:%d"):format(id,level,#perk.cost,perk.step,perk.cost[level+1] or 0))
+  -- Starting money is over with the last run.
+  table.insert(perks,("%s:%d:%d:%d:%d"):format(id,level,#perk.cost,perk.step,if id=="Start" and not M.runs[past.run] then 0 else perk.cost[level+1] or 0))
  end
  p:SetAttribute("WMPerks",table.concat(perks,","))
  local r=M.restart(d)
@@ -1132,7 +1139,7 @@ local function operate(s,id)
  if not r.action and not line[id] then
   local text=({NeedSupply="needSupply",NeedWood="bring",NeedPallet="needPallet",Blocked="lineFull",Ready="noRoom"})[r.state]
   -- Goods in the shelf, but nothing fits into the hands.
-  if r.state=="Idle" and (id=="KShelf" or id:match("^HallShelf")) and (r.stock or 0)>0 then text=if r.stock>=(r.limit or math.huge) then "shelfFull" else "noRoom" end
+  if r.state=="Idle" and (id=="KShelf" or id:match("^HallShelf")) and (r.stock or 0)>0 then text=if r.stock>=(r.limit or math.huge) then "shelfFull" elseif id=="KShelf" and M.used(s.data,"Hand")<2 then "reserved" else "noRoom" end
   if text then say(p,text) end
   return
  end

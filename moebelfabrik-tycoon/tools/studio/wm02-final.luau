@@ -44,15 +44,18 @@ return function(M,h)
    if coming(s,"Holzpaket") then return nil,"OnTheWay" end
    list={"Wood3","Wood1"}
   else
-   local scarce,least=nil,level/4
+   local scarce={}
    local waiting=false
    for _,kind in set do
     local share=reach(s,kind)
     if share<level/4 and coming(s,M.supplies[kind].stage) then waiting=true
-    elseif share<least then scarce,least=kind,share end
+    elseif share<level/4 then table.insert(scarce,{kind,share}) end
    end
-   if not scarce then return nil,if waiting then "OnTheWay" else "Enough" end
-   list={scarce}
+   if #scarce==0 then return nil,if waiting then "OnTheWay" else "Enough" end
+   -- The scarcest first. If it cannot come, the others do not wait for it.
+   table.sort(scarce,function(a,b) return a[2]<b[2] or a[2]==b[2] and a[1]<b[1] end)
+   list={}
+   for i,row in scarce do list[i]=row[1] end
   end
   local why
   for _,what in list do

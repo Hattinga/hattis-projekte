@@ -587,11 +587,14 @@ task.spawn(function()
  while task.wait(.4) do
   local eye=workspace.CurrentCamera.CFrame.Position
   for _,st in plots do
-   if (st.pivot.Position-eye).Magnitude>REACH*3 then continue end
+   if (st.pivot.Position-eye).Magnitude>REACH*3 then st.away=true continue end
    local f=st.plot:FindFirstChild("Business")
    for _,group in if f then f:GetChildren() else {} do
+    -- Parts may have streamed out and in again meanwhile.
+    if st.away and machines[group] then machines[group].count=nil end
     if group:GetAttribute("State") then lamps(group) end
    end
+   st.away=nil
   end
  end
 end)

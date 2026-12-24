@@ -386,7 +386,7 @@ local function describe(pr)
    if state=="Work" then text,ok=t(if station=="KTill" then "takePay" else "handOver"),true
    elseif state=="Crew" then text=t("working") else text=t("noCustomerYet") end
   elseif station:match("^HallShelf") or station=="KShelf" then
-   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then (if station=="KShelf" then "takeStored" else "takeSupply") elseif stock=="0" then "ShelfEmpty" elseif stock==limit then "shelfIsFull" else "noRoom"),state~="Idle"
+   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then (if station=="KShelf" then "takeStored" else "takeSupply") elseif stock=="0" then "ShelfEmpty" elseif stock==limit then "shelfIsFull" elseif station=="KShelf" and (attr("Hand") or 0)<2 then "reserved" else "noRoom"),state~="Idle"
   elseif part or station=="MixOut" then
    -- Automatic line: state first, the saw also has the switch.
    local feed=part=="Feed"
@@ -583,7 +583,8 @@ action.Activated:Connect(function()
  local seat=card.ride
  if seat then
   pressing=true
-  seat:InputHoldBegin() task.wait(seat.HoldDuration+.1) seat:InputHoldEnd()
+  actionEvent:FireServer(seat)
+  task.wait(.25)
   pressing=false
   return
  end

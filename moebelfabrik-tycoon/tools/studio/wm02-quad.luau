@@ -250,6 +250,15 @@ function V.own(rig,player)
   end
  end
 end
+-- The owner gets on, by the bubble or by the button of the HUD.
+function V.ride(prompt,p)
+ local seat=prompt.Parent
+ if prompt:GetAttribute("WMRider")~=p.UserId or not prompt.Enabled or seat.Occupant then return end
+ local char=p.Character
+ local body=char and char:FindFirstChild("HumanoidRootPart")
+ local hum=char and char:FindFirstChildOfClass("Humanoid")
+ if hum and hum.Health>0 and not hum.SeatPart and body and (body.Position-seat.Position).Magnitude<10 then seat:Sit(hum) end
+end
 function V.spawn(player,plot,parent,kind)
  -- Pickup and van are complete templates, the ATV gets the art of its plot.
  local rig=(if kind=="Quad" then templates.Rig else templates["Rig"..kind]):Clone()
@@ -297,13 +306,7 @@ function V.spawn(player,plot,parent,kind)
  mateSeat(player,rig,kind)
  seat.CanTouch=false
  seat.Disabled=false
- prompt.Triggered:Connect(function(p)
-  if p~=player or seat.Occupant then return end
-  local char=p.Character
-  local body=char and char:FindFirstChild("HumanoidRootPart")
-  local hum=char and char:FindFirstChildOfClass("Humanoid")
-  if hum and hum.Health>0 and body and (body.Position-seat.Position).Magnitude<10 then seat:Sit(hum) end
- end)
+ prompt.Triggered:Connect(function(p) V.ride(prompt,p) end)
  local function park(value)
   for _,p in rig:GetDescendants() do
    if p:IsA("BasePart") and p.Name~="Mate" and not p.Name:find("_ATV") and not p:GetAttribute("Art") then

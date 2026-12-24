@@ -69,7 +69,7 @@ task.spawn(function()
   if h=='hintPad' or a('Goal')=='getKit' then
    if seated then hum().Sit=false hum():ChangeState(Enum.HumanoidStateType.Jumping) task.wait(.8) end
    walk(target,.8) task.wait(1.6)
-  elseif h=='hintRide' then walk((q.Chassis.CFrame*CFrame.new(-5.5,0,0)).Position,2) local pr=q.Seat.DrivePrompt pr:InputHoldBegin() task.wait(.15+pr.HoldDuration) pr:InputHoldEnd() task.wait(.8) log('   seated '..tostring(hum().SeatPart))
+  elseif h=='hintRide' then walk((q.Chassis.CFrame*CFrame.new(-5.5,0,0)).Position,2) st.WMAction:FireServer(q.Seat.DrivePrompt) task.wait(.8) log('   seated '..tostring(hum().SeatPart))
   elseif h=='hintDrive' or h=='hintPark' then
    if not seated then log('drive hint but not seated') task.wait(1) else
     local dest=a('Destination') local goal=target local rot=q.Chassis.CFrame.Rotation
