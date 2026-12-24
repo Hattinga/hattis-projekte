@@ -279,10 +279,10 @@ local function panel(parent,size)
 end
 local function words(parent,x,w)
  local o=make("TextLabel",parent,{Position=UDim2.fromOffset(x,4),Size=UDim2.new(1,-x-w,1,-8),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextColor3=ivory,TextScaled=true,TextWrapped=true,Text=""})
- make("UITextSizeConstraint",o,{MaxTextSize=17,MinTextSize=11})
+ make("UITextSizeConstraint",o,{MaxTextSize=20,MinTextSize=12})
  return o
 end
-local cloud=panel(bubble,UDim2.fromOffset(228,54))
+local cloud=panel(bubble,UDim2.fromOffset(260,60))
 cloud.AnchorPoint=Vector2.new(.5,1)
 local cloudText=words(cloud,10,10)
 local gui=make("ScreenGui",pg,{Name="WM02MentorLine",ResetOnSpawn=false,AutoLocalize=false,DisplayOrder=4,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
@@ -305,7 +305,19 @@ end
 local function follow(camera)
  local p=camera:WorldToViewportPoint(ida.head.Position+up*1.9)
  local size=camera.ViewportSize
- cloud.Position=UDim2.fromOffset(math.clamp(p.X,122,math.max(122,size.X-122)),math.clamp(p.Y,60,math.max(60,size.Y-8)))
+ -- Below the task card, never behind it.
+ local top=66
+ local card=hud:FindFirstChild("Guide")
+ if card and card.Visible then
+  local inset=game:GetService("GuiService"):GetGuiInset()
+  local a,b=card.AbsolutePosition+inset,card.AbsoluteSize
+  if p.X+130>a.X and p.X-130<a.X+b.X then top=math.max(top,a.Y+b.Y+68) end
+ end
+ -- On a small phone the notices of the HUD stand to the left.
+ local side=138
+ local note=hud:FindFirstChild("Notice")
+ if note and note.Visible and size.Y<380 then side=math.max(side,note.AbsolutePosition.X+game:GetService("GuiService"):GetGuiInset().X+note.AbsoluteSize.X+138) end
+ cloud.Position=UDim2.fromOffset(math.clamp(p.X,side,math.max(side,size.X-138)),math.clamp(p.Y,top,math.max(top,size.Y-8)))
 end
 local function speak(key)
  local parts=D.parts(t(key))

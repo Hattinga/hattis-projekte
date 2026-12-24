@@ -210,18 +210,24 @@ local cup=block(tools,"Goals",0,50,44,44,ink,12,"TextButton")
 local cupEdge=outline(cup,line)
 icon(cup,"Trophy",6,6,32,"Trophy")
 
--- Tutorial: which first sale comes next and its bonus
-local guide=block(gui,"Guide",0,0,340,40,ink,12)
-outline(guide,amber)
+-- Tutorial (UI-02): one big card that stays until the task is done. What to do, why, and where with arrow and distance.
+-- Never Active: WM02Mentor takes active frames for windows.
+local guide=block(gui,"Guide",0,0,440,96,ink,16)
 guide.Visible=false
-local guideScale=Instance.new("UIScale",guide)
-local guideIcon=icon(guide,"Icon",7,4,32)
--- One short instruction, chosen by WM02Guide. Step and bonus stand small beside it.
-local guideText=label(guide,"Text",45,8,186,24,17,ivory)
-local guideStep=label(guide,"Step",236,4,58,14,12,mute,right)
-local guideBonus=label(guide,"Bonus",236,18,58,18,15,green,right)
-local guideSkip=block(guide,"Skip",300,0,40,40,deep,12,"TextButton")
-icon(guideSkip,"X",12,12,16,"Close").ImageColor3=mute
+local card={on=false,scale=Instance.new("UIScale",guide),edge=outline(guide,amber,2.5)}
+do
+ local tile=block(guide,"Tile",10,12,72,72,deep,13)
+ card.icon=icon(tile,"Icon",4,4,64)
+ card.what=label(guide,"What",94,8,264,30,23,ivory)
+ card.why=label(guide,"Why",94,38,336,20,15,hex("C9D8EA"))
+ card.arrow=icon(guide,"Direction",94,61,26,"Arrow")
+ card.arrow.ImageColor3=amber
+ card.where=label(guide,"Where",127,61,196,26,19,amber)
+ card.step=label(guide,"Step",354,12,36,20,14,mute,right)
+ card.bonus=label(guide,"Bonus",326,63,104,22,16,green,right)
+ card.skip=block(guide,"Skip",396,2,42,38,ink,12,"TextButton")
+ icon(card.skip,"X",13,11,16,"Close").ImageColor3=mute
+end
 
 local notice=block(gui,"Notice",0,0,340,40,ink,10)
 outline(notice,line)
@@ -234,14 +240,32 @@ local function layout()
  local size=gui.AbsoluteSize
  scale.Scale=math.min(1,(size.X-18)/340,if low() then .85 else 1)
  local top=if low() then 4 else 10
- local w,h=340*scale.Scale,92*scale.Scale
+ -- While the card is there the panel only shows money and goods, so nothing competes with the task.
+ panel.Size=UDim2.fromOffset(340,if card.on then 50 else 92)
+ for _,o in {goalIcon,goal,range,track,count} do o.Visible=not card.on end
+ local w,h=340*scale.Scale,panel.Size.Y.Offset*scale.Scale
  panel.Position=UDim2.fromOffset(8,top)
- tools.Position=if narrow() then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
- cup.Position=if narrow() then UDim2.fromOffset(200,0) else UDim2.fromOffset(0,50)
- local below=top+h+(if narrow() then 56 else 6)
- guideScale.Scale=scale.Scale
- guide.Position=UDim2.fromOffset(8,below)
- notice.Position=UDim2.fromOffset(8,below+(if guide.Visible then 40*scale.Scale+5 else 0))
+ local under=narrow() or card.on and low()
+ tools.Position=if under then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
+ cup.Position=if under then UDim2.fromOffset(200,0) else UDim2.fromOffset(0,50)
+ local below=top+h+(if under then 56 else 6)
+ -- In the middle of the top, on a small phone beside the money, on a narrow one below it.
+ local from=8+w+8+(if under then 0 else 102)
+ local room=size.X-8-from
+ if narrow() or room<330 then
+  card.scale.Scale=math.min(1,(size.X-16)/440)
+  guide.Position=UDim2.fromOffset((size.X-440*card.scale.Scale)/2,below)
+  if card.on then below+=96*card.scale.Scale+6 end
+ else
+  -- Bigger on a monitor, as far as it stays in the middle.
+  card.scale.Scale=if room<440 then room/440 else math.clamp((size.X-2*from)/440,1,1.4)
+  guide.Position=UDim2.fromOffset(math.max(from,(size.X-440*card.scale.Scale)/2),top)
+ end
+ notice.Position=UDim2.fromOffset(8,below)
+ -- Beside the bubble of Ida on a small phone.
+ local wide=if card.on and low() and not narrow() then 214 else 340
+ notice.Size=UDim2.fromOffset(wide,40)
+ message.Size=UDim2.fromOffset(wide-24,34)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 layout()
@@ -270,22 +294,16 @@ local function update()
  local step=attr("Guide")
  local teaching=step~=nil and step>=1 and step<=5
  local first=attr("Starter")==false
- guide.Visible=(teaching or first) and panel.Visible
- guideSkip.Visible=teaching
+ card.on=(teaching or first) and panel.Visible
+ card.skip.Visible=teaching
+ card.step.Text=if teaching then step.."/5" elseif (attr("Run") or 0)==0 then "1/5" else ""
+ card.bonus.Text=if teaching then t("bonus").." +$ "..(attr("GuideBonus") or 0) else ""
  firm.Visible=attr("Starter")==true and not teaching
  again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
  cup.Visible=firm.Visible
  againEdge.Color=if attr("RestartReady") then amber else line
  gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
- if guide.Visible then
-  local hint=gui:GetAttribute("Hint")
-  Icons.apply(guideIcon,pictureOf(gui:GetAttribute("HintIcon") or attr("GoalIcon") or ""))
-  guideText.Text=if attr("Mentor") and teaching then "" elseif hint then t(hint) else goalText()
-  guideStep.Position=UDim2.fromOffset(if teaching then 236 else 272,if teaching then 4 else 13)
-  guideStep.Text=if teaching then step.."/5" elseif (attr("Run") or 0)==0 then "1/5" else ""
-  guideBonus.Text=if teaching then "+$ "..(attr("GuideBonus") or 0) else ""
- end
  layout()
  fillCells(handCells,handX,attr("HandItems"))
  local vehicle,most=attr("Vehicle") or "Quad",attr("RackMax") or 2
@@ -298,14 +316,14 @@ local function update()
  else fillCells(rackCells,rackX,attr("RackItems")) end
  goal.Text=goalText()
  Icons.apply(goalIcon,pictureOf(attr("GoalIcon") or ""))
+ goalIcon.Visible=not card.on
  local built,total=attr("Count") or 0,math.max(1,attr("Total") or 1)
  count.Text=built.." / "..total
  TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady","Mentor"} do
+for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
-for _,key in {"Hint","HintIcon"} do gui:GetAttributeChangedSignal(key):Connect(update) end
 update()
 
 local token=0
@@ -486,7 +504,8 @@ RunService.PreRender:Connect(function()
   if info.tag then info.tag.Visible=false end
   if not (root and cam and pr.Parent) then continue end
   if info.price then
-   if not info.open or open then continue end
+   -- On a small phone the task card already names the pad and its price.
+   if not info.open or open or card.on and low() then continue end
    info.dist=(pr.Position-root.Position).Magnitude
    if info.dist<92 then table.insert(near,pr) end
   elseif pr.Enabled then
@@ -527,12 +546,26 @@ RunService.PreRender:Connect(function()
   info.cost.TextColor3=if pad:GetAttribute("WMReady") then amber else red
   info.tag.Visible=true
  end
- action.Visible=active~=nil and not open
+ -- Getting on in the tutorial: the bubble of Roblox only comes while the seat is in the picture, this button always.
+ card.ride=nil
+ local hint=gui:GetAttribute("Hint")
+ if card.on and root and (hint=="hintRide" or hint=="hintRideCar") then
+  local plot=map:FindFirstChild(attr("Plot") or "")
+  local rig=plot and plot:FindFirstChild("Business") and plot.Business:FindFirstChild(attr("Vehicle") or "Quad")
+  local seat=rig and rig:FindFirstChild("Seat")
+  local pr=seat and seat:FindFirstChild("DrivePrompt")
+  if pr and pr.Enabled and (seat.Position-root.Position).Magnitude<=pr.MaxActivationDistance then card.ride=pr active=nil end
+ end
+ action.Visible=(active~=nil or card.ride~=nil) and not open
  if action.Visible then
   local touch=input.PreferredInput==Enum.PreferredInput.Touch
-  key.Text=if touch then "" else active.KeyboardKeyCode.Name
+  key.Text=if touch then "" else (card.ride or active).KeyboardKeyCode.Name
   tap.Visible=touch
-  local head,text,picture,ok=describe(active)
+  local head,text,picture,ok
+  if card.ride then
+   local kind=attr("Vehicle") or "Quad"
+   head,text,picture,ok=if kind=="Quad" then "Quad" else t(kind),t("ride"),kind,true
+  else head,text,picture,ok=describe(active) end
   title.Text=head
   verb.Text=text
   verb.TextColor3=if ok then amber elseif ok==false then red else ivory
@@ -541,8 +574,16 @@ RunService.PreRender:Connect(function()
 end)
 local pressing=false
 action.Activated:Connect(function()
+ if pressing then return end
+ local seat=card.ride
+ if seat then
+  pressing=true
+  seat:InputHoldBegin() task.wait(seat.HoldDuration+.1) seat:InputHoldEnd()
+  pressing=false
+  return
+ end
  local p=active
- if not p or pressing then return end
+ if not p then return end
  if pages[p.Parent.Name] then action:SetAttribute(pages[p.Parent.Name],os.clock()) return end
  pressing=true
  actionEvent:FireServer(p)
@@ -566,12 +607,14 @@ local destinationLabel=label(compass,"Destination",54,6,118,21,15,ivory)
 local distanceLabel=label(compass,"Distance",54,27,118,19,14,amber)
 local guidePoint
 local nextGuide=0
+-- The road guide has something to say. While the card is there it says it.
+local onRoad=false
 local function guidance(root,camera,target)
  local hum=root.Parent:FindFirstChildOfClass("Humanoid")
  local seat=hum and hum.SeatPart
  local destination=attr("Destination")
  if not seat or not seat:IsA("VehicleSeat") or not destination or (attr("Bay") or ""):sub(1,-2)==destination then
-  compass.Visible=false guidePoint=nil nextGuide=0
+  onRoad=false guidePoint=nil nextGuide=0
   return
  end
  local now=os.clock()
@@ -593,14 +636,14 @@ local function guidance(root,camera,target)
    end
    if not available then
     guidePoint=nil
-    compass.Visible=true
+    onRoad=true
     arrow.Rotation=0
     distanceLabel.Text=t("full")
     return
    end
   end
   guidePoint,metres=route(root.Position,destination,target)
-  compass.Visible=parking or metres>5
+  onRoad=parking or metres>5
   local brake=parking and metres<=22 and seat.AssemblyLinearVelocity.Magnitude>18
   distanceLabel.Text=math.round(metres).." m"..(if brake then " · "..t("brake") else "")
  end
@@ -615,12 +658,14 @@ RunService.PreRender:Connect(function()
  local target=attr("Target")
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
  if not panel.Visible or not root or not camera or typeof(target)~="Vector3" then
+  onRoad=false
   compass.Visible=false
   pin.Visible=false
   range.Text=""
   return
  end
  guidance(root,camera,target)
+ compass.Visible=onRoad and not card.on
  local metres=(target-root.Position).Magnitude*.28
  range.Text=if compass.Visible then "" else math.round(metres).." m"
  local p,inView=camera:WorldToScreenPoint(target+Vector3.yAxis*7)
@@ -631,6 +676,76 @@ RunService.PreRender:Connect(function()
   Icons.apply(pinIcon,pictureOf(attr("GoalIcon") or ""))
  end
 end)
+
+-- The task card. WM02Guide knows the step and its place (Hint, HintIcon, HintAt), the module Task the words.
+do
+ local Task=require(script:WaitForChild("Task"))
+ local press=Instance.new("UIScale",action)
+ local shown,since,nextText="",0,0
+ local place
+ local function words()
+  local goal,what=attr("Goal"),attr("GoalIcon")
+  local hint=gui:GetAttribute("Hint")
+  local kind=input.PreferredInput
+  local key,why,at=Task.of({hint=hint,goal=goal,what=what,dest=attr("Destination"),near=typeof(attr("Target"))=="Vector3" and place~=nil and (attr("Target")-place).Magnitude<200,
+   input=if kind==Enum.PreferredInput.Touch then "Touch" elseif kind==Enum.PreferredInput.Gamepad then "Pad" else "Key"})
+  local reason=if why then t(why) else ""
+  if why=="whyBuild" then
+   local plot=map:FindFirstChild(attr("Plot") or "")
+   local pad=plot and plot:FindFirstChild("Business") and plot.Business:FindFirstChild(what.."Pad")
+   local price=pad and pad:GetAttribute("WMPrice")
+   reason..=" "..stationName(what)..(if price and price>0 then " · $ "..price else "")
+  end
+  card.what.Text=if key then t(key) else goalText()
+  card.why.Text=reason
+  local dest=attr("Destination")
+  card.place=if at=="station" then stationName(what)
+   elseif at=="vehicle" then (if (attr("Vehicle") or "Quad")=="Quad" then "Quad" else t(attr("Vehicle")))
+   elseif at=="shop" then t(if dest=="Dealer" then "dealer" else "market")
+   elseif at=="home" then t("plot") else nil
+  local picture=gui:GetAttribute("HintIcon") or what or ""
+  Icons.apply(card.icon,pictureOf(if at=="shop" and hint~="hintPark" and hint~="hintBuy" and hint~="hintSupply" and hint~="hintSell" then dest else picture))
+  -- A new task announces itself.
+  local now=(hint or "").."|"..(goal or "").."|"..(what or "").."|"..(dest or "")
+  if now~=shown then shown=now since=os.clock() end
+ end
+ RunService.PreRender:Connect(function()
+  guide.Visible=card.on and not modal()
+  local now=os.clock()
+  local pulse=.5+.5*math.sin(now*6)
+  local hint=gui:GetAttribute("Hint")
+  -- The button that does the task breathes.
+  local ready=card.on and (active~=nil or card.ride~=nil) and verb.TextColor3==amber and hint~=nil and hint~="hintLoad"
+  press.Scale=if ready then 1+.05*pulse else 1
+  local stow=gui:FindFirstChild("Extras") and gui.Extras:FindFirstChild("Stow")
+  if stow then stow.BackgroundColor3=if card.on and hint=="hintLoad" then blue:Lerp(green,pulse) else blue end
+  if not guide.Visible then return end
+  place=gui:GetAttribute("HintAt")
+  if now>=nextText then nextText=now+.15 words() end
+  local fresh=math.clamp(1-(now-since)/.9,0,1)
+  card.edge.Color=amber:Lerp(green,fresh)
+  card.edge.Thickness=2.5+3*fresh
+  local camera=workspace.CurrentCamera
+  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+  local text,turn="",nil
+  if onRoad then
+   -- Along the road, not through the houses.
+   text=distanceLabel.Text turn=arrow.Rotation
+  elseif place and root and camera then
+   local d=place-root.Position
+   local metres=Vector3.new(d.X,0,d.Z).Magnitude*.28
+   if metres<2.5 then text=t("taskHere") else
+    local f=camera.CFrame.LookVector
+    turn=math.deg(math.atan2(d.Z*f.X-d.X*f.Z,d.X*f.X+d.Z*f.Z))
+    text=math.round(metres).." m"
+   end
+  end
+  card.arrow.Visible=turn~=nil
+  if turn then card.arrow.Rotation=turn end
+  card.where.Position=UDim2.fromOffset(if turn then 127 else 94,61)
+  card.where.Text=if text~="" and card.place then card.place.." · "..text else text
+ end)
+end
 
 -- Speedometer: only for whoever drives. 1 stud is 0.28 m.
 do
@@ -901,7 +1016,9 @@ RunService.Heartbeat:Connect(function()
  extras.Stow.Visible=atQuad and hand>0 and rack<(attr("RackMax") or 2)
  Icons.apply(moveIcon,vehicle)
  moves.Stow.Text=t(if vehicle=="Quad" then "stow" else "stowVehicle")
- extras.Take.Visible=atQuad and rack>0 and hand<2
+ -- In the tutorial nobody should take down again what he has just loaded.
+ local hint=if card.on then gui:GetAttribute("Hint") else nil
+ extras.Take.Visible=atQuad and rack>0 and hand<2 and hint~="hintRide" and hint~="hintPad" and hint~="hintOff"
  for id,b in pickButtons do
   b.Visible=atShelf and id~=attr("ShelfMain") and table.find(string.split(list,","),id)~=nil
  end
@@ -928,6 +1045,8 @@ RunService.PreRender:Connect(function()
  local atStation=active~=nil and active:GetAttribute("WMStation")~=nil
  local carrying=stage~="Holzpaket" and (attr("Hand") or 0)>0 and stage~=nil and (attr("HandItems") or ""):find(stage,1,true)~=nil
  value.Visible=stage~=nil and material~=nil and work~=nil and (atStation or carrying) and not (hum and hum.SeatPart) and not modal()
+ -- A small phone has only room for the task.
+ if card.on and low() then value.Visible=false end
  if not value.Visible then return end
  -- Below the player list on a monitor, under the other panels on a narrow phone.
  value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then 4 else 170)
@@ -972,7 +1091,7 @@ local askSkip=block(ask,"Skip",214,108,126,50,deep,12,"TextButton")
 local askSkipText=label(askSkip,"Text",8,9,110,32,15,mute,center)
 askStay.Activated:Connect(function() ask.Visible=false end)
 askSkip.Activated:Connect(function() ask.Visible=false skipRemote:FireServer() end)
-guideSkip.Activated:Connect(function()
+card.skip.Activated:Connect(function()
  if modal() then return end
  askTitle.Text=t("skipTitle") askLoss.Text=t("skipLoss")
  askSum.Text="$ "..(attr("GuideLeft") or 0)

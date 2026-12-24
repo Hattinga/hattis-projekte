@@ -412,7 +412,7 @@ local function drawWay(here,driving,hide)
    local d=level(a:Lerp(b,u)-here)
    if d<best-.01 then best=d place=i s=along[i]+(along[i+1]-along[i])*u end
   end
-  local gap,k=if driving then 12 else 5.4,if driving then 1.9 else 1
+  local gap,k=if driving then 12 else 6.6,if driving then 1.9 else 1.4
   local first=s+(if driving then 13 else 3)
   local flow=(os.clock()*(if driving then 16 else 6))%gap
   local n=math.ceil((first-flow)/gap)
@@ -515,6 +515,7 @@ local function think(root,hum)
  step=resolve(root,hum)
  hud:SetAttribute("Hint",if teaching and step then step.hint else nil)
  hud:SetAttribute("HintIcon",if teaching and step then step.icon else nil)
+ hud:SetAttribute("HintAt",if teaching and step then step.at else nil)
  if step and not teaching then
   if REST[attr("Goal")] then progress() end
   -- Somebody on the way needs no help. Once the arrows are there they stay until the goal is reached.

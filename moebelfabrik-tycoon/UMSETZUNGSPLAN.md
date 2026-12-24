@@ -37,6 +37,7 @@
 | [X-06](docs/evidence/X06.md) | Mehrspieler | Mitfahren | Fahrt zu zweit mit allen fünf Fahrzeugen bestanden, Handy offen |
 | [X-07](docs/evidence/X07.md) | Gameplay | Vorsichtig liefern | Rechentests und 60 Testfahrten bestanden, echte Spieler offen |
 | [F2](docs/evidence/F2.md) | Studio und Blender | [Böden ohne Plastiklook](docs/plan/F2-boden.md) | Alle Böden so rau wie am Baumarkt, Farben und Bildrate erhalten. Im Simulator bestanden, echtes Handy offen |
+| [F3](docs/evidence/F3.md) | Gameplay | Tutorial mit großer Aufgabenkarte | Was, wo und warum bei jedem Schritt sichtbar. Im Simulator bestanden, echte Neulinge offen |
 
 ## So wird eine Phase ausführbar
 

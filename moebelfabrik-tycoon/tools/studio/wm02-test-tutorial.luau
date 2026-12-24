@@ -7,6 +7,28 @@ p:SetAttribute('BotStop',nil) local gen=(p:GetAttribute('BotGen') or 0)+1 p:SetA
 local flat=Vector3.new(1,0,1)
 local function hum() return p.Character:FindFirstChildOfClass('Humanoid') end
 local function root() return p.Character.HumanoidRootPart end
+-- The task card (UI-02): at every step filled, readable, and nothing on top of it. Problems count in BotBad.
+local bad=0
+p:SetAttribute('BotBad',0)
+local function card(hint)
+ if a('Guide') and (a('Guide')<1 or a('Guide')>5) then return end
+ local h=pg.WM02HUD local g=h.Guide
+ local what,why,where=g.What.Text,g.Why.Text,g.Where.Text
+ local wrong={}
+ if not g.Visible then table.insert(wrong,'hidden') end
+ for name,text in {what=what,why=why,where=where} do if text=='' then table.insert(wrong,name..' empty') elseif text:match('^%l+%u%a+$') then table.insert(wrong,name..' raw key') end end
+ local function box(o) return o.AbsolutePosition,o.AbsolutePosition+o.AbsoluteSize end
+ local a,b=box(g)
+ if a.X<-1 or b.X>h.AbsoluteSize.X+1 then table.insert(wrong,'outside') end
+ local others={}
+ for _,n in {'Factory','Notice','Action','RoadGuide','Value','Speed','Waypoint','Marker'} do for _,o in h:GetChildren() do if o.Name==n and o.Visible then table.insert(others,o) end end end
+ for _,o in h.Tools:GetChildren() do if o:IsA('GuiObject') and o.Visible and h.Tools.Visible then table.insert(others,o) end end
+ for _,o in h.Extras:GetChildren() do if o:IsA('GuiObject') and o.Visible then table.insert(others,o) end end
+ local m=pg:FindFirstChild('WM02Mentor') if m and m.Enabled then table.insert(others,m:FindFirstChildWhichIsA('Frame')) end
+ for _,o in others do local c,d=box(o) if c.X<b.X-1 and d.X>a.X+1 and c.Y<b.Y-1 and d.Y>a.Y+1 then table.insert(wrong,'covered by '..o.Name) end end
+ bad+=#wrong p:SetAttribute('BotBad',bad)
+ log(('   CARD %s | %s | %s %s %s%s'):format(what,why,where,g.Step.Text,g.Bonus.Text,if #wrong>0 then ' BAD '..table.concat(wrong,', ') else ''))
+end
 -- watcher of Ida and the notices
 task.spawn(function()
  local last,lastN,lastH='',a('Notice'),''
@@ -39,7 +61,7 @@ task.spawn(function()
  while os.clock()-t0<(LIMIT or 1200) and not p:GetAttribute('BotStop') and p:GetAttribute('BotGen')==gen do
   local plot=w[a('Plot')] local biz=plot.Business local h=pg.WM02HUD:GetAttribute('Hint') local target=a('Target')
   local key=tostring(h)..'|'..tostring(a('Goal'))..'|'..tostring(a('GoalIcon'))
-  if key~=prev then prev=key same=0 log('HINT '..key..' guide '..tostring(a('Guide'))..' $'..a('Money')) task.wait(3.5) else same+=1 if same>25 then log('STUCK '..key) break end end
+  if key~=prev then prev=key same=0 log('HINT '..key..' guide '..tostring(a('Guide'))..' $'..a('Money')) task.wait(1.2) card(h) task.wait(2.3) else same+=1 if same>25 then log('STUCK '..key) break end end
   h=pg.WM02HUD:GetAttribute('Hint') target=a('Target')
   local q=biz:FindFirstChild('Quad')
   local seated=hum().SeatPart
