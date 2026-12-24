@@ -621,7 +621,7 @@ local function guidance(root,camera,target)
  if now>=nextGuide then
   nextGuide=now+.2
   compass.Position=if narrow() then UDim2.new(1,-186,0,panel.AbsolutePosition.Y+panel.AbsoluteSize.Y+6) else UDim2.new(.5,math.max(-89,tools.AbsolutePosition.X+200-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
-  destinationLabel.Text=if destination=="Market" then t("market") elseif destination=="Dealer" then t("dealer") else t("plot").." "..destination
+  destinationLabel.Text=if destination=="Market" then t("market") elseif destination=="Dealer" then t("dealer") else t("plot").." "..t("plot"..destination)
   local metres
   local store=map:FindFirstChild(destination)
   local parking=destination=="Market" or destination=="Dealer"

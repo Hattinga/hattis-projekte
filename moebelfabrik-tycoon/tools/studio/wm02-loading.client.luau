@@ -345,7 +345,7 @@ local function step()
  if not pg:FindFirstChild("WM02HUD") or not (player:GetAttribute("WMStarter") or pad:FindFirstChild("Disc")) then
   return 4,t("controls")
  end
- return 5,t("plot").." "..name.." · "..t("Ready")
+ return 5,t("plot").." "..t("plot"..name).." · "..t("Ready")
 end
 while not closed do
  local now,msg=step()

@@ -38,6 +38,8 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
+**[F4](../evidence/F4.md) eingebaut** (Version 389, noch nicht veröffentlicht). 20 Agenten haben die Karte geprüft. Behoben: Loch im Boden am Südrand, unsichtbare Wand, durchsichtige Ladenwände und mehr. Das Loch steckt noch in der veröffentlichten Version. Offene Funde im Beleg.
+
 **[F3](../evidence/F3.md) eingebaut** (Version 386, privat veröffentlicht). Große Aufgabenkarte im Tutorial: was, wo und warum, bleibt bis der Schritt fertig ist. Offen: echte Neulinge, echtes Handy.
 
 **[F2](../evidence/F2.md) eingebaut** (Version 379, privat veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.

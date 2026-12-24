@@ -104,6 +104,8 @@ local function path(pivot,k,list)
  return out
 end
 local SHOP={Vector3.new(-190,80,270),Vector3.new(-130,58,250),Vector3.new(-40,50,200),Vector3.new(-10,10,20),Vector3.new(10,16,-20)}
+-- The market is built mirrored, from the usual end its big sign hides the bays.
+local MARKET=table.clone(SHOP) MARKET[2]=Vector3.new(-60,62,255) MARKET[3]=Vector3.new(40,55,200)
 local function shots(plot)
  local own=plot:GetPivot()
  local market,dealer=world:FindFirstChild("Market"),world:FindFirstChild("Dealer")
@@ -111,7 +113,7 @@ local function shots(plot)
  local high=path(own,.28,{Vector3.new(62,70,95),Vector3.new(50,55,90),Vector3.new(34,42,76),Vector3.new(0,0,0),Vector3.new(-6,0,0)})
  return {
   {text="intro1",time=5.2,ready=tower,way=CITY,other=high},
-  {text="intro2",time=3.4,ready=function() return site("Market") end,way=market and path(market:GetPivot(),1,SHOP)},
+  {text="intro2",time=3.4,ready=function() return site("Market") end,way=market and path(market:GetPivot(),1,MARKET)},
   {text="intro3",time=3.4,ready=function() return site("Dealer") end,way=dealer and path(dealer:GetPivot(),1,SHOP)},
   -- Ends behind the player, where the contact person waits at -9.6, -17.8.
   {text="intro4",time=4.4,way=path(own,.28,{Vector3.new(34,34,62),Vector3.new(4,18,54),Vector3.new(-17,3.4,25),Vector3.new(-10,0,0),Vector3.new(-11.4,1.2,16.6)})}
