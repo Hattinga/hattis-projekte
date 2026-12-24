@@ -5,7 +5,7 @@ local M=Enum.Material
 local world,bank=workspace.WerkstueckWM02,game.ServerStorage
 -- The materials darken or tint the part colour. The gains bring the picture back to the colours from ART.
 local GAIN={
- [M.Asphalt]={0.658,0.754,0.829},[M.Concrete]={1.172,1.16,1.169},[M.Grass]={1.219,1.283,1.116},[M.Sand]={1.154,1.167,1.191},[M.Pebble]={1,1,1},
+ [M.Asphalt]={0.658,0.754,0.829},[M.Concrete]={1.172,1.16,1.169},[M.Grass]={1.219,1.283,1.116},[M.Sand]={1.154,1.167,1.191},[M.Pebble]={1.197,1.187,1.123},
 }
 -- {root, name pattern, material}
 local RULES={

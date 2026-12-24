@@ -38,7 +38,7 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: gespeichert, noch nicht veröffentlicht.
 
-**[F2](../evidence/F2.md) eingebaut** (Version 378, noch nicht veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.
+**[F2](../evidence/F2.md) eingebaut** (Version 379, noch nicht veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.
 
 **[F1](../evidence/F1.md) eingebaut** (Version 366, privat veröffentlicht). Funde aus dem Spieltest: Fahrgefühl, neue Karte mit Großstadt, Geschichte mit Kamerafahrt, die Figur Ida als Tutorial, schnellerer Anfang. Ganzes Tutorial und Zwei-Spieler-Test bestanden. Offen: echtes Handy, Test mit echten Neulingen.
 
