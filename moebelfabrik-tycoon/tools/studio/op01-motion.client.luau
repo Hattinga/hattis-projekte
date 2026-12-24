@@ -89,7 +89,10 @@ end
 local function addTool(st,o)
  local id=toolOf(o)
  local list=id and st.subs[id].tool
- if list and not list[o] then list[o]=restOf(o) end
+ if not list then return end
+ -- A restart destroys the old tools, nobody may hold on to them.
+ for t in list do if not t:IsDescendantOf(workspace) then list[t]=nil end end
+ if not list[o] then list[o]=restOf(o) end
 end
 local function dust(st,def)
  local a=Instance.new("Part")
@@ -118,13 +121,14 @@ local function dust(st,def)
 end
 
 -- Travel on the automatic lines in seconds, with corners as (x, height, -y). A crew carton takes the lift first.
-local slide={TableLink=5.5,MixGate=5.5}
+local slide={TableLink=5.5,MixGate=2.7}
 local corners={}
 -- Way of each line from the table line, in metres.
 for name,by in {Table={0,0},Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4},Bed={43,-3.8},Dresser={43,-12.6}} do
  slide[name.."Belt1"]=5.5 slide[name.."Belt2"]=5.5
  corners[name.."Belt1"]={Vector3.new(-34+by[1],.984,-8.8-by[2]),Vector3.new(-34+by[1],.984,-12.2-by[2])}
 end
+slide.TableBelt1=4.6
 -- Cartons of the glass cabinets take the high belt to the palletizer.
 local high={Vector3.new(-6.39,.984,-26.6),Vector3.new(-6.39,2.814,-26.6),Vector3.new(-6.39,2.814,-32.86),Vector3.new(-6.39,.984,-32.86)}
 -- The gripper of the palletizer carries the carton onto the pallet and slides back. rest is the lower edge of its cups.
@@ -161,6 +165,8 @@ local function travel(st,slot,from)
  local kind,part=slot:match("^(%u%l+)(%u%a+)%d?$")
  local seconds=slide[slot] or corners[(kind or "").."Belt1"] and (part:match("Work$") or part:match("Out$")) and part~="Out" and 1.3
   or slot:match("Feed%d$") and .9
+ -- The last belt of the table line is faster, and the cartons of the crew join it halfway.
+ if slot=="TableBelt2" then seconds=if st.pivot:PointToObjectSpace(from.Position).X*M>-20 then 2.7 else 4.1 end
  if not seconds then return nil end
  local via=corners[slot]
  if slot=="TableLink" then via=lifts[if st.pivot:PointToObjectSpace(from.Position).Z>0 then 1 else 2] end
@@ -334,9 +340,15 @@ local bars={
 }
 local function watchQuad(st,rig)
  local bar=bars[rig.Name]
- local chassis=rig:WaitForChild("Chassis",20)
- local joints=rig:WaitForChild("Constraints",20)
- local servo=joints and joints:WaitForChild("SteerFL",20)
+ -- A vehicle far away has no parts yet. Wait until they arrive.
+ local chassis,servo
+ while rig.Parent do
+  chassis=rig:FindFirstChild("Chassis")
+  local joints=rig:FindFirstChild("Constraints")
+  servo=joints and joints:FindFirstChild("SteerFL")
+  if chassis and servo then break end
+  task.wait(1)
+ end
  if not chassis or not servo then return end
  local entry={chassis=chassis,servo=servo,bar=bar,parts={},angle=0,shown=0}
  local function add(o)
@@ -547,15 +559,18 @@ local function lamps(group)
   machines[group]=m
   group.Destroying:Once(function() machines[group]=nil end)
  end
- local on=lit[group:GetAttribute("State")]
- m.run=group:GetAttribute("State")=="Run"
+ local state,parts=group:GetAttribute("State"),group:GetChildren()
+ if m.state==state and m.count==#parts then return end
+ m.state,m.count=state,#parts
+ local on=lit[state]
+ m.run=state=="Run"
  -- One hum per line, at its middle machine.
  if group.Name:find("Assemble") then
   local spot=group:FindFirstChildWhichIsA("MeshPart")
   if not m.hum and spot and m.run then m.hum=A.new(spot,"hum",.16,70) end
   if m.hum then A.set(m.hum,m.run and spot~=nil) end
  end
- for _,o in group:GetChildren() do
+ for _,o in parts do
   local lamp=o.Name:match("Lamp(%u)_")
   if lamp then
    o.Material=if lamp==on then Enum.Material.Neon else Enum.Material.SmoothPlastic
@@ -570,7 +585,9 @@ local function lamps(group)
 end
 task.spawn(function()
  while task.wait(.4) do
+  local eye=workspace.CurrentCamera.CFrame.Position
   for _,st in plots do
+   if (st.pivot.Position-eye).Magnitude>REACH*3 then continue end
    local f=st.plot:FindFirstChild("Business")
    for _,group in if f then f:GetChildren() else {} do
     if group:GetAttribute("State") then lamps(group) end
@@ -612,9 +629,8 @@ run.RenderStepped:Connect(function(dt)
   local close=(st.pivot.Position-eye).Magnitude<REACH*2
   local owner=busy[plot.Name]
   local running=owner and owner:GetAttribute("WMRunning")
-  for _,entry in st.crew do
-   if entry.root.Parent then walk(st,entry,dt) end
-  end
+  -- The ways follow the server time, so a figure is in the right place as soon as somebody looks.
+  if close then for _,entry in st.crew do if entry.root.Parent then walk(st,entry,dt) end end end
   for id,sub in st.subs do
    local def=stations[id]
    local worker=st.crew[id]
@@ -655,9 +671,11 @@ run.RenderStepped:Connect(function(dt)
    if b==0 then letGo(sub) end
    if d then d.emitter.Enabled=(on and b>.8) or false end
   end
-  for id,o in st.live do
-   if o.Parent then st.last[id]=o.CFrame else st.live[id]=nil end
-  end
+  if close then
+   for id,o in st.live do
+    if o.Parent then st.last[id]=o.CFrame else st.live[id]=nil end
+   end
+  elseif next(st.last) then st.last={} end
   for _,q in st.quads do
    if not q.chassis.Parent or (q.chassis.Position-eye).Magnitude>REACH then continue end
    local goal=math.rad(math.clamp(q.servo.CurrentAngle,-40,40))*q.bar.turn

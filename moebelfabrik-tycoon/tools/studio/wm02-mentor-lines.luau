@@ -38,8 +38,7 @@ local NOTICES={
 }
 -- New mechanics by purchase. Only the first worker needs an explanation.
 local NEWS={Shelf="mentorShelf",Pickup="mentorPickup",ChairSaw="mentorChairs",TableSaw="mentorMachine"}
-local STATIONS={Sand=true,Assemble=true,Paint=true,Pack=true}
-local WAITING={working=true,tripway=true,liftWorks=true}
+local WAITING={working=true,tripway=true,liftWorks=true,autoEnough=true}
 local LIFE={[2]=3,[3]=5} -- seconds until an unspoken reaction is old news
 
 function L.base(id) return (id or ""):gsub("^Chair","") end
@@ -118,7 +117,7 @@ local function notice(mem,s,now,teaching)
    if id:match("^Hire%u") and (s.workers or 0)==0 then line="mentorWorker" end
    if teaching then
     if line and not mem.told[line] then event(mem,now,line,2,"cheer")
-    elseif STATIONS[id] and not mem.told.mentorFirstBuy then event(mem,now,"mentorFirstBuy",2,"cheer")
+    elseif id=="Sand" and not mem.told.mentorFirstBuy then -- always the first one, also after a rejoin event(mem,now,"mentorFirstBuy",2,"cheer")
     else event(mem,now,"mentorBuilt",2,"cheer") end
    elseif line then visit(mem,now,line) end
   elseif teaching or mem.leave then

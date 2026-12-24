@@ -55,7 +55,9 @@ local function build(lane,index,offset)
 end
 for n,lane in lanes do for i=1,PER_LANE do build(lane,i,n-1) end end
 
--- Everything a car has to stop for: people and quads, parked or driven.
+-- Half the length in metres without the ends. Long vehicles are a row of points.
+local long={Quad=0,Pickup=1.4,Van=1.4,Truck=2.4,TruckBig=3.6}
+-- Everything a car has to stop for: people and vehicles, parked or driven.
 local function obstacles()
  local list={}
  for _,p in players:GetPlayers() do
@@ -65,9 +67,13 @@ local function obstacles()
  for _,name in {"West","Heide","Hang","Au","Muehle","Sued"} do
   local plot=world:FindFirstChild(name)
   local yard=plot and plot:FindFirstChild("Business")
-  local quad=yard and yard:FindFirstChild("Quad")
-  local chassis=quad and quad:FindFirstChild("Chassis")
-  if chassis then table.insert(list,{chassis.Position,2.3/M}) end
+  for name,half in long do
+   local rig=yard and yard:FindFirstChild(name)
+   local chassis=rig and rig:FindFirstChild("Chassis")
+   if not chassis then continue end
+   if half==0 then table.insert(list,{chassis.Position,2.3/M}) continue end
+   for i=-1,1 do table.insert(list,{(chassis.CFrame*CFrame.new(0,0,i*half/M)).Position,1.6/M}) end
+  end
  end
  return list
 end

@@ -189,6 +189,20 @@ function V.place(plot,kind,rig,place)
  place=place or V.park[kind]
  return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)
 end
+-- Parks a vehicle at home. Another empty one of the same owner that stands there goes home first.
+function V.home(plot,rigs,kind,seen)
+ local rig=rigs[kind]
+ local at=V.place(plot,kind,rig)
+ seen=seen or {}
+ seen[kind]=true
+ for name,other in rigs do
+  local chassis=not seen[name] and other:FindFirstChild("Chassis")
+  if not chassis or other.Seat.Occupant then continue end
+  local rel=at:PointToObjectSpace(chassis.Position)
+  if math.abs(rel.X)<9 and math.abs(rel.Z)<18 and math.abs(rel.Y)<8 then V.home(plot,rigs,name,seen) end
+ end
+ rig:PivotTo(at)
+end
 -- Seat for a friend, metres are studs from the middle of the chassis. On the ATV it is the front rack.
 local mates={Quad=Vector3.new(0,.75,-2.45),Pickup=Vector3.new(1.05,.214,.607),Van=Vector3.new(1.1,.964,.464),Truck=Vector3.new(1.45,2.107,-5.786),TruckBig=Vector3.new(1.9,2.714,-10.536)}
 local function mateSeat(player,rig,kind)
@@ -326,7 +340,19 @@ function V.spawn(player,plot,parent,kind)
   since=nil
   rig:SetAttribute("Hit",(rig:GetAttribute("Hit") or 0)+1)
  end
+ -- A vehicle that falls through the world returns to its parking place with its driver, before Roblox destroys it.
+ local floor=workspace.FallenPartsDestroyHeight+200
  local connection=game:GetService("RunService").Heartbeat:Connect(function(dt)
+  if not chassis.Parent then return end
+  if chassis.Position.Y<floor then
+   if not chassis.Anchored then V.own(rig,nil) end
+   for _,p in rig:GetChildren() do if p:IsA("BasePart") then p.AssemblyLinearVelocity=Vector3.zero p.AssemblyAngularVelocity=Vector3.zero end end
+   rig:PivotTo(V.place(plot,kind,rig))
+   local hum=seat.Occupant
+   if hum then hum.Sit=false end
+   top=0 low=0 since=nil idle=0 fast=0 held=nil
+   return
+  end
   if not seat.Occupant then
    if since then hit() end
    top=0 idle=0 fast=0 held=nil

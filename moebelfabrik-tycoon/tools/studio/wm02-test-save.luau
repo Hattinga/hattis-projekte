@@ -12,6 +12,7 @@ end
 local src=swap(sav.Source,"game.ServerScriptService.Factory.Persistence","script.Parent.Factory.Persistence")
 src=swap(src,"local TTL=90","local TTL=3")
 src=swap(src,"local GAP=7","local GAP=0")
+src=swap(src,"then 5 else 3)","then .5 else .2)")
 src=swap(src,"local function connect()","local function connect()\n if true then return require(script.Parent.Fake) end")
 sav.Source=src sav.Parent=root
 eco.Source=swap(eco.Source,"game.ServerScriptService.Factory.State","script.Parent.Factory.State")
@@ -74,6 +75,11 @@ local function run()
  check("late commit reconciled",not lost and F.db[key].data.state.revision==d.profile.revision)
  F.fault="drop" act(d,"Stow") settle(h,d)
  check("dropped write repeated",not lost and F.db[key].data.state.revision==d.profile.revision and M.used(d,"Rack")==2)
+ -- The storage is away for longer than the lease and for more than five tries (F6). The session goes on.
+ F.fault="drop" act(d,"Take") task.wait(.7) F.fault="read" task.wait(4.5) check("still trying",not lost and not h.done) F.fault=nil settle(h,d)
+ check("long outage",not lost and F.db[key].data.state.revision==d.profile.revision)
+ -- An own lease with an unknown outcome is taken over at once instead of after it ran out.
+ F.fault="drop" act(d,"Stow") local quick=os.clock() settle(h,d) check("no waiting for the own lease",not lost and os.clock()-quick<1.8)
  -- Foreign owner wins. We stop and leave its data untouched.
  F.db[key].sessionId="foreign" F.db[key].revision+=5 F.db[key].expiresAt=os.time()+60
  local foreign=F.db[key].revision

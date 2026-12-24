@@ -378,7 +378,7 @@ local stoodOn,lastPos,lastTime,speed=nil,nil,0,0
 local function look(root,hum,plot,own,now)
  watchPlot(own)
  local s={guide=attr("Guide"),started=attr("Starter"),run=attr("Run"),ready=attr("RestartReady")==true,goal=attr("Goal"),what=attr("GoalIcon"),dest=attr("Destination"),
-  hint=hud:GetAttribute("Hint"),running=attr("Running"),input=if input.PreferredInput==Enum.PreferredInput.Touch then "Touch" elseif input.PreferredInput==Enum.PreferredInput.Gamepad then "Pad" else "Key",sale=attr("Sale"),flight=attr("Flight"),busy=busy(),talking=talk~=nil,dead=root==nil}
+  hint=hud:GetAttribute("Hint"),running=attr("Running"),input=if input.PreferredInput==Enum.PreferredInput.Touch then "Touch" elseif input.PreferredInput==Enum.PreferredInput.Gamepad then "Pad" else "Key",sale=if attr("SaleStage")=="Holzpaket" then 0 else attr("Sale"),flight=attr("Flight"),busy=busy(),talking=talk~=nil,dead=root==nil}
  local story=pg:FindFirstChild("WM02Story")
  local card=story and story:FindFirstChild("Card")
  s.card=card~=nil and card.Visible

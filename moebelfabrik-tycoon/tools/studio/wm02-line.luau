@@ -3,7 +3,10 @@
 -- grows backwards. Both lines run the same rules with their own places, stocks and switch.
 return function(M,h)
  local at,free=h.at,h.free
- local TRAVEL,BELT=1.5,6
+ -- LINK: the table line shares its last belt with the cartons of the crew, so both go faster there. GATE: one gripper serves two lines.
+ -- OP01Motion shows the same ways a little faster (slide).
+ local TRAVEL,BELT,GATE=1.5,6,3
+ local LINK={belt=5,own=4.4,crew=3}
  local WOOD="Holzpaket"
  M.PALLETS=10
  -- name starts the action ids, off is the switch in the session, saved its name in the profile.
@@ -104,11 +107,12 @@ return function(M,h)
     dues[slot]=false
    end
   end
-  local hops={{belt1,belt2},{M.stations[L.last].out,belt1}}
-  if L.link then table.insert(hops,1,{"TableLink",belt2}) end
+  local hops={{belt1,belt2,if L.link then LINK.own else BELT},{M.stations[L.last].out,belt1,if L.link then LINK.belt else BELT}}
+  -- The carton that has waited longer goes first, so neither side starves.
+  if L.link then table.insert(hops,if at(s.profile,belt1) and due(belt1)<due("TableLink") then 2 else 1,{"TableLink",belt2,LINK.crew}) end
   for _,hop in hops do
    local b=ready(hop[1])
-   if b and not at(cur.profile,hop[2]) then move(b,hop[2],BELT) end
+   if b and not at(cur.profile,hop[2]) then move(b,hop[2],hop[3]) end
   end
   -- Cartons only leave the crew while a pallet waits for them. So goods never get stuck behind an empty wallet.
   if L.link and s.built.TableLink and ((s.stock[L.pallet] or 0)>0 or not empty(s,L.out)) then
@@ -207,7 +211,7 @@ return function(M,h)
    if first then
     edit()
     p.batches[at(s.profile,first).id].locationId="MixGate"
-    due[first]=false due.MixGate=now+BELT
+    due[first]=false due.MixGate=now+GATE
    end
   end
   if not c then return false end
@@ -311,9 +315,10 @@ return function(M,h)
   if id==L.first and s.built[L.last] then r.action=L.name.."LineSwitch" end
   return r
  end
- -- After the last package has left a place of the storage its empty pallet goes to a magazine.
+ -- After the last package has left a place of the storage its empty pallet goes to a magazine. Only a finished line has one.
  function h.lastOff(c,slot)
-  if look(c,"Store",(tonumber(slot:match("^Store(%d+)_"))-1)//12+1)==0 then pallets(c,mixer,1) end
+  if look(c,"Store",(tonumber(slot:match("^Store(%d+)_"))-1)//12+1)~=0 then return end
+  for _,L in M.lines do if L.mix and c.built[L.last] then pallets(c,L,1) return end end
  end
  -- Part of M.act. Returns whether the id belongs here and the reason of a refusal.
  function M.lineAct(s,c,id)
@@ -366,6 +371,12 @@ return function(M,h)
  end
  -- Forklift (R2-01). A pallet is a group of twelve pairs. It stays booked at its old place until it is set down.
  local closet=M.lines[2]
+ -- A pallet with an odd small carton never reaches 24. It is done when the next carton has no place on it.
+ local function done(s,L)
+  local n=M.used(s,L.out)
+  local b=n>0 and at(s.profile,L.belt.."2")
+  return n>=24 or b and not free(s,L.out,M.units(b)) or false
+ end
  -- docked says whether the parked big truck is within reach. Feeding the line comes first, then unloading, then loading.
  function M.liftPlan(s,docked)
   if not s.built.Lift then return nil end
@@ -389,7 +400,7 @@ return function(M,h)
    local place=first("WoodRack","empty")
    if place then return plan("TruckBig",load,"WoodRack",place) end
   end
-  if big and M.used(s,closet.out)==24 then
+  if big and done(s,closet) then
    local place=first("TruckBig","empty")
    if place then return plan(closet.out,1,"TruckBig",place) end
   end
@@ -470,7 +481,7 @@ return function(M,h)
    if s.built.Palletizer and M.mixClosed(s) then return plan("MixOut",1,"Store",gap) end
    -- With the palletizer the old pallets of the lines leave as they are.
    for _,L in M.lines do
-    if L.store and M.used(s,L.out)>=(if L.mix and s.built.Palletizer then 1 else 24) then return plan(L.out,1,"Store",gap) end
+    if L.store and (done(s,L) or L.mix and s.built.Palletizer and M.used(s,L.out)>0) then return plan(L.out,1,"Store",gap) end
    end
   end
   if not s.built.TruckBig then return nil end
@@ -542,7 +553,9 @@ return function(M,h)
  function M.porterAct(s,plan,who)
   who=who or "Porter"
   local fresh=M.porterPlan(s,who)
-  if not fresh or not plan.batch or fresh.action~=plan.action or fresh.batch~=plan.batch or fresh.station~=plan.station then return false end
+  if not fresh or not plan.batch or fresh.action~=plan.action or fresh.batch~=plan.batch then return false end
+  -- Another machine may be emptier by now. The one he stands at still gets the package as long as it fits.
+  if fresh.station~=plan.station and (M.fills[plan.station].limit-(s.stock[plan.station] or 0)<M.supplies[M.stations[plan.station].supply].uses[M.units(s.profile.batches[plan.batch])]) then return false end
   local c,p=h.copy(s)
   local b=p.batches[plan.batch]
   if plan.action=="Take" then b.locationId="Crew"..who

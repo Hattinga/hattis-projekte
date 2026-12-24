@@ -83,11 +83,11 @@ end)
 
 -- The flight. Shops and plot count from their own middle, the city has fixed places: at the edge of the city, then back over the whole district.
 local CITY={Vector3.new(4760,150,-700),Vector3.new(4640,190,-100),Vector3.new(4600,330,700),Vector3.new(4680,260,-1600),Vector3.new(4600,70,-500)}
-local TOWERS=Vector3.new(4650,0,-1600)
-local flat=Vector3.new(1,0,1)
+-- WM02Horizon shrinks the towers on phones, so only their names count.
 local function tower()
- for _,o in world:GetDescendants() do
-  if o:IsA("BasePart") and o.Size.Y>250 and ((o.Position-TOWERS)*flat).Magnitude<500 then return true end
+ local far=world:FindFirstChild("F1Far")
+ for _,o in if far then far:GetDescendants() else {} do
+  if o:IsA("MeshPart") and o.Name:find("^F1H_CityM_High") then return true end
  end
  return false
 end

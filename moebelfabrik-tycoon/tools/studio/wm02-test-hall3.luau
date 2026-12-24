@@ -111,6 +111,14 @@ setup(3,all) s.vehicle="Van" for _,kind in {"Screws","Paint","Wrap"} do act(kind
 check("shelf",M.used(s,"HallShelfB")==12 and M.used(s,"HallShelf")==0) reload() act("HallBTake",true) act("HallBPut",true)
 for _=1,12 do plan=M.porterPlan(s,"PorterB") check(plan.action,M.porterAct(s,plan,"PorterB")) reload() end
 check("machines of both lines",M.used(s,"HallShelfB")==0 and s.stock.SofaAssemble>0 and s.stock.VitrineAssemble>0 and s.stock.SofaPack>0 and s.stock.VitrinePack>0)
+-- Forklift before the lines (F6): the empty pallet of the storage needs a finished line, and older saves with it still load.
+do
+ setup(3,hall) s.built.Lift2=true put("Wood","Large","Store1_1") act("StoreTake",true) check("no line, no pallet",(s.stock.SofaPallet or 0)==0 and (s.stock.VitrinePallet or 0)==0)
+ setup(3,all) s.built.SofaPack=nil s.stock.SofaPallet=nil local v=s.stock.VitrinePallet put("Wood","Large","Store1_1") act("StoreTake",true) check("the other line gets it",(s.stock.SofaPallet or 0)==0 and s.stock.VitrinePallet==v+1)
+ setup(3,hall) local d=http:JSONDecode(http:JSONEncode(M.pack(s))) d.progress.yard.built["Stock.SofaPallet.1"]=true d.state.revision+=1 local r=Profiles.load(123,function() return d end)
+ local back=r.ok and M.unpack(r.data,0) check("older save with the stray pallet",back and back.stock.SofaPallet==nil and back.profile.revision==d.state.revision+1)
+ setup(3,all) s.vehicle="Van"
+end
 -- Broken data.
 local function broken(change) local d=http:JSONDecode(http:JSONEncode(M.pack(s))) change(d) return not Profiles.load(123,function() return d end).ok or M.unpack(d,0)==nil end
 check("storage without the forklift",(function() put("Wood","Large","Store1_1") return broken(function(d) d.progress.yard.built.Lift2=nil end) end)())

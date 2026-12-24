@@ -324,7 +324,7 @@ task.spawn(function()
   task.wait(.27)
  end
 end)
-local last=0
+local last,limit=0,start+30
 local function step()
  if not game:IsLoaded() then return 1,t("map") end
  if workspace:GetAttribute("WM02Active")~=true then return 5,"" end
@@ -354,6 +354,8 @@ while not closed do
  status.Text=msg..(phase<5 and string.rep(".",1+math.floor(elapsed*2)%3) or "")
  skip.Text=t("skip").."  ›"
  if phase==5 and elapsed>1.6 then task.wait(.25) close() break end
- if elapsed>(if player:GetAttribute("WMLoad") then 130 else 30) then close() break end
+ -- Waiting for the save does not use up the time for the plot and the controls.
+ if player:GetAttribute("WMLoad") then limit=os.clock()+30 end
+ if os.clock()>limit or elapsed>160 then close() break end
  task.wait(.1)
 end

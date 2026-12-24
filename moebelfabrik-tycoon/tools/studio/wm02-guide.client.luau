@@ -222,8 +222,17 @@ end
 
 -- What to do right now, derived from the goal of the server and where the player and the vehicle are.
 local PAD={getKit=true,buildNext=true,restartReady=true}
-local REST={working=true,tripway=true,liftWorks=true}
 local TASK={Saw="hintSaw",Sand="hintSand",Assemble="hintAssemble",Paint="hintPaint",Pack="hintPack"}
+local REST={working=true,tripway=true,liftWorks=true,autoEnough=true}
+-- What a station takes, for goods that are on the vehicle and not in the hands.
+local TAKES={{"Assemble$","Schrauben"},{"Paint$","Lack"},{"Pack$","Verpackung"},{"Pallet$","Leerpalette"}}
+-- How far the vehicle may stand from a station, a little less than operate() of WM02Game allows.
+local function reachOf(what,kind)
+ what=what or ""
+ if TASK[(what:gsub("^Chair",""))] then return 32 end
+ if what:find("^HallShelf") and attr("CrewPorter"..what:sub(10)) then return 150 end
+ return if kind=="TruckBig" then 66 else 46
+end
 local function business()
  local plot=map:FindFirstChild(attr("Plot") or "")
  return plot and plot:FindFirstChild("Business"),plot
@@ -238,6 +247,8 @@ local function bayOf(name)
    local bay=site:FindFirstChild("Bay"..i)
    if not bay or not bay:GetAttribute("WMReserved") then pick=i break end
   end
+  -- All of them taken: the way to the shop is still the right one.
+  pick=pick or 2
  end
  local at=pick and site:GetAttribute("Bay"..pick)
  return at and CFrame.new(at)*site:GetPivot().Rotation
@@ -281,7 +292,10 @@ local function resolve(root,hum)
    end
    return to(if level(bay.Position-root.Position)<70 then "hintPark" else "hintDrive",kind,bay.Position,field)
   end
-  if goal=="stow" or goal=="stowVehicle" or away<(if station then 21 else 50) then return off() end
+  if kind=="TruckBig" and (goal=="parkBig" or goal:match("^parkDock")) then
+   return to(hint,kind,target,{drive=away>50,still=away<=50,spot=target})
+  end
+  if goal=="stow" or goal=="stowVehicle" or (if station then level(chassis.Position-target)<reachOf(what,kind) else away<50) then return off() end
   return to("hintDrive",kind,target,{drive=true})
  end
  local function ride()
@@ -301,9 +315,16 @@ local function resolve(root,hum)
   return if chassis then to(hint,kind,chassis.Position,{thing=rig,high=4,side=chassis.CFrame.RightVector}) else nil
  end
  if chassis then
+  if kind=="TruckBig" and (goal=="parkBig" or goal:match("^parkDock")) then return ride() end
   if away>200 and level(chassis.Position-root.Position)<away then return ride() end
   -- Goods on the vehicle only count when it stands beside the station.
-  if work and (attr("Hand") or 0)==0 and (attr("Rack") or 0)>0 and level(chassis.Position-target)>24 then return ride() end
+  local free=(attr("Hand") or 0)==0
+  if goal=="fill" and not free then
+   for _,row in TAKES do
+    if (what or ""):find(row[1]) then free=not (attr("HandItems") or ""):find(row[2],1,true) and (attr("RackItems") or ""):find(row[2],1,true)~=nil end
+   end
+  end
+  if work and free and (attr("Rack") or 0)>0 and level(chassis.Position-target)>reachOf(what,kind) then return ride() end
  end
  if PAD[goal] then
   local pad=own:FindFirstChild((if goal=="buildNext" then what else "Starter").."Pad")
@@ -507,7 +528,7 @@ end)
 local PATIENCE=20
 local changed,closest,helping=os.clock(),nil,false
 local function progress() changed=os.clock() closest=nil helping=false end
-for _,key in {"Goal","GoalIcon","Destination","Guide","Money","HandItems","RackItems"} do player:GetAttributeChangedSignal("WM"..key):Connect(progress) end
+for _,key in {"Goal","GoalIcon","Destination","Guide","Count","HandItems","RackItems"} do player:GetAttributeChangedSignal("WM"..key):Connect(progress) end
 local step,nextLook=nil,0
 local function think(root,hum)
  local guide=attr("Guide")

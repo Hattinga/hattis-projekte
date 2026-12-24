@@ -165,6 +165,6 @@ full(5) M.targetStep(s,day) check("bad bits",broken(function(d) d.progress.targe
 local w=M.scores(s) check("wealth",w.Wealth==50000000) full(4) s.progress.life={revenue=77,produced=5,sold=2} s.progress.rebirth.goals={BettKarton=true,KommodeKarton=true,MarketSale=true} s.profile.batches={}
 check("last restart",M.rebirth(s,123,4)) w=M.scores(s) check("after it",w.Revenue==77 and w.Produced==5 and w.Wealth==100 and M.legacy(s).run==5) reload() check("saved totals",M.scores(s).Revenue==77)
 -- The perks go up to level five.
-s.progress.rebirth.gems=500 for id,perk in M.perks do for level=1,5 do check(id..level,M.perk(s,123,id,level)) end check("top",select(2,M.perk(s,123,id,6))=="Invalid") end check("gems left",M.legacy(s).gems==500-166) reload()
+s.progress.rebirth.gems=500 for id,perk in M.perks do if id=="Start" then check("no more start, no starting money",select(2,M.perk(s,123,id,1))=="Invalid") continue end for level=1,5 do check(id..level,M.perk(s,123,id,level)) end check("top",select(2,M.perk(s,123,id,6))=="Invalid") end check("gems left",M.legacy(s).gems==500-129) reload()
 table.insert(out,"checks "..n)
 return table.concat(out,"\n").."\nPASS"

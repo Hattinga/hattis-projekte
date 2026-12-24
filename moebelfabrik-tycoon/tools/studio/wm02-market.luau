@@ -28,7 +28,7 @@ return function(M,h)
  -- Units nobody has decided for yet.
  function M.marketFree(s,stage) return M.marketStock(s,stage)-(s.reserved[stage] or 0) end
  local function reserve(s,stage,n) s.reserved[stage]=math.max(0,(s.reserved[stage] or 0)+n) if s.reserved[stage]==0 then s.reserved[stage]=nil end end
- -- A customer in front of sample i decides. roll is 0 to 100. Buy keeps one unit for them.
+ -- A customer in front of sample i decides. roll is 0 to 100. Buy keeps one unit for them and the price they saw.
  function M.marketDecide(s,i,roll)
   local kind=M.shows[i]
   if not kind or not s.built["KShow"..i] then return "Empty" end
@@ -38,11 +38,14 @@ return function(M,h)
   if fine and M.marketFree(s,fine)>0 then stage=fine end
   if M.marketFree(s,stage)<1 then return "Empty",stage end
   reserve(s,stage,1)
-  return "Buy",stage
+  return "Buy",stage,M.marketPrice(s,kind,stage)
  end
  function M.marketCancel(s,stage) reserve(s,stage,-1) end
  -- The next customer at the till or the desk. The counters serve one at a time.
- function M.marketCall(s,counter,stage) s.waiting[counter]=stage end
+ function M.marketCall(s,counter,stage,price)
+  s.waiting[counter]=stage
+  if counter=="KTill" then s.offer=price end
+ end
  -- One pass over all packages: the furniture of a place, single pieces first, then by its slot.
  local function find(s,place,stage,limit)
   if place=="Rack" then place=s.vehicle or "Quad" end
@@ -117,6 +120,9 @@ return function(M,h)
    -- The storage must have a place for every pallet on the way.
    if wood//24+row.pallets>M.storeRoom(s) then return "StoreFull" end
   else
+   local any=false
+   for _,shelf in shelves do any=any or s.built[shelf]==true end
+   if not any then return "NoShelf" end
    if shelfRoom(s)<supplies+row.packs*#row.kinds*2 then return "ShelfFull" end
    for _,kind in row.kinds do
     local open=M.open(s,kind)
@@ -151,7 +157,7 @@ return function(M,h)
    local b=find(c,"KShelf",stage,2)
    if not b then return true,"Empty" end
    local master=M.master(b)
-   local value=math.floor(M.marketPrice(s,kinds[stage],stage)*(if master then M.MASTER else 1)+.5)
+   local value=math.floor((s.offer or M.marketPrice(s,kinds[stage],stage))*(if master then M.MASTER else 1)+.5)
    p.batches[b.id]=nil
    if M.units(b)==2 then
     -- One of two pieces leaves, the other one stays under the same number.
@@ -159,7 +165,7 @@ return function(M,h)
     p.batches[b.id]=b
    end
    p.money+=value
-   return true,nil,value,stage,function() s.waiting.KTill=nil reserve(s,stage,-1) end,master
+   return true,nil,value,stage,function() s.waiting.KTill=nil s.offer=nil reserve(s,stage,-1) end,master
   elseif id=="MarketHand" then
    if not s.waiting.KDesk then return true,"NoCustomer" end
    return true,nil,nil,nil,function() s.waiting.KDesk=nil end
@@ -190,7 +196,7 @@ return function(M,h)
   for way,truck in M.trucks do if M.used(s,way)>0 then s.trips[way]={state="way",due=now+truck.seconds} end end
  end
  local UNLOAD,LEAVE=4,9
- -- One tick of both trucks. clear says whether dock 1 is free of the owner's truck. True when goods moved.
+ -- One tick of both trucks. clear says whether dock 1 is free of the owner's truck. True when goods moved or a truck got on.
  -- States: way, wait (in front of the dock), come, dock and leave. Only one truck uses the dock at a time.
  function M.tripStep(s,now,clear)
   local moved=false
@@ -198,10 +204,11 @@ return function(M,h)
    local t=s.trips[way]
    if not t or now<t.due then continue end
    if t.state=="way" or t.state=="wait" then
-    if clear and not s.visitor then s.visitor=way t.state="come" t.due=now+LEAVE else t.state="wait" end
-   elseif t.state=="come" then t.state="dock" t.due=now+UNLOAD
+    if clear and not s.visitor then s.visitor=way t.state="come" t.due=now+LEAVE moved=true
+    elseif t.state=="way" then t.state="wait" moved=true end
+   elseif t.state=="come" then t.state="dock" t.due=now+UNLOAD moved=true
    elseif t.state=="dock" then
-    if M.used(s,way)==0 then t.state="leave" t.due=now+LEAVE continue end
+    if M.used(s,way)==0 then t.state="leave" t.due=now+LEAVE moved=true continue end
     -- Wood waits for the forklift, supplies go to the emptiest hall shelf.
     local b
     for _,own in s.profile.batches do if h.placeOf[own.locationId]==way then b=own break end end
@@ -217,7 +224,7 @@ return function(M,h)
      h.commit(s,c)
      moved=true t.due=now+1
     end
-   else s.trips[way]=nil s.visitor=nil end
+   else s.trips[way]=nil s.visitor=nil moved=true end
   end
   return moved
  end

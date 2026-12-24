@@ -21,7 +21,9 @@ end
 -- Writes the figures of one player that have changed. Test players of a local server have no real id.
 function R.write(player,scores)
  local id=player.UserId
- if id<=0 or busy[id] then return end
+ if id<=0 then return end
+ -- The last figures of a leaving player wait for a write that still runs.
+ while busy[id] do task.wait(.2) end
  busy[id]=true
  local last=written[id] or {}
  written[id]=last
@@ -73,7 +75,11 @@ function R.start(current)
  task.spawn(function()
   task.wait(6)
   while true do
-   for player,scores in current() do R.write(player,scores) end
+   -- Every write takes a moment, so each one uses fresh figures and skips players who have left.
+   for player in current() do
+    local scores=player.Parent==players and current()[player]
+    if scores then R.write(player,scores) end
+   end
    R.read()
    task.wait(GAP)
   end

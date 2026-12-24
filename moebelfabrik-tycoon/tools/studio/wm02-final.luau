@@ -14,6 +14,25 @@ return function(M,h)
   end
   return false
  end
+ -- Share of a supply in what a delivery can reach: the machines with a supply worker, their shelves and what is on the way.
+ -- Full hand stations say nothing about the halls.
+ local function reach(s,kind)
+  local supply=M.supplies[kind]
+  local most,have=0,0
+  for _,row in M.porters do
+   for _,id in row.ids do
+    if s.built[id] and M.fills[id] and M.fills[id].supply==kind then most+=M.fills[id].limit have+=s.stock[id] or 0 end
+   end
+  end
+  if most==0 then return 1 end
+  for _,b in s.profile.batches do
+   if M.stage(b)==supply.stage then
+    local place=h.placeOf[b.locationId] or b.locationId
+    if place:match("^HallShelf") or place:match("^CrewPorter") or place=="Deliver" or place=="Fetch" then have+=supply.uses[M.units(b)] end
+   end
+  end
+  return have/most
+ end
  -- What the office would order for one kind of goods. Returns way and order, or nil and the reason:
  -- Off, Enough, OnTheWay, Cash or a reason of M.orderBlock.
  function M.autoPlan(s,goods)
@@ -28,8 +47,7 @@ return function(M,h)
    local scarce,least=nil,level/4
    local waiting=false
    for _,kind in set do
-    local open=M.open(s,kind)
-    local share=if open then M.supplied(s,kind)/open else 1
+    local share=reach(s,kind)
     if share<level/4 and coming(s,M.supplies[kind].stage) then waiting=true
     elseif share<least then scarce,least=kind,share end
    end
@@ -107,6 +125,12 @@ return function(M,h)
   local have=((s.progress.life or {})[M.targetKeys[i]] or 0)-(t[f..i] or 0)
   return {have=math.min(have,want),want=want,done=bit32.btest(t[f.."Done"] or 0,2^(i-1)),gems=M.targetGems[span][run]}
  end
+ function M.targetPaid(s,span,i)
+  local t=table.clone(s.progress.targets)
+  local f=field[span].."Done"
+  t[f]=(t[f] or 0)+2^(i-1)
+  s.progress.targets=t
+ end
  -- Figures for the rankings.
  function M.wealth(s)
   local n=s.profile.money
@@ -135,10 +159,7 @@ return function(M,h)
   if r.done then return true,"Repeated" end
   if r.have<r.want then return true,"Wait" end
   return true,nil,function()
-   local t=table.clone(s.progress.targets)
-   local f=field[span].."Done"
-   t[f]=(t[f] or 0)+2^(i-1)
-   s.progress.targets=t
+   M.targetPaid(s,span,i)
    local past=table.clone(M.legacy(s))
    past.gems+=r.gems
    s.progress.rebirth=past

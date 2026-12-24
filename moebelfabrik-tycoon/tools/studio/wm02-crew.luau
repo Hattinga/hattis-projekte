@@ -32,7 +32,7 @@ local function target(id,spot)
   n=tonumber(n)-1
   if place=="KShelf" then return {x=-11.26+n%8*.98,y=-25.78} end
   local at=V.stacks.Store.at[n//12+1]
-  return {x=at[1],y=if at[2]>-20 then -16.5 else -24.5,store=true}
+  return {x=at[1],y=if at[2]>-20 then -16.5 else -24.5,store=true,back=at[2]<=-20}
  end
  local by=away[id]
  if by then
@@ -91,7 +91,7 @@ local function route(id,a,b)
  return {a,{x=a.x,y=lane},{x=b.x,y=lane},b}
 end
 local function pose(s,c,at)
- c.root.CFrame=s.plot:GetPivot()*CFrame.new(at.x/.28,FLOOR/.28+c.rise,-at.y/.28)*CFrame.Angles(0,if at.shelf then math.pi/2 else 0,0)
+ c.root.CFrame=s.plot:GetPivot()*CFrame.new(at.x/.28,FLOOR/.28+c.rise,-at.y/.28)*CFrame.Angles(0,if at.shelf then math.pi/2 elseif at.back then math.pi else 0,0)
 end
 -- A friend's avatar for each station, otherwise a neutral figure in company blue.
 local function friends(p)
@@ -154,6 +154,7 @@ local function jack(s,c)
   k.ChainRoot=arm k.EndEffector=hand k.Target=goal k.SmoothTime=0
   k.Parent=hum
  end
+ if s.brand then s.brand(group) end
  group.Parent=c.model
 end
 -- Shared with the forklift driver.

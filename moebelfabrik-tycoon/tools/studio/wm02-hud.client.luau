@@ -250,7 +250,7 @@ local function layout()
  cup.Position=if under then UDim2.fromOffset(200,0) else UDim2.fromOffset(0,50)
  local below=top+h+(if under then 56 else 6)
  -- In the middle of the top, on a small phone beside the money, on a narrow one below it.
- local from=8+w+8+(if under then 0 else 102)
+ local from=8+w+8+(if under then 0 elseif again.Visible then 202 else 102)
  local room=size.X-8-from
  if narrow() or room<330 then
   card.scale.Scale=math.min(1,(size.X-16)/440)
@@ -262,8 +262,8 @@ local function layout()
   guide.Position=UDim2.fromOffset(math.max(from,(size.X-440*card.scale.Scale)/2),top)
  end
  notice.Position=UDim2.fromOffset(8,below)
- -- Beside the bubble of Ida on a small phone.
- local wide=if card.on and low() and not narrow() then 214 else 340
+ -- Beside the bubble of Ida on a small phone, without the card beside the button for the targets.
+ local wide=if card.on and low() and not narrow() then 214 elseif low() and not under then math.floor(w) else 340
  notice.Size=UDim2.fromOffset(wide,40)
  message.Size=UDim2.fromOffset(wide-24,34)
 end
@@ -362,6 +362,7 @@ Instance.new("UICorner",key).CornerRadius=UDim.new(0,9)
 local tap=icon(key,"Tap",6,6,24,"Tap")
 tap.ImageColor3=ink
 local input=game:GetService("UserInputService")
+icon(key,"Pad",3,3,30).Visible=false
 local active
 
 -- Title, verb, picture and whether the action is possible right now.
@@ -385,7 +386,7 @@ local function describe(pr)
    if state=="Work" then text,ok=t(if station=="KTill" then "takePay" else "handOver"),true
    elseif state=="Crew" then text=t("working") else text=t("noCustomerYet") end
   elseif station:match("^HallShelf") or station=="KShelf" then
-   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then (if station=="KShelf" then "takeStored" else "takeSupply") else "ShelfEmpty"),state~="Idle"
+   text,ok=t(if state=="Fill" then "toShelf" elseif state=="Ready" then (if station=="KShelf" then "takeStored" else "takeSupply") elseif stock=="0" then "ShelfEmpty" elseif stock==limit then "shelfIsFull" else "noRoom"),state~="Idle"
   elseif part or station=="MixOut" then
    -- Automatic line: state first, the saw also has the switch.
    local feed=part=="Feed"
@@ -467,14 +468,15 @@ local function padSign(pad)
  local function change()
   entry.open=pad:GetAttribute("WMOpen")==true
   if not entry.open or entry.tag then return end
-  local tag=block(gui,"Marker",0,0,132,46,ink,11)
+  local tag=block(gui,"Marker",0,0,152,56,ink,11)
   tag.AnchorPoint=Vector2.new(.5,1)
   tag.Visible=false
   tag.ZIndex=0
   outline(tag,line)
-  icon(tag,"Icon",4,4,38,pictureOf(pad.Name:sub(1,-4)))
-  entry.heading=label(tag,"Title",46,5,82,17,13,ivory)
-  entry.cost=label(tag,"Price",46,23,82,18,15,amber)
+  icon(tag,"Icon",4,9,38,pictureOf(pad.Name:sub(1,-4)))
+  entry.heading=label(tag,"Title",46,4,102,29,13,ivory)
+  entry.heading.TextWrapped=true
+  entry.cost=label(tag,"Price",46,34,102,18,15,amber)
   entry.tag=tag
  end
  pad:GetAttributeChangedSignal("WMOpen"):Connect(change)
@@ -521,27 +523,28 @@ RunService.PreRender:Connect(function()
   local info=markers[pad]
   -- Beside whoever stands on the pad, so that the figure does not hide it.
   local pt,visible=cam:WorldToScreenPoint(pad.Position+(if info.dist<4.5 then cam.CFrame.RightVector*6 else Vector3.yAxis*3))
-  if not visible or pt.Y<54 or pt.X<70 or pt.X>size.X-70 then continue end
+  if not visible or pt.Y<64 or pt.X<80 or pt.X>size.X-80 then continue end
   -- A sign behind the panels moves down below them, when that is not far.
   local top=pt.Y
   for _,o in {panel,tools,guide,notice} do
-   local bottom=o.AbsolutePosition.Y+o.AbsoluteSize.Y+50
-   if o.Visible and top<bottom and pt.X-70<o.AbsolutePosition.X+(if o==tools then 195 else o.AbsoluteSize.X) then top=bottom end
+   local bottom=o.AbsolutePosition.Y+o.AbsoluteSize.Y+60
+   if o.Visible and top<bottom and pt.X-80<o.AbsolutePosition.X+(if o==tools then 195 else o.AbsoluteSize.X) then top=bottom end
   end
   if top>pt.Y+75 then continue end
   pt=Vector2.new(pt.X,top)
   -- Keep the thumbstick and the jump button free.
   if thumbs and pt.Y>size.Y-110 and (pt.X<205 or pt.X>size.X-205) then continue end
   -- Not behind the price panel.
-  local overlap=value and value.Visible and pt.X+70>value.AbsolutePosition.X and pt.Y-50<value.AbsolutePosition.Y+value.AbsoluteSize.Y
+  local overlap=value and value.Visible and pt.X+80>value.AbsolutePosition.X and pt.Y-60<value.AbsolutePosition.Y+value.AbsoluteSize.Y
   for _,other in taken do
-   if math.abs(other.X-pt.X)<138 and math.abs(other.Y-pt.Y)<50 then overlap=true break end
+   if math.abs(other.X-pt.X)<158 and math.abs(other.Y-pt.Y)<60 then overlap=true break end
   end
   if overlap then continue end
   table.insert(taken,pt)
   info.tag.Position=UDim2.fromOffset(pt.X,pt.Y)
-  -- The worker is in the picture, so the sign only names the station.
-  info.heading.Text=(t(pad.Name:sub(1,-4)):gsub("^"..t("worker").." · ",""):gsub("^"..t("upgrade").." · ",""))
+  -- The player already stands in front of the line, so the sign only names the last part. The top level and the finish name the line.
+  local long=t(pad.Name:sub(1,-4))
+  info.heading.Text=if pad.Name:find("Max") or pad.Name:find("Lux") then long else long:match("^.* · (.+)$") or long
   info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
   info.cost.TextColor3=if pad:GetAttribute("WMReady") then amber else red
   info.tag.Visible=true
@@ -558,9 +561,11 @@ RunService.PreRender:Connect(function()
  end
  action.Visible=(active~=nil or card.ride~=nil) and not open
  if action.Visible then
-  local touch=input.PreferredInput==Enum.PreferredInput.Touch
-  key.Text=if touch then "" else (card.ride or active).KeyboardKeyCode.Name
+  local touch,stick=input.PreferredInput==Enum.PreferredInput.Touch,input.PreferredInput==Enum.PreferredInput.Gamepad
+  key.Text=if touch or stick then "" else (card.ride or active).KeyboardKeyCode.Name
   tap.Visible=touch
+  key.Pad.Visible=stick
+  if stick then key.Pad.Image=input:GetImageForKeyCode((card.ride or active).GamepadKeyCode) end
   local head,text,picture,ok
   if card.ride then
    local kind=attr("Vehicle") or "Quad"
@@ -620,7 +625,7 @@ local function guidance(root,camera,target)
  local now=os.clock()
  if now>=nextGuide then
   nextGuide=now+.2
-  compass.Position=if narrow() then UDim2.new(1,-186,0,panel.AbsolutePosition.Y+panel.AbsoluteSize.Y+6) else UDim2.new(.5,math.max(-89,tools.AbsolutePosition.X+200-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
+  compass.Position=if narrow() then UDim2.new(1,-186,0,notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0)) else UDim2.new(.5,math.max(-89,tools.AbsolutePosition.X+200-gui.AbsoluteSize.X*.5),0,if low() then 4 else 10)
   destinationLabel.Text=if destination=="Market" then t("market") elseif destination=="Dealer" then t("dealer") else t("plot").." "..t("plot"..destination)
   local metres
   local store=map:FindFirstChild(destination)
@@ -634,7 +639,8 @@ local function guidance(root,camera,target)
      if point then target=point available=true break end
     end
    end
-   if not available then
+   -- All bays taken: still the way there, the message comes in front of the shop.
+   if not available and (target-root.Position).Magnitude*.28<60 then
     guidePoint=nil
     onRoad=true
     arrow.Rotation=0
@@ -852,7 +858,8 @@ shelf.ScrollingDirection=Enum.ScrollingDirection.X
 shelf.CanvasSize=UDim2.new()
 shelf.Parent=shop
 end
-for i=1,6 do
+-- Wood, two kinds of pallets, three supplies and empty pallets.
+for i=1,7 do
  local card=block(shop.Cards,"Card"..i,(i-1)*149,0,141,198,deep,13)
  local c={frame=card,picture=icon(card,"Icon",38,4,64),name=label(card,"Name",6,68,129,22,16,ivory,center),buttons={}}
  for size=1,2 do
@@ -917,7 +924,11 @@ end
 for id,tab in tabs do
  tab.button.Activated:Connect(function() place=id drawShop() end)
 end
+for _,id in {"Money","Hand","Rack","RackMax","Vehicle"} do
+ player:GetAttributeChangedSignal("WM"..id):Connect(function() if shop.Visible then drawShop() end end)
+end
 remote.OnClientEvent:Connect(function(id,available,list)
+ if modal() and not shop.Visible then return end
  ticket=id parked=available goods=list
  place=if available then "Rack" else "Hand"
  drawShop()
@@ -925,14 +936,18 @@ remote.OnClientEvent:Connect(function(id,available,list)
 end)
 
 -- Secondary actions: move goods between hands and ATV, or pick something else from the shelf
-local extras=block(gui,"Extras",0,0,10,50,ink,0)
+local extras=block(gui,"Extras",0,0,520,50,ink,0)
 extras.BackgroundTransparency=1
 extras.AnchorPoint=Vector2.new(.5,1)
 extras.Position=UDim2.new(.5,0,1,-96)
-extras.AutomaticSize=Enum.AutomaticSize.X
+extras.AutomaticSize=Enum.AutomaticSize.Y
+Instance.new("UISizeConstraint",extras).MaxSize=Vector2.new(520,400)
+extras.Size=UDim2.new(1,-16,0,50)
 local row=Instance.new("UIListLayout",extras)
 row.FillDirection=Enum.FillDirection.Horizontal
 row.HorizontalAlignment=Enum.HorizontalAlignment.Center
+row.VerticalAlignment=Enum.VerticalAlignment.Bottom
+row.Wraps=true
 row.SortOrder=Enum.SortOrder.LayoutOrder
 row.Padding=UDim.new(0,7)
 local function request(id) remote:FireServer(id,attr("TransferRevision")) end
@@ -1013,6 +1028,8 @@ RunService.Heartbeat:Connect(function()
  local vehicle=attr("Vehicle") or "Quad"
  local atQuad=not open and not atShelf and quadAt<(if vehicle=="Quad" then 10 else 15)
  local hand,rack=attr("Hand") or 0,attr("Rack") or 0
+ -- On a small phone the lower place is better while it is free: the bubble of Ida needs the middle.
+ extras.Position=UDim2.new(.5,0,1,if low() and not action.Visible then -24 else -96)
  extras.Stow.Visible=atQuad and hand>0 and rack<(attr("RackMax") or 2)
  Icons.apply(moveIcon,vehicle)
  moves.Stow.Text=t(if vehicle=="Quad" then "stow" else "stowVehicle")
@@ -1049,7 +1066,7 @@ RunService.PreRender:Connect(function()
  if card.on and low() then value.Visible=false end
  if not value.Visible then return end
  -- Below the player list on a monitor, under the other panels on a narrow phone.
- value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then 4 else 170)
+ value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then (if again.Visible and gui.AbsoluteSize.X-226<tools.AbsolutePosition.X+200 then 54 else 4) else 170)
  Icons.apply(valueIcon,Icons.stage[stage])
  valueTitle.TextColor3=if attr("QuoteMaster") then amber else ivory
  valueTitle.Text=if attr("QuoteMaster") then t("masterpiece") elseif stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t(names[stage])
@@ -1165,13 +1182,13 @@ firm.Activated:Connect(openFirm)
 local offered=false
 local function offerFirm()
  local step=attr("Guide")
- if offered or attr("Company") or (step~=0 and step~=6) or attr("LanguageConfirmed")==false then return end
+ if offered or attr("Starter")~=true or attr("Company") or (step~=0 and step~=6) or attr("LanguageConfirmed")==false then return end
  offered=true
  task.wait(2.5)
  while modal() do task.wait(.5) end
  if not attr("Company") then openFirm() end
 end
-player:GetAttributeChangedSignal("WMGuide"):Connect(offerFirm)
+for _,id in {"WMGuide","WMStarter"} do player:GetAttributeChangedSignal(id):Connect(offerFirm) end
 task.spawn(offerFirm)
 -- New start: conditions on the left, permanent perks on the right, a second page asks before the reset.
 local redo=block(gui,"RestartDialog",0,0,624,334,ink,18)
@@ -1246,7 +1263,16 @@ for i,id in {"Start","Sale","Hands","Crew"} do
  p.max=icon(p.buy,"Max",29,10,22,"Check")
  p.max.ImageColor3=green
  p.buy.Activated:Connect(function()
-  if p.price and p.price<=(attr("Gems") or 0) then restartRemote:FireServer("Perk",id,p.level+1) end
+  if not p.price or p.price>(attr("Gems") or 0) then return end
+  -- The buttons are small on a phone, so gems need a second tap.
+  if os.clock()-(p.asked or -9)>3 then
+   p.asked=os.clock()
+   p.buy.BackgroundColor3=amber p.cost.TextColor3=ink
+   task.delay(3,drawRestart)
+   return
+  end
+  p.asked=nil
+  restartRemote:FireServer("Perk",id,p.level+1)
  end)
  perkRows[id]=p
 end
@@ -1269,13 +1295,13 @@ function drawRestart()
   for n,pip in p.pips do pip.Visible=n<=most pip.BackgroundColor3=if n<=level then green else line end
   p.price=if cost>0 then cost else nil
   local able=p.price~=nil and p.price<=(attr("Gems") or 0)
-  p.buy.BackgroundColor3=if able then blue else ink
+  local asked=able and os.clock()-(p.asked or -9)<2.9
+  p.buy.BackgroundColor3=if asked then amber elseif able then blue else ink
   p.buy.AutoButtonColor=able
   p.cost.Text=tostring(cost)
-  p.cost.TextColor3=if able then ivory else mute
+  p.cost.TextColor3=if asked then ink elseif able then ivory else mute
   p.cost.Visible=p.price~=nil p.gem.Visible=p.price~=nil p.max.Visible=p.price==nil
  end
- list:ClearAllChildren()
  local need,gain,goals=(attr("Restart") or ""):match("^(%d+)|(%d+)|(.*)$")
  local ready=attr("RestartReady")==true
  go.Visible=need~=nil
@@ -1287,13 +1313,18 @@ function drawRestart()
  page.Visible=not sure.Visible
  for key,o in warn do o[1].Text=t(key.."Title") o[2].Text=t(key.."Text") end
  backText.Text=t("cancel") reallyText.Text=t("restartNow")
- if not need then redoTitle.Text=t("restart") list.CanvasSize=UDim2.new() return end
+ if not need then redoTitle.Text=t("restart") list:ClearAllChildren() list:SetAttribute("Drawn",nil) list.CanvasSize=UDim2.new() return end
  goText.Text=t("restart") goGems.Text="+"..gain
  go.BackgroundColor3=if ready then blue else deep
  go.AutoButtonColor=ready
  goText.TextColor3=if ready then ivory else mute
  local n=1
  local balance=attr("Money") or 0
+ -- The rows are only built again when one of them changes.
+ local drawn=table.concat({lang,attr("Restart"),attr("Missing") or "",math.min(balance,tonumber(need))},"|")
+ if list:GetAttribute("Drawn")==drawn then return end
+ list:SetAttribute("Drawn",drawn)
+ list:ClearAllChildren()
  row(n,"Coin","$ "..need,"$ "..math.min(balance,tonumber(need)),balance>=tonumber(need))
  for stage,done in string.gmatch(goals,"(%a+):(%d)") do
   n+=1
@@ -1510,9 +1541,9 @@ for i,id in {"Wood","Set"} do
  end
  stocks[id]=a
 end
-local why={Off="autoOff",Enough="autoEnough",OnTheWay="tripway",Cash="autoCash",Now="autoNow",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="autoEnough",Reserve="reserve",Locked="Lift2"}
+local why={Off="autoOff",Enough="autoEnough",OnTheWay="tripway",Cash="autoCash",Now="autoNow",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="autoEnough",Reserve="reserve",Locked="needLift2",NoShelf="needHallShelf"}
 local levels={100,115,130,150,175}
-local reasons={Cash="cash",Reserve="reserve",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="stocked",OnTheWay="tripway",Locked="Lift2"}
+local reasons={Cash="cash",Reserve="reserve",StoreFull="storeFull",ShelfFull="shelfIsFull",Stocked="stocked",OnTheWay="tripway",Locked="needLift2",NoShelf="needHallShelf"}
 local page="Orders"
 local function draw()
  if not trade.Visible then return end
@@ -1574,7 +1605,19 @@ local function draw()
 end
 for id,tab in pageTabs do tab[1].Activated:Connect(function() page=id draw() end) end
 for _,id in {"Orders","Prices"} do
- action:GetAttributeChangedSignal(id):Connect(function() if not modal() then page=id trade.Visible=true draw() end end)
+ action:GetAttributeChangedSignal(id):Connect(function()
+  if modal() then return end
+  page=id trade.Visible=true draw()
+  -- The server only listens beside the desk, so the window closes when the player walks away.
+  while trade.Visible do
+   local plot=map:FindFirstChild(attr("Plot") or "")
+   local spot=plot and plot:FindFirstChild("Business") and plot.Business:FindFirstChild(if page=="Prices" then "Prices" else "Orders")
+   local pr=spot and spot:FindFirstChildOfClass("ProximityPrompt")
+   local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+   if not pr or not root or (root.Position-spot.Position).Magnitude>pr.MaxActivationDistance+1 then trade.Visible=false end
+   task.wait(.25)
+  end
+ end)
 end
 for _,id in {"Orders","Prices","Auto","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
 end
@@ -1765,6 +1808,9 @@ local function firstJoin()
  dismiss.Visible=not picker.Visible
 end
 settings.Activated:Connect(function()
+ -- The first choice has to be confirmed, and no window opens behind another one.
+ if attr("LanguageConfirmed")==false then picker.Visible=true return end
+ if modal() and not picker.Visible then return end
  preview(lang)
  picker.Visible=not picker.Visible
 end)
@@ -1775,5 +1821,37 @@ apply.Activated:Connect(function()
 end)
 player:GetAttributeChangedSignal("WMLanguage"):Connect(refreshLanguage)
 player:GetAttributeChangedSignal("WMLanguageConfirmed"):Connect(firstJoin)
+-- Gamepad: a window that opens selects its main button, B closes it.
+do
+ local service=game:GetService("GuiService")
+ for _,d in dialogs do
+  d:GetPropertyChangedSignal("Visible"):Connect(function()
+   local now=service.SelectedObject
+   if not d.Visible then
+    if now and now:IsDescendantOf(d) then service.SelectedObject=nil end
+    return
+   end
+   if input.PreferredInput~=Enum.PreferredInput.Gamepad then return end
+   task.wait()
+   local first=d:FindFirstChild("Confirm",true)
+   if not first then
+    for _,o in d:GetDescendants() do
+     if o:IsA("GuiButton") and o.Name~="Close" and o.Interactable and o.AbsoluteSize.X>0 then
+      local shown,p=true,o
+      while p~=d do shown=shown and p.Visible p=p.Parent end
+      if shown then first=o break end
+     end
+    end
+   end
+   if d.Visible then service.SelectedObject=first or d:FindFirstChild("Close",true) end
+  end)
+ end
+ input.InputBegan:Connect(function(o)
+  if o.KeyCode~=Enum.KeyCode.ButtonB then return end
+  for _,d in dialogs do
+   if d.Visible and not (d==picker and attr("LanguageConfirmed")==false) then d.Visible=false end
+  end
+ end)
+end
 refreshLanguage()
 firstJoin()

@@ -24,7 +24,9 @@ local kinds={Quad=1.25,Pickup=1,Van=.95,Truck=.75,TruckBig=.62}
 local function rig(o)
  local base=kinds[o.Name]
  if not base then return end
- local seat=o:WaitForChild("Seat",20)
+ -- A vehicle far away has no parts yet. It gets its sound when they arrive.
+ local seat=o:FindFirstChild("Seat")
+ while not seat and o.Parent do task.wait(1) seat=o:FindFirstChild("Seat") end
  if not seat or engines[seat] then return end
  engines[seat]={base=base,rev=0}
  seat.Destroying:Once(function() engines[seat]=nil end)

@@ -132,9 +132,9 @@ local function guests(s,now)
   if g.state=="in" then
    if now<g.wait then continue end
    local kind=M.shows[g.show]
-   local what,stage=M.marketDecide(d,g.show,random:NextInteger(0,99))
+   local what,stage,price=M.marketDecide(d,g.show,random:NextInteger(0,99))
    if what=="Buy" then
-    g.stage=stage
+    g.stage=stage g.price=price
     think(g,kind.."Carton",true) if kind=="Stool" then think(g,"Carton",true) end
     queue(s,g,"KTill",fromShow(g.show,-33.8),now)
    else
@@ -158,7 +158,7 @@ local function guests(s,now)
    end
    if n>1 then continue end
    if not g.called then
-    think(g) M.marketCall(d,counter,g.stage)
+    think(g) M.marketCall(d,counter,g.stage,g.price)
     g.called=true g.serve=now+SERVE g.patience=now+PATIENCE changed=true
     continue
    end
@@ -168,7 +168,8 @@ local function guests(s,now)
     if staff and now>=g.serve then
      local ok,_,paid=M.act(d,s.owner,if counter=="KTill" then "MarketPay" else "MarketHand",now)
      changed=ok or changed
-     if ok and paid then s.till=paid end
+     -- The game script announces a masterpiece of the cashier.
+     if ok and paid and d.found then s.masterPaid=paid d.found=nil end
     end
     if d.waiting[counter] then
      if now<g.patience then continue end

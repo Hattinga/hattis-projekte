@@ -34,12 +34,13 @@ local markers={
  LeftGlass={-36,11},
  RightGlass={-10,10},
  FrontGlass={-33,-14},
- BackGlass={-23,12},
+ -- In the free middle aisle. At the back wall the table line would stand on top of these pads.
+ BackGlass={-26.5,-1.2},
  Safety={-6,-15},
  Trim={-24,-16},
- Lights={-23,8.5},
- Skylights={-30,8.5},
- Fans={-15,8.5},
+ Lights={-23,-1.2},
+ Skylights={-30,-1.2},
+ Fans={-19.5,-1.2},
  Gate={-12,-6},
  Fence={-6,-30},
  Shelf={-36.4,-1.5},
@@ -296,8 +297,12 @@ local function scout(p)
  end
  task.spawn(function()
   add("City")
+  -- Whoever takes long over the language still gets the flight. Only the town is not kept that long.
   local limit=os.clock()+90
-  while p.Parent and not p:GetAttribute("WMIntro") and not p:GetAttribute("WMStarter") and os.clock()<limit do task.wait(.1) end
+  while p.Parent and not p:GetAttribute("WMIntro") and not p:GetAttribute("WMStarter") do
+   if parts.City and os.clock()>limit then drop("City") end
+   task.wait(.1)
+  end
   local start=os.clock()
   while p.Parent and p:GetAttribute("WMIntro") and os.clock()-start<17 do
    for _,row in SCOUT do
@@ -497,6 +502,7 @@ function construct(s,id)
  if id=="Lift" or id=="Lift2" then brand(s,Lift.hire(s,id).model) return end
  if V.park[id] then
   s.rigs[id]=V.spawn(s.player,s.plot,s.folder,id)
+  V.home(s.plot,s.rigs,id)
   brand(s,s.rigs[id])
   watchHits(s,s.rigs[id])
   return
@@ -673,7 +679,7 @@ local function plan(s)
  if nextStation and M.affordable(d,M.prices[nextStation]) and (M.hasGoods(d) or d.profile.money-M.prices[nextStation]<M.KEEP) then
   return "buildNext",nextStation,s.buttons[nextStation].Position,home
  end
- local ready,fill,work,carried,need
+ local ready,fill,work,carried,need,starved
  for i=#M.all,1,-1 do
   local id=M.all[i]
   local r=M.station(d,id)
@@ -699,31 +705,36 @@ local function plan(s)
    -- The supply worker fills the machines, the owner only the shelf.
    -- Wood on the big truck is up to the forklift of the hall.
    local lifted=d.vehicle=="TruckBig" and not M.stations[id] and not M.fills[id] and (L.store and s.lift2 or L.name=="Closet" and s.lift)
-   if r.state=="Fill" then if not lifted and not (porter and M.stations[id]) then fill=id end
+   if r.state=="Fill" then
+    if not lifted and not (porter and M.stations[id]) then fill=id starved=M.stations[id]~=nil and M.machine(d,id,time())=="NeedSupply" end
    elseif r.state=="NeedSupply" then if not (porter and M.used(d,porter)>0) then need=id end
    elseif id==L.out and r.state=="NeedPallet" and not (L.mix and d.built.Palletizer) then need=L.pallet end
   end
  end
  if d.built.Palletizer and M.station(d,"MixOut",time()).state=="NeedPallet" then need="SofaPallet" end
  for who,row in M.porters do
-  if M.hired(d,who) and M.station(d,row.shelf).state=="Fill" then fill=row.shelf end
+  if M.hired(d,who) and M.station(d,row.shelf).state=="Fill" then fill=row.shelf starved=false end
  end
  -- Screws alone are no reason to drive home, wood comes along on the same trip.
  local space=2-M.used(d,"Hand")+M.capacity(d,"Rack")-M.used(d,"Rack")
  local full=space<=0
- if fill and (M.hasGoods(d) or full or d.profile.money<M.orders.NormalHand.price) then return "fill",fill,stationAt(s,fill),home end
+ -- A machine with wood in front of it only waits for the supply.
+ if fill and (starved or M.hasGoods(d) or full or d.profile.money<M.orders.NormalHand.price) then return "fill",fill,stationAt(s,fill),home end
  -- Customers wait only a while.
  if d.waiting.KTill and not M.hired(d,"Cashier") then return "serveTill","Till",stationAt(s,"KTill"),home end
  if d.waiting.KDesk and not M.hired(d,"Handout") then return "serveDesk","Desk",stationAt(s,"KDesk"),home end
  if carried then return "process",carried,stationAt(s,carried),home end
- if ready and space>0 then return "collect",ready,stationAt(s,ready),home end
+ local made=ready and M.at(d,M.stations[ready].out)
+ if made and (M.free(d,"Hand",M.units(made)) or M.free(d,"Rack",M.units(made))) then return "collect",ready,stationAt(s,ready),home end
  if work then return "process",work,stationAt(s,work),home end
  -- The forklift empties the big truck, but only beside the rack.
  if d.vehicle=="TruckBig" and (s.lift or s.lift2) then
   local at=Lift.dock(s)
   local wood=M.find(d,"Rack","Holzpaket")
   local park
-  if s.lift2 and (at==1 and M.storePlan(d,1) or at==2 and M.storePlan(d,2)) then return "liftWorks","Lift",s.lift2.root.Position,home end
+  -- Only while the truck is part of the job. Other trips of the forklift are no reason to wait.
+  local trip=s.lift2 and at and (s.lift2.plan or M.storePlan(d,at))
+  if trip and (trip.from=="TruckBig" or trip.to=="TruckBig" or at==1 and wood and M.storeRoom(d)>0) then return "liftWorks","Lift",s.lift2.root.Position,home end
   if wood then
    -- The storage first, the rack of the second hall when it is full.
    local plan1=s.lift2 and M.storePlan(d,1)
@@ -756,6 +767,11 @@ local function plan(s)
  local sale=M.sale(d)
  -- A vehicle that is half full of goods sells them before it fetches material.
  if sale and M.stage(sale)~="Holzpaket" and M.used(d,"Rack")*2>=M.capacity(d,"Rack") then need=nil end
+ if need then
+  -- What lies on the own shelf does not have to be bought.
+  local b=d.built.Shelf and M.find(d,"Shelf",M.supplies[M.fills[need].supply].stage)
+  if b and M.free(d,"Hand",M.units(b)) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
+ end
  if need and M.fills[need].supply~="Pallet" and office("Set") then need=nil end
  if need then
   local kind=M.fills[need].supply
@@ -771,6 +787,13 @@ local function plan(s)
    if M.used(d,place)>0 then return "loadPallet",stage,stationAt(s,place),home end
   end
  end
+ -- Finished pallets wait for the big truck while another vehicle is in use.
+ local big=d.vehicle~="TruckBig" and s.rigs.TruckBig
+ if big then
+  local trip=s.lift2 and d.built.Dock2 and M.used(d,"TruckBig")==0 and M.storePlan(d,2)
+  if trip and trip.to=="TruckBig" then return "parkDock2","Dock",big.Chassis.Position,home end
+  if s.lift and M.used(d,"ClosetOut")>=24 then return "parkBig","Lift",big.Chassis.Position,home end
+ end
  local _,_,stored=M.shelf(d)
  for _,id in stored do
   if id~="ShelfScrews" and id~="ShelfPaint" and id~="ShelfWrap" and id~="ShelfPallet" and not wanted(d,M.takes[id]) then return "fromShelf","Shelf",s.shelf.Parent.Position,home end
@@ -784,7 +807,13 @@ local function plan(s)
   end
  end
  if order("Wood1") then return "orderGoods","OrderDesk",desk,home end
- if busy or office("Wood") then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
+ for _ in d.trips do busy=true end
+ if not busy and office("Wood") then
+  local way,why=M.autoPlan(d,"Wood")
+  if way then busy=true
+  elseif why~="Cash" then return "autoEnough","OrderDesk",desk,home end
+ end
+ if busy then return "tripway","Delivery",pos(s.plot,17.5,-29.8,1).Position,home end
  return "toMarket","Holzpaket",till,"Market"
 end
 -- Restart and perks for the dialog of the HUD: conditions with their state, missing purchases with prices.
@@ -917,6 +946,7 @@ local function track(s)
  pcall(analytics.LogOnboardingFunnelStepEvent,analytics,s.player,n,M.steps[n])
 end
 local function sync(s)
+ s.dirty=nil s.nextSync=os.clock()+.5
  track(s)
  if s.rig and s.rig:GetAttribute("Rough") then
   -- Wood alone is a fresh start, too: the gift of the firm lies on the vehicle right after a sale.
@@ -941,7 +971,7 @@ local function sync(s)
  p:SetAttribute("WMCompany",if c then c.first.."|"..c.second.."|"..c.color else nil)
  p:SetAttribute("WMCargo",load)
  p:SetAttribute("WMRunning",M.running(s.data))
- p:SetAttribute("WMTransferRevision",profile.revision)
+ p:SetAttribute("WMTransferRevision",s.transfer)
  p:SetAttribute("WMHand",M.used(s.data,"Hand"))
  p:SetAttribute("WMRack",M.used(s.data,"Rack"))
  p:SetAttribute("WMRackMax",M.capacity(s.data,"Rack"))
@@ -969,8 +999,8 @@ local function sync(s)
  p:SetAttribute("WMShelfList",table.concat(stored,","))
  s.shelf.Enabled=s.data.built.Shelf==true
  s.desk.Enabled=s.data.built.Office==true
- local sale,price=M.sale(s.data)
- p:SetAttribute("WMSale",price or 0)
+ local sale=M.sale(s.data)
+ p:SetAttribute("WMSale",M.saleTotal(s.data))
  p:SetAttribute("WMSaleStage",if sale then M.stage(sale) else nil)
  local stage,quote=M.info(s.data)
  p:SetAttribute("WMQuoteMaterial",if quote then quote.material else nil)
@@ -1030,7 +1060,7 @@ local function awaitWork(s)
 end
 local refusals={
  NeedPacked="needPacked",Reserved="reserved",StoreFull="storeFull",OnTheWay="onTheWay",NoCustomer="noCustomer",
- Reserve="reserve",Cash="cash",NeedCut="needCut",ShelfFull="shelfFull",Full="noRoom",
+ Reserve="reserve",Cash="cash",NeedCut="needCut",ShelfFull="shelfFull",NoShelf="needHallShelf",Full="noRoom",
  Busy="busy",Crew="crewWorks",OutputFull="outputFull",NeedInput="needInput",NeedSupply="needSupply",Stocked="stocked",NeedTruck="needTruck",NeedTruckBig="needTruckBig"
 }
 local function transact(s,id)
@@ -1041,6 +1071,7 @@ local function transact(s,id)
  fine=fine and M.stage(fine)~="Holzpaket"
  s.data.smooth=careful
  local first=id=="Dealer" and M.legacy(s.data).run==0 and not (s.data.progress.life or {}).sold
+ s.data.found=nil
  local success,reason,payout,bonus=M.act(s.data,s.owner,id,time())
  -- One press at the dealer sells the whole load. Uncut wood only goes on its own.
  while success and id=="Dealer" do
@@ -1056,6 +1087,8 @@ local function transact(s,id)
   if refusals[reason] or not quiet then say(s.player,refusals[reason] or "bring") end
   return
  end
+ -- The number of the last own action. A second tap on the same button carries the old one and does nothing.
+ s.transfer+=1
  if markers[id] then
   construct(s,id)
   say(s.player,"unlocked",id)
@@ -1093,11 +1126,13 @@ local function operate(s,id)
  if not r or r.state=="Busy" then return end
  local p=s.player
  -- The tail lift of the vehicles reaches a little further at the line. The big truck stays beside the pallet rack.
- local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 7 elseif id:match("^HallShelf") and M.hired(s.data,"Porter"..id:sub(10)) then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
+ local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 10 elseif id:match("^HallShelf") and M.hired(s.data,"Porter"..id:sub(10)) then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
  if far and r.source=="Rack" and r.other then transact(s,r.other) return end
  if not r.action and r.other then transact(s,r.other) return end
  if not r.action and not line[id] then
   local text=({NeedSupply="needSupply",NeedWood="bring",NeedPallet="needPallet",Blocked="lineFull",Ready="noRoom"})[r.state]
+  -- Goods in the shelf, but nothing fits into the hands.
+  if r.state=="Idle" and (id=="KShelf" or id:match("^HallShelf")) and (r.stock or 0)>0 then text=if r.stock>=(r.limit or math.huge) then "shelfFull" else "noRoom" end
   if text then say(p,text) end
   return
  end
@@ -1137,7 +1172,12 @@ language.OnServerEvent:Connect(function(p,code)
  p:SetAttribute("WMLanguage",code)
  -- The very first choice of a new save starts the opening flight. It is saved with the language, so it never comes again.
  if s.first then s.first=nil if not s.data.started then p:SetAttribute("WMIntro",true) end end
- for _,rig in s.rigs do rig.Seat.DrivePrompt.ActionText=tr(s,"ride") end
+ for name,rig in s.rigs do
+  local seat=rig:FindFirstChild("Seat")
+  if not seat then continue end
+  seat.DrivePrompt.ActionText=tr(s,"ride")
+  seat.DrivePrompt.ObjectText=if name=="Quad" then "Quad" else tr(s,name)
+ end
  p:SetAttribute("WMLanguageConfirmed",true)
 end)
 language.Parent=game.ReplicatedStorage
@@ -1201,6 +1241,7 @@ restartRemote.OnServerEvent:Connect(function(p,what,a,b)
  local hum=c and c:FindFirstChildOfClass("Humanoid")
  if hum then hum.Sit=false end
  clearPlot(s)
+ s.transfer+=1
  sync(s)
  say(p,"restarted")
  if M.legacy(s.data).run==1 then tell(s,"storyRestart") end
@@ -1210,17 +1251,24 @@ end)
 restartRemote.Parent=game.ReplicatedStorage
 local function join(p)
  if sessions[p] or joining[p] then return end
- local plot=claim(p)
- if not plot then p:Kick(L.text(L.detect(p.LocaleId),"serverFull")) return end
  joining[p]=true
+ local function alive() return p.Parent==players end
+ -- The place of somebody who left while loading is free a little later.
+ local plot=claim(p)
+ local limit=os.clock()+15
+ while not plot and alive() and os.clock()<limit do task.wait(.5) plot=alive() and claim(p) end
+ if not plot then
+  joining[p]=nil
+  if alive() then p:Kick(L.text(L.detect(p.LocaleId),"serverFull")) end
+  return
+ end
  local id=p.UserId
  if id<=0 then id=900000000-id end
- local function alive() return p.Parent==players end
  local save,code=Save.open(id,function() return M.pack(M.new(id)) end,alive,function(reason) p:SetAttribute("WMLoad",reason) end)
  local data=save and M.unpack(save.data,time())
- joining[p]=nil
  if not data or not alive() then
   if save then save.abandon() end
+  joining[p]=nil
   plot:SetAttribute("Owner",nil)
   if alive() then refuse(p,code or "INVALID_YARD") end
   return
@@ -1231,11 +1279,13 @@ local function join(p)
  save.read=function() return M.pack(data) end
  save.lost=function(reason) if alive() then refuse(p,reason) end end
  saves[save]=true
+ joining[p]=nil
  save.start()
  p:SetAttribute("WMLoad",nil)
  local folder=Instance.new("Folder")
  folder.Name="Business" folder.Parent=plot
- local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={},open={}}
+ local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={},open={},transfer=0,friendly={}}
+ s.brand=function(root) brand(s,root) end
  Visitors.clear(s)
  -- A new save has neither a language nor a starter kit. Older saves without a language have the kit.
  s.first=data.progress.language==nil and not data.started and data.count==0 and M.legacy(data).run==0 and not data.progress.life
@@ -1298,6 +1348,14 @@ local function join(p)
  sync(s)
  if M.running(data) then awaitWork(s) end
 end
+-- An error in one factory must not stop the loops for all others. Each message appears once per factory.
+local function guard(s,fn,...)
+ local ok,err=xpcall(fn,debug.traceback,...)
+ if ok then return end
+ s.errors=s.errors or {}
+ local key=tostring(err):match("^[^\n]*")
+ if not s.errors[key] then s.errors[key]=true warn("WM step failed:",s.owner,err) end
+end
 -- Buys what the owner stands on. Each step on a pad counts once: after a purchase, a refusal, a ride or a spawn he has to step off first.
 local function step(s)
  local c=s.player.Character
@@ -1323,7 +1381,7 @@ local function step(s)
  transact(s,id)
 end
 task.spawn(function()
- while task.wait(.1) do for _,s in sessions do task.spawn(step,s) end end
+ while task.wait(.1) do for _,s in sessions do task.spawn(guard,s,step,s) end end
 end)
 local tradeRemote=Instance.new("RemoteEvent")
 tradeRemote.Name="WMTrade"
@@ -1335,6 +1393,20 @@ tradeRemote.OnServerEvent:Connect(function(p,id)
 end)
 tradeRemote.Parent=game.ReplicatedStorage
 local bays={}
+-- A vehicle that lost its parts below the world comes back new at its parking place.
+local function restore(s)
+ for name,rig in table.clone(s.rigs) do
+  if rig.Parent and rig:FindFirstChild("Chassis") and rig:FindFirstChild("Seat") then continue end
+  rig:Destroy()
+  local new=V.spawn(s.player,s.plot,s.folder,name)
+  s.rigs[name]=new
+  if s.rig==rig then s.rig=new end
+  V.home(s.plot,s.rigs,name)
+  brand(s,new)
+  watchHits(s,new)
+  V.display(s,true)
+ end
+end
 -- The vehicle in use is the one the owner drives, on foot the closest one within reach.
 local function pickVehicle(p,s)
  local c=p.Character
@@ -1353,11 +1425,13 @@ local function pickVehicle(p,s)
   sync(s)
  end
 end
-local function inside(s,bay)
- if not s or not s.rig or not s.rig.Parent then return false end
- local v=bay.frame:PointToObjectSpace(s.rig.Chassis.Position)*.28
+local function standing(rig,bay)
+ local chassis=rig and rig.Parent and rig:FindFirstChild("Chassis")
+ if not chassis then return false end
+ local v=bay.frame:PointToObjectSpace(chassis.Position)*.28
  return math.abs(v.X)<=3 and math.abs(v.Z)<=5.7 and math.abs(v.Y)<2
 end
+local function inside(s,bay) return s~=nil and standing(s.rig,bay) end
 for _,name in {"Market","Dealer"} do
  local site=world[name]
  for i=1,4 do
@@ -1435,7 +1509,6 @@ end)
 local function release(bay)
  if bay.owner and bay.owner.Parent then bay.owner:SetAttribute("WMBay",nil) end
  bay.owner=nil
- bay.pr.Parent:SetAttribute("WMReserved",nil)
 end
 players.PlayerRemoving:Connect(function(p)
  local s=sessions[p]
@@ -1452,7 +1525,7 @@ end)
 game:BindToClose(function()
  for save in saves do task.spawn(save.close) end
  local limit=os.clock()+25
- while next(saves) and os.clock()<limit do
+ while (next(saves) or next(joining)) and os.clock()<limit do
   for save in saves do if save.done then saves[save]=nil end end
   task.wait(.1)
  end
@@ -1460,7 +1533,11 @@ end)
 local recover=game.ReplicatedStorage:WaitForChild("WMRecover")
 recover.OnServerEvent:Connect(function(p)
  local s=sessions[p]
- if not s or not s.rig or time()<(s.nextRecovery or 0) then return end
+ if not s or not s.rig then return end
+ if time()<(s.nextRecovery or 0) then
+  if s.recovered then s.recovered=nil say(p,"recoverWait") end
+  return
+ end
  s.nextRecovery=time()+2
  if s.rig.Seat.Occupant then say(p,"off") return end
  local here=s.rig.Chassis.Position
@@ -1476,7 +1553,7 @@ recover.OnServerEvent:Connect(function(p)
   end
  end
  if not best then say(p,"noRoad") return end
- s.nextRecovery=time()+15
+ s.nextRecovery=time()+15 s.recovered=true
  s.rig:PivotTo(best*CFrame.new(0,.62+(s.rig:GetAttribute("Height") or 1.785714),0))
  V.display(s,true)
  say(p,"rescued")
@@ -1492,11 +1569,21 @@ local function updateBays()
     if inside(s,bay) then
      bay.owner=p
      p:SetAttribute("WMBay",bay.pr.Parent.Parent.Name..bay.pr.Parent.Name:sub(-1))
-     bay.pr.Parent:SetAttribute("WMReserved",p.UserId)
      break
     end
    end
   end
+ end
+ -- A bay also stays taken by a parked vehicle that is not in use right now.
+ for _,bay in bays do
+  local by=bay.owner
+  if not by then
+   for p,s in sessions do
+    for _,rig in s.rigs do if standing(rig,bay) then by=p end end
+   end
+  end
+  local id=if by then by.UserId else nil
+  if bay.pr.Parent:GetAttribute("WMReserved")~=id then bay.pr.Parent:SetAttribute("WMReserved",id) end
  end
 end
 world.WMEntry.Enabled=true
@@ -1510,8 +1597,10 @@ task.spawn(function()
    local n=run:IsStudio() and workspace:GetAttribute("WMTestMates") or 0
    for _,other in players:GetPlayers() do
     if other==p or other.UserId<=0 or p.UserId<=0 then continue end
+    -- The last answer counts while Roblox does not give a new one.
     local ok,yes=pcall(p.IsFriendsWithAsync,p,other.UserId)
-    if ok and yes then n+=1 end
+    if ok then s.friendly[other.UserId]=yes end
+    if s.friendly[other.UserId] then n+=1 end
    end
    if sessions[p]~=s or n==(s.data.mates or 0) then continue end
    local before=M.mateGain(s.data)
@@ -1523,22 +1612,31 @@ task.spawn(function()
 end)
 for _,p in players:GetPlayers() do task.spawn(join,p) end
 task.spawn(function()
+ -- Goods show every move at once. The figures of the HUD follow twice a second, own actions at once.
+ local function work(s)
+  local moved=next(s.crew) and Crew.step(s,time())
+  moved=M.line(s.data,time()) or moved
+  moved=Lift.step(s,time()) or moved
+  moved=Visitors.step(s,time(),not s.dockTaken,brand) or moved
+  if s.masterPaid then say(s.player,"masterSold",s.masterPaid) s.masterPaid=nil end
+  if moved then s.dirty=true end
+  if s.dirty and os.clock()>=(s.nextSync or 0) then sync(s) return end
+  if moved and s.rig then V.display(s) end
+  syncLine(s)
+ end
  while task.wait(.15) do
-  for _,s in sessions do
-   local moved=next(s.crew) and Crew.step(s,time())
-   moved=M.line(s.data,time()) or moved
-   moved=Lift.step(s,time()) or moved
-   moved=Visitors.step(s,time(),not s.dockTaken,brand) or moved
-   if moved then sync(s) else syncLine(s) end
-  end
+  for _,s in table.clone(sessions) do if s.folder.Parent then guard(s,work,s) end end
  end
 end)
 -- The office looks at the stock every five seconds and never faster than the economy allows. New days start here, too.
 task.spawn(function()
  while task.wait(5) do
-  for _,s in sessions do
-   local fresh=M.targetStep(s.data,os.time())
-   if M.autoStep(s.data,time()) or fresh then sync(s) else syncFinal(s) end
+  for _,s in table.clone(sessions) do
+   if not s.folder.Parent then continue end
+   guard(s,function()
+    local fresh=M.targetStep(s.data,os.time())
+    if M.autoStep(s.data,time()) or fresh then sync(s) else syncFinal(s) end
+   end)
   end
  end
 end)
@@ -1574,21 +1672,24 @@ local function signals()
    local group=s.folder:FindFirstChild("Dock"..i)
    if not group then continue end
    local spot=pos(s.plot,at[1],at[2],0)
-   local taken=false
+   local taken,own=false,false
    for _,other in sessions do
     for _,rig in other.rigs do
-     local rel=spot:PointToObjectSpace(rig.Chassis.Position)*.28
-     if math.abs(rel.X)<5.5 and math.abs(rel.Z)<2.2 then taken=true end
+     local chassis=rig:FindFirstChild("Chassis")
+     if not chassis then continue end
+     local rel=spot:PointToObjectSpace(chassis.Position)*.28
+     if math.abs(rel.X)<5.5 and math.abs(rel.Z)<2.2 then taken=true own=own or other==s end
     end
    end
-   if i==1 then s.dockTaken=taken taken=taken or s.data.visitor~=nil end
+   -- Only the owner's vehicles hold up his deliveries. The vehicle of a visitor just turns the light red.
+   if i==1 then s.dockTaken=own taken=taken or s.data.visitor~=nil end
    local state=if taken then "Taken" else "Free"
    if group:GetAttribute("State")~=state then group:SetAttribute("State",state) end
   end
  end
 end
 while task.wait(.3) do
- for p,s in sessions do pickVehicle(p,s) end
+ for p,s in table.clone(sessions) do if s.folder.Parent then guard(s,restore,s) guard(s,pickVehicle,p,s) end end
  signals()
  updateBays()
 end
