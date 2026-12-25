@@ -91,7 +91,7 @@ for _,k in {"West","Heide","Hang","Au","Muehle","Sued"} do
   for _,out in {-1,1} do
    local p1,p2=Vector3.new(0,.14,0),Vector3.new(0,if out>0 then -.35 else -.05,out*3.4)
    local p=part("Part",lot.OPBase,"LifeRim",Vector3.new(long,.06,(p2-p1).Magnitude),frame*CFrame.lookAt((p1+p2)/2,p2)*CFrame.new(0,-.03,0))
-   p.CanCollide=false p.CanQuery=false p.Transparency=0 p.Material=o.Material p.Color=o.Color
+   p.CanCollide=false p.CanQuery=false p.Transparency=0 p.Material=o.Material p.Color=o.Color p:SetAttribute("F2Color",o:GetAttribute("F2Color"))
   end
  end end
 end

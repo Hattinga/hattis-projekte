@@ -1629,10 +1629,19 @@ task.spawn(function()
   if moved then s.dirty=true end
   if s.dirty and os.clock()>=(s.nextSync or 0) then sync(s) return end
   if moved and s.rig then V.display(s) end
-  syncLine(s)
+  if os.clock()>=(s.nextLine or 0) then s.nextLine=os.clock()+.3 syncLine(s) end
  end
- while task.wait(.15) do
-  for _,s in table.clone(sessions) do if s.folder.Parent then guard(s,work,s) end end
+ -- Every factory has its own turn, at most two in one frame, the longest waiting one first.
+ while run.Heartbeat:Wait() do
+  for _=1,2 do
+   local now,due=os.clock(),nil
+   for _,s in sessions do
+    if s.folder.Parent and (s.nextWork or 0)<=now and (not due or (s.nextWork or 0)<(due.nextWork or 0)) then due=s end
+   end
+   if not due then break end
+   due.nextWork=now+.15
+   guard(due,work,due)
+  end
  end
 end)
 -- The office looks at the stock every five seconds and never faster than the economy allows. New days start here, too.

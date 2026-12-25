@@ -317,7 +317,18 @@ local function follow(camera)
  local side=138
  local note=hud:FindFirstChild("Notice")
  if note and note.Visible and size.Y<380 then side=math.max(side,note.AbsolutePosition.X+game:GetService("GuiService"):GetGuiInset().X+note.AbsoluteSize.X+138) end
- cloud.Position=UDim2.fromOffset(math.clamp(p.X,side,math.max(side,size.X-138)),math.clamp(p.Y,top,math.max(top,size.Y-8)))
+ local x=math.clamp(p.X,side,math.max(side,size.X-138))
+ -- Above the buttons for loading and working, never on them.
+ local low=size.Y-8
+ local extras,action=hud:FindFirstChild("Extras"),hud:FindFirstChild("Action")
+ local function keep(o)
+  if not o:IsA("GuiObject") or not o.Visible or o.AbsoluteSize.X==0 then return end
+  local a=o.AbsolutePosition+game:GetService("GuiService"):GetGuiInset()
+  if x+130>a.X and x-130<a.X+o.AbsoluteSize.X then low=math.min(low,a.Y-8) end
+ end
+ if extras and extras.Visible then for _,o in extras:GetChildren() do keep(o) end end
+ if action then keep(action) end
+ cloud.Position=UDim2.fromOffset(x,math.clamp(p.Y,top,math.max(top,low)))
 end
 local function speak(key)
  local parts=D.parts(t(key))
