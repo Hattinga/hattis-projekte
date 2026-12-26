@@ -1,0 +1,717 @@
+{
+ "asset": "V2_Quad",
+ "sha256": "3ad11fa14fa2bf5719b99598d527757c9812d380a9065a50185cad232fcd76c9",
+ "frame": "local",
+ "triangles": 12108,
+ "forward": [
+  0,
+  -1,
+  0
+ ],
+ "bounds": {
+  "min": [
+   -0.6245,
+   -1.1629,
+   0.0003
+  ],
+  "max": [
+   0.6245,
+   1.0618,
+   1.1836
+  ],
+  "size": [
+   1.249,
+   2.2247,
+   1.1833
+  ]
+ },
+ "objects": {
+  "QuadBar_1C3A5C": {
+   "center": [
+    0.0,
+    -0.3495,
+    1.01875
+   ],
+   "size": [
+    0.14,
+    0.07179,
+    0.05584
+   ],
+   "color": [
+    28,
+    58,
+    92
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 20
+  },
+  "QuadBar_1D2126": {
+   "center": [
+    0.0,
+    -0.29832,
+    1.05268
+   ],
+   "size": [
+    0.97187,
+    0.19735,
+    0.26191
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 536
+  },
+  "QuadBar_343A41": {
+   "center": [
+    0.0,
+    -0.312,
+    0.94
+   ],
+   "size": [
+    0.12,
+    0.05,
+    0.042
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 12
+  },
+  "QuadBar_B1BFC5": {
+   "center": [
+    0.0,
+    -0.31675,
+    1.07565
+   ],
+   "size": [
+    0.95149,
+    0.06299,
+    0.20129
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 72
+  },
+  "QuadBar_F4F8FF": {
+   "center": [
+    -0.009,
+    -0.34092,
+    1.03255
+   ],
+   "size": [
+    0.062,
+    0.02046,
+    0.0186
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 12
+  },
+  "QuadLBack_22252A": {
+   "center": [
+    0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.25,
+    0.59937,
+    0.59937
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 816
+  },
+  "QuadLBack_343A41": {
+   "center": [
+    0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.208,
+    0.356,
+    0.356
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "QuadLBack_B1BFC5": {
+   "center": [
+    0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.22,
+    0.38,
+    0.38
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 360
+  },
+  "QuadLFront_22252A": {
+   "center": [
+    0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.25,
+    0.59937,
+    0.59937
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 816
+  },
+  "QuadLFront_343A41": {
+   "center": [
+    0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.208,
+    0.356,
+    0.356
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "QuadLFront_B1BFC5": {
+   "center": [
+    0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.22,
+    0.38,
+    0.38
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 360
+  },
+  "QuadRBack_22252A": {
+   "center": [
+    -0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.25,
+    0.59937,
+    0.59937
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 816
+  },
+  "QuadRBack_343A41": {
+   "center": [
+    -0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.208,
+    0.356,
+    0.356
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "QuadRBack_B1BFC5": {
+   "center": [
+    -0.44,
+    0.62,
+    0.3
+   ],
+   "size": [
+    0.22,
+    0.38,
+    0.38
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 360
+  },
+  "QuadRFront_22252A": {
+   "center": [
+    -0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.25,
+    0.59937,
+    0.59937
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 816
+  },
+  "QuadRFront_343A41": {
+   "center": [
+    -0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.208,
+    0.356,
+    0.356
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 346
+  },
+  "QuadRFront_B1BFC5": {
+   "center": [
+    -0.44,
+    -0.62,
+    0.3
+   ],
+   "size": [
+    0.22,
+    0.38,
+    0.38
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 360
+  },
+  "Quad_1D2126": {
+   "center": [
+    0.0,
+    -0.06994,
+    0.59633
+   ],
+   "size": [
+    1.234,
+    2.18588,
+    0.69467
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2024
+  },
+  "Quad_343A41": {
+   "center": [
+    0.0,
+    -0.0225,
+    0.51525
+   ],
+   "size": [
+    1.249,
+    2.165,
+    0.5205
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 1408
+  },
+  "Quad_3855FA": {
+   "center": [
+    0.0,
+    -0.05125,
+    0.70285
+   ],
+   "size": [
+    1.01258,
+    2.0815,
+    0.12317
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 164
+  },
+  "Quad_B1BFC5": {
+   "center": [
+    0.00371,
+    -0.02911,
+    0.497
+   ],
+   "size": [
+    0.38674,
+    2.18178,
+    0.32684
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 244
+  },
+  "Quad_CDB78E": {
+   "center": [
+    0.0,
+    -0.0225,
+    0.55355
+   ],
+   "size": [
+    1.06,
+    2.155,
+    0.41689
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 356
+  },
+  "Quad_F4F8FF": {
+   "center": [
+    0.0,
+    -1.0343,
+    0.557
+   ],
+   "size": [
+    0.94,
+    0.06649,
+    0.152
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 72
+  },
+  "Quad_FCB739": {
+   "center": [
+    0.0,
+    -0.00238,
+    0.5465
+   ],
+   "size": [
+    1.248,
+    1.99325,
+    0.069
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 48
+  },
+  "Quad_FF3738": {
+   "center": [
+    0.0,
+    -0.075,
+    0.48508
+   ],
+   "size": [
+    0.952,
+    2.166,
+    0.36184
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1052
+  }
+ },
+ "wheels": {
+  "QuadLFront": {
+   "center": [
+    0.44,
+    -0.62,
+    0.3
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.3,
+   "width": 0.25
+  },
+  "QuadRFront": {
+   "center": [
+    -0.44,
+    -0.62,
+    0.3
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.3,
+   "width": 0.25
+  },
+  "QuadLBack": {
+   "center": [
+    0.44,
+    0.62,
+    0.3
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.3,
+   "width": 0.25
+  },
+  "QuadRBack": {
+   "center": [
+    -0.44,
+    0.62,
+    0.3
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.3,
+   "width": 0.25
+  }
+ },
+ "radius": 0.3,
+ "width": 0.25,
+ "track": 0.44,
+ "axle": 0.62,
+ "axles": [
+  -0.62,
+  0.62
+ ],
+ "prefix": "Quad",
+ "kind": "Quad",
+ "chassis": {
+  "center": [
+   0,
+   0,
+   0.52
+  ]
+ },
+ "seat": [
+  0,
+  0.25,
+  0.77
+ ],
+ "mate": [
+  0,
+  -0.705,
+  0.786
+ ],
+ "door": [
+  0.95,
+  0.1,
+  0
+ ],
+ "steering": {
+  "mesh": "QuadBar_",
+  "pivot": [
+   0,
+   -0.42,
+   0.69
+  ],
+  "axis": [
+   0,
+   0.39392,
+   0.91915
+  ],
+  "range": [
+   -46,
+   46
+  ],
+  "grips": [
+   [
+    0.375,
+    -0.242,
+    0.985
+   ],
+   [
+    -0.375,
+    -0.242,
+    0.985
+   ]
+  ]
+ },
+ "feet": [
+  [
+   0.322,
+   0.028,
+   0.285
+  ],
+  [
+   -0.322,
+   0.028,
+   0.285
+  ]
+ ],
+ "rackTop": 0.786,
+ "slots": [
+  {
+   "point": [
+    0,
+    0.735,
+    0.786
+   ],
+   "yaw": 0
+  }
+ ],
+ "hitch": [
+  0,
+  1.038,
+  0.42
+ ],
+ "recolor": [
+  "Quad_3855FA"
+ ],
+ "moving": [
+  "QuadBar_"
+ ],
+ "hulls": [
+  [
+   0,
+   0,
+   0.505,
+   0.4,
+   1.9,
+   0.5
+  ],
+  [
+   0,
+   -0.705,
+   0.75,
+   1.1,
+   0.5,
+   0.07
+  ],
+  [
+   0,
+   0.735,
+   0.75,
+   1.1,
+   0.5,
+   0.07
+  ],
+  [
+   0,
+   -1.05,
+   0.55,
+   0.9,
+   0.18,
+   0.4
+  ]
+ ]
+}

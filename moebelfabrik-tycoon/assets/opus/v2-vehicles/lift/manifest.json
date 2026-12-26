@@ -1,0 +1,710 @@
+{
+ "asset": "V2_Lift",
+ "sha256": "e930ed740964554968974683687d5b46e298d800919c65c81bcf8f2f1a139802",
+ "frame": "local",
+ "triangles": 10416,
+ "forward": [
+  0,
+  -1,
+  0
+ ],
+ "bounds": {
+  "min": [
+   -0.545,
+   -2.3,
+   0.0001
+  ],
+  "max": [
+   0.545,
+   0.88,
+   2.62
+  ],
+  "size": [
+   1.09,
+   3.18,
+   2.6199
+  ]
+ },
+ "objects": {
+  "LiftBar_1D2126": {
+   "center": [
+    0.0,
+    -0.275,
+    1.1459
+   ],
+   "size": [
+    0.33,
+    0.26185,
+    0.2204
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 256
+  },
+  "LiftFork_1D2126": {
+   "center": [
+    0.0,
+    -0.93025,
+    0.6375
+   ],
+   "size": [
+    0.875,
+    0.1565,
+    1.035
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 332
+  },
+  "LiftFork_263045": {
+   "center": [
+    0.0,
+    -1.6325,
+    0.2825
+   ],
+   "size": [
+    0.55,
+    1.335,
+    0.505
+   ],
+   "color": [
+    38,
+    48,
+    69
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 168
+  },
+  "LiftFork_343A41": {
+   "center": [
+    0.0,
+    -0.9045,
+    0.29
+   ],
+   "size": [
+    0.8,
+    0.197,
+    0.4
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 136
+  },
+  "LiftFork_B1BFC5": {
+   "center": [
+    0.0,
+    -0.90439,
+    0.342
+   ],
+   "size": [
+    0.47078,
+    0.20323,
+    0.436
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 224
+  },
+  "LiftMast_1D2126": {
+   "center": [
+    0.0,
+    -0.836,
+    1.33259
+   ],
+   "size": [
+    0.334,
+    0.074,
+    2.40519
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 528
+  },
+  "LiftMast_343A41": {
+   "center": [
+    0.0,
+    -0.7935,
+    1.3475
+   ],
+   "size": [
+    0.612,
+    0.177,
+    2.545
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 260
+  },
+  "LiftMast_B1BFC5": {
+   "center": [
+    0.0,
+    -0.80025,
+    1.335
+   ],
+   "size": [
+    0.476,
+    0.1575,
+    2.47
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 168
+  },
+  "LiftWheelLBack_22252A": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.15968,
+    0.41935,
+    0.41935
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 560
+  },
+  "LiftWheelLBack_B1BFC5": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.16,
+    0.268,
+    0.268
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 190
+  },
+  "LiftWheelLFront_22252A": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.18962,
+    0.51977,
+    0.51977
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 624
+  },
+  "LiftWheelLFront_B1BFC5": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.19,
+    0.328,
+    0.328
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 190
+  },
+  "LiftWheelRBack_22252A": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.15968,
+    0.41935,
+    0.41935
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 560
+  },
+  "LiftWheelRBack_B1BFC5": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "size": [
+    0.16,
+    0.268,
+    0.268
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 190
+  },
+  "LiftWheelRFront_22252A": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.18962,
+    0.51977,
+    0.51977
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 624
+  },
+  "LiftWheelRFront_B1BFC5": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "size": [
+    0.19,
+    0.328,
+    0.328
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 190
+  },
+  "Lift_1D2126": {
+   "center": [
+    0.0,
+    0.1025,
+    1.138
+   ],
+   "size": [
+    1.01,
+    1.555,
+    2.016
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 2620
+  },
+  "Lift_343A41": {
+   "center": [
+    0.0,
+    -0.00096,
+    1.305
+   ],
+   "size": [
+    1.014,
+    1.75808,
+    2.5
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 746
+  },
+  "Lift_B1BFC5": {
+   "center": [
+    0.0,
+    0.05526,
+    1.46
+   ],
+   "size": [
+    0.558,
+    1.64548,
+    1.94
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 284
+  },
+  "Lift_F4F8FF": {
+   "center": [
+    0.0,
+    0.19109,
+    1.331
+   ],
+   "size": [
+    0.974,
+    1.35818,
+    1.2
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 70
+  },
+  "Lift_FCB739": {
+   "center": [
+    0.0,
+    -0.003,
+    1.2275
+   ],
+   "size": [
+    1.09,
+    1.746,
+    2.115
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 1278
+  },
+  "Lift_FF3738": {
+   "center": [
+    -0.00609,
+    0.19154,
+    1.0005
+   ],
+   "size": [
+    0.83961,
+    1.34907,
+    0.539
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 116
+  },
+  "Lift_FFBF1B": {
+   "center": [
+    0.0,
+    0.19707,
+    1.4815
+   ],
+   "size": [
+    0.979,
+    1.34214,
+    1.501
+   ],
+   "color": [
+    255,
+    191,
+    27
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 102
+  }
+ },
+ "wheels": {
+  "LiftWheelLFront": {
+   "center": [
+    0.43,
+    -0.62,
+    0.26
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.26,
+   "width": 0.19
+  },
+  "LiftWheelRFront": {
+   "center": [
+    -0.43,
+    -0.62,
+    0.26
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.26,
+   "width": 0.19
+  },
+  "LiftWheelLBack": {
+   "center": [
+    0.4,
+    0.5,
+    0.21
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.21,
+   "width": 0.16
+  },
+  "LiftWheelRBack": {
+   "center": [
+    -0.4,
+    0.5,
+    0.21
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.21,
+   "width": 0.16
+  }
+ },
+ "anchors": {
+  "seat": {
+   "point": [
+    0.0,
+    0.14,
+    0.8
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "note": "Oberkante Sitz unter der H\u00fcfte"
+  },
+  "hands": {
+   "L": [
+    0.15,
+    -0.275,
+    1.135
+   ],
+   "R": [
+    -0.15,
+    -0.275,
+    1.135
+   ],
+   "note": "Lenkradkranz; L = +X"
+  },
+  "lever": [
+   -0.19,
+   -0.465,
+   1.12
+  ],
+  "feet": {
+   "L": [
+    0.14,
+    -0.26,
+    0.556
+   ],
+   "R": [
+    -0.14,
+    -0.26,
+    0.556
+   ]
+  },
+  "exit": [
+   0.95,
+   0.05,
+   0
+  ]
+ },
+ "mast": {
+  "front": -0.88,
+  "top": 2.62
+ },
+ "collision": [
+  {
+   "name": "Body",
+   "center": [
+    0.0,
+    -0.005,
+    0.54
+   ],
+   "size": [
+    1.04,
+    1.75,
+    0.88
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Guard",
+   "center": [
+    0.0,
+    0.065,
+    1.555
+   ],
+   "size": [
+    1.0,
+    1.23,
+    1.15
+   ],
+   "yaw": 0
+  },
+  {
+   "name": "Mast",
+   "center": [
+    0.0,
+    -0.81,
+    1.8
+   ],
+   "size": [
+    0.62,
+    0.14,
+    1.64
+   ],
+   "yaw": 0
+  }
+ ],
+ "fork": {
+  "group": "LiftFork",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "travel": [
+   0,
+   2.4
+  ],
+  "top": 0.07,
+  "bottom": 0.03,
+  "heel": -1.05,
+  "tip": -2.3,
+  "x": 0.225,
+  "width": 0.1,
+  "load": [
+   0,
+   -2.07,
+   0
+  ],
+  "contact": {
+   "long": 0.122,
+   "short": 0.1
+  },
+  "note": "load = Palettenmitte vor dem Ursprung, gleich auf Lkw, Boden und Regal. Einfahren bei Hub = Palettenunterkante, Palette hebt ab Hub + contact - top. long = Einfahrt in die 1,2-m-Seite, short = in die 0,8-m-Seite"
+ },
+ "steer": "Hinterr\u00e4der, gepr\u00fcft bis 35 Grad und 5 cm Einfedern",
+ "steering": {
+  "group": "LiftBar",
+  "pivot": [
+   0.0,
+   -0.275,
+   1.135
+  ],
+  "axis": [
+   0.0,
+   0.5817,
+   0.8134
+  ]
+ },
+ "innerMast": {
+  "group": "LiftMast",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "travel": [
+   0,
+   1.2
+  ],
+  "ratio": 0.5,
+  "top": [
+   2.62,
+   3.82
+  ],
+  "note": "Versatz in z = halber Gabelhub. Muss mitfahren, sonst steht die Gabel ab etwa 1,4 m \u00fcber der Mastspitze."
+ },
+ "paint": "Lift_FCB739",
+ "replaces": [
+  "OP_Lift"
+ ]
+}
