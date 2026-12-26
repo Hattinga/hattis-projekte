@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# bash run.sh build.py | verify.py | views.py -- Name ...
+cd "$(dirname "$0")" && "/c/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup -t 4 --python-exit-code 1 -P "$@"

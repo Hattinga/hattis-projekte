@@ -1,0 +1,2450 @@
+{
+ "asset": "F7_Ground",
+ "frame": "world",
+ "sha256": {
+  "F7_Ground.glb": "3b822357c422f08d5a5f4e98380b30abd20aa4acb1223c3b1925811042b06816"
+ },
+ "angleLimit": 60,
+ "triangles": {
+  "before": 24877,
+  "after": 30840
+ },
+ "objects": {
+  "Ground_02_02_Meadow_8BAC56": {
+   "center": [
+    -324.0,
+    -196.0,
+    -6.09491
+   ],
+   "size": [
+    136.0,
+    136.0,
+    5.19217
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 389,
+   "trianglesBefore": 328,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://102368907820204",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_02_03_Meadow_8BAC56": {
+   "center": [
+    -324.0,
+    -68.0,
+    -2.00543
+   ],
+   "size": [
+    136.0,
+    136.0,
+    5.56514
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 456,
+   "trianglesBefore": 357,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://85352170891921",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_02_04_Meadow_8BAC56": {
+   "center": [
+    -324.0,
+    61.5,
+    1.022
+   ],
+   "size": [
+    136.0,
+    133.0,
+    5.124
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 873,
+   "trianglesBefore": 842,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://88812210459750",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_02_05_Meadow_8BAC56": {
+   "center": [
+    -328.0,
+    192.0,
+    5.26425
+   ],
+   "size": [
+    128.0,
+    128.0,
+    3.8075
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 512,
+   "trianglesBefore": 512,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://100723300140933",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_03_02_Meadow_8BAC56": {
+   "center": [
+    -192.0,
+    -196.0,
+    -6.03957
+   ],
+   "size": [
+    128.0,
+    136.0,
+    5.30406
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 1077,
+   "trianglesBefore": 1017,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://90225016957357",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_03_03_Meadow_8BAC56": {
+   "center": [
+    -196.0,
+    -68.0,
+    -2.41391
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.74818
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 930,
+   "trianglesBefore": 908,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://112880209003853",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_03_04_Meadow_8BAC56": {
+   "center": [
+    -196.0,
+    60.0,
+    1.69077
+   ],
+   "size": [
+    136.0,
+    136.0,
+    3.78647
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 647,
+   "trianglesBefore": 595,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://108238393027714",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_03_05_Meadow_8BAC56": {
+   "center": [
+    -200.0,
+    192.0,
+    5.18
+   ],
+   "size": [
+    128.0,
+    128.0,
+    3.976
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 444,
+   "trianglesBefore": 444,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://135631985978249",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_04_02_Meadow_8BAC56": {
+   "center": [
+    -64.64932,
+    -190.93112,
+    -6.02484
+   ],
+   "size": [
+    129.29865,
+    125.86224,
+    5.27459
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 436,
+   "trianglesBefore": 374,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://78844318636488",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_04_03_Meadow_8BAC56": {
+   "center": [
+    -68.0,
+    -68.0,
+    -1.87985
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.1923
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 797,
+   "trianglesBefore": 777,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://105298049229488",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_04_04_Meadow_8BAC56": {
+   "center": [
+    -68.0,
+    60.0,
+    1.64736
+   ],
+   "size": [
+    136.0,
+    136.0,
+    3.87763
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 1003,
+   "trianglesBefore": 907,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://123322098293010",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_04_05_Meadow_8BAC56": {
+   "center": [
+    -68.0,
+    192.0,
+    5.18
+   ],
+   "size": [
+    136.0,
+    128.0,
+    3.976
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 450,
+   "trianglesBefore": 446,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://115205881314881",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_05_02_Meadow_8BAC56": {
+   "center": [
+    63.89856,
+    -196.0,
+    -5.98638
+   ],
+   "size": [
+    128.20287,
+    136.0,
+    5.40301
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 562,
+   "trianglesBefore": 497,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://123425298999516",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_05_03_Meadow_8BAC56": {
+   "center": [
+    60.0,
+    -68.0,
+    -1.81553
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.32093
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 846,
+   "trianglesBefore": 838,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://129595505220434",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_05_04_Meadow_8BAC56": {
+   "center": [
+    60.0,
+    60.0,
+    1.7672
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.9216
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 1021,
+   "trianglesBefore": 1011,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://138699655161870",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_05_05_Meadow_8BAC56": {
+   "center": [
+    60.0,
+    188.0,
+    5.08959
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.15681
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 834,
+   "trianglesBefore": 826,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://106674344775239",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_06_02_Meadow_8BAC56": {
+   "center": [
+    188.0,
+    -196.0,
+    -5.22762
+   ],
+   "size": [
+    136.0,
+    136.0,
+    6.93066
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 809,
+   "trianglesBefore": 700,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://134423384979036",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_06_03_Meadow_8BAC56": {
+   "center": [
+    188.0,
+    -68.0,
+    -1.90416
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.54788
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 542,
+   "trianglesBefore": 462,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://76515607550569",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_06_04_Meadow_8BAC56": {
+   "center": [
+    188.0,
+    60.0,
+    1.97036
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.51528
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 749,
+   "trianglesBefore": 707,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://74254749960024",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_06_05_Meadow_8BAC56": {
+   "center": [
+    184.0,
+    188.0,
+    5.264
+   ],
+   "size": [
+    128.0,
+    136.0,
+    3.808
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 374,
+   "trianglesBefore": 374,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://106501795030989",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_07_02_Meadow_8BAC56": {
+   "center": [
+    316.0,
+    -200.0,
+    -5.22485
+   ],
+   "size": [
+    136.0,
+    128.0,
+    6.92512
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 875,
+   "trianglesBefore": 790,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://81030908476873",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_07_03_Meadow_8BAC56": {
+   "center": [
+    318.18427,
+    -68.0,
+    -1.72597
+   ],
+   "size": [
+    131.63148,
+    136.0,
+    4.16406
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 963,
+   "trianglesBefore": 933,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://72152593746241",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_07_04_Meadow_8BAC56": {
+   "center": [
+    316.0,
+    60.0,
+    2.04629
+   ],
+   "size": [
+    136.0,
+    136.0,
+    4.64341
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 796,
+   "trianglesBefore": 769,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://71609007291920",
+   "file": "F7_Ground.glb"
+  },
+  "Ground_07_05_Meadow_8BAC56": {
+   "center": [
+    312.0,
+    192.0,
+    5.474
+   ],
+   "size": [
+    128.0,
+    128.0,
+    3.388
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 318,
+   "trianglesBefore": 318,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": "rbxassetid://118931484671159",
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Ea_8BAC56": {
+   "center": [
+    388.0,
+    -144.0,
+    -4.59196
+   ],
+   "size": [
+    8.0,
+    288.0,
+    9.18391
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 82,
+   "trianglesBefore": 71,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Eb_8BAC56": {
+   "center": [
+    388.0,
+    136.0,
+    3.808
+   ],
+   "size": [
+    8.0,
+    272.0,
+    7.616
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 142,
+   "trianglesBefore": 142,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Na_8BAC56": {
+   "center": [
+    -192.0,
+    280.0,
+    7.912
+   ],
+   "size": [
+    384.0,
+    64.0,
+    4.34401
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 209,
+   "trianglesBefore": 206,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Nb_8BAC56": {
+   "center": [
+    192.0,
+    188.0,
+    5.91747
+   ],
+   "size": [
+    384.0,
+    248.0,
+    8.25094
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 332,
+   "trianglesBefore": 325,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Sa_8BAC56": {
+   "center": [
+    -192.0,
+    -272.0,
+    -8.35996
+   ],
+   "size": [
+    384.0,
+    32.0,
+    1.576
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 497,
+   "trianglesBefore": 395,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Sb_8BAC56": {
+   "center": [
+    192.0,
+    -272.0,
+    -8.28206
+   ],
+   "size": [
+    384.0,
+    32.0,
+    1.78594
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 568,
+   "trianglesBefore": 398,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Wa_8BAC56": {
+   "center": [
+    -388.0,
+    -264.0,
+    -8.72734
+   ],
+   "size": [
+    8.0,
+    48.0,
+    0.14361
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 11,
+   "trianglesBefore": 11,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Edge_Wb_8BAC56": {
+   "center": [
+    -388.0,
+    264.0,
+    7.392
+   ],
+   "size": [
+    8.0,
+    16.0,
+    0.448
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 4,
+   "trianglesBefore": 4,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_00_8BAC56": {
+   "center": [
+    -582.024,
+    -484.771,
+    50.7686
+   ],
+   "size": [
+    325.952,
+    310.45801,
+    99.92677
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 578,
+   "trianglesBefore": 133,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_01_8BAC56": {
+   "center": [
+    -588.7845,
+    -207.73699,
+    33.91797
+   ],
+   "size": [
+    312.431,
+    323.82399,
+    88.45594
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 650,
+   "trianglesBefore": 374,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_02_8BAC56": {
+   "center": [
+    -588.48151,
+    85.9235,
+    38.31068
+   ],
+   "size": [
+    313.03699,
+    329.39899,
+    80.02544
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 502,
+   "trianglesBefore": 171,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_03_8BAC56": {
+   "center": [
+    -588.6035,
+    350.58301,
+    39.67541
+   ],
+   "size": [
+    312.793,
+    328.90601,
+    67.23952
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 428,
+   "trianglesBefore": 136,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_04_8BAC56": {
+   "center": [
+    -577.289,
+    644.32899,
+    49.77267
+   ],
+   "size": [
+    335.422,
+    311.34201,
+    79.54533
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 425,
+   "trianglesBefore": 90,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_10_8BAC56": {
+   "center": [
+    -302.7345,
+    -488.71001,
+    32.13307
+   ],
+   "size": [
+    350.71301,
+    302.57999,
+    74.4015
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 435,
+   "trianglesBefore": 147,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_11_8BAC56": {
+   "center": [
+    -303.882,
+    -214.49451,
+    -1.93397
+   ],
+   "size": [
+    309.32602,
+    300.98901,
+    13.73035
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 441,
+   "trianglesBefore": 279,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_12_8BAC56": {
+   "center": [
+    -425.3165,
+    79.128,
+    2.37318
+   ],
+   "size": [
+    66.633,
+    297.09801,
+    8.33037
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 188,
+   "trianglesBefore": 157,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_13_8BAC56": {
+   "center": [
+    -292.0825,
+    388.09649,
+    11.1637
+   ],
+   "size": [
+    337.713,
+    343.64699,
+    10.21611
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 333,
+   "trianglesBefore": 309,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_14_8BAC56": {
+   "center": [
+    -297.21851,
+    639.509,
+    13.22418
+   ],
+   "size": [
+    351.211,
+    320.98199,
+    6.44837
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 64,
+   "trianglesBefore": 48,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_20_8BAC56": {
+   "center": [
+    -4.68349,
+    -489.7605,
+    29.69341
+   ],
+   "size": [
+    348.04102,
+    300.479,
+    70.2727
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 592,
+   "trianglesBefore": 157,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_21_8BAC56": {
+   "center": [
+    4.2105,
+    -327.373,
+    -4.28111
+   ],
+   "size": [
+    312.42102,
+    78.746,
+    8.48937
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 260,
+   "trianglesBefore": 155,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_23_8BAC56": {
+   "center": [
+    -3.49,
+    404.4985,
+    8.43078
+   ],
+   "size": [
+    322.66602,
+    264.99701,
+    3.61431
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 237,
+   "trianglesBefore": 237,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_24_8BAC56": {
+   "center": [
+    1.5485,
+    639.93851,
+    10.0
+   ],
+   "size": [
+    355.763,
+    320.12299,
+    0.0
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 52,
+   "trianglesBefore": 52,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_30_8BAC56": {
+   "center": [
+    299.90599,
+    -490.64349,
+    33.9499
+   ],
+   "size": [
+    326.09,
+    298.71301,
+    75.13464
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 629,
+   "trianglesBefore": 152,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_31_8BAC56": {
+   "center": [
+    302.03351,
+    -214.1035,
+    -0.56048
+   ],
+   "size": [
+    330.72101,
+    300.207,
+    17.24687
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 385,
+   "trianglesBefore": 281,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_32_8BAC56": {
+   "center": [
+    425.877,
+    80.3115,
+    2.80711
+   ],
+   "size": [
+    67.754,
+    301.16101,
+    9.19821
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 172,
+   "trianglesBefore": 169,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_33_8BAC56": {
+   "center": [
+    300.7025,
+    384.69752,
+    10.474
+   ],
+   "size": [
+    331.13699,
+    330.86302,
+    8.6691
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 284,
+   "trianglesBefore": 268,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_34_8BAC56": {
+   "center": [
+    302.87151,
+    632.5,
+    10.0
+   ],
+   "size": [
+    364.57901,
+    335.0,
+    0.0
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 44,
+   "trianglesBefore": 44,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_40_8BAC56": {
+   "center": [
+    588.158,
+    -486.679,
+    41.64272
+   ],
+   "size": [
+    313.68399,
+    306.642,
+    81.15429
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 520,
+   "trianglesBefore": 125,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_41_8BAC56": {
+   "center": [
+    589.498,
+    -214.3395,
+    23.95277
+   ],
+   "size": [
+    311.004,
+    320.795,
+    68.52554
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 634,
+   "trianglesBefore": 368,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_42_8BAC56": {
+   "center": [
+    590.1185,
+    81.25751,
+    42.57339
+   ],
+   "size": [
+    309.763,
+    326.487,
+    82.84483
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 450,
+   "trianglesBefore": 171,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_43_8BAC56": {
+   "center": [
+    586.92,
+    373.062,
+    43.52357
+   ],
+   "size": [
+    316.16,
+    321.65799,
+    73.64648
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 337,
+   "trianglesBefore": 134,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Land_44_8BAC56": {
+   "center": [
+    578.21049,
+    645.2565,
+    33.85146
+   ],
+   "size": [
+    333.57901,
+    309.487,
+    48.44028
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "gameColor": [
+    169,
+    221,
+    96
+   ],
+   "material": "Grass",
+   "transparency": 0,
+   "triangles": 292,
+   "trianglesBefore": 76,
+   "colorInGame": "white, COLOR_0; Pasture only in COLOR_1 as in the F1 GLBs",
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_00_86A98A": {
+   "center": [
+    709.44864,
+    267.5,
+    33.7259
+   ],
+   "size": [
+    241.10272,
+    415.0,
+    117.4518
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_01_86A98A": {
+   "center": [
+    529.40054,
+    589.40054,
+    30.84813
+   ],
+   "size": [
+    378.80109,
+    378.80109,
+    111.69625
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_02_86A98A": {
+   "center": [
+    207.5,
+    769.44864,
+    8.87564
+   ],
+   "size": [
+    415.0,
+    241.10272,
+    67.75127
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_03_86A98A": {
+   "center": [
+    -207.5,
+    769.44864,
+    9.99672
+   ],
+   "size": [
+    415.0,
+    241.10272,
+    69.99345
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_04_86A98A": {
+   "center": [
+    -529.40054,
+    589.40054,
+    38.15115
+   ],
+   "size": [
+    378.80109,
+    378.80109,
+    126.3023
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_05_86A98A": {
+   "center": [
+    -709.44864,
+    267.5,
+    48.75588
+   ],
+   "size": [
+    241.10272,
+    415.0,
+    147.51176
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_06_86A98A": {
+   "center": [
+    -709.44864,
+    -147.5,
+    36.63567
+   ],
+   "size": [
+    241.10272,
+    415.0,
+    123.27133
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_07_86A98A": {
+   "center": [
+    -529.40054,
+    -469.40054,
+    36.60154
+   ],
+   "size": [
+    378.80109,
+    378.80109,
+    123.20309
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_08_86A98A": {
+   "center": [
+    -207.5,
+    -649.44864,
+    38.68204
+   ],
+   "size": [
+    415.0,
+    241.10272,
+    127.36408
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_09_86A98A": {
+   "center": [
+    207.5,
+    -649.44864,
+    34.30222
+   ],
+   "size": [
+    415.0,
+    241.10272,
+    118.60444
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_10_86A98A": {
+   "center": [
+    529.40054,
+    -469.40054,
+    36.04485
+   ],
+   "size": [
+    378.80109,
+    378.80109,
+    122.08971
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge1_11_86A98A": {
+   "center": [
+    709.44864,
+    -147.5,
+    35.8492
+   ],
+   "size": [
+    241.10272,
+    415.0,
+    121.69839
+   ],
+   "color": [
+    134,
+    169,
+    138
+   ],
+   "gameColor": [
+    134,
+    169,
+    138
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_00_93B2B0": {
+   "center": [
+    980.36517,
+    274.30272,
+    78.93935
+   ],
+   "size": [
+    279.26965,
+    428.60544,
+    207.87871
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_01_93B2B0": {
+   "center": [
+    839.10614,
+    630.10075,
+    79.41483
+   ],
+   "size": [
+    391.27795,
+    443.71768,
+    208.82967
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_02_93B2B0": {
+   "center": [
+    570.10075,
+    899.10614,
+    81.51302
+   ],
+   "size": [
+    443.71768,
+    391.27795,
+    213.02603
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_03_93B2B0": {
+   "center": [
+    214.30272,
+    1040.36517,
+    78.21049
+   ],
+   "size": [
+    428.60544,
+    279.26965,
+    206.42097
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_04_93B2B0": {
+   "center": [
+    -214.30272,
+    1040.36517,
+    87.32249
+   ],
+   "size": [
+    428.60544,
+    279.26965,
+    224.64499
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_05_93B2B0": {
+   "center": [
+    -570.10075,
+    899.10614,
+    77.98321
+   ],
+   "size": [
+    443.71768,
+    391.27795,
+    205.96642
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_06_93B2B0": {
+   "center": [
+    -839.10614,
+    630.10075,
+    68.11064
+   ],
+   "size": [
+    391.27795,
+    443.71768,
+    186.22128
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_07_93B2B0": {
+   "center": [
+    -980.36517,
+    274.30272,
+    69.21043
+   ],
+   "size": [
+    279.26965,
+    428.60544,
+    188.42085
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_08_93B2B0": {
+   "center": [
+    -980.36517,
+    -154.30272,
+    76.75327
+   ],
+   "size": [
+    279.26965,
+    428.60544,
+    203.50655
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_09_93B2B0": {
+   "center": [
+    -839.10614,
+    -510.10075,
+    84.77981
+   ],
+   "size": [
+    391.27795,
+    443.71768,
+    219.55962
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_10_93B2B0": {
+   "center": [
+    -570.10075,
+    -779.10611,
+    83.53531
+   ],
+   "size": [
+    443.71768,
+    391.27789,
+    217.07062
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_11_93B2B0": {
+   "center": [
+    -214.30272,
+    -920.36517,
+    80.40215
+   ],
+   "size": [
+    428.60544,
+    279.26965,
+    210.80431
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_12_93B2B0": {
+   "center": [
+    214.30272,
+    -920.36517,
+    84.56973
+   ],
+   "size": [
+    428.60544,
+    279.26965,
+    219.13945
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_13_93B2B0": {
+   "center": [
+    570.10075,
+    -779.10611,
+    79.60974
+   ],
+   "size": [
+    443.71768,
+    391.27789,
+    209.21948
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_14_93B2B0": {
+   "center": [
+    839.10614,
+    -510.10075,
+    79.60974
+   ],
+   "size": [
+    391.27795,
+    443.71768,
+    209.21948
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  },
+  "F1H_Ridge2_15_93B2B0": {
+   "center": [
+    980.36517,
+    -154.30272,
+    88.61821
+   ],
+   "size": [
+    279.26965,
+    428.60544,
+    227.23642
+   ],
+   "color": [
+    147,
+    178,
+    176
+   ],
+   "gameColor": [
+    147,
+    178,
+    176
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0,
+   "triangles": 120,
+   "trianglesBefore": 120,
+   "colorInGame": null,
+   "oldMeshId": null,
+   "file": "F7_Ground.glb"
+  }
+ }
+}
