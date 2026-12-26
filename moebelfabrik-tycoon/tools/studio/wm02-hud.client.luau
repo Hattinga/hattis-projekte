@@ -12,6 +12,7 @@ local Company=require(game.ReplicatedFirst:WaitForChild("WMCompany"))
 local map=workspace:WaitForChild("WerkstueckWM02")
 -- Everything that may yield comes before the first connection.
 local route=require(script:WaitForChild("Navigation"))
+local Shop=require(script:WaitForChild("Shop"))
 local remote=storage:WaitForChild("WMShop")
 local actionEvent=storage:WaitForChild("WMAction")
 local skipRemote=storage:WaitForChild("WMSkipGuide")
@@ -261,9 +262,12 @@ local function layout()
   card.scale.Scale=if room<440 then room/440 else math.clamp((size.X-2*from)/440,1,1.4)
   guide.Position=UDim2.fromOffset(math.max(from,(size.X-440*card.scale.Scale)/2),top)
  end
- notice.Position=UDim2.fromOffset(8,below)
+ -- The view of the hardware store fills the screen, messages come at the top in front of it.
+ local full=gui:GetAttribute("Full")==true
+ notice.ZIndex=if full then 5 else 1
+ notice.Position=if full then UDim2.fromOffset((size.X-300)/2,top) else UDim2.fromOffset(8,below)
  -- Beside the bubble of Ida on a small phone, without the card beside the button for the targets.
- local wide=if card.on and low() and not narrow() then 214 elseif low() and not under then math.floor(w) else 340
+ local wide=if full then 300 elseif card.on and low() and not narrow() then 214 elseif low() and not under then math.floor(w) else 340
  notice.Size=UDim2.fromOffset(wide,40)
  message.Size=UDim2.fromOffset(wide-24,34)
 end
@@ -288,13 +292,13 @@ local function update()
  end
  shown=balance
  money.Text="$ "..balance
- panel.Visible=attr("Plot")~=nil
+ panel.Visible=attr("Plot")~=nil and not gui:GetAttribute("Full")
  tools.Visible=panel.Visible
  recover.Visible=attr("Starter")==true
  local step=attr("Guide")
  local teaching=step~=nil and step>=1 and step<=5
  local first=attr("Starter")==false
- card.on=(teaching or first) and panel.Visible
+ card.on=(teaching or first) and attr("Plot")~=nil
  card.skip.Visible=teaching
  card.step.Text=if teaching then step.."/5" elseif (attr("Run") or 0)==0 then "1/5" else ""
  card.bonus.Text=if teaching then t("bonus").." +$ "..(attr("GuideBonus") or 0) else ""
@@ -324,6 +328,7 @@ end
 for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
+gui:GetAttributeChangedSignal("Full"):Connect(update)
 update()
 
 local token=0
@@ -818,123 +823,14 @@ do
  end)
 end
 
--- Hardware store: one card per product, two sizes, delivery to the hands or the parked ATV
-shop=block(gui,"Shop",0,0,624,322,ink,20)
-shop.AnchorPoint=Vector2.one*.5
-shop.Position=UDim2.fromScale(.5,.5)
-shop.Visible=false
-shop.Active=true
+-- Hardware store: the whole view is in the module Shop. It opens and closes itself, Visible=false from anywhere closes it, too.
+shop=Shop.build({gui=gui,remote=remote,block=block,outline=outline,label=label,icon=icon,t=t,attr=attr,modal=modal,stationName=stationName,map=map})
 table.insert(dialogs,shop)
-outline(shop,line,2)
-local shopScale=Instance.new("UIScale",shop)
-icon(shop,"Icon",18,13,32,"Market").ImageColor3=amber
-local shopTitle=label(shop,"Title",60,13,250,32,24,ivory)
-icon(shop,"Coin",448,14,30,"Coin")
-local shopMoney=label(shop,"Money",484,14,78,30,22,ivory)
 local function closer(parent,x,y)
  local b=block(parent,"Close",x,y,44,40,deep,11,"TextButton")
  icon(b,"X",11,9,22,"Close")
  return b
 end
-closer(shop,568,10).Activated:Connect(function() shop.Visible=false end)
-local ticket,parked,goods
-local place="Hand"
-local tabs={}
-for i,id in {"Hand","Rack"} do
- local b=block(shop,id,18+(i-1)*298,58,290,44,deep,11,"TextButton")
- local head=icon(b,"Icon",10,6,32,if id=="Hand" then "Hand" else "Quad")
- tabs[id]={button=b,head=head,edge=outline(b,line,2),text=label(b,"Text",52,8,176,28,16,ivory),used=label(b,"Used",230,8,50,28,16,amber,right)}
-end
-local cards={}
-do
-local shelf=Instance.new("ScrollingFrame")
-shelf.Name="Cards"
-shelf.Position=UDim2.fromOffset(18,112)
-shelf.Size=UDim2.fromOffset(590,204)
-shelf.BackgroundTransparency=1
-shelf.BorderSizePixel=0
-shelf.ScrollBarThickness=5
-shelf.ScrollBarImageColor3=amber
-shelf.ScrollingDirection=Enum.ScrollingDirection.X
-shelf.CanvasSize=UDim2.new()
-shelf.Parent=shop
-end
--- Wood, two kinds of pallets, three supplies and empty pallets.
-for i=1,7 do
- local card=block(shop.Cards,"Card"..i,(i-1)*149,0,141,198,deep,13)
- local c={frame=card,picture=icon(card,"Icon",38,4,64),name=label(card,"Name",6,68,129,22,16,ivory,center),buttons={}}
- for size=1,2 do
-  local b=block(card,if size==1 then "Normal" else "Large",7,46+size*50,127,44,blue,10,"TextButton")
-  icon(b,"Stool",5,9,26,"Stool")
-  c.buttons[size]={button=b,uses=label(b,"Uses",32,10,38,24,14,ivory),price=label(b,"Price",70,8,51,28,17,ivory,right)}
-  b.Activated:Connect(function()
-   local item=goods and goods[i]
-   if not shop.Visible or not item then return end
-   shop.Visible=false
-   if item.single then remote:FireServer(item.id,ticket) return end
-   remote:FireServer(item.id..(if place=="Hand" then (if size==1 then "NormalHand" else "LargeHand") else (if size==1 then "NormalRack" else "Market")),ticket)
-  end)
- end
- c.lock=icon(card,"Lock",54,104,34,"Lock")
- c.lock.ImageColor3=mute
- c.need=label(card,"Need",8,144,125,42,13,mute,center)
- c.need.TextWrapped=true
- cards[i]=c
-end
-local function drawShop()
- if not goods then return end
- shopTitle.Text=t("market")
- shopMoney.Text="$ "..(attr("Money") or 0)
- if not parked then place="Hand" end
- for id,tab in tabs do
-  local on=id==place
-  local vehicle=attr("Vehicle") or "Quad"
-  if id=="Rack" then Icons.apply(tab.head,vehicle) end
-  tab.text.Text=t(if id=="Hand" then "carry" elseif not parked then "missing" elseif vehicle=="Quad" then "rack" else "rackVehicle")
-  tab.used.Text=(attr(id) or 0).."/"..(if id=="Rack" then attr("RackMax") or 2 else 2)
-  tab.button.BackgroundColor3=if on then line else deep
-  tab.edge.Color=if on then amber else line
-  tab.button.Interactable=id=="Hand" or parked==true
-  tab.text.TextColor3=if id=="Rack" and not parked then mute else ivory
- end
- -- More than four cards scroll, the cut fifth one shows it.
- shop.Cards.CanvasSize=UDim2.fromOffset(if #goods>4 then #goods*149-8 else 0,0)
- for i,c in cards do
-  local item=goods[i]
-  c.frame.Visible=item~=nil
-  if not item then continue end
-  Icons.apply(c.picture,item.icon)
-  c.picture.ImageTransparency=if item.open then 0 else .55
-  c.name.Text=t(item.icon)
-  c.lock.Visible=not item.open
-  c.need.Visible=not item.open
-  if not item.open then c.need.Text=stationName(item.station) end
-  for size,b in c.buttons do
-   b.button.Visible=item.open and (size==2 or not item.single)
-   b.uses.Text="×"..item.uses[size]
-   b.price.Text="$ "..item.price[size]
-   local ok=(attr(place) or 0)+size<=(if place=="Rack" then attr("RackMax") or 2 else 2) and item.price[size]<=(attr("Money") or 0)
-   -- A pallet needs the empty truck at the bay.
-   if item.single then ok=parked==true and attr("Vehicle")==item.single and (attr("Rack") or 0)==0 and item.price[2]<=(attr("Money") or 0) end
-   b.button.Interactable=ok
-   b.button.BackgroundColor3=if ok then blue else hex("3A4C62")
-   b.price.TextColor3=if item.price[size]>(attr("Money") or 0) then red else ivory
-  end
- end
-end
-for id,tab in tabs do
- tab.button.Activated:Connect(function() place=id drawShop() end)
-end
-for _,id in {"Money","Hand","Rack","RackMax","Vehicle"} do
- player:GetAttributeChangedSignal("WM"..id):Connect(function() if shop.Visible then drawShop() end end)
-end
-remote.OnClientEvent:Connect(function(id,available,list)
- if modal() and not shop.Visible then return end
- ticket=id parked=available goods=list
- place=if available then "Rack" else "Hand"
- drawShop()
- shop.Visible=true
-end)
 
 -- Secondary actions: move goods between hands and ATV, or pick something else from the shelf
 local extras=block(gui,"Extras",0,0,520,50,ink,0)
@@ -1017,9 +913,6 @@ RunService.Heartbeat:Connect(function()
  local q=f and f:FindFirstChild(attr("Vehicle") or "Quad")
  local c=q and q:FindFirstChild("Chassis")
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
- local market=map:FindFirstChild("Market")
- local till=market and market:FindFirstChild("Checkout")
- if shop.Visible and (not root or not till or (root.Position-till.Position).Magnitude>13) then shop.Visible=false end
  local open=modal() or attr("Running")~=nil
  local quadAt=if c and c.Anchored and root then (root.Position-c.Position).Magnitude else math.huge
  local store=f and f:FindFirstChild("Store")
@@ -1076,7 +969,7 @@ RunService.PreRender:Connect(function()
  rows.value[1].Text=t("value") rows.value[2].Text="$ "..material+work
 end)
 
--- Explicit language confirmation on first join, reachable again during play
+-- The language comes from the region. This window only opens from the settings.
 picker=block(gui,"Languages",0,0,330,312,ink,18)
 picker.AnchorPoint=Vector2.one*.5
 picker.Position=UDim2.fromScale(.5,.5)
@@ -1771,7 +1664,6 @@ local selected=lang
 local choices={}
 local function fitDialogs()
  local size=gui.AbsoluteSize
- shopScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/322)
  fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/312)
  askScale.Scale=math.min(1,(size.X-18)/360)
  firmScale.Scale=math.min(1,(size.X-18)/392,(size.Y-10)/330)
@@ -1805,12 +1697,13 @@ local function refreshLanguage()
  preview(lang)
 end
 local function firstJoin()
- picker.Visible=attr("LanguageConfirmed")==false
- dismiss.Visible=not picker.Visible
+ if attr("LanguageConfirmed")~=false then return end
+ -- A new save starts its opening flight with this, so it has to wait for the loading screen.
+ while player.PlayerGui:FindFirstChild("WerkLoading") do task.wait(.1) end
+ if attr("LanguageConfirmed")==false then storage:WaitForChild("WMLanguage"):FireServer(attr("Language")) end
 end
 settings.Activated:Connect(function()
- -- The first choice has to be confirmed, and no window opens behind another one.
- if attr("LanguageConfirmed")==false then picker.Visible=true return end
+ -- No window opens behind another one.
  if modal() and not picker.Visible then return end
  preview(lang)
  picker.Visible=not picker.Visible
@@ -1850,9 +1743,9 @@ do
  input.InputBegan:Connect(function(o)
   if o.KeyCode~=Enum.KeyCode.ButtonB then return end
   for _,d in dialogs do
-   if d.Visible and not (d==picker and attr("LanguageConfirmed")==false) then d.Visible=false end
+   if d.Visible then d.Visible=false end
   end
  end)
 end
 refreshLanguage()
-firstJoin()
+task.spawn(firstJoin)

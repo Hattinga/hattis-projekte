@@ -7,8 +7,8 @@ local Crew=require(script.Parent.Crew)
 local templates=game.ServerStorage.WM02Templates
 local L={}
 -- Metres and radians on the plot, heading 0 is north (+y), a quarter turn is west. From assets/opus/r2vehicles.
-local LOAD=2.07       -- middle of the pallet in front of the origin
-local GRAB=.05        -- the fork touches the pallet this far above its underside
+local LOAD=2.09       -- middle of the pallet in front of the origin
+local GRAB=.03        -- the fork touches the pallet this far above its underside
 local WEST,EAST=math.pi/2,-math.pi/2
 -- way: corners from a place to the aisles, the first one straight behind the forklift. Two ways share their last corners.
 local LANE=40.9       -- second hall: aisle between rack and truck
@@ -28,14 +28,17 @@ local NEAR,TURN=2.2,math.rad(30)
 local function parked(s,spot)
  local rig=s.rigs.TruckBig
  if not rig or rig.Seat.Occupant or not rig.Chassis.Anchored then return false end
- local place=V.place(s.plot,"TruckBig",rig,spot)
- local rel=place:ToObjectSpace(rig.Chassis.CFrame)
+ local behind=CFrame.new(0,0,rig:GetAttribute("Behind"))
+ local place=V.place(s.plot,"TruckBig",rig,spot)*behind
+ local bed=V.bed(rig).CFrame
+ if bed.LookVector:Dot(rig.Chassis.CFrame.LookVector)<math.cos(TURN) then return false end
+ local rel=place:ToObjectSpace(bed)
  local _,yaw=rel:ToOrientation()
  local back=math.abs(yaw)>math.pi/2
  local off=if back then math.pi-math.abs(yaw) else math.abs(yaw)
  if math.sqrt(rel.X^2+rel.Z^2)*.28>NEAR or math.abs(rel.Y)>6 or off>TURN then return false end
  if math.abs(rel.X)+math.abs(rel.Z)>.05 or math.abs(rel.Y)>.6 then
-  rig:PivotTo(place*CFrame.Angles(0,if back then math.pi else 0,0))
+  V.put(rig,place*CFrame.Angles(0,if back then math.pi else 0,0)*behind:Inverse())
  end
  return true,back
 end
@@ -59,12 +62,14 @@ local kinds={
 -- turn of the pallet on the fork: on the truck it lies across.
 local function dock(place,n,at,back)
  if place=="TruckBig" or M.trucks[place] then
-  if M.trucks[place] then at,back=1,false end
-  local along=(if back then 1 else -1)*V.bigPallets[n]
+  local supply=M.trucks[place]
+  if supply then at,back=1,false end
+  local along=(if back then 1 else -1)*(if supply then V.supplyPallets else V.bigPallets)[n]
   if type(at)=="number" then
    local spot=V.docks[at]
-   local x=spot[1]-along
-   return {x=x,y=spot[2]+LOAD,a=math.pi,z=V.BIG_PALLET,turn=math.pi/2,way={{x,-29.8},{spot[1],-29.8},{spot[1],AISLE}}}
+   local gate=spot[4]
+   local x=(if supply then gate else spot[1])-along
+   return {x=x,y=spot[2]+LOAD,a=math.pi,z=if supply then V.SUPPLY_PALLET else V.BIG_PALLET,turn=math.pi/2,way={{x,-29.8},{gate,-29.8},{gate,AISLE}}}
   end
   local spot=V.park.TruckBig
   local y=spot[2]+along
@@ -83,7 +88,7 @@ local lane={}
 local function busy(s)
  local pivot=s.plot:GetPivot()
  for _,rig in s.rigs do
-  local at=pivot:PointToObjectSpace(rig.Chassis.Position)*.28
+  local at=pivot:PointToObjectSpace(V.bed(rig).Position)*.28
   local last=lane[rig]
   lane[rig]=rig.Chassis.Position
   if at.X>40 and at.X<47 and at.Z<16 and at.Z>-14 and last and (last-rig.Chassis.Position).Magnitude>.4 then return true end
@@ -107,6 +112,7 @@ local function settle(s,c)
  local at=c.at
  c.root.CFrame=frame(s,at)
  c.fork.C0=CFrame.new(0,at.h/.28,0)
+ if c.mast then c.mast.C0=CFrame.new(0,at.h/.28*.5,0) end
  c.hold.C0=c.rest*CFrame.Angles(0,at.turn,0)
 end
 -- Timetable from the present place to another one, as rows of time, x, y, heading, fork height and pallet turn.
@@ -169,7 +175,7 @@ function L.hire(s,id)
  model.Name=id
  local root=model.Root
  local c={model=model,root=root,fork=model.Fork.Joint,hold=model.Holder.Joint,holder=model.Holder,
-  kind=kind,way=home.way,at={x=home.x,y=home.y,a=home.a,h=TRAVEL,turn=0}}
+  mast=model:FindFirstChild("Mast") and model.Mast.Joint,kind=kind,way=home.way,at={x=home.x,y=home.y,a=home.a,h=TRAVEL,turn=0}}
  c.rest=c.hold.C0
  s[kind]=c
  settle(s,c)
@@ -184,6 +190,10 @@ function L.hire(s,id)
   figure.Parent=model
  end)
  return c
+end
+-- Until when a forklift may stand at the big truck: its wall stays open that long.
+local function near(c,place,now)
+ if place=="TruckBig" then c.near=math.huge elseif c.near==math.huge then c.near=now+4 end
 end
 -- One tick. True when goods moved or have to be drawn somewhere else.
 local function tick(s,c,now)
@@ -206,6 +216,7 @@ local function tick(s,c,now)
    local load=M.liftLoad(s.data,plan)
    if next(load) then
     c.load=load c.phase="drop"
+    near(c,plan.to,now)
     V.display(s)
     go(s,c,dock(plan.to,plan.b,docked,back),now)
     return true
@@ -221,11 +232,12 @@ local function tick(s,c,now)
  if plan and (fourth[plan.from] or fourth[plan.to]) and busy(s) then return false end
  if plan then
   c.plan=plan c.back=back c.place=docked c.phase="pick"
+  near(c,plan.from,now)
   go(s,c,dock(plan.from,plan.a,docked,back),now)
  elseif c.docked then
   -- A short rest at the last place, then home.
   c.idle=c.idle or now+4
-  if now>c.idle then c.idle=nil c.phase="home" go(s,c,homes[c.kind],now) end
+  if now>c.idle then c.idle=nil c.phase="home" near(c,nil,now) go(s,c,homes[c.kind],now) end
   return false
  end
  c.idle=nil
@@ -233,7 +245,15 @@ local function tick(s,c,now)
 end
 function L.step(s,now)
  local moved=false
- for kind in kinds do if s[kind] then moved=tick(s,s[kind],now) or moved end end
+ local fork=false
+ for kind in kinds do
+  local c=s[kind]
+  if c then
+   moved=tick(s,c,now) or moved
+   if c.near and now<c.near then fork=true end
+  end
+ end
+ if s.rigs.TruckBig then s.rigs.TruckBig:SetAttribute("Fork",fork) end
  return moved
 end
 return L

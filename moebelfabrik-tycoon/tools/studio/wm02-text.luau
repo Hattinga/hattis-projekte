@@ -164,6 +164,19 @@ local rows={
  goodsMissing={"Bring goods","Ware bringen","Trae piezas","Apporte des pièces","Traga peças","Porta i pezzi","Przynieś części"},
  loadGoods={"Load goods first","Ware aufladen","Carga la mercancía","Charge la marchandise","Carregue a mercadoria","Carica la merce","Załaduj towar"},
  shop={"Shop","Einkaufen","Comprar","Acheter","Comprar","Compra","Kupuj"},
+ shopLeave={"Leave","Verlassen","Salir","Sortir","Sair","Esci","Wyjdź"},
+ shopTarget={"Load into","Ziel","Destino","Destination","Destino","Dove","Dokąd"},
+ shopFor={"Enough for","Reicht für","Para","Suffit pour","Dá para","Basta per","Starczy na"},
+ shopHolds={"Contains","Inhalt","Contiene","Contenu","Contém","Contiene","Zawiera"},
+ shopSpace={"Space","Platz","Espacio","Place","Espaço","Spazio","Miejsce"},
+ shopNeeds={"Buy this first:","Kauf zuerst:","Compra antes:","Achète d’abord :","Compre antes:","Compra prima:","Najpierw kup:"},
+ shopMax={"Max","Max","Máx.","Max","Máx.","Max","Maks."},
+ shopWood={"Becomes boards at the saw.","Wird an der Säge zu Brettern.","En la sierra se convierte en tablas.","Devient des planches à la scie.","Na serra vira tábuas.","Alla sega diventa assi.","Na pile powstają z niego deski."},
+ shopScrews={"For putting furniture together.","Zum Zusammenbauen der Möbel.","Para montar los muebles.","Pour assembler les meubles.","Para montar os móveis.","Per montare i mobili.","Do składania mebli."},
+ shopLacquer={"For painting the furniture.","Zum Lackieren der Möbel.","Para pintar los muebles.","Pour laquer les meubles.","Para pintar os móveis.","Per verniciare i mobili.","Do lakierowania mebli."},
+ shopWrap={"For packing finished furniture.","Zum Verpacken fertiger Möbel.","Para embalar muebles terminados.","Pour emballer les meubles finis.","Para embalar móveis prontos.","Per imballare i mobili finiti.","Do pakowania gotowych mebli."},
+ shopPallet={"Finished cartons are stacked on it.","Darauf werden fertige Kartons gestapelt.","Aquí se apilan las cajas terminadas.","On y empile les cartons finis.","As caixas prontas são empilhadas nele.","Qui si impilano i cartoni finiti.","Układa się na niej gotowe kartony."},
+ shopWoodPallet={"Lots of wood at once. Needs an empty truck.","Viel Holz auf einmal. Braucht einen leeren Lkw.","Mucha madera de una vez. Requiere un camión vacío.","Beaucoup de bois d’un coup. Il faut un camion vide.","Muita madeira de uma vez. Precisa de um caminhão vazio.","Tanto legno in una volta. Serve un camion vuoto.","Dużo drewna naraz. Potrzebna pusta ciężarówka."},
  refine={"Processing","Veredelung","Elaboración","Transformation","Processamento","Lavorazione","Obróbka"},
  doneSaw={"Boards are ready.","Bretter sind fertig.","Tablas listas.","Planches prêtes.","Tábuas prontas.","Assi pronte.","Deski gotowe."},
  doneSand={"Sanding finished.","Fertig geschliffen.","Lijado terminado.","Ponçage terminé.","Lixamento concluído.","Levigatura finita.","Szlifowanie gotowe."},
@@ -539,6 +552,24 @@ local rows={
 function L.detect(locale)
  local code=string.lower(string.sub(locale or "",1,2))
  return if L.names[code] then code else "en"
+end
+-- Language by country. Where several are spoken, the device decides between them, otherwise the first one counts.
+-- Countries without an entry follow the device.
+local countries={}
+for codes,list in {
+ de="DE AT LI",
+ ["de fr it"]="CH",
+ ["fr de"]="BE LU",
+ es="ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ",
+ fr="FR MC RE GP MQ GF YT NC PF SN CI ML BF NE TG BJ GA CG CD GN CM MG HT TD CF MA DZ TN",
+ pt="BR PT AO MZ CV GW ST",
+ it="IT SM VA",
+ pl="PL",
+} do for country in list:gmatch("%u%u") do countries[country]=codes:split(" ") end end
+function L.region(country,locale)
+ local spoken,device=countries[country or ""],L.detect(locale)
+ if not spoken then return device end
+ return if table.find(spoken,device) then device else spoken[1]
 end
 function L.text(code,key)
  local row=rows[key]

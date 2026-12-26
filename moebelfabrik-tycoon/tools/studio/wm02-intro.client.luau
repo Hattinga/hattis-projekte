@@ -167,7 +167,7 @@ local function fly(plot)
   table.insert(links,skip.Activated:Connect(finish))
   local keys={[Enum.KeyCode.Space]=true,[Enum.KeyCode.Return]=true,[Enum.KeyCode.E]=true,[Enum.KeyCode.Backspace]=true,[Enum.KeyCode.ButtonA]=true,[Enum.KeyCode.ButtonB]=true,[Enum.KeyCode.ButtonX]=true}
   local since=os.clock()
-  -- The press that chose the language must not skip the flight.
+  -- A press on the loading screen must not skip the flight.
   table.insert(links,input.InputBegan:Connect(function(o) if keys[o.KeyCode] and os.clock()-since>.6 then finish() end end))
   table.insert(links,player.CharacterRemoving:Connect(finish))
   table.insert(links,player:GetAttributeChangedSignal("WMStarter"):Connect(function() if attr("Starter") then finish() end end))
@@ -225,7 +225,7 @@ local played=false
 local function start()
  if played or attr("Intro")~=true then return end
  played=true
- -- The loading screen and the language window come first. A player who is already at work is left alone.
+ -- The loading screen comes first. A player who is already at work is left alone.
  local limit=os.clock()+20
  local plot
  while os.clock()<limit do

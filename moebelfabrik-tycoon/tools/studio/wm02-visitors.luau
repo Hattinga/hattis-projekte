@@ -240,7 +240,7 @@ end
 local names={Deliver="SupplyDeliver",Fetch="SupplyFetch"}
 local function at(s,c,p) return s.plot:GetPivot()*CFrame.new(p[1]/.28,c.rise,-p[2]/.28)*CFrame.Angles(0,p[3],0) end
 local function truck(s,way,brand)
- local rig=templates.RigTruckBig:Clone()
+ local rig=templates.RigSupply:Clone()
  rig.Name=names[way]
  local chassis=rig.Chassis
  local seat=chassis.CFrame:ToObjectSpace(rig.Seat.CFrame)

@@ -2,20 +2,26 @@
 -- a template, the client of the driver (WM02Drive) and the server tests run the same drive().
 local R={}
 -- Studs and seconds. top, back: speed forward and in reverse. pull, brake, coast: change of speed. grip: sideways
--- acceleration at full lock, front, rear: friction of the tyres. The quad slides at the rear because grip is above
--- rear*gravity. spring: stiffness per mass (higher is harder), damp: share of critical damping, travel: way of a wheel.
+-- acceleration at full lock, front, rear: friction of the tyres. grip stays below rear*gravity, so nothing slides away.
+-- Measured with wm02-test-feel against the video of Jonas (F7): full speed after about two seconds. spring: stiffness per mass (higher is harder), damp: share of critical damping, travel: way of a wheel,
+-- bump: way up until the tyre meets its own body, from verify.py of assets/opus/v2-vehicles.
 -- ballast: low extra mass against rolling over.
 R.cars={
- Quad={top=70,back=18,pull=46,brake=75,coast=18,grip=118,front=1.05,rear=.5,lock=32,spring=620,damp=.28,travel=.4,ballast=40},
- Pickup={top=60,back=16,pull=36,brake=62,coast=16,grip=84,front=.95,rear=.85,lock=35,spring=300,damp=.33,travel=.38,ballast=45},
- Van={top=56,back=15,pull=33,brake=56,coast=15,grip=74,front=.95,rear=.88,lock=35,spring=260,damp=.33,travel=.38,ballast=55},
- Truck={top=50,back=14,pull=34,brake=50,coast=14,grip=62,front=.95,rear=.9,lock=35,spring=170,damp=.4,travel=.5,ballast=75},
- TruckBig={top=45,back=12,pull=30,brake=46,coast=13,grip=52,front=.95,rear=.9,lock=35,spring=150,damp=.4,travel=.5,ballast=110},
+ Quad={top=74,back=20,pull=64,brake=78,coast=20,grip=125,front=1.2,rear=1,lock=32,spring=700,damp=.45,travel=.4,bump=.39,ballast=40},
+ Pickup={top=66,back=18,pull=57,brake=66,coast=18,grip=105,front=1.1,rear=1.05,lock=35,spring=420,damp=.5,travel=.38,bump=.38,ballast=45},
+ Van={top=62,back=17,pull=54,brake=60,coast=17,grip=96,front=1.1,rear=1.05,lock=35,spring=420,damp=.5,travel=.38,bump=.36,ballast=55},
+ Truck={top=54,back=15,pull=34,brake=54,coast=15,grip=74,front=1.05,rear=1,lock=35,spring=260,damp=.5,travel=.5,bump=.39,ballast=75},
+ TruckBig={top=50,back=13,pull=26,brake=48,coast=13,grip=60,front=1.05,rear=1,lock=35,spring=230,damp=.5,travel=.5,bump=.36,ballast=110},
 }
 -- The rear may slide by SLIDE degrees, within the next EASE degrees steering and engine give way.
 local SLIDE,EASE=10,12
+local CALM,FREE=12,math.rad(1.5) -- how fast the steering answers to a slide, and the slide it leaves alone
 local DRIVER=13 -- mass of a figure, only until the real one is known
 local LENGTH=1.6 -- spring at rest
+local GEAR=.9 -- measured against the video of Jonas
+-- Size and mass of the parts between chassis and wheel. Small light ones cannot hold the motors: the wheels spin up on
+-- their own and the vehicle runs away far above its top speed.
+local HUB,HUBMASS=1.4,3
 local corners={"FL","FR","RL","RR"}
 local up=CFrame.fromMatrix(Vector3.zero,Vector3.yAxis,Vector3.zAxis,Vector3.xAxis)
 local function attach(parent,name,cf)
@@ -73,13 +79,13 @@ function R.build(rig,kind)
   local joint=joints[(if front then "Steer" else "Drive")..name]
   local a=joint.Attachment0
   local place,turn=a.Position,a.CFrame.Rotation
-  local hub=part("Hub"..name,CFrame.new(place),Vector3.one*.5,1.5)
+  local hub=part("Hub"..name,CFrame.new(place),Vector3.one*HUB,HUBMASS)
   a.Parent=hub a.CFrame=turn
   local slide=Instance.new("PrismaticConstraint")
   slide.Name="Slide"..name
   slide.Attachment0=attach(chassis,slide.Name.."_A0",CFrame.new(place)*up)
   slide.Attachment1=attach(hub,slide.Name.."_A1",up)
-  slide.LimitsEnabled=true slide.LowerLimit=-car.travel slide.UpperLimit=car.travel
+  slide.LimitsEnabled=true slide.LowerLimit=-car.travel slide.UpperLimit=car.bump
   slide.Parent=joints
   local spring=Instance.new("SpringConstraint")
   spring.Name="Spring"..name
@@ -91,7 +97,8 @@ function R.build(rig,kind)
   wheel.CustomPhysicalProperties=PhysicalProperties.new(wheel.CurrentPhysicalProperties.Density,if front then car.front else car.rear,0,100,1)
   if front then
    local knuckle=rig["Knuckle"..name]
-   knuckle.CustomPhysicalProperties=PhysicalProperties.new(1.5/(knuckle.Size.X*knuckle.Size.Y*knuckle.Size.Z),.3,0)
+   knuckle.Size=Vector3.one*HUB
+   knuckle.CustomPhysicalProperties=PhysicalProperties.new(HUBMASS/HUB^3,.3,0)
    joints["Axle"..name].ActuatorType=Enum.ActuatorType.Motor
    joints["Axle"..name].MotorMaxTorque=0
   else joint.MotorMaxTorque=40000 end
@@ -135,7 +142,7 @@ local function state(rig)
  local car=R.cars[rig:GetAttribute("Kind") or ""]
  local chassis,joints=rig:FindFirstChild("Chassis"),rig:FindFirstChild("Constraints")
  if not car or not chassis or not joints or not joints:FindFirstChild("Upright") then return end
- s={car=car,chassis=chassis,upright=joints.Upright,steer=0,at=os.clock(),mass=0,radius=rig:GetAttribute("Radius") or 1,base=rig:GetAttribute("Base")}
+ s={car=car,chassis=chassis,upright=joints.Upright,steer=0,slip=0,at=os.clock(),mass=0,radius=rig:GetAttribute("Radius") or 1,base=rig:GetAttribute("Base")}
  for key,name in {steerL="SteerFL",steerR="SteerFR",frontL="AxleFL",frontR="AxleFR",rearL="DriveRL",rearR="DriveRR",a="SpringFL",b="SpringFR",c="SpringRL",d="SpringRR"} do
   -- Streaming can deliver the joints before the parts they hold.
   local joint=joints:FindFirstChild(name)
@@ -165,7 +172,7 @@ function R.drive(rig,throttle,steer)
  local speed=-frame:VectorToObjectSpace(chassis.AssemblyLinearVelocity).Z
  throttle,steer=math.clamp(throttle,-1,1),math.clamp(steer,-1,1)
  -- Keys jump from 0 to 1, the wheel turns in quickly and comes back faster.
- local rate=(if math.abs(steer)<math.abs(s.steer) or steer*s.steer<0 then 7 else 4.5)*dt
+ local rate=(if math.abs(steer)<math.abs(s.steer) or steer*s.steer<0 then 9 else 6)*dt
  s.steer+=math.clamp(steer-s.steer,-rate,rate)
  -- Sliding: the front wheels follow the way the rear goes. That catches the slide and keeps its angle small.
  local slip=0
@@ -173,6 +180,9 @@ function R.drive(rig,throttle,steer)
   local rear=frame:VectorToObjectSpace(chassis:GetVelocityAtPosition(frame:PointToWorldSpace(Vector3.new(0,-.8,s.base*.5))))
   slip=math.atan2(rear.X,speed)*math.min(1,(speed-8)/6)
  end
+ -- Bumps and seams shake this number. Smoothed, and without the few degrees every bend has, the steering stays calm.
+ s.slip+=(slip-s.slip)*(1-math.exp(-CALM*dt))
+ slip=math.sign(s.slip)*math.max(0,math.abs(s.slip)-FREE)
  local over=math.clamp((math.abs(math.deg(slip))-SLIDE)/EASE,0,1)
  local full=math.rad(car.lock)
  local angle=s.steer*R.lock(rig,speed)*(if s.steer*slip<0 then 1-over else 1)
@@ -196,9 +206,12 @@ function R.drive(rig,throttle,steer)
  local r=s.radius
  local torque=force*(mass+20)*r*.5
  for joint,part in {[s.rearL]=1+bend,[s.rearR]=1-bend,[s.frontL]=(1+bend)/math.cos(angle),[s.frontR]=(1-bend)/math.cos(angle)} do
-  joint.MotorMaxAcceleration=change/r
+  joint.MotorMaxAcceleration=GEAR*change/r
   joint.AngularVelocity=-want*part/r
  end
+ -- A trailer is held straight in reverse, forward it follows by itself.
+ local line=rig.Constraints:FindFirstChild("Straight")
+ if line then line.Enabled=throttle<0 and speed<2 end
  s.frontL.MotorMaxTorque=torque s.frontR.MotorMaxTorque=torque
  s.steerL.TargetAngle=-math.deg(angle) s.steerR.TargetAngle=-math.deg(angle)
  local y=frame.UpVector.Y

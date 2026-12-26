@@ -56,7 +56,7 @@ end
 for n,lane in lanes do for i=1,PER_LANE do build(lane,i,n-1) end end
 
 -- Half the length in metres without the ends. Long vehicles are a row of points.
-local long={Quad=0,Pickup=1.4,Van=1.4,Truck=2.4,TruckBig=3.6}
+local long={Quad=0,Pickup=1.5,Van=1.7,Truck=2.8,TruckBig=1.8}
 -- Everything a car has to stop for: people and vehicles, parked or driven.
 local function obstacles()
  local list={}
@@ -72,6 +72,10 @@ local function obstacles()
    local chassis=rig and rig:FindFirstChild("Chassis")
    if not chassis then continue end
    if half==0 then table.insert(list,{chassis.Position,2.3/M}) continue end
+   -- The points of a trailer follow its own direction.
+   local trailer=rig:FindFirstChild("Trailer")
+   local bed=trailer and trailer:FindFirstChild("Bed")
+   if bed then for i=-1,1 do table.insert(list,{(bed.CFrame*CFrame.new(0,0,i*3/M)).Position,1.6/M}) end half=1.8 end
    for i=-1,1 do table.insert(list,{(chassis.CFrame*CFrame.new(0,0,i*half/M)).Position,1.6/M}) end
   end
  end

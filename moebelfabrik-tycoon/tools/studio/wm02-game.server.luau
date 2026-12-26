@@ -278,7 +278,7 @@ local function story(d,id)
  return if now==1 and id=="TablePack" then "storyLine" elseif now==2 and id=="H2Roof" then "storyHall" elseif now==5 and id=="VHouse" then "storyVilla" else nil
 end
 -- Opening flight (F1): streams the places ahead of the camera of WM02Intro. The character stays the main focus, so nobody is paused.
--- The city from the join on, the shops during the flight. Seconds count from the choice of the language.
+-- The city from the join on, the shops during the flight. Seconds count from the end of the loading screen.
 local SCOUT={{"City",0,7},{"Market",0,12},{"Dealer",4,17}}
 local CITY=Vector3.new(4600,100,-1100)
 local function scout(p)
@@ -297,7 +297,7 @@ local function scout(p)
  end
  task.spawn(function()
   add("City")
-  -- Whoever takes long over the language still gets the flight. Only the town is not kept that long.
+  -- Whoever loads for long still gets the flight. Only the town is not kept that long.
   local limit=os.clock()+90
   while p.Parent and not p:GetAttribute("WMIntro") and not p:GetAttribute("WMStarter") do
    if parts.City and os.clock()>limit then drop("City") end
@@ -1133,7 +1133,7 @@ local function operate(s,id)
  if not r or r.state=="Busy" then return end
  local p=s.player
  -- The tail lift of the vehicles reaches a little further at the line. The big truck stays beside the pallet rack.
- local far=(s.rig.Chassis.Position-stationAt(s,id)).Magnitude>(if line[id] then 10 elseif id:match("^HallShelf") and M.hired(s.data,"Porter"..id:sub(10)) then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
+ local far=(V.bed(s.rig).Position-stationAt(s,id)).Magnitude>(if line[id] then 10 elseif id:match("^HallShelf") and M.hired(s.data,"Porter"..id:sub(10)) then 45 elseif s.data.vehicle=="TruckBig" then 20 else 14)/.28
  if far and r.source=="Rack" and r.other then transact(s,r.other) return end
  if not r.action and r.other then transact(s,r.other) return end
  if not r.action and not line[id] then
@@ -1177,7 +1177,7 @@ language.OnServerEvent:Connect(function(p,code)
   s.data.profile.revision+=1
  end
  p:SetAttribute("WMLanguage",code)
- -- The very first choice of a new save starts the opening flight. It is saved with the language, so it never comes again.
+ -- The very first language of a new save starts the opening flight. It is saved with the language, so it never comes again.
  if s.first then s.first=nil if not s.data.started then p:SetAttribute("WMIntro",true) end end
  for name,rig in s.rigs do
   local seat=rig:FindFirstChild("Seat")
@@ -1271,6 +1271,12 @@ local function join(p)
  end
  local id=p.UserId
  if id<=0 then id=900000000-id end
+ -- The language comes from the region. It is looked up while the save loads, so nobody waits for it.
+ local country
+ task.spawn(function()
+  local ok,found=pcall(function() return game:GetService("LocalizationService"):GetCountryRegionForPlayerAsync(p) end)
+  country=if ok and type(found)=="string" then found else ""
+ end)
  local save,code=Save.open(id,function() return M.pack(M.new(id)) end,alive,function(reason) p:SetAttribute("WMLoad",reason) end)
  local data=save and M.unpack(save.data,time())
  if not data or not alive() then
@@ -1289,6 +1295,12 @@ local function join(p)
  joining[p]=nil
  save.start()
  p:SetAttribute("WMLoad",nil)
+ local tongue=data.progress.language
+ if not tongue then
+  local latest=os.clock()+2
+  while country==nil and alive() and os.clock()<latest do task.wait(.05) end
+  tongue=L.region(country,p.LocaleId)
+ end
  local folder=Instance.new("Folder")
  folder.Name="Business" folder.Parent=plot
  local s={player=p,owner=id,data=data,save=save,plot=plot,folder=folder,buttons={},stations={},rigs={},shown={},crew={},tags={},open={},transfer=0,friendly={}}
@@ -1298,7 +1310,8 @@ local function join(p)
  s.first=data.progress.language==nil and not data.started and data.count==0 and M.legacy(data).run==0 and not data.progress.life
  if s.first then scout(p) end
  sessions[p]=s
- p:SetAttribute("WMLanguage",data.progress.language or L.detect(p.LocaleId))
+ p:SetAttribute("WMLanguage",tongue)
+ -- Without a saved language the HUD confirms this one as soon as the loading screen is gone.
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)
  local function spawnAtPlot(c)
   local body=c:WaitForChild("HumanoidRootPart",10)
@@ -1403,7 +1416,7 @@ local bays={}
 -- A vehicle that lost its parts below the world comes back new at its parking place.
 local function restore(s)
  for name,rig in table.clone(s.rigs) do
-  if rig.Parent and rig:FindFirstChild("Chassis") and rig:FindFirstChild("Seat") then continue end
+  if rig.Parent and rig:FindFirstChild("Chassis") and rig:FindFirstChild("Seat") and (not rig:GetAttribute("Behind") or V.bed(rig) and V.bed(rig).Name=="Bed") then continue end
   rig:Destroy()
   local new=V.spawn(s.player,s.plot,s.folder,name)
   s.rigs[name]=new
@@ -1466,34 +1479,97 @@ local function parked(s)
  end
  return false
 end
-bind(checkout,function(p)
- local s=sessions[p]
- if not s or not near(p,checkout) then return end
- if not s.rig then say(p,"first") return end
+-- Shop rules: begin. Pure functions, wm02-test-shop checks them against M.act.
+local function shopRules(M)
+ local R={}
+ -- Free places for packages of one size. A large package needs both places of a pair.
+ function R.room(d,place,units)
+  local taken,slots,n={},M.slots(d,place),0
+  for _,b in d.profile.batches do taken[b.locationId]=M.units(b) end
+  for i=1,#slots,2 do
+   local a,b=taken[slots[i]],taken[slots[i+1]]
+   if units==2 then n+=if a or b then 0 else 1
+   else n+=if a and b then 0 else math.max(0,2-(a or 0)-(b or 0)) end
+  end
+  return n
+ end
+ -- How often an order still goes through, without looking at the money, and the text key of what stops the next one.
+ -- keep is the money that has to stay, as in M.act.
+ function R.most(d,id,there)
+  local order=M.orders[id]
+  local keep=if (order.supply or order.count) and not M.hasGoods(d) then M.RESERVE else 0
+  if order.count then
+   if d.vehicle~=order.vehicle then return 0,"need"..order.vehicle,keep end
+   if not there then return 0,"park",keep end
+   return if M.used(d,"Rack")>0 then 0 else 1,"noRoom",keep
+  end
+  if order.place=="Rack" and not there then return 0,"park",keep end
+  local n,why=R.room(d,order.place,order.units),"noRoom"
+  if order.supply then
+   local open=M.open(d,order.supply)
+   if not open then return 0,"stocked",keep end
+   local left=math.max(0,(open-M.supplied(d,order.supply))//M.supplies[order.supply].uses[order.units])
+   if left<n then n,why=left,"stocked" end
+  end
+  return n,why,keep
+ end
+ -- Number of an order as the client sent it. Older calls send none and mean one. Nil refuses the order.
+ function R.count(d,id,count)
+  if count==nil then return 1 end
+  local order=M.orders[id]
+  if type(count)~="number" or count%1~=0 or count<1 then return nil end
+  if count>(if order.count then 1 else M.capacity(d,order.place)//order.units) then return nil end
+  return count
+ end
+ return R
+end
+-- Shop rules: end
+local rules=shopRules(M)
+-- Opens the shop, or refreshes the open one after an order (again). Prices and ranges come from the economy, the client only draws them.
+local function offer(s,again)
  s.order=(s.order or 0)+1
  s.ticket=s.order
- -- Prices and ranges come from the economy, the client only draws them.
+ local there=parked(s)
+ local built=s.data.built
  local goods={{id="",icon="Wood",price={30,60},uses={2,4},open=true}}
  for _,kind in {"Screws","Paint","Wrap"} do
   local supply=M.supplies[kind]
   table.insert(goods,{id=kind,icon=if kind=="Paint" then "Lacquer" else kind,price=supply.price,uses=supply.uses,open=M.open(s.data,kind)~=nil,station=({Screws="Assemble",Paint="Paint",Wrap="Pack"})[kind]})
  end
- local built=s.data.built
  if built.Truck then
   local order=M.orders.WoodPallet
-  table.insert(goods,2,{id="WoodPallet",icon="WoodPallet",price={0,order.price},uses={0,order.count*2},open=true,single=order.vehicle})
+  table.insert(goods,2,{id="WoodPallet",icon="WoodPallet",price={0,order.price},uses={0,order.count*2},packs=order.count,open=true,single=order.vehicle})
  end
  if built.TruckBig then
   local order=M.orders.WoodPallets
-  table.insert(goods,3,{id="WoodPallets",icon="WoodPallets",price={0,order.price},uses={0,order.count*2},open=true,single=order.vehicle})
+  table.insert(goods,3,{id="WoodPallets",icon="WoodPallets",price={0,order.price},uses={0,order.count*2},packs=order.count,open=true,single=order.vehicle})
  end
  if built.TableSaw then
   local supply=M.supplies.Pallet
   table.insert(goods,{id="Pallet",icon="Pallet",price=supply.price,uses=supply.uses,open=built.TablePack==true,station="TablePack"})
  end
- shopRemote:FireClient(p,s.ticket,parked(s),goods)
+ -- Per place and size: order, how often it still fits, what stops it and the money that has to stay.
+ for _,item in goods do
+  item.orders={}
+  for place,names in {Hand={"NormalHand","LargeHand"},Rack={"NormalRack","Market"}} do
+   item.orders[place]={}
+   for size=1,2 do
+    if item.single and (place=="Hand" or size==1) then continue end
+    local id=if item.single then item.id else item.id..names[size]
+    local most,why,keep=rules.most(s.data,id,there)
+    item.orders[place][tostring(size)]={id=id,most=most,why=why,keep=keep}
+   end
+  end
+ end
+ shopRemote:FireClient(s.player,s.ticket,there,goods,again)
+end
+bind(checkout,function(p)
+ local s=sessions[p]
+ if not s or not near(p,checkout) then return end
+ if not s.rig then say(p,"first") return end
+ offer(s)
 end)
-shopRemote.OnServerEvent:Connect(function(p,id,ticket)
+shopRemote.OnServerEvent:Connect(function(p,id,ticket,count)
  local s=sessions[p]
  if not s or not s.rig or type(id)~="string" then return end
  if id:match("^Shelf%u%a+$") then
@@ -1509,9 +1585,21 @@ shopRemote.OnServerEvent:Connect(function(p,id,ticket)
  if not s.ticket or s.ticket~=ticket or not near(p,checkout) then return end
  local order=M.orders[id]
  if not order then return end
+ local many=rules.count(s.data,id,count)
+ if not many then return end
  s.ticket=nil
- if order.place=="Rack" and not parked(s) then say(p,"park") return end
- transact(s,id)
+ if order.place=="Rack" and not parked(s) then say(p,"park")
+ else
+  -- The first one runs like any other action, the rest follow the same rule until room, stock or money end.
+  local before=s.transfer
+  transact(s,id)
+  if many>1 and s.transfer~=before then
+   for _=2,many do if not M.act(s.data,s.owner,id,time()) then break end end
+   sync(s)
+  end
+ end
+ -- Only the new view sends a number. It stays open and needs the next ticket.
+ if count~=nil then offer(s,true) end
 end)
 local function release(bay)
  if bay.owner and bay.owner.Parent then bay.owner:SetAttribute("WMBay",nil) end
@@ -1555,13 +1643,13 @@ recover.OnServerEvent:Connect(function(p)
  local distance,best=math.huge,nil
  for _,cf in world.RoadCandidates:GetAttributes() do
   local dist=(cf.Position-here).Magnitude
-  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,0),(if s.data.vehicle=="Quad" then Vector3.new(6,7,10) elseif s.data.vehicle=="Truck" then Vector3.new(9,10,24) elseif s.data.vehicle=="TruckBig" then Vector3.new(10,12,33) else Vector3.new(8,8,18)),params)==0 then
+  if dist<distance and #workspace:GetPartBoundsInBox(cf*CFrame.new(0,4,if s.data.vehicle=="TruckBig" then 9.7 elseif s.data.vehicle=="Truck" then 2.4 else 0),(if s.data.vehicle=="Quad" then Vector3.new(6,7,10) elseif s.data.vehicle=="Truck" then Vector3.new(9,10,31) elseif s.data.vehicle=="TruckBig" then Vector3.new(10,12,42) else Vector3.new(8,8,22)),params)==0 then
    distance,best=dist,cf
   end
  end
  if not best then say(p,"noRoad") return end
  s.nextRecovery=time()+15 s.recovered=true
- s.rig:PivotTo(best*CFrame.new(0,.62+(s.rig:GetAttribute("Height") or 1.785714),0))
+ V.put(s.rig,best*CFrame.new(0,.62+(s.rig:GetAttribute("Height") or 1.785714),0))
  V.display(s,true)
  say(p,"rescued")
 end)
@@ -1691,7 +1779,7 @@ local function signals()
    local taken,own=false,false
    for _,other in sessions do
     for _,rig in other.rigs do
-     local chassis=rig:FindFirstChild("Chassis")
+     local chassis=V.bed(rig)
      if not chassis then continue end
      local rel=spot:PointToObjectSpace(chassis.Position)*.28
      if math.abs(rel.X)<5.5 and math.abs(rel.Z)<2.2 then taken=true own=own or other==s end

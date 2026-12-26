@@ -330,16 +330,10 @@ local function stepBuild(r)
  return done
 end
 
--- Handlebar and steering wheels turn with the front axle around their column. Studs from the chassis.
-local bars={
- Quad={mesh="_ATVBar_",base=Vector3.new(0,.17,-.42)/M,axis=Vector3.new(0,.245,.105).Unit,turn=.8},
- Pickup={mesh="PickupBar_",base=Vector3.new(-.19,.425,-.33)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
- Truck={mesh="TruckBar_",base=Vector3.new(-.3,.965,-2.115)/M,axis=Vector3.new(0,.73847,.67429),turn=2.6},
- TruckBig={mesh="TruckBar_",base=Vector3.new(-.46,1.135,-3.445)/M,axis=Vector3.new(0,.73847,.67429),turn=2.6},
- Van={mesh="VanBar_",base=Vector3.new(-.22,.64,-.37)/M,axis=Vector3.new(0,.58104,.81388),turn=2.6},
-}
+-- Handlebar and steering wheels turn with the front axle around their column. Every vehicle brings
+-- column, door hinges and extra wheels as attributes (assets/opus/v2-vehicles/rig.luau).
 local function watchQuad(st,rig)
- local bar=bars[rig.Name]
+ local bar={mesh="Bar_",base=rig:GetAttribute("Bar"),axis=rig:GetAttribute("BarAxis"),turn=if rig.Name=="Quad" then .8 else 2.6}
  -- A vehicle far away has no parts yet. Wait until they arrive.
  local chassis,servo
  while rig.Parent do
@@ -350,22 +344,40 @@ local function watchQuad(st,rig)
   task.wait(1)
  end
  if not chassis or not servo then return end
- local entry={chassis=chassis,servo=servo,bar=bar,parts={},angle=0,shown=0}
+ local entry={chassis=chassis,servo=servo,bar=bar,parts={},angle=0,shown=0,rig=rig,doors={},spins={},open=if rig:GetAttribute("Open") then 1 else 0,swung=0,way=0}
+ -- Writing the CFrame of a welded part would drag the whole vehicle. Swap in a local joint. Only its Transform moves: a new
+ -- C0 in every frame would rebuild the vehicle and slow it down.
+ local function hang(o,root)
+  local rel=root.CFrame:ToObjectSpace(o.CFrame)
+  local joint=Instance.new("Motor6D")
+  joint.Name="Steer" joint.Part0=root joint.Part1=o joint.C0=rel
+  joint.Parent=o
+  local function drop(c) if c:IsA("WeldConstraint") then task.defer(c.Destroy,c) end end
+  for _,c in o:GetChildren() do drop(c) end
+  o.ChildAdded:Connect(drop)
+  return joint,rel
+ end
  local function add(o)
-  if o:IsA("BasePart") and o.Name:find(bar.mesh,1,true) then
-   -- Writing the CFrame of a welded part would drag the whole vehicle. Swap in a local joint.
-   local rel=chassis.CFrame:ToObjectSpace(o.CFrame)
-   local joint=Instance.new("Weld")
-   joint.Name="Steer" joint.Part0=chassis joint.Part1=o joint.C0=rel
-   joint.Parent=o
-   local function drop(c) if c:IsA("WeldConstraint") then task.defer(c.Destroy,c) end end
-   for _,c in o:GetChildren() do drop(c) end
-   o.ChildAdded:Connect(drop)
+  if not o:IsA("BasePart") then return end
+  local hinge,spin=o:GetAttribute("Hinge"),o:GetAttribute("Spin")
+  if hinge or spin then
+   -- The parts of a trailer hang on its bed.
+   local root=if o.Parent==rig then chassis else o.Parent:WaitForChild("Bed",20)
+   if not root or not o.Parent then return end
+   local joint,rel=hang(o,root)
+   if hinge then entry.doors[joint]={rel,CFrame.new(hinge),o:GetAttribute("Axis"),math.rad(o:GetAttribute("Swing"))} entry.swung=-1
+   else
+    -- The second rear axle of a truck goes up and down with the first one.
+    local side=o.Name:match("([LR])Back2_")
+    entry.spins[joint]={rel,spin,if root==chassis and side then rig:WaitForChild("WheelR"..side,20) else nil}
+   end
+  elseif o.Name:find(bar.mesh,1,true) then
+   local joint,rel=hang(o,chassis)
    entry.parts[joint]=rel
   end
  end
- for _,o in rig:GetChildren() do add(o) end
- rig.ChildAdded:Connect(add)
+ for _,o in rig:GetDescendants() do task.spawn(add,o) end
+ rig.DescendantAdded:Connect(add)
  st.quads[rig]=entry
  rig.Destroying:Once(function() st.quads[rig]=nil end)
 end
@@ -452,6 +464,8 @@ local function watchLift(st,model)
   local lift,hold=fork and fork:WaitForChild("Joint",20),holder and holder:WaitForChild("Joint",20)
   if not lift or not hold then return end
   entry.lift,entry.hold,entry.rest=lift,hold,CFrame.new(hold.C0.Position)
+  local mast=model:WaitForChild("Mast",20)
+  entry.mast=mast and mast:WaitForChild("Joint",20)
  end
  if not root then return end
  local function read()
@@ -509,6 +523,7 @@ local function driveLift(e,eye)
  if e.truck then e.root.CFrame=e.pivot*CFrame.new(at(2)/M,e.truck+at(5)/M,-at(3)/M)*CFrame.Angles(0,at(4),0)*CFrame.Angles(at(6),0,0) return end
  e.root.CFrame=e.pivot*CFrame.new(at(2)/M,.02/M,-at(3)/M)*CFrame.Angles(0,at(4),0)
  e.lift.C0=CFrame.new(0,at(5)/M,0)
+ if e.mast then e.mast.C0=CFrame.new(0,at(5)/M*.5,0) end
  e.hold.C0=e.rest*CFrame.Angles(0,at(6),0)
 end
 
@@ -521,7 +536,7 @@ local function watchPlot(plot)
   st.born=os.clock() st.last={} st.live={} st.crew={}
   local function child(c)
    if c.Name=="Goods" then watchGoods(st,c)
-   elseif bars[c.Name] then task.spawn(watchQuad,st,c)
+   elseif c:GetAttribute("Kind") then task.spawn(watchQuad,st,c)
    elseif c.Name:sub(1,4)=="Crew" or c.Name:sub(1,5)=="Guest" then task.spawn(watchCrew,st,c)
    elseif c.Name=="Lift" or c.Name=="Lift2" then task.spawn(watchLift,st,c)
    elseif c.Name:sub(1,6)=="Supply" then task.spawn(watchLift,st,c)
@@ -681,13 +696,34 @@ run.RenderStepped:Connect(function(dt)
   elseif next(st.last) then st.last={} end
   for _,q in st.quads do
    if not q.chassis.Parent or (q.chassis.Position-eye).Magnitude>REACH then continue end
+   local open=if q.rig:GetAttribute("Open") then 1 else 0
+   if q.open~=open then q.open=if open>q.open then math.min(1,q.open+dt*1.6) else math.max(0,q.open-dt*1.6) end
+   if q.swung~=q.open then
+    q.swung=q.open
+    local a=ease(q.open)
+    for joint,d in q.doors do
+     if joint.Parent then joint.Transform=d[1]:Inverse()*d[2]*CFrame.fromAxisAngle(d[3],d[4]*a)*d[2]:Inverse()*d[1] else q.doors[joint]=nil end
+    end
+   end
+   if next(q.spins) then
+    q.way+=q.chassis.CFrame.LookVector:Dot(q.chassis.AssemblyLinearVelocity)*dt
+    for joint,w in q.spins do
+     if not joint.Parent then q.spins[joint]=nil continue end
+     local turn=-q.way/w[2]%(2*math.pi)
+     local rise=if w[3] and w[3].Parent then math.clamp(q.chassis.CFrame:PointToObjectSpace(w[3].Position).Y+.785714,-.6,.6) else 0
+     if w[4]~=turn or math.abs(rise-(w[5] or 0))>.005 then
+      w[4]=turn w[5]=rise
+      joint.Transform=w[1]:Inverse()*CFrame.new(w[1].Position+Vector3.yAxis*rise)*CFrame.Angles(turn,0,0)*w[1].Rotation
+     end
+    end
+   end
    local goal=math.rad(math.clamp(q.servo.CurrentAngle,-40,40))*q.bar.turn
    q.angle+=(goal-q.angle)*(1-math.exp(-dt*14))
    if math.abs(q.angle-q.shown)<.002 then continue end
    q.shown=q.angle
    local turn=CFrame.new(q.bar.base)*CFrame.fromAxisAngle(q.bar.axis,q.angle)*CFrame.new(-q.bar.base)
    for joint,rel in q.parts do
-    if joint.Parent then joint.C0=turn*rel else q.parts[joint]=nil end
+    if joint.Parent then joint.Transform=rel:Inverse()*turn*rel else q.parts[joint]=nil end
    end
   end
  end

@@ -259,7 +259,10 @@ local function resolve(root,hum)
  if not goal or typeof(target)~="Vector3" or not own then return end
  local kind=attr("Vehicle") or "Quad"
  local rig=own:FindFirstChild(kind)
- local chassis=rig and rig:FindFirstChild("Chassis")
+ local trailer=rig and rig:FindFirstChild("Trailer")
+ -- What carries the goods: the trailer of a tractor. Nobody has to climb over it.
+ local chassis=rig and (trailer and trailer:FindFirstChild("Bed") or rig:FindFirstChild("Chassis"))
+ local front=rig and rig:FindFirstChild("Chassis")
  local seat=hum.SeatPart
  local shop=dest=="Market" or dest=="Dealer"
  local parkedAt=(attr("Bay") or ""):sub(1,-2)
@@ -300,7 +303,8 @@ local function resolve(root,hum)
  end
  local function ride()
   if not chassis then return to("hintDrive",what,target,{drive=true}) end
-  return to(if quad then "hintRide" else "hintRideCar",kind,chassis.Position,{thing=rig,high=4,side=chassis.CFrame.RightVector})
+  local at=front or chassis
+  return to(if quad then "hintRide" else "hintRideCar",kind,at.Position,{thing=rig,high=4,side=at.CFrame.RightVector})
  end
  if dest=="Market" then
   if away<(if parkedAt==dest then 320 else 150) then return to(hint,what,target,{spot=target}) end

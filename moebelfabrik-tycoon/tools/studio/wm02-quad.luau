@@ -116,7 +116,7 @@ for _,y in {-15.1,-25.9} do for _,z in {.14,1.9} do for _,x in {23.1,24,24.9} do
 V.stacks=stacks
 -- Parking places in the yard, plot metres and heading. Package places relative to the vehicle in metres:
 -- across, height above the ground, along (rear is positive), from the manifests in assets/opus/vehicles.
-V.park={Quad={-19,-15,math.pi},Pickup={-30.5,-37.9,0},Van={-24.5,-37.9,0},Truck={-.6,.5,0},TruckBig={45.1,22,0}}
+V.park={Quad={-19,-15,math.pi},Pickup={-30.5,-37.9,0},Van={-24.5,-37.4,0},Truck={-.6,.5,0},TruckBig={45.1,21,0}} -- TruckBig: middle of the trailer
 -- Villa (R5-01): own piece of land outside of the yard, 28 m square. Middle in plot metres, height of the terrace
 -- above the origin of the plot in studs, quarter turns so that the stairs face the yard. Measured on the ground.
 -- The terrace lies 0.8 m or more above the highest ground, so that no grass or bush looks through it.
@@ -130,35 +130,39 @@ function V.villaFrame(plot)
  local at=V.villa[plot.Name]
  return plot:GetPivot()*CFrame.new(at[1]/.28,at[3],-at[2]/.28)*CFrame.Angles(0,at[4]*math.pi/2,0)
 end
--- Places of the big truck at the two docks.
-V.docks={{17.5,-34.2,math.pi/2},{30.5,-34.2,math.pi/2}}
+-- Places of the big truck at the two docks, last the middle of the gate.
+V.docks={{18.85,-34.2,math.pi/2,17.5},{31.85,-34.2,math.pi/2,30.5}}
 -- Widest package in one truck slot.
 local TRUCK=.43
 -- rows is the number of pairs in one layer of a truck, layers the number of layers, floor the lowest one.
-local beds={Pickup={height=.56,slots={}},Van={height=.53,yaw=math.pi/2,slots={}},
- Truck={height=.64,slots={},rows=6,layers=2,floor=1.098,width=TRUCK,copy=.22},
+local beds={Pickup={height=.72,slots={}},Van={height=.58,yaw=math.pi/2,slots={}},
+ Truck={height=.7,slots={},rows=6,layers=2,floor=1.308,width=TRUCK,copy=.22},
  TruckBig={height=.70,yaw=math.pi/2,slots={},rows=4,layers=3,floor=1.288,width=.29,copy=.15}}
--- Middle of the three pallets on the big truck, metres behind its centre, and the underside of a pallet.
-V.bigPallets={-.5,1.35,3.2}
-V.BIG_PALLET=1.0675
-for _,y in {.985,1.425,1.865} do
- for _,x in {-.23,.23} do table.insert(beds.Pickup.slots,{x,.705,y}) end
+-- Middle of the three pallets, metres behind the middle of the trailer or of a supply truck, and the underside of a pallet.
+V.bigPallets={-1.85,0,1.85}
+V.supplyPallets={.81,2.16,3.51}
+V.BIG_PALLET,V.SUPPLY_PALLET=1.14,1.163
+beds.Deliver={height=.7,yaw=math.pi/2,slots={},rows=4,layers=3,floor=1.311,width=.29,copy=.15}
+for _,y in {1.42,1.86,2.3} do
+ for _,x in {-.23,.23} do table.insert(beds.Pickup.slots,{x,1.1,y}) end
 end
-for _,y in {.755,1.625} do
+for _,y in {1.43,2.3} do
  for _,x in {-.44,0,.44} do
-  table.insert(beds.Van.slots,{x,.708,y}) table.insert(beds.Van.slots,{x,.708,y+.435})
+  table.insert(beds.Van.slots,{x,.812,y}) table.insert(beds.Van.slots,{x,.812,y+.435})
  end
 end
-for _,h in {1.098,1.708} do
- for _,y in {1.04,1.65,2.26} do
+for _,h in {1.308,1.918} do
+ for _,y in {1.55,2.16,2.77} do
   for _,x in {-.67,-.23,.23,.67} do table.insert(beds.Truck.slots,{x,h,y}) end
  end
 end
-for _,y in V.bigPallets do
- for _=1,3 do
-  for _,row in {-.3,.3} do
-   for _,x in {-.207,.207} do
-    table.insert(beds.TruckBig.slots,{x,1.288,y+row-.15}) table.insert(beds.TruckBig.slots,{x,1.288,y+row+.15})
+for name,at in {TruckBig=V.bigPallets,Deliver=V.supplyPallets} do
+ for _,y in at do
+  for _=1,3 do
+   for _,row in {-.3,.3} do
+    for _,x in {-.207,.207} do
+     table.insert(beds[name].slots,{x,1.288,y+row-.15}) table.insert(beds[name].slots,{x,1.288,y+row+.15})
+    end
    end
   end
  end
@@ -168,7 +172,7 @@ local rack2=CFrame.new(4.75/.28,.03/.28,-24.1/.28)*CFrame.Angles(0,math.pi/2,0)
 local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2,HallShelfC=CFrame.new(0,0,-V.hall4[2]/.28)*rack2}
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
 racks.Shelf=rack
-beds.Deliver=beds.TruckBig beds.Fetch=beds.TruckBig
+beds.Fetch=beds.Deliver
 local levels={1,2,0,3}
 V.SHELF2=1.8 -- the second shelf stands this far behind the first
 local function carry(p,root)
@@ -184,33 +188,50 @@ local function weld(p,root)
  local w=Instance.new("WeldConstraint")
  w.Part0=root w.Part1=p w.Parent=p
 end
--- Parking place of a vehicle, for the centre of its chassis.
+-- Parking place of a vehicle, for the centre of its chassis. With a trailer the place is the middle of the trailer and
+-- the tractor stands in front of it.
 function V.place(plot,kind,rig,place)
  place=place or V.park[kind]
- return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)
+ return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)*CFrame.new(0,0,-(rig:GetAttribute("Behind") or 0))
+end
+-- Puts a vehicle somewhere, a trailer straight behind it.
+function V.put(rig,cf)
+ rig:PivotTo(cf)
+ local t=rig:FindFirstChild("Trailer")
+ if t then t:PivotTo(rig.Chassis.CFrame*CFrame.new(0,0,rig:GetAttribute("Behind"))) end
 end
 -- Parks a vehicle at home. Another empty one of the same owner that stands there goes home first.
 function V.home(plot,rigs,kind,seen)
  local rig=rigs[kind]
  local at=V.place(plot,kind,rig)
+ local behind=rig:GetAttribute("Behind") or 0
+ local middle=at*CFrame.new(0,0,behind*.6)
  seen=seen or {}
  seen[kind]=true
  for name,other in rigs do
   local chassis=not seen[name] and other:FindFirstChild("Chassis")
   if not chassis or other.Seat.Occupant then continue end
-  local rel=at:PointToObjectSpace(chassis.Position)
-  if math.abs(rel.X)<9 and math.abs(rel.Z)<18 and math.abs(rel.Y)<8 then V.home(plot,rigs,name,seen) end
+  local rel=middle:PointToObjectSpace(chassis.Position)
+  if math.abs(rel.X)<9 and math.abs(rel.Z)<18+behind*.6 and math.abs(rel.Y)<8 then V.home(plot,rigs,name,seen) end
  end
- rig:PivotTo(at)
+ V.put(rig,at)
 end
--- Seat for a friend, metres are studs from the middle of the chassis. On the ATV it is the front rack.
-local mates={Quad=Vector3.new(0,.75,-2.45),Pickup=Vector3.new(1.05,.214,.607),Van=Vector3.new(1.1,.964,.464),Truck=Vector3.new(1.45,2.107,-5.786),TruckBig=Vector3.new(1.9,2.714,-10.536)}
+-- The part that carries the goods: the trailer behind a tractor, the vehicle itself otherwise.
+function V.bed(rig) local t=rig:FindFirstChild("Trailer") return t and t:FindFirstChild("Bed") or rig:FindFirstChild("Chassis") end
+-- Doors open and close for everybody, OP01Motion swings them. Closed side walls stop people.
+function V.doors(rig,open)
+ if (rig:GetAttribute("Open")==true)==open then return end
+ rig:SetAttribute("Open",open)
+ local t=rig:FindFirstChild("Trailer")
+ for _,p in if t then t:GetChildren() else {} do if p.Name:find("^BedSide") then p.CanCollide=not open end end
+end
+-- Seat for a friend. On the ATV it is the front rack.
 local function mateSeat(player,rig,kind)
  local chassis=rig.Chassis
  local seat=Instance.new("Seat")
  seat.Name="Mate"
  seat.Size=Vector3.new(1.4,.2,1.4)
- seat.CFrame=chassis.CFrame*CFrame.new(mates[kind])
+ seat.CFrame=chassis.CFrame*CFrame.new(rig:GetAttribute("Mate"))
  seat.Transparency=1
  seat.CanTouch=false
  weld(seat,chassis)
@@ -244,8 +265,8 @@ local function mateSeat(player,rig,kind)
 end
 -- Who simulates the vehicle, nil is the server. Every moving part belongs to it.
 function V.own(rig,player)
- for _,p in rig:GetChildren() do
-  if p:IsA("BasePart") and (p.Name=="Chassis" or p.Name:find("^Wheel") or p.Name:find("^Knuckle") or p.Name:find("^Hub")) and p:CanSetNetworkOwnership() then
+ for _,p in rig:GetDescendants() do
+  if p:IsA("BasePart") and (p.Name=="Chassis" or p.Name=="Bed" or p.Name:find("^BedWheel") or p.Name:find("^Wheel") or p.Name:find("^Knuckle") or p.Name:find("^Hub")) and p:CanSetNetworkOwnership() then
    p:SetNetworkOwner(player)
   end
  end
@@ -260,8 +281,7 @@ function V.ride(prompt,p)
  if hum and hum.Health>0 and not hum.SeatPart and body and (body.Position-seat.Position).Magnitude<10 then seat:Sit(hum) end
 end
 function V.spawn(player,plot,parent,kind)
- -- Pickup and van are complete templates, the ATV gets the art of its plot.
- local rig=(if kind=="Quad" then templates.Rig else templates["Rig"..kind]):Clone()
+ local rig=templates["Rig"..kind]:Clone()
  rig.Name=kind
  rig:SetAttribute("Owner",player.UserId)
  R.build(rig,kind)
@@ -275,24 +295,7 @@ function V.spawn(player,plot,parent,kind)
  end
  rig:SetAttribute("TestThrottle",nil)
  rig:SetAttribute("TestSteer",nil)
- rig:PivotTo(V.place(plot,kind,rig))
- for _,src in if kind=="Quad" then templates[plot.Name]:GetChildren() else {} do
-  if not src.Name:find("_ATV") then continue end
-  local p=src:Clone()
-  local side,axle=p.Name:match("_ATV([LR])(%a+)_")
-  local root=chassis
-  if side and not p.Name:find("Bumper") then
-   -- The driver faces local south. Attach each tyre to its closest axle.
-   local best=math.huge
-   for _,wheel in {rig.WheelFL,rig.WheelFR,rig.WheelRL,rig.WheelRR} do
-    local dist=(wheel.Position-p.Position).Magnitude
-    if dist<best then best=dist root=wheel end
-   end
-   p.CFrame=p.CFrame+(root.Position-p.Position)
-  end
-  weld(p,root)
-  p.Parent=rig
- end
+ V.put(rig,V.place(plot,kind,rig))
  local prompt=seat.DrivePrompt
  local L=require(game.ReplicatedFirst.WMText)
  prompt.AutoLocalize=false
@@ -307,9 +310,39 @@ function V.spawn(player,plot,parent,kind)
  seat.CanTouch=false
  seat.Disabled=false
  prompt.Triggered:Connect(function(p) V.ride(prompt,p) end)
+ local gate=rig:GetAttribute("Gate")
+ local handle
+ if gate then
+  -- Anybody may open the doors of a parked vehicle, that changes nothing about the goods.
+  local p=Instance.new("Part")
+  p.Name="Gate" p.Size=Vector3.one*.5 p.Transparency=1 p.CFrame=chassis.CFrame*CFrame.new(gate)
+  weld(p,chassis)
+  handle=Instance.new("ProximityPrompt")
+  handle.Name="GatePrompt" handle.AutoLocalize=false handle.ObjectText=prompt.ObjectText
+  handle.KeyboardKeyCode=Enum.KeyCode.G handle.GamepadKeyCode=Enum.KeyCode.DPadUp
+  handle.MaxActivationDistance=9 handle.RequiresLineOfSight=false
+  local function name() handle.ActionText=L.text(player:GetAttribute("WMLanguage"),if rig:GetAttribute("Open") then "close" else "open") end
+  name()
+  rig:GetAttributeChangedSignal("Open"):Connect(name)
+  handle.Triggered:Connect(function() if not seat.Occupant then V.doors(rig,not rig:GetAttribute("Open")) end end)
+  handle.Parent=p
+  p.Parent=rig
+ end
  local function park(value)
+  -- A trailer has walls on both sides for the forklift, they open as soon as it stands.
+  -- In a sharp bend a wall would swing into the cab. A forklift that still stands at the truck gets out first.
+  local bed=rig:FindFirstChild("Trailer") and V.bed(rig)
+  if value then V.doors(rig,bed~=nil and bed.CFrame.LookVector:Dot(chassis.CFrame.LookVector)>.71)
+  elseif bed and rig:GetAttribute("Fork") then
+   local from,till=bed.Position,time()+20
+   task.spawn(function()
+    while rig.Parent and seat.Occupant and rig:GetAttribute("Fork") and time()<till and (bed.Position-from).Magnitude<30 do task.wait(.2) end
+    if rig.Parent and seat.Occupant then V.doors(rig,false) end
+   end)
+  else V.doors(rig,false) end
+  if handle then handle.Enabled=value end
   for _,p in rig:GetDescendants() do
-   if p:IsA("BasePart") and p.Name~="Mate" and not p.Name:find("_ATV") and not p:GetAttribute("Art") then
+   if p:IsA("BasePart") and p.Name~="Mate" and p.Name~="Gate" and not p:GetAttribute("Art") then
     p.AssemblyLinearVelocity=Vector3.zero
     p.AssemblyAngularVelocity=Vector3.zero
     p.Anchored=value
@@ -329,6 +362,7 @@ function V.spawn(player,plot,parent,kind)
   prompt.Enabled=not hum
   park(hum==nil)
  end)
+ V.doors(rig,rig:FindFirstChild("Trailer")~=nil)
  rig.Parent=parent
  -- A hard hit takes away speed much faster than the brakes can. top follows the speed at the rate of hard braking.
  -- A device that hangs looks the same, but its vehicle is back at full speed at once. low follows the speed at the
@@ -345,12 +379,15 @@ function V.spawn(player,plot,parent,kind)
  end
  -- A vehicle that falls through the world returns to its parking place with its driver, before Roblox destroys it.
  local floor=workspace.FallenPartsDestroyHeight+200
+ local function stop()
+  for _,p in rig:GetDescendants() do if p:IsA("BasePart") then p.AssemblyLinearVelocity=Vector3.zero p.AssemblyAngularVelocity=Vector3.zero end end
+ end
  local connection=game:GetService("RunService").Heartbeat:Connect(function(dt)
   if not chassis.Parent then return end
   if chassis.Position.Y<floor then
    if not chassis.Anchored then V.own(rig,nil) end
-   for _,p in rig:GetChildren() do if p:IsA("BasePart") then p.AssemblyLinearVelocity=Vector3.zero p.AssemblyAngularVelocity=Vector3.zero end end
-   rig:PivotTo(V.place(plot,kind,rig))
+   stop()
+   V.put(rig,V.place(plot,kind,rig))
    local hum=seat.Occupant
    if hum then hum.Sit=false end
    top=0 low=0 since=nil idle=0 fast=0 held=nil
@@ -370,7 +407,7 @@ function V.spawn(player,plot,parent,kind)
    if fast>.75 then
     fast=0 held=time()+2
     V.own(rig,nil)
-    for _,p in rig:GetChildren() do if p:IsA("BasePart") then p.AssemblyLinearVelocity=Vector3.zero p.AssemblyAngularVelocity=Vector3.zero end end
+    stop()
    end
   end
   if speed>1 and v==move and turn==spin then
@@ -501,7 +538,7 @@ function V.display(s,all)
   elseif worker then anchor=s.crew[worker] and s.crew[worker].root
   elseif bed then
    local own=s.rigs[vehicle] or s.trucks[vehicle] and s.trucks[vehicle].model
-   anchor=own and own.Chassis
+   anchor=own and V.bed(own)
   elseif slot:sub(1,4)=="Rack" then anchor=s.rigs.Quad and s.rigs.Quad.Chassis end
   local rise=0
   if bed and bed.rows then
@@ -624,14 +661,14 @@ function V.display(s,all)
   elseif old and not c then old:Destroy() s.pallets[name]=nil end
  end
  -- The pallets of the trucks are part of their models.
- for name,groups in {Truck={"^TruckPallet_"},TruckBig={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"},
+ for name,groups in {Truck={"^TruckPallet_"},TruckBig={"^TrailerPallet1_","^TrailerPallet2_","^TrailerPallet3_"},
   Deliver={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"},Fetch={"^TruckPallet1_","^TruckPallet2_","^TruckPallet3_"}} do
   local rig=s.rigs[name] or s.trucks[name] and s.trucks[name].model
   for i,pattern in if rig then groups else {} do
    local on=used[name..i]==true
    if rig:GetAttribute("Loaded"..i)==on then continue end
    rig:SetAttribute("Loaded"..i,on)
-   for _,p in rig:GetChildren() do if p.Name:find(pattern) then p.Transparency=if on then 0 else 1 end end
+   for _,p in rig:GetDescendants() do if p.Name:find(pattern) then p.Transparency=if on then 0 else 1 end end
   end
  end
 end

@@ -246,7 +246,8 @@ local function ride(pose,want,frame)
    at=Vector3.new(at.X,b.Y+.02,at.Z)
   end
   embrace(pose,low,top,shift)
- elseif def then
+ else
+  -- Hands on the thighs, away from the arms of the driver.
   for side,sign in {Right=1,Left=-1} do arm(pose,side,pose.root,k.hips[side]+shift+Vector3.new(sign*.1,k.thigh+.05,-k.thigh*1.1)) end
  end
 end
@@ -277,6 +278,8 @@ local function wanted(c,hum,root,lists,quadOf)
  if not seat then return if own then {kind="carry",goods={own}} else nil end
  local rig=seat.Parent
  local def=rig and vehicles[rig.Name]
+ local rim=def and rig:GetAttribute("Rim")
+ if rim then def.rim=rim end
  local chassis=def and rig:FindFirstChild("Chassis")
  if not chassis then return if own then {kind="carry",goods={own}} else nil end
  local driver=seat:IsA("VehicleSeat")
