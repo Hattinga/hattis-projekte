@@ -11,6 +11,7 @@ local Lift=require(script.Lift)
 local Visitors=require(script.Visitors)
 local Company=require(game.ReplicatedFirst.WMCompany)
 local Save=require(script.Save)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local Ranks=require(script.Ranks)
 local sessions,joining,saves={},{},{}
 local order={"West","Heide","Hang","Au","Muehle","Sued"}
@@ -212,6 +213,11 @@ for _,L in M.lines do
 end
 for _,y in {-5.85,-3.2,-.5,2.3,5.75,7.45,10.25} do for _,x in {-15.53,-14.87} do table.insert(solids.TableLink,{x,y,.06,.06,2.5}) end end
 local function pos(plot,x,y,z)
+ return plot:GetPivot()*Yard.frame(x,y,z)
+end
+-- Fence, paving, parking places and their pads count from the middle of the real yard.
+local free={Fence=true,Yard=true,Lines=true,Posts=true,Plants=true,Pickup=true,Van=true,Truck=true,TruckBig=true,DriverTruck=true,Statue=true,KPath=true}
+local function real(plot,x,y,z)
  return plot:GetPivot()*CFrame.new(x/.28,z/.28,-y/.28)
 end
 local function part(parent,name,cf,size,solid)
@@ -243,7 +249,7 @@ local function padAt(plot,id,z)
   local height=math.max(middle.Y,(left.Y+right.Y)*.5,(front.Y+back.Y)*.5)+(z+.02)/.28
   return CFrame.fromMatrix(Vector3.new(cf.X,height,cf.Z),(right-left).Unit,(back-front):Cross(right-left).Unit)
  end
- return pos(plot,t[1],t[2],z)
+ return (if free[id] then real else pos)(plot,t[1],t[2],z)
 end
 local L=require(game.ReplicatedFirst.WMText)
 local function tr(s,key)
@@ -430,7 +436,7 @@ local function signboard(s)
  local group=Instance.new("Model")
  group.Name="CompanySign"
  local function piece(name,x,z,w,h,d,color,solid)
-  local p=part(group,name,pos(s.plot,x,-43.8,z),Vector3.new(w,h,d),solid)
+  local p=part(group,name,real(s.plot,x,-43.8,z),Vector3.new(w,h,d),solid)
   p.Transparency=0 p.CastShadow=true
   p.Material=Enum.Material.SmoothPlastic
   p.Color=Color3.fromHex(color)
@@ -516,8 +522,13 @@ function construct(s,id)
  if id=="DriverTruck" or id=="AutoOrder" then return end
  local group=Instance.new("Model")
  group.Name=id
+ -- The whole purchase moves with the building its pad belongs to.
+ local own=markers[id] or V.auto[id] or solids[id] and solids[id][1]
+ local dx,dy=0,0
+ if own and not free[id] and not villa[id] then dx,dy=Yard.by(own[1],own[2]) end
  for _,row in solids[id] or {} do
   local x,y,w,d,h,bottom,yaw=table.unpack(row)
+  x+=dx y+=dy
   local cf=CFrame.new(x/.28,((bottom or 0)+h*.5)/.28,-y/.28)*CFrame.Angles(0,math.rad(yaw or 0),0)
   part(group,"Hull",(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*cf,Vector3.new(w,h,d),true)
  end
@@ -543,7 +554,7 @@ function construct(s,id)
   for _,o in kit:GetDescendants() do
    if o:IsA("MeshPart") and (o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") or V.extra[id] and o.Name:match("^"..V.extra[id].."_")) then
     local mesh=o:Clone()
-    mesh.CFrame=(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*shift*o.CFrame
+    mesh.CFrame=(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*CFrame.new(dx/.28,0,-dy/.28)*shift*o.CFrame
     mesh.Parent=group
    end
   end
@@ -1775,7 +1786,7 @@ local function signals()
   for i,at in V.docks do
    local group=s.folder:FindFirstChild("Dock"..i)
    if not group then continue end
-   local spot=pos(s.plot,at[1],at[2],0)
+   local spot=real(s.plot,at[1],at[2],0)
    local taken,own=false,false
    for _,other in sessions do
     for _,rig in other.rigs do

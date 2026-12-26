@@ -8,6 +8,7 @@ local M=.28
 local REACH=160 -- studs, no motion beyond
 local function ease(t) t=math.clamp(t,0,1) return t*t*(3-2*t) end
 local A=require(game.ReplicatedFirst:WaitForChild("WMAudio"))
+local Yard=require(game.ReplicatedFirst:WaitForChild("WMYard"))
 -- Seats, steering and goods in the hands (op01-pose.luau).
 local module=script:WaitForChild("Pose",20)
 local Pose=if module then require(module) else nil
@@ -126,13 +127,14 @@ local corners={}
 -- Way of each line from the table line, in metres.
 for name,by in {Table={0,0},Closet={43,23.2},Sofa={0,23.2},Vitrine={0,14.4},Bed={43,-3.8},Dresser={43,-12.6}} do
  slide[name.."Belt1"]=5.5 slide[name.."Belt2"]=5.5
- corners[name.."Belt1"]={Vector3.new(-34+by[1],.984,-8.8-by[2]),Vector3.new(-34+by[1],.984,-12.2-by[2])}
+ corners[name.."Belt1"]={Yard.point(Vector3.new(-34+by[1],.984,-8.8-by[2])),Yard.point(Vector3.new(-34+by[1],.984,-12.2-by[2]))}
 end
 slide.TableBelt1=4.6
 -- Cartons of the glass cabinets take the high belt to the palletizer.
 local high={Vector3.new(-6.39,.984,-26.6),Vector3.new(-6.39,2.814,-26.6),Vector3.new(-6.39,2.814,-32.86),Vector3.new(-6.39,.984,-32.86)}
+for i,p in high do high[i]=Yard.point(p) end
 -- The gripper of the palletizer carries the carton onto the pallet and slides back. rest is the lower edge of its cups.
-local GRIP=Vector3.new(-4.7,1.85,-33.5)
+local GRIP=Yard.point(Vector3.new(-4.7,1.85,-33.5))
 local grips={}
 local function gripper(st)
  local f=st.plot:FindFirstChild("Business")
@@ -170,7 +172,7 @@ local function travel(st,slot,from)
  if not seconds then return nil end
  local via=corners[slot]
  if slot=="TableLink" then via=lifts[if st.pivot:PointToObjectSpace(from.Position).Z>0 then 1 else 2] end
- if slot=="MixGate" and st.pivot:PointToObjectSpace(from.Position).Z*M>-30 then via=high end
+ if slot=="MixGate" and st.pivot:PointToObjectSpace(from.Position).Z*M+Yard.shift.North[2]>-30 then via=high end
  return seconds,via
 end
 -- Point at share a of the way along the corners, at constant speed.

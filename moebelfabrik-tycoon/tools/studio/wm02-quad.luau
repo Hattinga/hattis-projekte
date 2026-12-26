@@ -2,6 +2,7 @@
 local templates=game.ServerStorage.WM02Templates
 local M=require(script.Parent.Economy)
 local R=require(game.ReplicatedFirst.WMRigs)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local V={}
 -- Stage to template. Stools, cartons and supplies stand on their base, one per unit.
 local art={Geschliffen="Sanded",Rohhocker="Stool",Fertig="StoolPaint",Karton="Carton",Schrauben="Screws",Lack="Lacquer",Verpackung="Wrap",
@@ -172,6 +173,7 @@ local rack2=CFrame.new(4.75/.28,.03/.28,-24.1/.28)*CFrame.Angles(0,math.pi/2,0)
 local racks={HallShelf=rack2,HallShelfB=CFrame.new(V.halls/.28,0,0)*rack2,HallShelfC=CFrame.new(0,0,-V.hall4[2]/.28)*rack2}
 local rack=CFrame.new(-38.3/.28,.03/.28,1.5/.28)*CFrame.Angles(0,math.pi/2,0)
 racks.Shelf=rack
+for id,cf in racks do racks[id]=CFrame.new(Yard.point(cf.Position*.28)/.28)*cf.Rotation end
 beds.Fetch=beds.Deliver
 local levels={1,2,0,3}
 V.SHELF2=1.8 -- the second shelf stands this far behind the first
@@ -488,7 +490,7 @@ local function copy(stage,cf,scale,parent,root)
 end
 function V.carton(s,stage,root,parent) copy(stage,root.CFrame*CFrame.new(0,-.55,-1.55),.8,parent,root) end
 function V.sample(s,stage,x,y,parent)
- copy(stage,s.plot:GetPivot()*CFrame.new(x/.28,.24/.28,-y/.28)*CFrame.Angles(0,-math.pi/2,0),2,parent)
+ copy(stage,s.plot:GetPivot()*Yard.frame(x,y,.24)*CFrame.Angles(0,-math.pi/2,0),2,parent)
 end
 -- Shows every package at its place. Only packages that moved or changed are rebuilt.
 -- load of a forklift holds the packages on its fork: they are still booked at their old place.
@@ -583,14 +585,14 @@ function V.display(s,all)
   if market[slot] then offset=if not small then 0 elseif slot:sub(-1)=="2" then .235 else -.235 end
   local cf
   if spot then
-   cf=s.plot:GetPivot()*CFrame.new(spot[1]/.28,spot[2]/.28,-spot[3]/.28)
+   cf=s.plot:GetPivot()*Yard.frame(spot[1],spot[3],spot[2])
   elseif floor then
-   cf=s.plot:GetPivot()*CFrame.new(floor[1]/.28,floor[2]/.28,-floor[3]/.28)*CFrame.new(if market[slot] then offset/.28 else 0,0,0)
+   cf=s.plot:GetPivot()*Yard.frame(floor[1],floor[3],floor[2])*CFrame.new(if market[slot] then offset/.28 else 0,0,0)
   elseif stack then
    local n=tonumber(pair)-1
    local x,z,y=onPallet(n%12,offset,if M.stage(b)=="Holzpaket" then .2 else stack.layer)
    local at=stack.at[n//12+1]
-   cf=s.plot:GetPivot()*CFrame.new(at[1]/.28,(at[3] or stack.z)/.28,-at[2]/.28)*CFrame.Angles(0,stack.yaw or 0,0)*CFrame.new(x/.28,z/.28,-y/.28)
+   cf=s.plot:GetPivot()*Yard.frame(at[1],at[2],at[3] or stack.z)*CFrame.Angles(0,stack.yaw or 0,0)*CFrame.new(x/.28,z/.28,-y/.28)
   elseif lifted then
    -- The holder looks along the fork, the long side of a pallet lies along it.
    local x,z,y=onPallet(tonumber(pair)-1,offset,if M.stage(b)=="Holzpaket" then .2 else .41)
@@ -651,7 +653,7 @@ function V.display(s,all)
    local on=s.data.built[parts[name]] and used[key]
    local old=s.pallets[key]
    if on and not old then
-    s.pallets[key]=pallet(s,name..("ABCDEFGHIJKL"):sub(i,i),s.plot:GetPivot()*CFrame.new(at[1]/.28,(at[3] or stack.z)/.28,-at[2]/.28)*CFrame.Angles(0,stack.yaw or 0,0))
+    s.pallets[key]=pallet(s,name..("ABCDEFGHIJKL"):sub(i,i),s.plot:GetPivot()*Yard.frame(at[1],at[2],at[3] or stack.z)*CFrame.Angles(0,stack.yaw or 0,0))
    elseif old and not on then old:Destroy() s.pallets[key]=nil end
   end
  end

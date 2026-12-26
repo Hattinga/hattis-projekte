@@ -3,6 +3,7 @@
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
 local Crew=require(script.Parent.Crew)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local Icons=require(game.ReplicatedFirst.WMIcons)
 local players=game:GetService("Players")
 local templates=game.ServerStorage.WM02Templates
@@ -12,6 +13,8 @@ local MOST,EVERY=6,12           -- customers at once, seconds between two
 local SPEED,FLOOR=3.2,.04
 local LOOK,SERVE,PATIENCE=2.5,2.5,60
 local WEST,EAST=math.pi/2,-math.pi/2
+-- The ways of the customers count in the first plan of the yard and move with the market.
+local BY=Yard.shift.Market
 local arrive={{20.35,-45.3},{20.35,-42.95},{-6.6,-42.95},{-6.6,-34.6}}
 local leave={{-5.4,-34.6},{-5.4,-42.48},{20.95,-42.48},{20.95,-45.6}}
 -- Sample i: rows of two, the second one is reached over the middle aisle.
@@ -47,15 +50,15 @@ task.spawn(function()
  end
 end)
 local function pose(s,g)
- g.root.CFrame=s.plot:GetPivot()*CFrame.new(g.x/.28,FLOOR/.28+g.rise,-g.y/.28)*CFrame.Angles(0,g.turn or 0,0)
+ g.root.CFrame=s.plot:GetPivot()*CFrame.new((g.x+BY[1])/.28,FLOOR/.28+g.rise,-(g.y+BY[2])/.28)*CFrame.Angles(0,g.turn or 0,0)
 end
 local function go(s,g,points,turn,now)
- local text,length={("%.2f,%.2f"):format(g.x,g.y)},0
+ local text,length={("%.2f,%.2f"):format(g.x+BY[1],g.y+BY[2])},0
  local x,y=g.x,g.y
  for _,p in points do
   length+=math.sqrt((p[1]-x)^2+(p[2]-y)^2)
   x,y=p[1],p[2]
-  table.insert(text,("%.2f,%.2f"):format(x,y))
+  table.insert(text,("%.2f,%.2f"):format(x+BY[1],y+BY[2]))
  end
  g.x,g.y,g.turn=x,y,turn
  g.arrive=now+length/SPEED

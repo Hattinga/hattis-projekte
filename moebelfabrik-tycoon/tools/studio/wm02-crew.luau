@@ -3,6 +3,7 @@
 local players=game:GetService("Players")
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local templates=game.ServerStorage.WM02Templates
 local C={}
 local SPEED=3.4 -- metres per second
@@ -91,7 +92,7 @@ local function route(id,a,b)
  return {a,{x=a.x,y=lane},{x=b.x,y=lane},b}
 end
 local function pose(s,c,at)
- c.root.CFrame=s.plot:GetPivot()*CFrame.new(at.x/.28,FLOOR/.28+c.rise,-at.y/.28)*CFrame.Angles(0,if at.shelf then math.pi/2 elseif at.back then math.pi else 0,0)
+ c.root.CFrame=s.plot:GetPivot()*(Yard.frame(at.x,at.y,FLOOR)+Vector3.yAxis*c.rise)*CFrame.Angles(0,if at.shelf then math.pi/2 elseif at.back then math.pi else 0,0)
 end
 -- A friend's avatar for each station, otherwise a neutral figure in company blue.
 local function friends(p)
@@ -240,9 +241,12 @@ local function go(s,c,plan,now)
  if same(to,c.at) then c.arrive=now return end
  local points=route(c.id,c.at,to)
  local text,length={},0
+ local lastX,lastY
  for i,p in points do
-  table.insert(text,("%.2f,%.2f"):format(p.x,p.y))
-  if i>1 then length+=math.sqrt((p.x-points[i-1].x)^2+(p.y-points[i-1].y)^2) end
+  local x,y=Yard.at(p.x,p.y)
+  table.insert(text,("%.2f,%.2f"):format(x,y))
+  if i>1 then length+=math.sqrt((x-lastX)^2+(y-lastY)^2) end
+  lastX,lastY=x,y
  end
  c.at=to
  local speed=c.speed or SPEED

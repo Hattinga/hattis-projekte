@@ -1,139 +1,151 @@
-# F8 · Neuer Hof als großes Firmengelände
+# F8 · Neuer Hof als großes Firmengelände, Variante C
 
-Auftrag von Jonas am 26.12.2026: Auf dem Hof kann man schlecht rangieren. Er soll wie ein riesiges Firmengelände aussehen.
+Auftrag von Jonas am 26.12.2026: Der Hof soll wie ein riesiges Firmengelände aussehen. „Da wo rot ist muss mehr Platz, ich will, dass man theoretisch überall mit Lkw hinkommt, und mach so Art Straße auf Plot.“
 
-**Status: Plan, nichts eingebaut.** Alle Maße in Metern im Hof, x nach Osten, y nach Norden, Mitte des heutigen Hofs ist 0/0.
+**Status: Plan und Daten fertig, nichts eingebaut.** Nächste Hürde ist der Fahrtest mit echter Physik, `tools/studio/wm02-test-yard.luau`. Maße in Metern im Hof, x nach Osten, y nach Norden, 0/0 ist die heutige Hofmitte.
 
-![Plan B von schräg oben, einfache Blöcke](f8-hof/schraeg.png)
+![Variante C von schräg oben, einfache Blöcke](f8-hof/schraeg.png)
 
 ## Kurz gesagt
 
-- Der Hof wächst von 100 × 90 auf **100 × 106 m**. Vorn kommen 10 m dazu, hinten 6 m. Breiter geht es nicht, dort stehen Nachbarhäuser.
-- **Keine Halle wird verschoben.** Maschinen, Staplerwege und Arbeiter behalten ihre Plätze im Hof.
-- Eine Werksstraße, rund 8 m breit, führt außen um alle Hallen. Der Lkw parkt nicht mehr in der Mittelgasse. Im Osten stehen Sattelzug und Abhol-Lkw am Rand der Straße, daneben bleiben 5,4 m frei (heute 4,3 m).
-- Gerechnet: Heute gehen 10 von 25 Fahrten nur mit Zurücksetzen, in Plan B keine.
-- Preis: Boden an sechs Höfen anpassen, zwei Villen versetzen, ein Nachbarhaus entfernen.
+- Der Hof wächst von 100 × 90 auf **100 × 112 m**. Die Breite bleibt.
+- **Nur zwei Gruppen rücken nach Norden**: Halle 2 und 3 um 9 m, Halle 4 um 5 m. Halle 1, Lager und Möbelmarkt bleiben stehen.
+- Alle Gassen werden Straßen mit Asphalt, Linien, Bordstein, Zebrastreifen und Pfeilen.
+- Gerechnet: **160 von 160 Fahrten durch die Gassen ohne Zurücksetzen**, für alle fünf Fahrzeuge, in beide Richtungen und mit Abbiegen nach beiden Seiten. Alle bleiben ganz auf dem Asphalt.
+- Von den 25 üblichen Fahrten brauchen heute 10 Zurücksetzen, in Variante C keine.
 
-## Was heute stört
+Grüne Kreise sind Kaufknöpfe, Gelb sind Staplerwege, Pink die Kunden.
+![Heute und Variante C im gleichen Maßstab](f8-hof/plan-vergleich.png)
 
-![Heute und Plan B im gleichen Maßstab](f8-hof/plan-vergleich.png)
+## Die vier roten Stellen
 
-Rot und Orange sind heutige Fahrten, weiße Punkte zeigen das Zurücksetzen. Gelb sind Staplerwege, Pink die Kunden, grüne Kreise die Kaufknöpfe.
-
-| Engste Stelle | Freie Breite | Folge |
+| Stelle | Heute zwischen den Wänden | Variante C, Fahrbahn frei |
 |---|---|---|
-| 1. Mittelgasse am Lkw-Platz (−0,6 / 0,5) | 2,2 m links, 3,3 m rechts, der Lkw ist 2,54 m breit | Zu den Paletten von Halle 1 bleiben 0,35 m Luft, 1 × zurück |
-| 2. Lkw vom Platz zum Tor | keine Wendefläche davor | 1 × zurück. Ohne Zurücksetzen nur mit vollem Einschlag und 124 m Umweg um die Hallen |
-| 3. Platz des Sattelzugs (45,1 / 21) | 0,13 m zur Laterne | Wegfahren 1 × zurück |
+| Halle 3 und Halle 1 | 3,9 m | **10,1 m** |
+| Halle 2 und Halle 4 | 6,8 m | **8,0 m** |
+| Halle 4 und Lager | 5,8 m | **7,8 m** |
+| Vor Halle 1 | 12,9 m mit Quad und Knöpfen darin | **9,9 m** ohne Hindernisse, vor dem Fuhrpark 19 m bis zu den Fahrzeugen |
 
-Dazu kommen nur 5,5 m hinter den Hallen, und der Kundenweg kreuzt die Einfahrt. Hinein in die Docks geht es heute ohne Zurücksetzen, in Dock 2 nur mit Blick nach Osten. Steht der Lieferwagen an Dock 1, kommt der Sattelzug aus Dock 2 nur mit 1 × zurück. Aus Dock 1 muss er um den Möbelmarkt herum.
+Poller und Hallentore liegen auf einem 2,2 bis 2,5 m breiten Gehweg, nicht mehr in der Fahrbahn. Silo, Filter und Container stehen jetzt neben dem Möbelmarkt.
 
-## So wurde gerechnet
+![Sattelzug und Lkw in allen Querstraßen](f8-hof/gassen.png)
 
-Ein Programm sucht für jedes Fahrzeug den Weg mit möglichst wenig Zurücksetzen. Es kennt Radstand, Einschlag, Spiegelbreite und Anhänger sowie alle festen Hindernisse. „Bequem“ heißt: nur 70 % Einschlag und mindestens 0,5 m Luft je Seite. Nur direkt am Start und Ziel ist weniger Luft erlaubt. Die heutigen Beete zählen dabei als Hindernis, obwohl man im Spiel über ihren Rand fahren kann.
+## Gruppe → Versatz
 
-- **Belegt:** Maße und Positionen aus dem Code, Breiten, Zahl der Rangierzüge in diesem Modell.
-- **Geschätzt:** Rückwärts fährt der Sattelzug im Modell fast starr. Tempo, Federung, Rutschen und Touch-Steuerung sind nicht enthalten. Das Fahrgefühl muss im Spiel geprüft werden.
+| Gruppe | Versatz in y | Was mitgeht |
+|---|---|---|
+| Halle 1, Lager mit Docks, Möbelmarkt | **0** | – |
+| Halle 2 und 3 | **+9** | Linien Closet, Sofa, Vitrine, Palettierer, Holzregal, Hallenregale A und B, Träger, Knöpfe, Ladeplatz des Sattelzugs |
+| Halle 4 | **+5** | Linien Bed, Dresser, Hallenregal C, Träger, Knöpfe |
 
-## Varianten im Vergleich
+Im Code: `V.lines` Closet {43; 32,2}, Sofa {0; 32,2}, Vitrine {0; 23,4}, Bed {43; 1,2}, Dresser {43; −7,6}. `V.hall4` wird {43; −31}.
 
-Endausbau, ein Lieferwagen steht an Dock 1. Beim Sattelzug ist beim Ausfahren immer das andere Dock belegt. Zahl = Zurücksetzen bei bequemer Fahrt.
+## Neue Plätze
 
-| Fahrt | Heute | A klein | **B groß** |
-|---|---|---|---|
-| Quad, alle drei Fahrten | 0 | 0 | **0** |
-| Pickup: zum Platz / zum Tor / wenden | 1 / 0 / 2 | 0 / 0 / 0 | **0 / 0 / 0** |
-| Van: zum Platz / zum Tor / wenden | 0 / 0 / 0 | 0 / 0 / 0 | **0 / 0 / 0** |
-| Van: zu den Paletten / zurück | 1 / 0 | 0 / 0 | **0 / 0** |
-| Lkw: zum Platz / zum Tor / wenden | 1 / 1 / 2 | 2 / 0 / 2 | **0 / 0 / 0** |
-| Lkw: zu den Paletten / zurück | 1 / 1 | 1 / 1 | **0 / 0** |
-| Sattelzug: zum Platz / zum Tor / wenden | 0 / 1 / 0 | 0 / 0 / 0 | **0 / 0 / 0** |
-| Sattelzug: Dock 1 und 2 rein, auch mit belegtem Nachbardock | 0 | 0 | **0** |
-| Sattelzug: Dock 1 / Dock 2 raus, Nachbardock belegt | 0 / 1 | 0 / 1 | **0 / 0** |
-| **Fahrten mit Zurücksetzen** | **10 von 25** | **5 von 25** | **0 von 25** |
+| Was | Heute | Variante C |
+|---|---|---|
+| Quad | −19 / −15 | −19,3 / −12,3, Blick nach Osten |
+| Pickup | −30,5 / −37,9 | −28,4 / −36 |
+| Van | −24,5 / −37,4 | −23,9 / −36 |
+| Lkw | −0,6 / 0,5 | −19,4 / −35,5 |
+| Sattelzug (Mitte Anhänger) | 45,1 / 21 | 46,4 / 30 |
+| Abhol-Lkw | 44 / −25,5 | 46,4 / −26 |
+| Stapler an Halle 2 | 43,2 / 36 | 39 / 36,2, Gabel zur Halle |
+| Statue | −38 / −22,6 | −36,6 / −28 |
+| Werkstor, 8 m breit | x 20 bis 28, y −45 | x 20 bis 28, **y −55** |
+| Nordzaun | y 45 | **y 57** |
+| Pförtner / Schranke | – | 15,6 / −52,4 und 19,3 / −53,4 |
+| Silo, Filter, Container | – | −15,6 / −28, −32,2 und −38,6 |
+| 5 Autos Mitarbeiter / 4 Kunden | – | x −36,6, y −43,2 bis −32,4 / y −42,7, x −12,6 bis 0,6 |
 
-**A** behält die Größe, macht die Beete schmaler und legt die Parkplätze um. Der Lkw bleibt ein Problem, und es sieht nicht nach großem Gelände aus.
+**Knöpfe**, die nicht nur mit ihrer Gruppe wandern: Base −24/−12,3 · Front −26,5/−12,3 · FrontGlass −33/−12,3 · Safety −7,9/−12,3 · Lines −11/−28 · Plants −38,3/−26,4 · Statue −34,6/−28 · Pickup −28,4/−31,5 · Van −23,9/−31,5 · Truck −19,4/−30,8 · H2Base 20/26,8 · H3Base −23/26,8 · H4Base 20/−4,3 · ZBase 20/−15 · KBase −6/−28 · WoodRack 38,85/32,5 · TruckBig 37,9/29,3 · Lift 38,75/34,2 · DriverTruck 46,4/−31,6. In den vier Querstraßen liegt kein Knopf mehr. Einige flache Knöpfe an Mittelgasse, Ostspur, Docks und Fuhrpark bleiben auf Asphalt.
 
-**Empfehlung: B.** Unterwegs bleiben mindestens 0,7 m Luft. Direkt am Platz ist es enger, am knappsten beim Ausparken des Sattelzugs mit 0,45 m. Auch mit nur einer, zwei oder drei Hallen klappt jede Fahrt.
+## Straßennetz als Daten
 
-**Bedingung an Dock 2:** Der Sattelzug steht mit Blick nach Osten. Steht er wie heute vorgegeben nach Westen und Dock 1 ist belegt, muss er beim Ausfahren 1 × zurück. Ein Bodenpfeil zeigt die Richtung.
+[strassennetz.json](f8-hof/strassennetz.json) enthält Achsen, Breiten, Gehweginseln mit Eckradien (0,5 bis 5 m), Zebrastreifen, Haltelinien, Pfeile, Mittelstriche und Parkplätze. Modellbau und Code nehmen dieselben Zahlen. Der Bordstein ist nur 3 cm hoch, damit nichts springt.
 
-## Das Gelände in Plan B
+## Fahrten
 
-| Baustein | Lage (x / y) |
-|---|---|
-| Werkstor 8 m, offene Schranke, Pförtnerhaus, Fahnen, Firmenschild | Tor 20 bis 28 / −55, Pförtner 15,6 / −49,3 |
-| Werksstraße außen herum | Süd y −52 bis −44, West x −47,8 bis −39,6, Nord y 40,8 bis 48,6, Ost x 39,2 bis 47,8 |
-| Lkw-Hof vor den Docks | x 11 bis 39, y −44 bis −28 |
-| Fuhrpark, vorwärts rein und vorwärts raus | x −31 bis −17, y −44 bis −24 |
-| Mitarbeiterparkplatz, 5 Autos | −36,6 / −39 bis −28 |
-| Kundenparkplatz am Möbelmarkt, 4 Autos | −12,6 bis 0,6 / −40,7 |
-| Holzplatz in 7 Stapeln | y 49,6 am Nordzaun |
-| Spänesilo, Filter, Container | Gasse zwischen Halle 4 und 2, y 13,8 |
-| Hecke und 12 Laternen | direkt am Zaun, \|x\| 48 bis 49,4 |
+Zahl = Zurücksetzen. Fast alle Fahrten gehen mit 70 % Einschlag, beim Wenden und im Lkw an engen Ecken bis 90 %.
 
-**Wachstum:** Damit der Anfang nicht leer wirkt, liegen auf den späteren Bauplätzen Holzstapel und Container, am Platz des Möbelmarkts steht ein Baubüro. Beim Kauf von `H2Base`, `H3Base`, `ZBase`, `H4Base` und `KBase` verschwindet jeweils der passende Stapel. Die heutige Baustelle `OPSite` verschwindet beim ersten dieser Käufe oder bei `Yard` komplett, das muss also getrennt werden. Pförtner, Schranke und Parkplätze gehören zum Kauf `Yard`, Hecke zu `Plants`, Laternen zu `Posts`. Es gibt keine neuen Käufe.
+| Fahrt (Quad überall 0) | Heute | C |
+|---|---|---|
+| Pickup: Platz / Tor / wenden | 1 / 0 / 2 | **0** |
+| Van: Platz / Tor / wenden / Paletten / zurück | 0 / 0 / 0 / 1 / 0 | **0** |
+| Lkw: Platz / Tor / wenden / Paletten / zurück | 1 / 1 / 2 / 1 / 1 | **0** |
+| Sattelzug: Platz / Tor / wenden | 0 / 1 / 0 | **0** |
+| Sattelzug: beide Docks rein, Nachbar frei und belegt | 0 | **0** |
+| Sattelzug: Dock 1 / Dock 2 raus, Nachbar belegt | 0 / 1 | **0** |
+| Werksstraße ganz herum, 5 Fahrzeuge, beide Richtungen | – | **0** |
+| Vier Querstraßen, 5 Fahrzeuge, je 8 Wege | – | **0 von 160** |
+
+- Abstand zum Bordstein in den Querstraßen: meist 0,7 bis 0,9 m, beim Lkw an Halle 4 noch 0,5 m.
+- Engste Stelle überhaupt: 0,35 m beim Sattelzug hinter den Hallen und beim Lkw auf dem Ring.
+- Auch mit weniger Hallen (Lauf 0 bis 4) klappt jede Fahrt. Neue Parkplätze, Stapler- und Kundenwege haben keine Konflikte.
+- **Kleinste Tiefe: 108 m.** Dann bleiben nur 0,3 m zum Bordstein und der Lkw braucht vollen Einschlag. Darum 112 m.
+- **Nicht gerechnet:** Tempo, Federung, Rutschen und Touch. Das prüft der Fahrtest.
 
 ## Passt es auf alle sechs Höfe?
 
-Ja, mit 16 m mehr Tiefe. Der Mittelpunkt des Hofs rückt je nach Platz verschieden weit nach Norden. 20 m mehr würden in Sued schon zwei Häuser kosten.
+Ja, keine Ortsstraße muss weichen. Der Mittelpunkt des Hofs rückt nach Norden, in Sued nach Süden.
 
-| Hof | mehr im Süden / Norden | Mittelpunkt nach Norden | Was weichen muss | Höhe im neuen Streifen |
-|---|---|---|---|---|
-| West | 0 / 16 | 10 | Villa 1,6 m nach Osten | 0 bis 1,2 |
-| Heide | 9 / 7 | 1 | nichts, Zufahrt 37 → 28 m | −1,4 bis 0,6 |
-| Hang | 0 / 16 | 10 | nichts | 0 bis 1,4 |
-| Au | 0 / 16 | 10 | Villa 5,1 m nach Norden | −1,6 bis 1,7 |
-| Muehle | 0 / 16 | 10 | nichts | −1,3 bis 0 |
-| Sued | 8 / 8 | 2 | Haus 82, Zufahrt 24 → 16 m | −0,7 bis 2,0 |
+| Hof | Mittelpunkt | neu in der Welt (x / y) | Süden / Norden | Was weichen muss | Höhe im neuen Streifen | Zufahrt |
+|---|---|---|---|---|---|---|
+| West | +10 | −178,92 / 123,78 | 0 / 22 | Villa 1,6 m nach Osten | 0 bis 1,9 | 33 |
+| Heide | +1 | −32,31 / 205,95 | 9 / 13 | Kartenrand im Norden | −1,4 bis 1,4 | 28 |
+| Hang | +10 | 149,3 / 159,48 | 0 / 22 | nichts | 0 bis 2,0 | 47 |
+| Au | +10 | −301 / −170,83 | 0 / 22 | Villa 11,1 m nach Norden | −1,9 bis 2,1 | 38 |
+| Muehle | +10 | −47,59 / −151,66 | 0 / 22 | nichts | −2,3 bis 0 | 32 |
+| Sued | −4 | 218,17 / −81,83 | 14 / 8 | Haus 82 und Haus 30 | −0,7 bis 2,0 | 10 |
 
-Der Boden muss dort eben werden, mit Böschung oder Stützmauer am Rand. Betroffen sind 23 Bodenmeshes und die unsichtbaren Fahrkörper in `WMGround`. 28 Bäume stehen im Weg.
+`V.villa` gleicht die Verschiebung aus: West 63,6/54,3 · Heide 89,3/60,4 · Hang 82/43,6 · Au 28,7/75,6 · Muehle −128,7/−1 · Sued −48,4/141,9.
 
-## Was sich ändert
+In Sued bleiben nur 10 m bis zur Straßenmitte. Gerechnet kommen dort alle fünf Fahrzeuge ohne Zurücksetzen raus und rein, wenn die Einmündung auf 12 m aufgeweitet wird.
 
-| Datei oder Teil | Änderung |
+### Welt-Objekte neben dem Hof
+
+Meshes, die den neuen Streifen berühren. Geprüft über die Hüllkästen, also eher zu viele als zu wenige.
+
+| Hof | Boden | Natur | Bäume | Straße und Laternen (`OPS_…`) | Sonst |
+|---|---|---|---|---|---|
+| West | 3 | 18 | 9 | – | `F1H_Fence_NW`, `F1H_RoadC` |
+| Heide | 5 | 22 | 6 | 8 in 04_05 und 05_05 | `F1H_Edge_Na`, `F1H_Edge_Nb`, `F1H_Land_23`, Wald dahinter |
+| Hang | 6 | 20 | 4 | 14 in 05_04 | `F1H_Edge_Nb`, `F1H_Land_33` |
+| Au | 4 | 15 | 10 | 3 in 03_03 | `F1H_Land_11`, Flussufer |
+| Muehle | 3 | 15 | 6 | 4 in 05_03 | 3 Meshes `Life_04_03` |
+| Sued | 5 | 19 | 5 | 15 in 06_02 und 06_03 | Häuser in `HousesE_06_02` und `06_03`, `F1H_Land_31` |
+
+Die Häuser sind je Kartenfeld zusammengefasst, für Sued müssen diese Felder neu exportiert werden. In `WMGround` brauchen alle sechs Höfe neue ebene Fahrflächen und Böschungen. Wegweiser aus `f5-signs` sind nicht betroffen. Die Torpunkte des Straßennetzes wandern in Heide 9 m und in Sued 14 m.
+
+## Was sich im Code ändert
+
+| Datei | Änderung |
 |---|---|
-| Place, Mittelpunkte der sechs Höfe | nach der Tabelle oben. Die Zufahrten müssen danach wieder am Tor enden |
-| `wm02-quad.luau` | `V.park`, `V.villa` (gleicht die Verschiebung aus). `V.docks` bleibt: beide Richtungen sind schon erlaubt, und der Stapler rechnet damit |
-| `wm02-game.server.luau` | Körper von `Fence`, `Yard`, `Plants`, `Posts`, Firmenschild, Knöpfe `Pickup`, `Van`, `Truck`. Zielpfeil für Dock 2 nach Osten, Stapel je Kauf ausblenden |
-| `wm02-lift.luau` | keine Änderung nötig. Der Halt am Sattelzug folgt `V.park` (x 43,0 → 44,1), Wege bei x 40,9 und 42,1 bleiben |
-| `OPSite` | Bauwagen, Toilette und Schild (x −43,5) sowie Bagger und Erdhaufen (x 42) stehen in der neuen Werksstraße und müssen daneben |
-| `wm02-visitors.luau` | Kunden starten am Kundenparkplatz. Lieferwagen behält seinen Weg und setzt beim Ausfahren zurück, vorwärts wären es 114 m um die Hallen. Neuer Platz und Weg für den Abhol-Lkw |
-| Modelle | Zaun, Hofplatte, Hecken und Laternen neu. Pförtner, Schranke, Silo, Filter und Baubüro kommen dazu |
-| Straßennetz, `wm02-test-routes.luau` | Torpunkte neu, danach Navigation prüfen |
+| `wm02-quad.luau` | `V.lines`, `V.hall4`, `V.park`, `V.villa`, Statue. Verschiebung +9 für `H2*`, `H3*`, Palettierer, Holzregal, Hallenregale. `V.docks` bleibt |
+| `wm02-game.server.luau` | Knöpfe und Körper der zwei Gruppen, Zaun, Tor, Hecken, Laternen, Firmenschild. Radstopper weg |
+| `wm02-crew.luau` | feste Werte für die Hallen hinten: 24,1 · 25,9 · 27 · 28,4 je +9 |
+| `wm02-lift.luau` | Stellplatz des Staplers, Bereich in `busy` (Halle 4) +5. Wege bei x 1,5, 40,9 und 42,1 bleiben |
+| `wm02-visitors.luau` | Kunden starten am Auto (−7,9 / −44,6), `PARK` und Weg des Abhol-Lkw. Lieferwagen startet in Sued näher am Tor |
+| `op01-motion.client.luau` | eigene Kopie der Linien-Versätze in Zeile 127. Dazu Torpunkte im Straßennetz und feste Koordinaten in Tests |
 
-- **Knöpfe, Stapler, Kunden:** In allen sechs Stufen gegen die neuen Teile und Parkplätze geprüft, 0 Konflikte. In der Mittelgasse und der Ostspur teilen sich Stapler und Fahrzeuge weiter den Weg, wie heute.
-- **Pfeile im Tutorial** folgen den Zielen von selbst. Die Reichweite für das weitere Gelände muss geprüft werden.
-- **Alte Spielstände:** In den Speicherdateien fand sich keine gespeicherte Position, die Plätze kommen aus dem Code. Käufe behalten ihre Namen. Alte Stände sollten also laden, der Test mit altem Stand und 40 Sekunden Stillstand bleibt Pflicht.
+**Alte Spielstände:** In den Speicherdateien fand sich keine gespeicherte Position, Käufe behalten ihre Namen. Der Test mit altem Stand und 40 Sekunden Stillstand bleibt Pflicht.
 
-## Kosten für schwache Handys (geschätzt)
+**Start nicht leer:** Straßen und Gehwege liegen ab `Yard`. Auf leeren Hallenplätzen stehen Holzstapel und Container, am Möbelmarkt ein Baubüro, bis das jeweilige Gebäude gekauft ist. `OPSite` steht teils auf der neuen Straße und muss auf die Hallenplätze.
 
-Etwa **20 zusätzliche Meshes und 7.000 Dreiecke je Hof**, im Endausbau grob 5 % mehr. Voraussetzung: Autos vereinfacht auf rund 300 Dreiecke und nach Farbe zusammengefasst. Die Straßenautos mit rund 1.100 Dreiecken wären dafür zu schwer.
+**Kosten für schwache Handys (geschätzt):** rund 25 zusätzliche Meshes und 8.000 Dreiecke je Hof, grob 6 % mehr. Nötig sind einfache Autos mit etwa 300 Dreiecken.
 
-Wiederverwendbar sind die Bauvorlagen für Container, Holzstapel, Zaun und Paletten in `assets/opus/f1-life/things.py`, dazu Laternen und Poller. Fahrbahnlinien kommen in die Hofplatte.
+## Schritte
 
-## Umsetzung in kleinen Schritten
-
-Jeder Schritt wird einzeln geprüft und lässt das Spiel spielbar.
-
-| Nr. | Schritt | Vorher → nachher | Prüfung |
-|---|---|---|---|
-| 1 | Probe auf Hof West mit einfachen Blöcken, nicht speichern | – | Jonas fährt alle fünf Fahrzeuge, auch per Touch. **Erst danach weiter** |
-| 2 | Boden, Bäume, Villen und Haus 82 | Tabelle „sechs Höfe“ | Keine Stufen, keine schwebenden Teile |
-| 3 | Mittelpunkte, Zaun und Tor | Süd −45 → −55, Nord 45 → 51 | Einfahrt an allen sechs Höfen, Navigation, alter Stand |
-| 4 | Hecke und Laternen | Laternen \|x\| 46,55 → 48,2, Beete ab 45,6 → ab 48 | Runde um die Hallen mit jedem Fahrzeug |
-| 5 | Fuhrpark, Radstopper weg | Pickup −30,5 / −37,9 → −28,4 / −33,5<br>Van −24,5 / −37,4 → −23,9 / −33,5<br>Lkw −0,6 / 0,5 → −19,4 / −33 | Vorwärts rein und raus, Laden, Bergen |
-| 6 | Knöpfe dazu | Pickup −28,4 / −28,4, Van −23,9 / −28,4, Lkw −19,4 / −26,5 | Kaufen, ohne im Fahrzeug zu stehen |
-| 7 | Sattelzug und Abhol-Lkw | 45,1 / 21 → 46,2 / 21<br>44 / −25,5 → 46,2 / −26<br>Dock 2: Pfeil nach Osten | Stapler lädt weiter, beide Docks |
-| 8 | Kunden und Lieferwagen | Start 20,35 / −45,3 → −7,9 / −42,6 | Kein Kunde kreuzt das Tor |
-| 9 | Neue Modelle und Wachstum je Stufe | siehe „Das Gelände“ | Bild je Stufe, Galaxy A06 im Simulator |
-| 10 | Gesamtprüfung | – | Endausbau, sechs Höfe, alter Stand, Bildrate |
+1. **Fahrtest** mit echter Physik auf einer Probefläche. Erst wenn er besteht, geht es weiter.
+2. Boden, Bäume, Villen und Häuser je Hof.
+3. Mittelpunkte, Zaun, Tor und Zufahrten. Prüfen: Einfahrt an allen sechs Höfen, Navigation, alter Stand.
+4. Halle 2 und 3 um 9 m, danach Halle 4 um 5 m. Prüfen: Linien, Träger, Stapler, Käufe.
+5. Parkplätze, Knöpfe, Kunden und Abhol-Lkw.
+6. Straßen und Gehwege aus den Daten, dann Pförtner, Silo, Autos und Stapel je Stufe.
+7. Gesamtprüfung: Endausbau auf sechs Höfen, alter Stand, Galaxy A06, Bildrate.
 
 ## Offene Risiken
 
-- Fahrgefühl und Touch sind nicht belegt, deshalb steht die Probe an erster Stelle.
-- Der größte Aufwand ist der Boden, vor allem an Au (Fluss) und Sued (Hang).
-- In Sued ist die Zufahrt nur noch 16 m lang, der Sattelzug misst 11,2 m. Der Lieferwagen startet dort heute 72 m vor der Hofmitte, das läge auf der Straße.
-- Der Abhol-Lkw kommt vorwärts rein und raus, hat beim Ausparken aber nur 0,3 m Luft und fährt 103 m um die Hallen.
-- Ganz am Anfang, vor dem Kauf `Yard`, steht noch die Baustelle. Diese Stufe ist nicht gerechnet, dort fährt nur das Quad.
-- Die Bildrate ist nicht gemessen. Die Mesh-Zahlen sind Schätzungen.
+- Der größte Aufwand ist der Boden: Au am Fluss, Muehle mit 2,3 m Gefälle, Heide am Kartenrand.
+- Stapler und Fahrzeuge teilen sich Mittelgasse, Ostspur und den Rand der Querstraße am Lager.
+- Der Abhol-Lkw ist in Variante C noch nicht einzeln gerechnet. Die Bildrate ist nicht gemessen.

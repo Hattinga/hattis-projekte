@@ -4,6 +4,7 @@
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
 local Crew=require(script.Parent.Crew)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local templates=game.ServerStorage.WM02Templates
 local L={}
 -- Metres and radians on the plot, heading 0 is north (+y), a quarter turn is west. From assets/opus/r2vehicles.
@@ -13,13 +14,21 @@ local WEST,EAST=math.pi/2,-math.pi/2
 -- way: corners from a place to the aisles, the first one straight behind the forklift. Two ways share their last corners.
 local LANE=40.9       -- second hall: aisle between rack and truck
 local ROAD=1.5        -- third hall: loading road beside the infeeds
-local AISLE=-20.5     -- middle of the central storage
-local function hallWay(y) return {{ROAD,y},{ROAD,-12.3},{14.2,-12.3},{14.2,AISLE}} end
+local GATE,AISLE=Yard.at(14.2,-20.5) -- gate and middle of the central storage
+local CROSS=-12.3     -- road between the fourth hall and the storage
+local _,DOCK=Yard.at(17.5,-29.8) -- in front of the docks
+local function hallWay(y) return {{ROAD,y},{ROAD,CROSS},{GATE,CROSS},{GATE,AISLE}} end
 -- Fourth hall: in front of it to the lane beside the truck, turning point from assets/opus/hall4.
 local EDGE=42.1
 local fourth={BedIn=true,BedOut=true,DresserIn=true,DresserOut=true}
-local function eastWay(y) return {{EDGE,y},{EDGE,-12.3},{14.2,-12.3},{14.2,AISLE}} end
-local homes={lift={x=43.2,y=36,a=math.pi,way={{LANE,36}}},lift2={x=19.5,y=-17.6,a=math.pi,way={{19.5,AISLE}}}}
+local function eastWay(y) return {{EDGE,y},{EDGE,CROSS},{GATE,CROSS},{GATE,AISLE}} end
+local homes={}
+do
+ local x,y=Yard.at(43.2,36)
+ homes.lift={x=x,y=y,a=math.pi,way={{LANE,y}}}
+ x,y=Yard.at(19.5,-17.6)
+ homes.lift2={x=x,y=y,a=math.pi,way={{x,AISLE}}}
+end
 local TRAVEL,LIFTED=.12,.3
 local FLOOR=.02
 -- The truck counts as parked from this distance and is then set exactly into its place.
@@ -69,14 +78,15 @@ local function dock(place,n,at,back)
    local spot=V.docks[at]
    local gate=spot[4]
    local x=(if supply then gate else spot[1])-along
-   return {x=x,y=spot[2]+LOAD,a=math.pi,z=if supply then V.SUPPLY_PALLET else V.BIG_PALLET,turn=math.pi/2,way={{x,-29.8},{gate,-29.8},{gate,AISLE}}}
+   return {x=x,y=spot[2]+LOAD,a=math.pi,z=if supply then V.SUPPLY_PALLET else V.BIG_PALLET,turn=math.pi/2,way={{x,DOCK},{gate,DOCK},{gate,AISLE}}}
   end
   local spot=V.park.TruckBig
   local y=spot[2]+along
   return {x=spot[1]-LOAD,y=y,a=EAST,z=V.BIG_PALLET,turn=math.pi/2,way={{LANE,y}}}
  end
  local stack=V.stacks[place]
- local x,y,z=stack.at[n][1],stack.at[n][2],stack.at[n][3] or stack.z
+ local x,y=Yard.at(stack.at[n][1],stack.at[n][2])
+ local z=stack.at[n][3] or stack.z
  if place=="Store" then
   local north=y>AISLE
   return {x=x,y=y+(if north then -LOAD else LOAD),a=if north then 0 else math.pi,z=z,turn=0,way={{x,AISLE}}}
@@ -91,7 +101,7 @@ local function busy(s)
   local at=pivot:PointToObjectSpace(V.bed(rig).Position)*.28
   local last=lane[rig]
   lane[rig]=rig.Chassis.Position
-  if at.X>40 and at.X<47 and at.Z<16 and at.Z>-14 and last and (last-rig.Chassis.Position).Magnitude>.4 then return true end
+  if at.X>40 and at.X<47 and at.Z+Yard.shift.East[2]<16 and at.Z+Yard.shift.East[2]>-14 and last and (last-rig.Chassis.Position).Magnitude>.4 then return true end
  end
  return false
 end
