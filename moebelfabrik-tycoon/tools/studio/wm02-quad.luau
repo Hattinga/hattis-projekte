@@ -117,13 +117,13 @@ for _,y in {-15.1,-25.9} do for _,z in {.14,1.9} do for _,x in {23.1,24,24.9} do
 V.stacks=stacks
 -- Parking places in the yard, plot metres and heading. Package places relative to the vehicle in metres:
 -- across, height above the ground, along (rear is positive), from the manifests in assets/opus/vehicles.
-V.park={Quad={-19,-15,math.pi},Pickup={-30.5,-37.9,0},Van={-24.5,-37.4,0},Truck={-.6,.5,0},TruckBig={45.1,21,0}} -- TruckBig: middle of the trailer
+V.park={Quad={-19.3,-12.3,-math.pi/2},Pickup={-28.4,-36,0},Van={-23.9,-36,0},Truck={-19.4,-35.5,0},TruckBig={46.4,30,0}} -- TruckBig: middle of the trailer
 -- Villa (R5-01): own piece of land outside of the yard, 28 m square. Middle in plot metres, height of the terrace
 -- above the origin of the plot in studs, quarter turns so that the stairs face the yard. Measured on the ground.
 -- The terrace lies 0.8 m or more above the highest ground, so that no grass or bush looks through it.
-V.villa={West={62,64.3,10,0},Heide={89.3,61.4,17.4,3},Hang={82,53.6,6.2,3},Au={28.7,74.5,7.5,0},Muehle={-128.7,9,.3,1},Sued={-48.4,137.9,6.5,0}}
+V.villa={West={63.6,54.3,10,0},Heide={89.3,60.4,17.4,3},Hang={82,43.6,6.2,3},Au={28.7,75.6,7.5,0},Muehle={-128.7,-1,.3,1},Sued={-48.4,141.9,6.5,0}}
 -- Monument in the yard and the ranking board at the dealer: place in the world with heading, size and text fields in metres.
-V.moved.Statue={-78,-22.6}
+V.moved.Statue={-76.6,-28}
 V.board={5838,15.6,-583,0}
 V.BOARD={6.2,.7,4.16}
 V.panels={{-2,-.05,1.95,1.7,2.1},{0,-.05,1.95,1.7,2.1},{2,-.05,1.95,1.7,2.1}}

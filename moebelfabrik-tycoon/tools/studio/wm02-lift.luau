@@ -24,8 +24,8 @@ local fourth={BedIn=true,BedOut=true,DresserIn=true,DresserOut=true}
 local function eastWay(y) return {{EDGE,y},{EDGE,CROSS},{GATE,CROSS},{GATE,AISLE}} end
 local homes={}
 do
- local x,y=Yard.at(43.2,36)
- homes.lift={x=x,y=y,a=math.pi,way={{LANE,y}}}
+ local x,y=Yard.at(39,27.2)
+ homes.lift={x=x,y=y,a=WEST,way={{LANE,y}}}
  x,y=Yard.at(19.5,-17.6)
  homes.lift2={x=x,y=y,a=math.pi,way={{x,AISLE}}}
 end

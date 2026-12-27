@@ -2,7 +2,7 @@
 
 Auftrag von Jonas am 26.12.2026: Der Hof soll wie ein riesiges Firmengelände aussehen. „Da wo rot ist muss mehr Platz, ich will, dass man theoretisch überall mit Lkw hinkommt, und mach so Art Straße auf Plot.“
 
-**Status: Plan und Daten fertig, nichts eingebaut.** Nächste Hürde ist der Fahrtest mit echter Physik, `tools/studio/wm02-test-yard.luau`. Maße in Metern im Hof, x nach Osten, y nach Norden, 0/0 ist die heutige Hofmitte.
+**Status: am 26.12.2026 eingebaut**, Ergebnis im [Beleg](../evidence/F8.md). Maße in Metern im Hof, x nach Osten, y nach Norden, 0/0 ist die alte Hofmitte.
 
 ![Variante C von schräg oben, einfache Blöcke](f8-hof/schraeg.png)
 
@@ -65,8 +65,7 @@ Im Code: `V.lines` Closet {43; 32,2}, Sofa {0; 32,2}, Vitrine {0; 23,4}, Bed {43
 [strassennetz.json](f8-hof/strassennetz.json) enthält Achsen, Breiten, Gehweginseln mit Eckradien (0,5 bis 5 m), Zebrastreifen, Haltelinien, Pfeile, Mittelstriche und Parkplätze. Modellbau und Code nehmen dieselben Zahlen. Der Bordstein ist nur 3 cm hoch, damit nichts springt.
 
 ## Fahrten
-
-Zahl = Zurücksetzen. Fast alle Fahrten gehen mit 70 % Einschlag, beim Wenden und im Lkw an engen Ecken bis 90 %.
+Zahl = Zurücksetzen. Fast alle Fahrten gehen mit 70 % Einschlag, beim Wenden und an engen Ecken bis 85 %. Der Lkw wendet dabei um das Lager herum (139 m), im Lkw-Hof direkt ist es mit echter Physik zu knapp. Steht der Sattelzug an Dock 2 mit Blick nach Westen neben einem Lieferwagen, setzt er einmal zurück.
 
 | Fahrt (Quad überall 0) | Heute | C |
 |---|---|---|
@@ -148,4 +147,4 @@ Die Häuser sind je Kartenfeld zusammengefasst, für Sued müssen diese Felder n
 
 - Der größte Aufwand ist der Boden: Au am Fluss, Muehle mit 2,3 m Gefälle, Heide am Kartenrand.
 - Stapler und Fahrzeuge teilen sich Mittelgasse, Ostspur und den Rand der Querstraße am Lager.
-- Der Abhol-Lkw ist in Variante C noch nicht einzeln gerechnet. Die Bildrate ist nicht gemessen.
+- Der Abhol-Lkw kommt gerechnet ohne Zurücksetzen rein und raus, raus über 108 m um die Hallen. An der Hecke bleibt es eng. Die Bildrate ist nicht gemessen.

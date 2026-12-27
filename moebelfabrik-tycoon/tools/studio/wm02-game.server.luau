@@ -22,22 +22,22 @@ noShadow(templates.Cargo) noShadow(templates.Lift)
 local outside={Base=true,Fence=true,Yard=true,Left=true,Right=true,Back=true,Front=true,Roof=true,Gate=true,Posts=true,Plants=true,Trim=true,Skylights=true,Statue=true}
 local markers={
  Starter={-12,-14},
- Base={-24,-16},
+ Base={-24,-12.3},
  Left={-36,8},
  Right={-10,2},
  Back={-23,12},
- Front={-23,-13},
+ Front={-26.5,-12.3},
  Roof={-23,8},
  Yard={12,-32},
- Lines={-14,-32},
+ Lines={-26,-27},
  Posts={38,-29},
- Plants={-42,-22},
+ Plants={-38.3,-26.4},
  LeftGlass={-36,11},
  RightGlass={-10,10},
- FrontGlass={-33,-14},
+ FrontGlass={-33,-12.3},
  -- In the free middle aisle. At the back wall the table line would stand on top of these pads.
  BackGlass={-26.5,-1.2},
- Safety={-6,-15},
+ Safety={-7.9,-12.3},
  Trim={-24,-16},
  Lights={-23,-1.2},
  Skylights={-30,-1.2},
@@ -55,23 +55,23 @@ local line=V.line
 for _,id in M.chairs do markers[id]={line[id].x,line[id].y-2.4} end
 for _,id in M.all do markers["Hire"..id]={line[id].x+.9,line[id].y+2.1} end
 markers.Shelf2={-36.4,.5}
-for _,id in {"Pickup","Van"} do markers[id]={V.park[id][1],-33.5} end
+for _,id in {"Pickup","Van"} do markers[id]={V.park[id][1],-31.5} end
 -- Automatic line (R1-01): pads in the aisle between the hiring pads of the chair line. The upgrade uses the same pad.
 for i,id in M.auto do
  markers[id]={({-12.5,-15.4,-19.4,-27.5,-31.5})[i],6.6}
  markers[id.."2"]=markers[id]
 end
 markers.PalletIn={-2.6,6.9}
-markers.Truck={-.6,-4.4}
+markers.Truck={-19.4,-30.8}
 markers.TableLink={-15.7,0}
 markers.Office={-10.4,1.9}
 -- Second hall (R2-01). The line in there stands where the table line stands, moved by V.lines.
-for id,at in {H2Base={20,17},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2Back={20,36.9},H2Roof={20,27},H2Gate={15.6,21.5},H2Lights={20,23.5},
- ClosetIn={40.4,30.1},HallShelf={6.4,26},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={39.4,23.5},Lift={43.2,34.5},TruckBig={43,15.5},Office2={-10.4,1.9}} do markers[id]=at end
+for id,at in {H2Base={20,17.8},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2Back={20,36.9},H2Roof={20,27},H2Gate={15.6,21.5},H2Lights={20,23.5},
+ ClosetIn={40.4,30.1},HallShelf={6.4,26},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={38.85,23.5},Lift={38.75,25.2},TruckBig={37.9,29.3},Office2={-10.4,1.9}} do markers[id]=at end
 -- Third hall, central storage and docks (R3-01).
-for id,at in {H3Base={-23,17},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
+for id,at in {H3Base={-23,17.8},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
  SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,26},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
- ZBase={20,-12.2},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
+ ZBase={20,-15},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
 -- Fourth hall (R4-01): the third one moved by V.hall4.
 for from,to in {SofaIn="BedIn",VitrineIn="DresserIn",HallShelfB="HallShelfC",HirePorterB="HirePorterC",PorterJackB="PorterJackC"} do markers[to]=markers[from] end
 for _,part in {"Base","Left","Right","Front","Back","Roof","Gate","Lights"} do markers["H4"..part]=markers["H3"..part] end
@@ -85,12 +85,12 @@ for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6,[M.bed]=29.3+V.hal
  end
 end
 -- Furniture market and orders.
-for id,at in {KBase={-6,-20.8},KWalls={-6,-28},KRoof={-6,-30},KLights={-6,-31.4},KShelf={-8,-26.2},KTill={-1.4,-32.2},KDesk={-1.4,-28.6},HireCashier={-1.9,-35},HireHandout={-3.4,-28.4},HireStocker={-2.4,-26.2},
- OrderDesk={-9.2,.1},DriverTruck={43.6,-25.5}} do markers[id]=at end
+for id,at in {KBase={-6,-28},KWalls={-6,-28},KRoof={-6,-30},KLights={-6,-31.4},KShelf={-8,-26.2},KTill={-1.4,-32.2},KDesk={-1.4,-28.6},HireCashier={-1.9,-35},HireHandout={-3.4,-28.4},HireStocker={-2.4,-26.2},
+ OrderDesk={-9.2,.1},DriverTruck={46.4,-31.6}} do markers[id]=at end
 -- Last run (R5-01): both steps of a line use pads at its machines. The villa has its own frame outside of the yard.
 for _,name in M.programme do markers[name.."Max"]=markers[name.."Assemble"] markers[name.."Lux"]=markers[name.."Pack"] end
 markers.AutoOrder=markers.OrderDesk
-markers.Statue={-38,-24.4}
+markers.Statue={-34.6,-28}
 for id,at in {VBase={0,-20},VHouse={0,-.8},VGarden={4.7,-6.4},VPool={-2.9,-8.6},VCar={9.25,.6}} do markers[id]=at end
 local villa={}
 for _,id in M.villa do villa[id]=true end
@@ -103,22 +103,17 @@ local solids={
  Front={{-26.63,-10.87,24.26,.35,5.96},{-8.37,-10.87,2.26,.35,5.96},{-12,-11.55,5,2.4,1.31,4.65}},
  Safety={{-14.7,-12.21,.29,.29,1.16},{-9.3,-12.21,.29,.29,1.16}},
  Roof={{-23,2,32.65,26.72,.24,5.96}},
- Fence={{0,44.6,99.2,.12,1.74},{-49.6,0,.12,89.2,1.74},{49.6,0,.12,89.2,1.74},{-14.8,-44.6,69.6,.12,1.74},{38.8,-44.6,21.6,.12,1.74}},
- Yard={{14.8,-44.44,6.6,.53,2.94},{19.55,-44.36,.9,1.25,2.96},{28.45,-44.36,.9,1.25,2.96}},
  Shelf={{-38.3,-1.5,.7,1.7,2.15}},
- Posts={},
  Sand={{-31.74,-5.97,1.26,.86,.94},{-32.64,-5.95,.46,.46,1.52},{-30.11,-6,1.8,.58,.74}},
  Assemble={{-27.88,-5.97,1.64,.86,.94},{-27.88,-5.62,1.62,.24,.74,.93},{-26.06,-6,1.8,.58,.74}},
  Paint={{-23.85,-5.975,1.68,1.02,.86},{-22.04,-6,1.86,.58,.74},{-23.85,-5.7885,1.44,.647,.81,.86}},
  Pack={{-19.8,-5.99,1.68,.99,.9},{-17.99,-6,1.86,.58,.74},{-19.8,-5.575,1.6,.15,.99,.9}},
- Plants={{-48.5,0,1.39,83,1.24},{48.5,0,1.39,83,1.24}},
  Starter={{-36,-6,1.68,.94,.9},{-34.19,-6,1.86,.58,.74}},
  Interior={{-32.4,14.3,4.6,.7,.92},{-25.5,14.28,5.5,.75,3},{-21,14.45,2.3,.55,2.12},{-15.6,14.28,3.7,.75,3},{-38.32,3.6,.7,3.2,.92},{-38.5,9.4,.55,2.3,2.12},{-7.7,6,.75,3.7,3},{-7.5,-1.2,.55,1.1,2.12},{-38.05,13.1,.9,1,2.3}}
 }
-for _,x in {-46.55,46.55} do
- for y=-34,34,17 do table.insert(solids.Posts,{x,y,.23,.23,7.6}) end
-end
-for i=0,5 do table.insert(solids.Yard,{-36.5+i*3,-40.54,1.82,.21,.16}) end
+for id,rows in require(script.YardSolids) do solids[id]=rows end
+-- What comes along with a purchase without a pad of its own.
+local along={Yard={"Extras_Staff","Extras_Works"},Fence={"Extras_Flags"},KBase={"KPath","Extras_Guest"}}
 for _,id in M.chairs do
  local base=line[id].base
  solids[id]={}
@@ -175,7 +170,6 @@ for _,x in {-6.75,-6.03} do for _,y in {26.06,27.14,32.56,33.16} do table.insert
 solids.KBase={{-6,-30,16,12,.065,-.025}}
 solids.KWalls={{-13.88,-30,.42,12,5.2},{1.88,-30,.42,12,5.2},{-10.61,-35.87,6.78,.42,5.2},{-1.39,-35.87,6.78,.42,5.2},{-8.25,-24.13,11.5,.42,5.2},{1.25,-24.13,1.5,.42,5.2},{-6,-35.87,2.44,.5,2.15,3.05},{-1,-24.13,3,.6,2.18,3.02}}
 solids.KRoof={{-6,-30,17,13,.6,5.2}}
-solids.KPath={{-8.35,-37.05,.84,.6,1.2},{-3.65,-37.05,.84,.6,1.2},{5.7,-42.715,26.9,1.09,.065},{-6,-41.98,3.4,.7,.118},{-6,-39,3.4,4.95,.046}}
 solids.KShelf={{-7.83,-24.7,7.9,.56,2.1}}
 solids.KTill={{-.01,-33.8,.78,2.48,.98},{1.475,-33.8,.37,1.76,.94}}
 solids.KDesk={{0,-29.9,.72,2.54,.93},{1.48,-29.9,.36,2.24,1.62},{0,-31.87,.64,.88,1}}
@@ -216,7 +210,7 @@ local function pos(plot,x,y,z)
  return plot:GetPivot()*Yard.frame(x,y,z)
 end
 -- Fence, paving, parking places and their pads count from the middle of the real yard.
-local free={Fence=true,Yard=true,Lines=true,Posts=true,Plants=true,Pickup=true,Van=true,Truck=true,TruckBig=true,DriverTruck=true,Statue=true,KPath=true}
+local free={Extras_Staff=true,Extras_Works=true,Extras_Flags=true,Extras_Guest=true,Site_H2=true,Site_H3=true,Site_H4=true,Site_Z=true,Site_K=true,Fence=true,Yard=true,Lines=true,Posts=true,Plants=true,Pickup=true,Van=true,Truck=true,TruckBig=true,DriverTruck=true,Statue=true,KPath=true}
 local function real(plot,x,y,z)
  return plot:GetPivot()*CFrame.new(x/.28,z/.28,-y/.28)
 end
@@ -436,7 +430,7 @@ local function signboard(s)
  local group=Instance.new("Model")
  group.Name="CompanySign"
  local function piece(name,x,z,w,h,d,color,solid)
-  local p=part(group,name,real(s.plot,x,-43.8,z),Vector3.new(w,h,d),solid)
+  local p=part(group,name,real(s.plot,x,-53.8,z),Vector3.new(w,h,d),solid)
   p.Transparency=0 p.CastShadow=true
   p.Material=Enum.Material.SmoothPlastic
   p.Color=Color3.fromHex(color)
@@ -506,6 +500,7 @@ local function watchHits(s,rig)
   say(s.player,"bumped")
  end)
 end
+local lots={H2Base="Site_H2",H3Base="Site_H3",H4Base="Site_H4",ZBase="Site_Z",KBase="Site_K"}
 local construct
 function construct(s,id)
  local station=id:match("^Hire(%a+)$")
@@ -559,7 +554,7 @@ function construct(s,id)
    end
   end
  end
- if id=="KBase" then construct(s,"KPath") end
+ for _,extra in along[id] or {} do construct(s,extra) end
  if id=="Gate" then setupGate(s,group) end
  if id=="Palletizer" then s.board=display(s,group) end
  local n=tonumber(id:match("^KShow(%d)$"))
@@ -591,6 +586,18 @@ function construct(s,id)
  if (id=="Yard" or id=="H2Base" or id=="H3Base" or id=="H4Base" or id=="ZBase" or id=="KBase") and not s.site then
   s.site=s.plot:FindFirstChild("OPSite")
   if s.site then s.site.Parent=nil end
+ end
+ if id=="Yard" and not s.earth then
+  s.earth=s.plot:FindFirstChild("OPEarth")
+  if s.earth then s.earth.Parent=nil end
+ end
+ if id=="Yard" or lots[id] then
+  -- Timber and containers wait on the paved yard where a building is still missing.
+  for base,name in lots do
+   local there=s.folder:FindFirstChild(name)
+   local free=s.data.built.Yard and not s.data.built[base] and base~=id
+   if free and not there then construct(s,name) elseif there and not free then there:Destroy() end
+  end
  end
  if id~="Interior" and not s.folder:FindFirstChild("Interior") then
   for _,key in indoor do if not s.folder:FindFirstChild(key) then return end end
@@ -1238,6 +1245,7 @@ local function clearPlot(s)
  s.lift=nil s.lift2=nil s.tags={} Visitors.clear(s)
  s.rig=nil s.rigs={} s.crew={} s.shown={} s.ticket=nil
  if s.site then s.site.Parent=s.plot s.site=nil end
+ if s.earth then s.earth.Parent=s.plot s.earth=nil end
 end
 local restartRemote=Instance.new("RemoteEvent")
 restartRemote.Name="WMRestart"
@@ -1625,6 +1633,7 @@ players.PlayerRemoving:Connect(function(p)
  s.plot:SetAttribute("Owner",nil)
  s.folder:Destroy()
  if s.site then s.site.Parent=s.plot end
+ if s.earth then s.earth.Parent=s.plot end
  s.save.close()
  saves[s.save]=nil
 end)

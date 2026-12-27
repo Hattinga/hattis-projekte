@@ -1,4 +1,5 @@
 -- Studio Edit (R2-01), written from the manifests of assets/opus/hall2 and assets/opus/r2vehicles.
+-- History: the forklift of this file was replaced on 26.12. by V2_Lift, see assets/opus/v2-vehicles/install.mjs.
 -- Puts the second hall into ServerStorage.OP_Plot, the closet goods into WM02Templates.Cargo and builds the templates RigTruckBig,
 -- Lift, Jack0 and Jack1. Insert the assets 137746455683434 (OP_Hall2), 111382283608559 (OP_Plants), 107144230016938 (OP_Goods5), 86512016376911 (OP_Lift) and
 -- 89878873029312 (QA_TruckBig) into ServerStorage first. Can run again.

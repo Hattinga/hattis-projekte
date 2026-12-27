@@ -4,7 +4,7 @@
 local M=.28
 local Y={}
 -- North: halls 2 and 3. East: hall 4. Store: central storage with its docks. Market: furniture market.
-Y.shift={North={0,0},East={0,0},Store={0,0},Market={0,0}}
+Y.shift={North={0,9},East={0,5},Store={0,0},Market={0,0}}
 function Y.area(x,y)
  if y>16 then return "North" end
  if x>2 then return if y>-11.5 then "East" else "Store" end

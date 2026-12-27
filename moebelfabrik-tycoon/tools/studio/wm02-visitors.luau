@@ -15,8 +15,9 @@ local LOOK,SERVE,PATIENCE=2.5,2.5,60
 local WEST,EAST=math.pi/2,-math.pi/2
 -- The ways of the customers count in the first plan of the yard and move with the market.
 local BY=Yard.shift.Market
-local arrive={{20.35,-45.3},{20.35,-42.95},{-6.6,-42.95},{-6.6,-34.6}}
-local leave={{-5.4,-34.6},{-5.4,-42.48},{20.95,-42.48},{20.95,-45.6}}
+-- They come from their cars in front of the market.
+local arrive={{-7.2,-44.6},{-6.6,-42.6},{-6.6,-34.6}}
+local leave={{-5.4,-34.6},{-5.4,-42.6},{-4.8,-44.6}}
 -- Sample i: rows of two, the second one is reached over the middle aisle.
 local rows={-34.2,-32.25,-29.35,-27.4}
 local function show(i)
@@ -201,7 +202,7 @@ local function guests(s,now)
 end
 
 -- Trucks. Rows of time, x, y and heading, the heading always belongs to the cab.
-local PARK={44,-25.5,0} -- between the storage and the flower beds
+local PARK={46.4,-26,0} -- between the storage and the flower beds
 local function line(list,x,y,a) table.insert(list,{x,y,a}) end
 -- Quarter turn from the last point to x, y. first says whether the truck leaves along x or along y.
 local function bend(list,x,y,a)
@@ -215,8 +216,10 @@ local function bend(list,x,y,a)
  end
 end
 -- From the end of the driveway to dock 1. The driveway is straight on all six yards.
+-- START is where the trucks of all yards come into sight, in front of the shortest driveway.
+local START=-62
 local function toDock()
- local list={{24,-72,0}}
+ local list={{24,START,0}}
  line(list,24,-40.7,0) bend(list,17.5,-34.2,WEST)
  return list
 end
@@ -227,17 +230,17 @@ local function backOut()
 end
 local function toRoad()
  local list=backOut()
- line(list,24,-72,0)
+ line(list,24,START,0)
  return list
 end
 local function toPark()
  local list=backOut()
- line(list,24,-43,0) bend(list,29,-38,EAST) line(list,38,-38,EAST) bend(list,44,-32,0) line(list,PARK[1],PARK[2],0)
+ line(list,24,-43,0) bend(list,29,-38,EAST) line(list,40.4,-38,EAST) bend(list,46.4,-32,0) line(list,PARK[1],PARK[2],0)
  return list
 end
 local function fromPark()
  local list={PARK}
- line(list,44,-32,0) bend(list,38,-38,EAST) line(list,29,-38,EAST) bend(list,24,-43,0) line(list,24,-72,0)
+ line(list,46.4,-32,0) bend(list,40.4,-38,EAST) line(list,29,-38,EAST) bend(list,24,-43,0) line(list,24,START,0)
  return list
 end
 local names={Deliver="SupplyDeliver",Fetch="SupplyFetch"}

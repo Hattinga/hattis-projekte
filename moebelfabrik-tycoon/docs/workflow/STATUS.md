@@ -1,4 +1,4 @@
-# Projektstatus · 24.12.2026
+# Projektstatus · 27.12.2026
 
 **WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
 
@@ -37,6 +37,10 @@
 **[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
+
+**[F8](../evidence/F8.md) eingebaut** (Version 442, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy, Fahrten auf den Höfen der anderen fünf Plätze.
+
+**[F7](../evidence/F7.md) eingebaut** (Version 416, noch nicht veröffentlicht). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.
 
 **[F6](../evidence/F6.md) eingebaut** (Version 400, noch nicht veröffentlicht). Ganzes Spiel geprüft und Fehler behoben: Speichern, Fahrzeuge, Geld, Linien, Aufgaben, Oberfläche. Dazu 20 Wegweiser. Test mit zwei Spielern bestanden. Offen: mehr als zwei Spieler, echtes Handy.
 

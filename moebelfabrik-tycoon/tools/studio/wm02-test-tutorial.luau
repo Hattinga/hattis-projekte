@@ -47,6 +47,8 @@ end)
 local function walk(goal,reach,limit)
  local t=os.clock() local path=game:GetService('PathfindingService'):CreatePath({AgentRadius=1.8,AgentCanJump=false})
  pcall(path.ComputeAsync,path,root().Position,goal)
+ -- A station is solid, so the way ends in front of it.
+ if path.Status~=Enum.PathStatus.Success then pcall(path.ComputeAsync,path,root().Position,goal+w[a('Plot')]:GetPivot().ZVector*8) end
  local pts=path.Status==Enum.PathStatus.Success and path:GetWaypoints() or {{Position=goal}}
  for _,q in pts do local s=os.clock() repeat hum():MoveTo(q.Position) task.wait(.05) until ((root().Position-q.Position)*flat).Magnitude<1.6 or ((root().Position-goal)*flat).Magnitude<=reach or os.clock()-s>4 if ((root().Position-goal)*flat).Magnitude<=reach then break end end
  hum():MoveTo(root().Position)
@@ -73,7 +75,7 @@ task.spawn(function()
   elseif h=='hintDrive' or h=='hintPark' then
    if not seated then log('drive hint but not seated') task.wait(1) else
     local dest=a('Destination') local goal=target local rot=q.Chassis.CFrame.Rotation
-    if dest=='Market' or dest=='Dealer' then goal=w[dest]:GetAttribute('Bay2') rot=w[dest]:GetPivot().Rotation else local pv=plot:GetPivot() local lt=pv:PointToObjectSpace(target) goal=target+pv.ZVector*17+Vector3.new(0,1,0) rot=pv.Rotation*CFrame.Angles(0,math.pi/2,0) end
+    if dest=='Market' or dest=='Dealer' then goal=w[dest]:GetAttribute('Bay2') rot=w[dest]:GetPivot().Rotation else local pv=plot:GetPivot() local lt=pv:PointToObjectSpace(target) goal=target+pv.ZVector*28+Vector3.new(0,1,0) rot=pv.Rotation*CFrame.Angles(0,math.pi/2,0) end
     task.wait(2.5)
     local off=q.Chassis.Position.Y
     q:PivotTo(CFrame.new(goal+Vector3.new(0,3,0))*rot) for _,o in q:GetDescendants() do if o:IsA('BasePart') then o.AssemblyLinearVelocity=Vector3.zero end end
