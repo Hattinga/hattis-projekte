@@ -5,6 +5,7 @@ Roblox-Gruppe für alle Spiele von Jonas. Name gewählt am 27.12.2026, die Grupp
 | Datei | Wofür |
 |---|---|
 | [logo-512.png](logo-512.png) | Symbol der Gruppe |
+| [logo-pencil-512.png](logo-pencil-512.png) | zweite Version mit Zimmermannsbleistift im Mund |
 | [logo-1024.png](logo-1024.png) | Symbol in groß, für Discord oder YouTube |
 | [mascot-1024.png](mascot-1024.png) | nur der Axolotl, ohne Hintergrund |
 | [banner-1920x1080.png](banner-1920x1080.png) | Titelbild. Der Inhalt liegt in der Mitte, oben und unten darf Roblox abschneiden |
