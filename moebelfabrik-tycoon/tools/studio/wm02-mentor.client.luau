@@ -443,6 +443,7 @@ local function look(root,hum,plot,own,now)
  return s
 end
 
+local ARROWS={mentorDriveDealer=true,mentorWrongWay=true}
 local prompt
 local seen={mode="off"}
 local nextWave,nextJump=0,0
@@ -513,7 +514,8 @@ local function act(out,root,hum,plot,own,now)
   if seen.mode~="visit" and not talk then last="" stripText.Text="" end
   if not shown or level(foot-root.Position)>30 and speed<4 and now>nextJump then nextJump=now+4 appear(beside(root)) end
  else lead(out,root,plot,own,now) end
- if out.line then
+ -- Without arrows she does not send anybody after them.
+ if out.line and not (attr("ArrowsOff") and ARROWS[out.line]) then
   speak(out.line)
   if shown and not riding and out.emote then
    gesture(out.emote)
@@ -559,6 +561,7 @@ local function tick(now)
 end
 
 local nextFloor=0
+local running=false
 local function step(dt,root)
  local e=ida
  if riding then
@@ -572,7 +575,9 @@ local function step(dt,root)
  local before=foot
  local want
  if way and not hold then
-  local left=pace*dt
+  -- She turns first and then walks, not backwards.
+  local on=(way[index]-foot)*flat
+  local left=pace*dt*(if on.Magnitude>.5 then math.clamp((turn:Dot(on.Unit)+.3)/1.1,.1,1) else 1)
   while way and left>0 do
    local d=(way[index]-foot)*flat
    local n=d.Magnitude
@@ -600,17 +605,19 @@ local function step(dt,root)
  end
  if e.height and gone>.001 then foot=Vector3.new(foot.X,foot.Y+(e.height-foot.Y)*(1-math.exp(-dt*14)),foot.Z) else e.height=nil end
  local v=gone/math.max(dt,.001)
- if v>17 then loop("run",v/19) elseif v>1 then loop("walk",v/14) else loop("idle") end
+ running=v>(if running then 16 else 19)
+ if running then loop("run",v/19) elseif v>1 then loop("walk",v/14) else loop("idle") end
  -- Along the way, to the work or the thing she shows, otherwise to the player.
  if not want then
   local to=if aim and (work or os.clock()<aimEnds) then aim elseif root then root.Position else nil
   local d=to and (to-foot)*flat
-  want=if d and d.Magnitude>.5 then d.Unit else face
+  -- Small steps of the player do not make her follow with the whole body.
+  want=if d and d.Magnitude>.5 and (aim or d.Unit:Dot(face)<.7) then d.Unit else face
  end
  face=want
  local k=1-math.exp(-dt*9)
- turn=turn:Lerp(face,k)
- if turn.Magnitude<.1 then turn=CFrame.Angles(0,.5,0)*face end
+ -- The short way round, never through the middle.
+ turn=CFrame.Angles(0,math.atan2(turn:Cross(face).Y,turn:Dot(face))*k,0)*turn
  turn=(turn*flat).Unit
  local at=foot+up*e.rise
  e.root.CFrame=CFrame.lookAt(at,at+turn)

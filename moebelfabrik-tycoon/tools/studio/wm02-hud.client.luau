@@ -137,7 +137,7 @@ local function pictureOf(id)
  if step=="Max" then return "MaxBadge" elseif step=="Lux" then return "LuxModule" end
  id=id:match("^Chair(%a+)$") or id
  local own=({TableLink="Link",TablePallet="Pallet",PalletIn="WoodPallet",Feed="WoodPallet",PalletOut="TableCarton",
-  PorterJack="JackE",PorterJackB="JackE",PorterJackC="JackE",HallShelfC="HallShelf",WoodRack="PalletRack",HallShelfB="HallShelf",Lift2="Lift",MixOut="MixedPallet",
+  PorterJack="JackE",PorterJackB="JackE",PorterJackC="JackE",HallShelfC="HallShelf",HallMore="HallShelf",HallMoreB="HallShelf",HallMoreC="HallShelf",WoodRack="PalletRack",HallShelfB="HallShelf",Lift2="Lift",MixOut="MixedPallet",
   KBase="Store4",KWalls="Store4",KRoof="Store4",KLights="Store4",KShelf="MarketShelf",KTill="Till",KDesk="Desk",OrderDesk="OrderDesk",DriverTruck="Driver",
   ZBase="Storage",ZWalls="Storage",ZRoof="Storage",ZLights="Storage",ZRack="StorageRack",Store="StorageRack"})[id]
  if own then return own end
@@ -151,10 +151,11 @@ local function pictureOf(id)
  if part and part:sub(-1)=="2" then return "Upgrade" end
  local auto=part
  if auto then return "Auto"..auto end
- return if id=="Saw" then "Starter" elseif id=="Shelf2" then "Shelf" else id
+ return if id=="Saw" then "Starter" elseif id:match("^Shelf%d$") then "Shelf" else id
 end
 
--- Status: money, what the hands and the ATV carry, next step, progress
+-- Status: money, what the hands and the ATV carry, and how far it is to the next new start. No orders what to do next: after
+-- the tutorial everybody plays the way they like.
 local panel=block(gui,"Factory",8,10,340,92,P.white,14)
 local scale=Instance.new("UIScale",panel)
 block(panel,"Chip",5,6,130,38,P.text,10)
@@ -175,12 +176,11 @@ local rackCells,rackX,rackHead=slots("Quad",238,"Quad")
 local rackSum=label(panel,"RackSum",rackX+36,10,38,30,14,P.text,center)
 rackSum.Visible=false
 local goalTile=block(panel,"GoalTile",8,46,30,30,P.tile,8)
-local goalIcon=icon(panel,"GoalIcon",10,48,26)
+local goalIcon=icon(panel,"GoalIcon",10,48,26,"Gem")
 local goal=label(panel,"Goal",43,49,226,22,15,P.text)
-local range=label(panel,"Distance",272,49,58,22,15,P.bad,right)
-local track=block(panel,"Track",12,79,264,5,P.slot,3)
-local fill=block(track,"Fill",0,0,0,5,P.ok,3)
-local count=label(panel,"Built",280,74,50,15,12,P.mute,right)
+local percent=label(panel,"Percent",272,48,58,24,18,P.ok,right)
+local track=block(panel,"Track",12,79,316,6,P.slot,3)
+local fill=block(track,"Fill",0,0,0,6,P.ok,3)
 
 local function fillCells(cells,x,list)
  local index=1
@@ -210,8 +210,11 @@ local recover=block(tools,"Recover",0,0,44,44,P.white,12,"TextButton")
 icon(recover,"Quad",4,3,36,"Quad")
 icon(recover,"Turn",25,24,17,"Recover",P.accent)
 local settings=block(tools,"Language",50,0,44,44,P.white,12,"TextButton")
-icon(settings,"Globe",9,5,26,"Globe",P.text)
-local code=label(settings,"Code",0,30,44,12,10,P.text,center)
+-- Three sliders: music, arrows and language.
+for i,x in {24,12,20} do
+ block(settings,"Line",9,5+i*8,26,3,P.text,1)
+ outline(block(settings,"Knob",x,2+i*8,9,9,P.text,5),P.white,2)
+end
 
 local firm=block(tools,"Company",100,0,44,44,P.white,12,"TextButton")
 local firmMark=block(firm,"Mark",7,10,30,16,P.accent,3)
@@ -267,7 +270,7 @@ local function layout()
  local top=if low() then 4 else 10
  -- While the card is there the panel only shows money and goods, so nothing competes with the task.
  panel.Size=UDim2.fromOffset(340,if card.on then 50 else 92)
- for _,o in {goalTile,goalIcon,goal,range,track,count} do o.Visible=not card.on end
+ for _,o in {goalTile,goalIcon,goal,percent,track} do o.Visible=not card.on end
  local w,h=340*scale.Scale,panel.Size.Y.Offset*scale.Scale
  panel.Position=UDim2.fromOffset(8,top)
  local under=narrow() or card.on and low()
@@ -344,14 +347,14 @@ local function update()
   rackCells[2][1].Visible=false
   rackSum.Text=(attr("Rack") or 0).."/"..most
  else fillCells(rackCells,rackX,attr("RackItems")) end
- goal.Text=goalText()
- paint(goalIcon,pictureOf(attr("GoalIcon") or ""))
- goalIcon.Visible=not card.on
- local built,total=attr("Count") or 0,math.max(1,attr("Total") or 1)
- count.Text=built.." / "..total
- TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(264*built/total,5)}):Play()
+ -- After the last new start only the factory is left to finish.
+ local far=attr("Next")
+ goal.Text=t(if attr("RestartReady")==true then "restartReady" elseif far then "untilRestart" else "factoryBuilt")
+ far=far or math.floor(100*(attr("Count") or 0)/math.max(1,attr("Total") or 1))
+ percent.Text=far.." %"
+ TweenService:Create(fill,TweenInfo.new(.4),{Size=UDim2.fromOffset(316*far/100,6)}):Play()
 end
-for _,key in {"Plot","Money","Count","Total","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
+for _,key in {"Plot","Money","Count","Total","Next","HandItems","RackItems","RackMax","Vehicle","Goal","GoalIcon","Starter","Guide","Company","Run","Gems","RestartReady"} do
  player:GetAttributeChangedSignal("WM"..key):Connect(update)
 end
 gui:GetAttributeChangedSignal("Full"):Connect(update)
@@ -646,12 +649,27 @@ block(compass,"Disc",5,5,42,42,P.tile,21)
 local arrow=icon(compass,"Direction",11,11,30,"Arrow")
 arrow.ImageColor3=P.accent
 local destinationLabel=label(compass,"Destination",54,6,118,21,15,P.text)
-local distanceLabel=label(compass,"Distance",54,27,118,19,14,P.bad)
+local distanceLabel=label(compass,"Distance",54,27,118,19,14,P.text)
 local guidePoint
 local nextGuide=0
+-- Black for a moment while the server clears the yard for a restart.
+do
+ local cover=Instance.new("ScreenGui")
+ cover.Name="WMFade" cover.IgnoreGuiInset=true cover.DisplayOrder=90 cover.ResetOnSpawn=false cover.Enabled=false
+ local black=Instance.new("Frame")
+ black.Size=UDim2.fromScale(1,1) black.BackgroundColor3=Color3.new() black.BackgroundTransparency=1 black.BorderSizePixel=0 black.Parent=cover
+ cover.Parent=player:WaitForChild("PlayerGui")
+ player:GetAttributeChangedSignal("WMFade"):Connect(function()
+  local on=player:GetAttribute("WMFade")==true
+  cover.Enabled=true
+  local tween=game:GetService("TweenService"):Create(black,TweenInfo.new(if on then .28 else .6),{BackgroundTransparency=if on then 0 else 1})
+  tween.Completed:Connect(function(state) if not on and state==Enum.PlaybackState.Completed then cover.Enabled=false end end)
+  tween:Play()
+ end)
+end
 -- The road guide has something to say. While the card is there it says it.
 local onRoad=false
-local function guidance(root,camera,target)
+local function guidance(root,camera,target,dt)
  local hum=root.Parent:FindFirstChildOfClass("Humanoid")
  local seat=hum and hum.SeatPart
  local destination=attr("Destination")
@@ -685,7 +703,7 @@ local function guidance(root,camera,target)
     return
    end
   end
-  guidePoint,metres=route(root.Position,destination,target)
+  guidePoint,metres=route(root.Position,destination,target,math.clamp(seat.AssemblyLinearVelocity.Magnitude*.28*1.6,12,45))
   onRoad=parking or metres>5
   local brake=parking and metres<=22 and seat.AssemblyLinearVelocity.Magnitude>18
   distanceLabel.Text=math.round(metres).." m"..(if brake then " · "..t("brake") else "")
@@ -693,10 +711,13 @@ local function guidance(root,camera,target)
  if guidePoint then
   local d=guidePoint-root.Position
   local forward=camera.CFrame.LookVector
-  arrow.Rotation=math.deg(math.atan2(d.Z*forward.X-d.X*forward.Z,d.X*forward.X+d.Z*forward.Z))
+  local to=math.deg(math.atan2(d.Z*forward.X-d.X*forward.Z,d.X*forward.X+d.Z*forward.Z))
+  -- The short way round, soft, and at once when it was hidden.
+  local off=(to-arrow.Rotation+180)%360-180
+  arrow.Rotation+=if compass.Visible then off*(1-math.exp(-dt*9)) else off
  end
 end
-RunService.PreRender:Connect(function()
+RunService.PreRender:Connect(function(dt)
  local camera=workspace.CurrentCamera
  local target=attr("Target")
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -704,16 +725,14 @@ RunService.PreRender:Connect(function()
   onRoad=false
   compass.Visible=false
   pin.Visible=false
-  range.Text=""
   return
  end
- guidance(root,camera,target)
- compass.Visible=onRoad and not card.on
+ guidance(root,camera,target,dt)
+ compass.Visible=onRoad and not card.on and not attr("ArrowsOff")
  local metres=(target-root.Position).Magnitude*.28
- range.Text=if compass.Visible then "" else math.round(metres).." m"
  local p,inView=camera:WorldToScreenPoint(target+Vector3.yAxis*7)
- -- The arrow of the tutorial shows the same place in the world.
- pin.Visible=not gui:GetAttribute("Arrows") and not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
+ -- Only for the tutorial. Its arrow shows the same place in the world.
+ pin.Visible=card.on and not attr("ArrowsOff") and not gui:GetAttribute("Arrows") and not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
  if pin.Visible then
   pin.Position=UDim2.fromOffset(p.X,p.Y)
   paint(pinIcon,pictureOf(attr("GoalIcon") or ""))
@@ -1011,18 +1030,17 @@ RunService.PreRender:Connect(function()
  rows.value[1].Text=t("value") rows.value[2].Text="$ "..material+work
 end)
 
--- The language comes from the region. This window only opens from the settings.
-picker=block(gui,"Languages",0,0,330,312,P.white,18)
+-- Settings: music, arrows and language. The language comes from the region.
+picker=block(gui,"Settings",0,0,330,366,P.white,18)
 picker.AnchorPoint=Vector2.one*.5
 picker.Position=UDim2.fromScale(.5,.5)
 picker.Visible=false
 picker.Active=true
 table.insert(dialogs,picker)
 local fit=Instance.new("UIScale",picker)
-icon(picker,"Globe",16,13,30,"Globe",P.text)
-local heading=label(picker,"Title",56,13,210,30,21,P.text)
+local heading=label(picker,"Title",20,13,246,30,21,P.text)
 local dismiss=closer(picker,274,9)
-local apply=block(picker,"Confirm",16,252,298,48,P.accent,24,"TextButton")
+local apply=block(picker,"Confirm",16,306,298,48,P.accent,24,"TextButton")
 local applyText=label(apply,"Text",10,8,278,32,18,P.white,center)
 -- Skipping the tutorial costs the remaining bonuses, so it asks first.
 local ask=block(gui,"SkipGuide",0,0,360,176,P.white,18)
@@ -1742,7 +1760,7 @@ local selected=lang
 local choices={}
 local function fitDialogs()
  local size=gui.AbsoluteSize
- fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/312)
+ fit.Scale=math.min(1,(size.X-18)/330,(size.Y-10)/366)
  askScale.Scale=math.min(1,(size.X-18)/360)
  firmScale.Scale=math.min(1,(size.X-18)/392,(size.Y-10)/330)
  redoScale.Scale=math.min(1,(size.X-16)/624,(size.Y-8)/334)
@@ -1755,7 +1773,7 @@ gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()
 local function preview(id)
  selected=id
- heading.Text=L.text(id,"language")
+ heading.Text=L.text(id,"settings")
  applyText.Text=L.text(id,"confirm")
  for other,b in choices do
   b.BackgroundColor3=if other==id then P.white else P.tile
@@ -1763,7 +1781,7 @@ local function preview(id)
  end
 end
 for i,id in L.codes do
- local b=block(picker,id,16+((i-1)%2)*152,56+math.floor((i-1)/2)*48,146,42,P.tile,12,"TextButton")
+ local b=block(picker,id,16+((i-1)%2)*152,110+math.floor((i-1)/2)*48,146,42,P.tile,12,"TextButton")
  outline(b,P.text,3)
  label(b,"Text",8,8,130,26,15,P.text,center).Text=L.names[id]
  choices[id]=b
@@ -1771,7 +1789,6 @@ for i,id in L.codes do
 end
 local function refreshLanguage()
  lang=attr("Language") or L.detect(player.LocaleId)
- code.Text=lang:upper()
  moves.Stow.Text=t("stow")
  moves.Take.Text=t("take")
  shop.Visible=false
@@ -1792,13 +1809,25 @@ settings.Activated:Connect(function()
  picker.Visible=not picker.Visible
 end)
 dismiss.Activated:Connect(function() picker.Visible=false end)
-do -- The free place beside the last language: music on or off. Only on this device, the module WM02Music listens.
- local b=block(picker,"Music",168,200,146,42,P.white,12,"TextButton")
+-- Two switches. They work at once, WM02Music and WM02Guide listen, the server saves them.
+for i,row in {{"music","MusicOff"},{"arrows","ArrowsOff"}} do
+ local b=block(picker,row[2],16+(i-1)*152,54,146,46,P.white,12,"TextButton")
  outline(b,P.hair,1.5)
- local text=label(b,"Text",8,6,130,30,15,P.text,center)
- local function draw() text.Text="♪ "..t("music")..": "..t(if attr("MusicOff") then "musicOff" else "musicOn") end
- b.Activated:Connect(function() player:SetAttribute("WMMusicOff",not attr("MusicOff") or nil) end)
- for _,key in {"MusicOff","Language"} do player:GetAttributeChangedSignal("WM"..key):Connect(function() task.defer(draw) end) end
+ local text=label(b,"Text",12,8,80,30,15,P.text)
+ local rail=block(b,"Rail",96,12,40,22,P.ok,11)
+ local knob=block(rail,"Knob",20,2,18,18,P.white,9)
+ local function draw()
+  local off=attr(row[2])==true
+  text.Text=t(row[1])
+  rail.BackgroundColor3=if off then P.faint else P.ok
+  knob.Position=UDim2.fromOffset(if off then 2 else 20,2)
+ end
+ b.Activated:Connect(function()
+  local off=attr(row[2])~=true
+  player:SetAttribute("WM"..row[2],off or nil)
+  storage:WaitForChild("WMOption"):FireServer(row[1],off)
+ end)
+ for _,key in {row[2],"Language"} do player:GetAttributeChangedSignal("WM"..key):Connect(function() task.defer(draw) end) end
  draw()
 end
 apply.Activated:Connect(function()

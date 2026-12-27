@@ -103,6 +103,7 @@ local function spawnGuest(s,now)
 end
 local function away(s,g,points,now)
  g.state="out" g.slot=nil
+ g.model:SetAttribute("Leaving",true)
  go(s,g,join(points,leave),nil,now)
 end
 local function queue(s,g,counter,points,now)
@@ -301,12 +302,22 @@ local function drive(s,c,corners,seconds)
  -- Slow start, slow end, same speed along the way.
  local length,sum=0,{0}
  for i=2,#list do length+=math.sqrt((list[i][1]-list[i-1][1])^2+(list[i][2]-list[i-1][2])^2) sum[i]=length end
+ -- It rests for a moment where it changes between forwards and backwards.
+ local legs,from={},1
+ local function way(i) local a,b=list[i],list[i+1] return -(b[1]-a[1])*math.sin(a[3])+(b[2]-a[2])*math.cos(a[3]) end
+ for i=2,#list-1 do
+  if way(i-1)*way(i)<-.01 then table.insert(legs,{from,i}) from=i end
+ end
+ table.insert(legs,{from,#list})
  local text={}
  local front,back=0,0
+ local leg=1
  for i,p in list do
-  local u=sum[i]/length
+  while i>legs[leg][2] do leg+=1 end
+  local first,last=sum[legs[leg][1]],sum[legs[leg][2]]
+  local u=(sum[i]-first)/math.max(last-first,.01)
   local t=if u<.5 then math.sqrt(u/2) else 1-math.sqrt((1-u)/2)
-  t=(t+u)*.5
+  t=((t+u)*.5*(last-first)+first)/length
   local dx,dy=-math.sin(p[3])*AXLE,math.cos(p[3])*AXLE
   front=level(s,p[1]+dx,p[2]+dy,front) back=level(s,p[1]-dx,p[2]-dy,back)
   table.insert(text,("%.2f,%.3f,%.3f,%.4f,%.3f,%.4f"):format(t*seconds,p[1],p[2],p[3],(front+back)*.5,math.atan((front-back)/AXLE*.5)))

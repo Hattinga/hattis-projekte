@@ -123,7 +123,10 @@ local function run()
  e.progress.yard={built={Roof=true}} check("roof without walls",M.unpack(e,0)==nil)
  e.progress.yard={built={Nope=true}} check("unknown part",M.unpack(e,0)==nil)
  e.progress.yard={built={Base=1}} check("bad value",not P.load(7,function() return e end).ok)
- e.progress.yard=nil check("old profile without yard",P.load(7,function() return e end).ok)
+ e.progress.yard=nil
+ for i,off in {{music=false},{nope=true},"music",{true}} do e.progress.off=off check("bad switch "..i,not P.load(7,function() return e end).ok) end
+ e.progress.off={music=true,arrows=true} check("switches load",P.load(7,function() return e end).ok) e.progress.off=nil
+ check("old profile without yard",P.load(7,function() return e end).ok)
  e.progress.yard={built={Base=true,Shelf=true}} check("good yard",P.load(7,function() return e end).ok and M.unpack(e,0).count==2)
 end
 local ok,err=xpcall(run,debug.traceback)

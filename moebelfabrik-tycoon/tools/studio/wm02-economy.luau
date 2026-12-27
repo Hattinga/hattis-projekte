@@ -6,7 +6,7 @@ local prices={
  LeftGlass=6,RightGlass=6,FrontGlass=6,BackGlass=6,Trim=8,Safety=5,
  Lights=10,Skylights=12,Fans=9,Gate=15,Posts=10,Plants=8,Lines=5,Shelf=12,
  Sand=25,Assemble=35,Paint=45,Pack=60,
- Shelf2=40,Pickup=180,Van=420,
+ Shelf2=40,Shelf3=80,Shelf4=140,Pickup=180,Van=420,
  ChairSaw=60,ChairSand=70,ChairAssemble=90,ChairPaint=120,ChairPack=150,
  TableSaw=400,TableSand=350,TableAssemble=500,TablePaint=550,TablePack=600,
  TableSaw2=250,TableSand2=250,TableAssemble2=400,TablePaint2=350,TablePack2=300,
@@ -18,6 +18,7 @@ local prices={
  H3Base=2000,H3Left=1000,H3Right=1000,H3Front=1000,H3Back=1000,H3Roof=2200,H3Gate=1000,H3Lights=800,
  SofaSaw=3000,SofaSand=2600,SofaAssemble=3800,SofaPaint=4000,SofaPack=4400,SofaIn=1500,
  VitrineSaw=2400,VitrineSand=2200,VitrineAssemble=3200,VitrinePaint=3400,VitrinePack=3800,VitrineIn=1500,
+ HallMore=600,HallMoreB=1600,HallMoreC=4000,
  HallShelfB=800,HirePorterB=2200,PorterJackB=2800,
  ZBase=2500,ZWalls=3000,ZRoof=2500,ZLights=800,ZRack=2000,Dock1=2500,Dock2=3500,Lift2=5000,Palletizer=6000,
  H4Base=5000,H4Left=2500,H4Right=2500,H4Front=2500,H4Back=2500,H4Roof=5500,H4Gate=2500,H4Lights=2000,
@@ -27,8 +28,10 @@ local prices={
  KBase=6000,KWalls=7500,KRoof=6000,KLights=2000,KShelf=3000,KTill=2500,KDesk=2500,
  HireCashier=6000,HireHandout=6000,HireStocker=8000,OrderDesk=4000,DriverTruck=25000
 }
+-- More room for large orders. Nobody has to buy these: they do not count for the restart.
+M.optional=table.freeze({Shelf3=true,Shelf4=true,HallMore=true,HallMoreB=true,HallMoreC=true})
 -- Purchases that open after a restart, with the run they need.
-local since={PalletIn=1,Truck=1,TableLink=1,Office=1}
+local since={PalletIn=1,Truck=1,TableLink=1,Office=1,HallMore=2,HallMoreB=3,HallMoreC=4}
 for _,id in {"H2Base","H2Left","H2Right","H2Front","H2Back","H2Roof","H2Gate","H2Lights","ClosetIn","HallShelf","HirePorter","PorterJack","WoodRack","Lift","TruckBig","Office2"} do since[id]=2 end
 for _,id in {"H3Base","H3Left","H3Right","H3Front","H3Back","H3Roof","H3Gate","H3Lights","SofaIn","VitrineIn","HallShelfB","HirePorterB","PorterJackB",
  "ZBase","ZWalls","ZRoof","ZLights","ZRack","Dock1","Dock2","Lift2","Palletizer"} do since[id]=3 end
@@ -41,7 +44,7 @@ local needs={
  Gate={"Roof"},Lights={"Roof"},Skylights={"Roof"},Fans={"Roof"},
  Posts={"Yard"},Plants={"Yard"},Lines={"Yard"},Shelf={"Base"},
  Sand={},Assemble={"Sand"},Paint={"Assemble"},Pack={"Paint"},
- Shelf2={"Shelf"},Pickup={"Yard"},Van={"Pickup"},
+ Shelf2={"Shelf"},Shelf3={"Shelf2"},Shelf4={"Shelf3"},HallMore={"HallShelf"},HallMoreB={"HallShelfB"},HallMoreC={"HallShelfC"},Pickup={"Yard"},Van={"Pickup"},
  ChairSaw={"Pack","Base"},ChairSand={"ChairSaw"},ChairAssemble={"ChairSand"},ChairPaint={"ChairAssemble"},ChairPack={"ChairPaint"},
  TableSaw={"Roof"},TableSand={"TableSaw"},TableAssemble={"TableSand"},TablePaint={"TableAssemble"},TablePack={"TablePaint"},
  PalletIn={"TableSaw"},Truck={"Van"},TableLink={"TablePack","ChairPack"},Office={"Roof"},
@@ -180,12 +183,12 @@ end
 M.prices=table.freeze(prices)
 -- total counts the first run, totalOf the run of the owner.
 M.total=0
-for id in M.prices do assert(needs[id]) if not since[id] then M.total+=1 end end
+for id in M.prices do assert(needs[id]) if not since[id] and not M.optional[id] then M.total+=1 end end
 local function open(s,id) return M.legacy(s).run>=(since[id] or 0) end
 M.unlocked=open
 function M.totalOf(s)
  local n=0
- for id in M.prices do if open(s,id) then n+=1 end end
+ for id in M.prices do if open(s,id) and not M.optional[id] then n+=1 end end
  return n
 end
 -- Restart (RB-01): cash, first sales and every purchase of the run. A run without an entry is the last one so far.
@@ -307,7 +310,7 @@ store("Quad","VehicleSlot",{{"Rack","Rack2"}})
 store("Pickup","VehicleSlot",rows("Pickup",3))
 store("Van","VehicleSlot",rows("Van",6))
 store("Truck","VehicleSlot",rows("Truck",12))
-store("Shelf","RawStore",rows("Shelf",16))
+store("Shelf","RawStore",rows("Shelf",32))
 -- Automatic line: infeed, wood pallet, belts and the finished pallet. part is the purchase each belongs to.
 store("Feed","RawStore",{{"Feed1"},{"Feed2"},{"Feed3"},{"Feed4"}})
 store("PalletIn","RawStore",rows("PalletIn",12))
@@ -317,7 +320,7 @@ store("TableLink","Band",{{"TableLink"}})
 -- Second hall. Twelve pairs are one pallet on the big truck and in the pallet rack.
 store("TruckBig","VehicleSlot",rows("TruckBig",36))
 store("WoodRack","RawStore",rows("WoodRack",36))
-store("HallShelf","RawStore",rows("HallShelf",16))
+store("HallShelf","RawStore",rows("HallShelf",32))
 store("ClosetFeed","RawStore",{{"ClosetFeed1"},{"ClosetFeed2"},{"ClosetFeed3"},{"ClosetFeed4"}})
 store("ClosetIn","RawStore",rows("ClosetIn",12))
 store("ClosetOut","FinishedStore",rows("ClosetOut",12))
@@ -325,8 +328,8 @@ store("ClosetBelt","Band",{{"ClosetBelt1"},{"ClosetBelt2"}})
 places.CrewPorter={"Carrier",all}
 -- Third hall and central storage. The gate holds the next carton of the palletizer.
 store("Store","RawStore",rows("Store",144))
-store("HallShelfB","RawStore",rows("HallShelfB",16))
-store("HallShelfC","RawStore",rows("HallShelfC",16))
+store("HallShelfB","RawStore",rows("HallShelfB",32))
+store("HallShelfC","RawStore",rows("HallShelfC",32))
 for _,name in {"Sofa","Vitrine","Bed","Dresser"} do
  local list={}
  for i=1,4 do list[i]={name.."Feed"..i} end
@@ -359,11 +362,21 @@ for _,name in {"Feed","PalletIn","TableBelt","TableLink","ClosetFeed","ClosetIn"
 for _,st in M.stations do if st.auto then inside[st.work]=true inside[st.out]=true end end
 M.vehicles=table.freeze({"Quad","Pickup","Van","Truck","TruckBig"})
 local spots={}
--- Pairs of a place. Rack is the vehicle in use, the second shelf opens after its purchase.
-local first=table.move(slots.Shelf,1,8,1,{})
+-- Pairs of a place. Rack is the vehicle in use. A shelf has units of eight pairs, each opens with its purchase.
+local units={Shelf={"Shelf","Shelf2","Shelf3","Shelf4"},HallShelf={"HallShelf","HallShelf","HallMore","HallMore"},
+ HallShelfB={"HallShelfB","HallShelfB","HallMoreB","HallMoreB"},HallShelfC={"HallShelfC","HallShelfC","HallMoreC","HallMoreC"}}
+local part={}
+for place in units do
+ part[place]={}
+ for n=1,4 do part[place][n]=table.move(slots[place],1,n*8,1,{}) end
+end
 local function room(s,place)
  if place=="Rack" then return slots[s.vehicle or "Quad"] end
- return if place=="Shelf" and not s.built.Shelf2 then first else slots[place]
+ local list=units[place]
+ if not list then return slots[place] end
+ local n=1
+ while n<4 and s.built[list[n+1]] do n+=1 end
+ return part[place][n]
 end
 -- Station a work place belongs to.
 function M.stationOf(slot) return spots[slot] and spots[slot][1] end
@@ -399,7 +412,7 @@ end
 function M.new(owner)
  local p=blank(owner,100)
  assert(State.validate(p))
- return {profile=p,started=false,built={},stock={},due={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},
+ return {profile=p,started=false,built={},stock={},due={},half={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},
   progress={version=1,selectedRecipeId="Hocker01",selectedRecipeVersion=1}}
 end
 -- Places every save has had from the start.
@@ -467,7 +480,7 @@ function M.unpack(data,now)
   end
  end
  local yard=data.progress.yard
- local s={profile=p,started=yard~=nil,built={},stock={},due={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},progress=data.progress}
+ local s={profile=p,started=yard~=nil,built={},stock={},due={},half={},count=0,vehicle="Quad",prices={},auto={},reserved={},waiting={},trips={},progress=data.progress}
  for id in if yard then yard.built else {} do
   local station,n=id:match("^Stock%.(%a+)%.([1-9]%d*)$")
   local kind,level=id:match("^Price%.(%a+)%.([1-5])$")
@@ -487,7 +500,7 @@ function M.unpack(data,now)
   elseif M.switches[id] then s[M.switches[id]]=true
   elseif M.prices[id] and open(s,id) then
    s.built[id]=true
-   s.count+=1
+   if not M.optional[id] then s.count+=1 end
   else return nil end
  end
  local past=data.progress.rebirth
@@ -517,8 +530,8 @@ function M.unpack(data,now)
   end
   local crew=place:match("^Crew(%a+)$")
   if crew and not M.hired(s,crew) then return nil end
-  local shelf=tonumber(place:match("^Shelf(%d+)_"))
-  if shelf and not s.built[if shelf>8 then "Shelf2" else "Shelf"] then return nil end
+  local shelf,pair=place:match("^(%a+)(%d+)_")
+  if units[shelf] and not s.built[units[shelf][(tonumber(pair)-1)//8+1]] then return nil end
   local name=place:match("^%a+")
   if not spot and parts[name] and not s.built[parts[name]] then return nil end
   if woodOnly[name] and M.stage(b)~="Holzpaket" then return nil end
@@ -1154,7 +1167,7 @@ function M.act(s,owner,id,now)
  end
  if due then s.due[due[1]]=due[2] end
  if id=="Starter" then s.started=true end
- if M.prices[id] then s.built[id]=true s.count+=1 end
+ if M.prices[id] then s.built[id]=true if not M.optional[id] then s.count+=1 end end
  return true,id,if payout then payout+extra else nil,bonus
 end
 -- Everything the next run asks for. nil after the last run.
@@ -1169,6 +1182,31 @@ function M.restart(s)
   r.ready=r.ready and done
  end
  return r
+end
+-- How far it is to the next new start, 0 to 100, nil when there is none left. Money counts once everything is built: before that
+-- every purchase would push the number back.
+function M.progress(s)
+ local r=M.restart(s)
+ if not r then return nil end
+ if r.ready then return 100 end
+ local all=math.min(1,s.count/math.max(1,M.totalOf(s)))
+ local done=0
+ for _,g in r.goals do if g.done then done+=1 end end
+ local goals=if #r.goals>0 then done/#r.goals else all
+ local money=if all==1 then math.min(1,s.profile.money/math.max(1,r.money)) else 0
+ return math.min(99,math.floor(80*all+10*goals+10*money+.001))
+end
+-- What the owner has switched off, "music" or "arrows". Saved, and a new start keeps it.
+M.options=table.freeze({music=true,arrows=true})
+function M.setOff(s,what,off)
+ if type(what)~="string" or not M.options[what] or type(off)~="boolean" then return false end
+ local now=s.progress.off or {}
+ if (now[what]==true)==off then return false end
+ now=table.clone(now)
+ now[what]=off or nil
+ s.progress.off=if next(now) then now else nil
+ s.profile.revision+=1
+ return true
 end
 -- run is the run the owner saw when asking. A repeated or late request finds another one and changes nothing.
 -- Reset and gems are one change of the session and are saved in one write.
@@ -1200,7 +1238,7 @@ function M.rebirth(s,owner,run)
   shop.extra=nil
   s.progress.shop=shop
  end
- s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad"
+ s.started=false s.built={} s.stock={} s.due={} s.half={} s.count=0 s.vehicle="Quad"
  for _,L in M.lines do s[L.off]=nil end
  s.prices={} s.auto={} s.reserved={} s.waiting={} s.trips={} s.visitor=nil s.offer=nil
  return true

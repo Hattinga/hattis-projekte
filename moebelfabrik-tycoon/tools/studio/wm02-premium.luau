@@ -3,8 +3,8 @@
 -- the window asks Roblox for them.
 local run=game:GetService("RunService")
 local P={}
-P.passes=table.freeze({Double=0})
-P.products=table.freeze({BigOrder=0,MoneySmall=0,MoneyMedium=0,MoneyLarge=0})
+P.passes=table.freeze({Double=2133953455})
+P.products=table.freeze({BigOrder=3753535559,MoneySmall=3753535848,MoneyMedium=3753535851,MoneyLarge=3753536050})
 P.order=table.freeze({"Double","BigOrder","MoneySmall","MoneyMedium","MoneyLarge"})
 -- Studio only: with the attribute WMTestPremium everything can be tried without real products. No Robux are involved.
 function P.testing() return run:IsStudio() and workspace:GetAttribute("WMTestPremium")==true end

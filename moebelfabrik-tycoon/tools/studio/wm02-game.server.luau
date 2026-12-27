@@ -55,6 +55,7 @@ local line=V.line
 for _,id in M.chairs do markers[id]={line[id].x,line[id].y-2.4} end
 for _,id in M.all do markers["Hire"..id]={line[id].x+.9,line[id].y+2.1} end
 markers.Shelf2={-36.4,.5}
+markers.Shelf3={-37.2,-3.5} markers.Shelf4={-37.2,-3.5}
 for _,id in {"Pickup","Van"} do markers[id]={V.park[id][1],-31.5} end
 -- Automatic line (R1-01): pads in the aisle between the hiring pads of the chair line. The upgrade uses the same pad.
 for i,id in M.auto do
@@ -67,15 +68,15 @@ markers.TableLink={-15.7,0}
 markers.Office={-10.4,1.9}
 -- Second hall (R2-01). The line in there stands where the table line stands, moved by V.lines.
 for id,at in {H2Base={20,17.8},H2Left={7,24},H2Right={33,24},H2Front={26,21.5},H2Back={20,36.9},H2Roof={20,27},H2Gate={15.6,21.5},H2Lights={20,23.5},
- ClosetIn={40.4,30.1},HallShelf={6.4,26},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={38.85,23.5},Lift={38.75,25.2},TruckBig={37.9,29.3},Office2={-10.4,1.9}} do markers[id]=at end
+ ClosetIn={40.4,30.1},HallShelf={6.4,26},HallMore={6.4,29.6},HirePorter={7.6,28},PorterJack={7.6,28},WoodRack={38.85,23.5},Lift={38.75,25.2},TruckBig={37.9,29.3},Office2={-10.4,1.9}} do markers[id]=at end
 -- Third hall, central storage and docks (R3-01).
 for id,at in {H3Base={-23,17.8},H3Left={-36,24},H3Right={-10,24},H3Front={-17,21.5},H3Back={-23,36.9},H3Roof={-23,27},H3Gate={-28.25,20.6},H3Lights={-23.75,20.6},
- SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,26},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
+ SofaIn={-2.6,30.1},VitrineIn={-2.6,21.3},HallShelfB={-36.6,26},HallMoreB={-36.6,29.6},HirePorterB={-35.6,28.4},PorterJackB={-35.6,28.4},Palletizer={-2.2,33.5},
  ZBase={20,-15},ZWalls={18,-20.5},ZRoof={24,-20.5},ZLights={30,-20.5},ZRack={24,-20.5},Dock1={17.5,-29.6},Dock2={30.5,-29.6},Lift2={17.5,-20.5}} do markers[id]=at end
 -- Fourth hall (R4-01): the third one moved by V.hall4.
-for from,to in {SofaIn="BedIn",VitrineIn="DresserIn",HallShelfB="HallShelfC",HirePorterB="HirePorterC",PorterJackB="PorterJackC"} do markers[to]=markers[from] end
+for from,to in {SofaIn="BedIn",VitrineIn="DresserIn",HallShelfB="HallShelfC",HallMoreB="HallMoreC",HirePorterB="HirePorterC",PorterJackB="PorterJackC"} do markers[to]=markers[from] end
 for _,part in {"Base","Left","Right","Front","Back","Roof","Gate","Lights"} do markers["H4"..part]=markers["H3"..part] end
-for _,id in {"BedIn","DresserIn","HallShelfC","HirePorterC","PorterJackC","H4Base","H4Left","H4Right","H4Front","H4Back","H4Roof","H4Gate","H4Lights"} do
+for _,id in {"BedIn","DresserIn","HallShelfC","HallMoreC","HirePorterC","PorterJackC","H4Base","H4Left","H4Right","H4Front","H4Back","H4Roof","H4Gate","H4Lights"} do
  markers[id]={markers[id][1]+V.hall4[1],markers[id][2]+V.hall4[2]}
 end
 for list,y in {[M.closet]=29.7,[M.sofa]=29.3,[M.vitrine]=20.6,[M.bed]=29.3+V.hall4[2],[M.dresser]=20.6+V.hall4[2]} do
@@ -125,6 +126,10 @@ for _,id in M.chairs do
 end
 solids.Shelf2={table.clone(solids.Shelf[1])}
 solids.Shelf2[1][2]+=V.SHELF2
+for i=3,4 do
+ solids["Shelf"..i]={table.clone(solids.Shelf[1])}
+ solids["Shelf"..i][1][2]+=V.shelfUnit("Shelf",i)
+end
 -- Automatic line, from the collision boxes in assets/opus/auto/manifest.json.
 for i,id in M.auto do
  local x=-12.5-4.5*(i-1)
@@ -195,6 +200,9 @@ end
 solids.Statue=moved("Statue",V.moved.Statue[1],V.moved.Statue[2])
 for _,part in {"Base","Left","Back","Roof","Gate"} do solids["H3"..part]=moved("H2"..part,V.halls,0) end
 solids.HallShelfB=moved("HallShelf",V.halls,0)
+solids.HallMore=moved("HallShelf",0,2*V.SHELF2)
+solids.HallMoreB=moved("HallMore",V.halls,0)
+solids.HallMoreC=moved("HallMore",0,V.hall4[2])
 for _,part in {"Base","Left","Right","Front","Back","Roof","Gate"} do solids["H4"..part]=moved("H3"..part,V.hall4[1],V.hall4[2]) end
 solids.HallShelfC=moved("HallShelf",0,V.hall4[2])
 for _,L in M.lines do
@@ -400,6 +408,8 @@ local function setupGate(s,group)
   if player~=s.player or not near(player,pr) then return end
   pr.Enabled=false
   local direction=if alpha==1 then -1 else 1
+  -- Nobody runs against a gate that is already going up.
+  if direction>0 then hull.CanCollide=false hull.CanQuery=false end
   repeat
    if direction<0 and blocked() then
     direction=1
@@ -407,7 +417,7 @@ local function setupGate(s,group)
    end
    alpha=math.clamp(alpha+direction*run.Heartbeat:Wait()/1.75,0,1)
    if not group.Parent then return end
-   pose(alpha)
+   pose(alpha*alpha*(3-2*alpha))
   until alpha==0 or alpha==1
   if alpha==0 and blocked() then alpha=1 end
   finish()
@@ -551,10 +561,10 @@ function construct(s,id)
   end
  else
   local at=line[id]
-  local shift=if at and at.base then CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28) elseif id=="Shelf2" then CFrame.new(0,0,-V.SHELF2/.28)
+  local shift=if at and at.base then CFrame.new(V.shift[1]/.28,0,-V.shift[2]/.28) elseif id:match("^Shelf%d$") then CFrame.new(0,0,-V.shelfUnit("Shelf",tonumber(id:sub(6)))/.28)
    elseif V.moved[id] then CFrame.new(V.moved[id][1]/.28,0,-V.moved[id][2]/.28) else CFrame.identity
   for _,o in kit:GetDescendants() do
-   if o:IsA("MeshPart") and (o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id=="Shelf2" then "Shelf" else id).."_") or V.extra[id] and o.Name:match("^"..V.extra[id].."_")) then
+   if o:IsA("MeshPart") and (o.Name:match(if art[id] then "^"..art[id].."%a*_" elseif at then "^"..at.art.."%a*_" else "^"..(if id:match("^Shelf%d$") then "Shelf" else id).."_") or V.extra[id] and o.Name:match("^"..V.extra[id].."_")) then
     local mesh=o:Clone()
     mesh.CFrame=(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*CFrame.new(dx/.28,0,-dy/.28)*shift*o.CFrame
     mesh.Parent=group
@@ -646,7 +656,7 @@ local function showButton(s,id,anchor,enabled)
  local root=c and c:FindFirstChild("HumanoidRootPart")
  if root and over(root.Position,anchor.Position) then s.block=anchor.Position end
  local color=if id=="Starter" then "10B673" elseif outside[id] then "9750E8"
-  elseif solids[id] and id~="Safety" and id~="Shelf2" and not line[id] and (not art[id] or id:match("^H[34]") or id:match("^K")) then "187AF4" else "F28B19"
+  elseif solids[id] and id~="Safety" and not id:match("^Shelf%d$") and not line[id] and (not art[id] or id:match("^H[34]") or id:match("^K")) then "187AF4" else "F28B19"
  pad=Instance.new("Model")
  pad.Name="Disc"
  local cf=padAt(s.plot,id,.01)
@@ -994,6 +1004,7 @@ local function sync(s)
  p:SetAttribute("WMMoney",profile.money)
  p:SetAttribute("WMTotal",M.totalOf(s.data))
  p:SetAttribute("WMCount",s.data.count)
+ p:SetAttribute("WMNext",M.progress(s.data))
  p:SetAttribute("WMStarter",s.data.started)
  local guide=s.data.progress.guide
  local left=0
@@ -1073,8 +1084,8 @@ local function hold(s)
  local hit=workspace:Raycast(spot.Position,Vector3.new(0,-10,0),ray)
  local floor=if hit then hit.Position.Y else pos(s.plot,x,y,0).Y
  root.Anchored=true
- root.CFrame=spot-Vector3.yAxis*(spot.Y-floor-hum.HipHeight-root.Size.Y*.5)
  s.held=root
+ game:GetService("TweenService"):Create(root,TweenInfo.new(.2,Enum.EasingStyle.Quad),{CFrame=spot-Vector3.yAxis*(spot.Y-floor-hum.HipHeight-root.Size.Y*.5)}):Play()
 end
 local function release(s)
  if s.held then s.held.Anchored=false s.held=nil end
@@ -1216,6 +1227,17 @@ language.OnServerEvent:Connect(function(p,code)
  p:SetAttribute("WMLanguageConfirmed",true)
 end)
 language.Parent=game.ReplicatedStorage
+local function options(p,s)
+ local off=s.data.progress.off or {}
+ p:SetAttribute("WMMusicOff",off.music) p:SetAttribute("WMArrowsOff",off.arrows)
+end
+local optionRemote=Instance.new("RemoteEvent")
+optionRemote.Name="WMOption"
+optionRemote.OnServerEvent:Connect(function(p,what,off)
+ local s=sessions[p]
+ if s then M.setOff(s.data,what,off) options(p,s) end
+end)
+optionRemote.Parent=game.ReplicatedStorage
 local guideRemote=Instance.new("RemoteEvent")
 guideRemote.Name="WMSkipGuide"
 guideRemote.OnServerEvent:Connect(function(p)
@@ -1276,6 +1298,11 @@ restartRemote.OnServerEvent:Connect(function(p,what,a,b)
  local c=p.Character
  local hum=c and c:FindFirstChildOfClass("Humanoid")
  if hum then hum.Sit=false end
+ -- The HUD goes black for the change.
+ p:SetAttribute("WMFade",true)
+ task.delay(1.1,function() p:SetAttribute("WMFade",nil) end)
+ task.wait(.35)
+ if sessions[p]~=s then return end
  clearPlot(s)
  s.transfer+=1
  sync(s)
@@ -1342,6 +1369,7 @@ local function join(p)
  sessions[p]=s
  shopWith.join(s)
  p:SetAttribute("WMLanguage",tongue)
+ options(p,s)
  -- Without a saved language the HUD confirms this one as soon as the loading screen is gone.
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)
  local function spawnAtPlot(c)
@@ -1750,7 +1778,7 @@ recover.OnServerEvent:Connect(function(p)
  end
  if not best then say(p,"noRoad") return end
  s.nextRecovery=time()+15 s.recovered=true
- V.put(s.rig,best*CFrame.new(0,.62+(s.rig:GetAttribute("Height") or 1.785714),0))
+ V.put(s.rig,best*CFrame.new(0,V.ASPHALT/.28+(s.rig:GetAttribute("Height") or 1.785714),0))
  V.display(s,true)
  say(p,"rescued")
 end)

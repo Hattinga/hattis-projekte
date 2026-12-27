@@ -9,6 +9,18 @@ return function(M,h)
  local LINK={belt=5,own=4.4,crew=3}
  local WOOD="Holzpaket"
  M.PALLETS=10
+ -- Share of the working time after which a package looks finished, below the tool of the machine (op01-machine.luau).
+ M.SWAP=table.freeze({Saw=.76,Sand=.84,Assemble=.48,Paint=.5,Pack=.3})
+ -- Seconds until a package has slid into a machine: the wood comes from the infeed outside.
+ function M.slideTime(s,id) return math.clamp(if id:find("Saw$") then 2.8 else 1.1,.9,M.seconds(s,id)*.4) end
+ -- True for a package in a machine that already looks finished.
+ function M.halfDone(s,id,now)
+  local st=M.stations[id]
+  local due=s.due[st.work]
+  if not due then return false end
+  local span,slide=M.seconds(s,id),M.slideTime(s,id)
+  return now>=due-span+slide+(span-slide-.15)*M.SWAP[id:match("^%u%l+(%u%l+)$")]
+ end
  -- name starts the action ids, off is the switch in the session, saved its name in the profile.
  M.lines=table.freeze({
   {name="",ids=M.auto,feed="Feed",inn="PalletIn",out="PalletOut",belt="TableBelt",pallet="TablePallet",off="off",saved="Line.Off",link=true},
@@ -142,7 +154,7 @@ return function(M,h)
    end
   end
   for i=1,3 do
-   local b=at(cur.profile,L.feed..i+1)
+   local b=ready(L.feed..i+1)
    if b and not at(cur.profile,L.feed..i) then move(b,L.feed..i,1) end
   end
   if not at(cur.profile,L.feed.."4") and not empty(cur,L.inn) then
@@ -221,7 +233,14 @@ return function(M,h)
  end
  function M.line(s,now)
   local moved=false
-  for _,L in M.lines do moved=run(s,L,now) or moved end
+  for _,L in M.lines do
+   moved=run(s,L,now) or moved
+   if not s.built[L.last] then continue end
+   for _,id in L.ids do
+    local half=M.halfDone(s,id,now)
+    if half~=(s.half[id]==true) then s.half[id]=half moved=true end
+   end
+  end
   return mix(s,now) or moved
  end
  -- Run, Blocked, NeedSupply, NeedWood, Idle, Off, or Incomplete while machines are missing.

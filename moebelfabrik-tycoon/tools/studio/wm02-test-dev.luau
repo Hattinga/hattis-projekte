@@ -46,6 +46,7 @@ local function run()
   return assert(M.unpack(r.data,0),"unpack")
  end
  local function count(t) local n=0 for _ in t do n+=1 end return n end
+ local function extras(d) local n=0 for id in M.optional do if d.built[id] then n+=1 end end return n end
  -- After every cheat: loads again with the same money, buildings, stock and goods, and the revision went up.
  local function cheat(d,name,...)
   local revision=d.profile.revision
@@ -53,7 +54,7 @@ local function run()
   assert(result,name.." "..tostring(why))
   assert(d.profile.revision>revision,name.." revision")
   local new=reload(d)
-  assert(new.profile.money==d.profile.money and count(new.built)==count(d.built) and new.count==d.count and d.count==count(d.built),name.." built")
+  assert(new.profile.money==d.profile.money and count(new.built)==count(d.built) and new.count==d.count and d.count==count(d.built)-extras(d),name.." built")
   assert(count(new.stock)==count(d.stock) and count(new.profile.batches)==count(d.profile.batches) and M.legacy(new).run==M.legacy(d).run,name.." goods")
   return result
  end
@@ -76,7 +77,9 @@ local function run()
  check("starter kit first",first.built[1]=="Starter" and d.started and d.progress.guide==1)
  local n=0
  while R.apply(d,"Next",0) do n+=1 reload(d) assert(n<200) end
- check("all pads of the run, money and office untouched",n==M.totalOf(d) and d.count==n and d.profile.money==100 and d.progress.stats==nil)
+ -- The extra shelves can be bought as well, a run does not need them.
+ local extra=0 for id in M.optional do if d.built[id] then extra+=1 end end
+ check("all pads of the run, money and office untouched",n-extra==M.totalOf(d) and extra==2 and d.count==n-extra and d.profile.money==100 and d.progress.stats==nil)
  refused(d,"AllBuilt","Next")
  -- Every stage, from an empty site and one after the other.
  local chain=M.new(7)
@@ -88,7 +91,7 @@ local function run()
    for _,id in r.built do assert(not seen[id]) seen[id]=true end
   end
  end
- check("every stage is complete",chain.count==count(M.prices))
+ check("every stage is complete",chain.count==count(M.prices)-count(M.optional))
  local high=M.new(7) cheat(high,"Run",5) cheat(high,"Build",0)
  check("lower stage in a high run builds only that stage",M.legacy(high).run==5 and high.count==M.total and not high.built.H2Base)
  d=M.new(7) cheat(d,"Vehicles")
@@ -229,7 +232,8 @@ local function run()
  for _=1,10 do made.call(owner,"Money",1e3) end
  check("too fast counts once",#made.sent==sent+1 and s.data.profile.money==1100)
  local r=call(owner,"Build",0)
- check("builds in the world",r.good and #w.built==M.total+1 and s.transfer==2 and #w.players==2 and encode(gs.data)==before)
+ -- The starter kit and the two extra shelves of the first hall come on top.
+ check("builds in the world",r.good and #w.built==M.total+3 and s.transfer==2 and #w.players==2 and encode(gs.data)==before)
  call(owner,"Run",1) r=call(owner,"Run",0) check("clears the world",w.cleared==1 and r.run==0)
  w.Ranks.write(owner,{}) w.Ranks.write(guest,{})
  check("the creator is never ranked, others are",#w.ranks==1 and w.ranks[1]==GUEST)

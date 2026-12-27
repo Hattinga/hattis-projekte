@@ -1,5 +1,5 @@
 -- Music, LocalScript StarterPlayerScripts.WM02Music. One quiet track at a time: the opening while the game loads, a calm one on
--- foot and a livelier one behind the wheel. Own work made with SYNTRA (assets/audio/music). WMMusicOff on the player turns it off.
+-- foot and a livelier one behind the wheel. Own work made with SYNTRA (assets/audio/music). WMMusicOff on the player turns it off, the server saves it.
 local tracks={menu={id=85535876187565,volume=.3},day={id=95251767952604,volume=.2},drive={id=102477758132702,volume=.24}}
 local FADE,HOLD=2.5,4 -- seconds: change of the track, time a new place has to last
 local player=game:GetService("Players").LocalPlayer

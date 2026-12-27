@@ -1,4 +1,5 @@
--- X-08: look of the walk-on pads and the arrows that lead a new player. The server decides purchases and goals, this only draws.
+-- X-08: look of the walk-on pads and the arrows. In the tutorial they lead from step to step, afterwards they only show every
+-- green pad the player can pay. The server decides purchases and goals, this only draws.
 if game.PlaceId~=79033653140107 then return end
 if workspace:GetAttribute("WM02Active")~=true then return end
 local run=game:GetService("RunService")
@@ -186,18 +187,28 @@ end
 local COUNT=9
 local bars,frames={},{}
 -- Neon washes out on the light yard, so the colour is a deep orange.
-for i=1,COUNT*2 do bars[i]=part("Chevron",Vector3.new(.7,.1,2.2),hex("FF6A00")) frames[i]=HIDDEN end
-local shaft=part("Arrow",Vector3.one,AMBER)
-local tipL,tipR=Instance.new("WedgePart"),Instance.new("WedgePart")
-for _,p in {tipL,tipR} do
- p.Name="Arrow" p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false p.CastShadow=false
- p.Material=Enum.Material.Neon p.Color=AMBER p.Parent=folder
+local ORANGE=hex("FF6A00")
+for i=1,COUNT*2 do bars[i]=part("Chevron",Vector3.new(.7,.1,2.2),ORANGE) frames[i]=HIDDEN end
+local function newArrow(color,parent)
+ local a={size=0,shaft=part("Arrow",Vector3.one,color),tipL=Instance.new("WedgePart"),tipR=Instance.new("WedgePart")}
+ for _,p in {a.tipL,a.tipR} do
+  p.Name="Arrow" p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false p.CastShadow=false
+  p.Material=Enum.Material.Neon p.Color=color
+ end
+ for _,p in {a.shaft,a.tipL,a.tipR} do p.CFrame=HIDDEN p.Parent=parent end
+ return a
 end
 local zone=part("Zone",Vector3.new(1,.1,1),GREEN)
 local big=Instance.new("Model")
 big.Name="Target"
-for _,p in {shaft,tipL,tipR} do p.CFrame=HIDDEN p.Parent=big end
 big.Parent=folder
+local main=newArrow(AMBER,big)
+-- One green arrow for each of the closest pads that can be paid.
+local MOST=8
+local marks=Instance.new("Model")
+marks.Name="Pads" marks.Parent=folder
+local padArrows={}
+for i=1,MOST do padArrows[i]=newArrow(GREEN,marks) end
 zone.CFrame=HIDDEN zone.Transparency=.72
 local function outline(name,transparency)
  local h=Instance.new("Highlight")
@@ -211,6 +222,8 @@ local far=outline("ArrowLight",.35)
 far.Adornee=big
 local mark=outline("ThingLight",.8)
 mark.DepthMode=Enum.HighlightDepthMode.Occluded
+local near=outline("PadLight",.35)
+near.FillColor=GREEN near.Adornee=marks
 
 local look=RaycastParams.new()
 look.FilterType=Enum.RaycastFilterType.Exclude
@@ -223,7 +236,6 @@ end
 -- What to do right now, derived from the goal of the server and where the player and the vehicle are.
 local PAD={getKit=true,buildNext=true,restartReady=true}
 local TASK={Saw="hintSaw",Sand="hintSand",Assemble="hintAssemble",Paint="hintPaint",Pack="hintPack"}
-local REST={working=true,tripway=true,liftWorks=true,autoEnough=true}
 -- What a station takes, for goods that are on the vehicle and not in the hands.
 local TAKES={{"Assemble$","Schrauben"},{"Paint$","Lack"},{"Pack$","Verpackung"},{"Pallet$","Leerpalette"}}
 -- How far the vehicle may stand from a station, a little less than operate() of WM02Game allows.
@@ -464,26 +476,71 @@ local function drawWay(here,driving,hide)
  if on or drawn then workspace:BulkMoveTo(bars,frames,Enum.BulkMoveMode.FireCFrameChanged) end
  drawn=on
 end
-local size=0
-local function drawArrow(step,here,camera)
- local dist=(step.at-here).Magnitude
+local function drawArrow(a,step,camera,phase)
  local top=step.at+Vector3.yAxis*(step.high or 3.5)
  local eye=(camera.CFrame.Position-top)
  local k=math.floor(math.clamp(eye.Magnitude/42,.8,7)*4)/4
- if k~=size then
-  size=k
-  shaft.Size=Vector3.new(.9,2,1.1)*k
-  tipL.Size=Vector3.new(.9,1.7,1.5)*k tipR.Size=tipL.Size
+ if k~=a.size then
+  a.size=k
+  a.shaft.Size=Vector3.new(.9,2,1.1)*k
+  a.tipL.Size=Vector3.new(.9,1.7,1.5)*k a.tipR.Size=a.tipL.Size
  end
- local bounce=math.abs(math.sin(os.clock()*3.4))*1.1*k
+ local bounce=math.abs(math.sin(os.clock()*3.4+(phase or 0)))*1.1*k
  local face=eye*flat
  local cf=CFrame.new(top+Vector3.yAxis*(bounce+.85*k))*(if face.Magnitude>.1 then CFrame.lookAt(Vector3.zero,face).Rotation*CFrame.Angles(0,math.pi/2,0) else CFrame.identity)
- tipL.CFrame=cf*CFrame.new(0,0,-.75*k)*CFrame.Angles(0,0,math.pi)
- tipR.CFrame=cf*CFrame.new(0,0,.75*k)*CFrame.Angles(0,math.pi,0)*CFrame.Angles(0,0,math.pi)
- shaft.CFrame=cf*CFrame.new(0,1.85*k,0)
- return dist
+ a.tipL.CFrame=cf*CFrame.new(0,0,-.75*k)*CFrame.Angles(0,0,math.pi)
+ a.tipR.CFrame=cf*CFrame.new(0,0,.75*k)*CFrame.Angles(0,math.pi,0)*CFrame.Angles(0,0,math.pi)
+ a.shaft.CFrame=cf*CFrame.new(0,1.85*k,0)
+ a.shown=true
 end
-local function hideArrow() for _,p in {shaft,tipL,tipR} do p.CFrame=HIDDEN end end
+local function hideArrow(a)
+ if not a.shown then return end
+ a.shown=false
+ for _,p in {a.shaft,a.tipL,a.tipR} do p.CFrame=HIDDEN end
+end
+-- After the tutorial: the closest pads that can be paid, an arrow above each one and around the feet a small one towards it.
+local spots={}
+local function findSpots(at)
+ table.clear(spots)
+ for pad,e in pads do
+  if e.open and e.ready and pad.Parent then table.insert(spots,{at=pad.Position,high=6,far=level(pad.Position-at)}) end
+ end
+ table.sort(spots,function(a,b) return a.far<b.far end)
+ for i=#spots,MOST+1,-1 do spots[i]=nil end
+end
+local RING=5.4
+local function drawRing(root,hum)
+ local on=root~=nil and #spots>0 and not hum.SeatPart
+ local used={}
+ if on then
+  local here=root.Position
+  local ground=here.Y-root.Size.Y*.5-hum.HipHeight+.2
+  local radius=RING+.35*math.sin(os.clock()*4)
+  for _,s in spots do
+   local d=(s.at-here)*flat
+   if d.Magnitude<RING*2 then continue end
+   local dir=d.Unit
+   -- Only a hint for the three nearest directions, the arrows above the pads show all of them.
+   local free=#used<3
+   for _,u in used do if u:Dot(dir)>.6 then free=false end end
+   if not free then continue end
+   table.insert(used,dir)
+   local p=Vector3.new(here.X,ground,here.Z)+dir*radius
+   local cf=CFrame.lookAt(p,p+dir)
+   local i=#used
+   frames[i*2-1]=cf*CFrame.new(-.33,0,.32)*CFrame.Angles(0,-math.pi/4,0)
+   frames[i*2]=cf*CFrame.new(.33,0,.32)*CFrame.Angles(0,math.pi/4,0)
+   if dim[i]~=0 then dim[i]=0 bars[i*2-1].Transparency=0 bars[i*2].Transparency=0 end
+  end
+  if wide~=.8 then wide=.8 for _,b in bars do b.Size=Vector3.new(.32,.08,1.18) end end
+ end
+ if #used==0 and not drawn then return end
+ for i=#used*2+1,COUNT*2 do frames[i]=HIDDEN end
+ workspace:BulkMoveTo(bars,frames,Enum.BulkMoveMode.FireCFrameChanged)
+ drawn=#used>0
+end
+local tint
+local function colour(c) if tint~=c then tint=c for _,b in bars do b.Color=c end end end
 
 -- Pop-up in the middle for every sale of the tutorial.
 local pop=Instance.new("ScreenGui")
@@ -528,32 +585,24 @@ player:GetAttributeChangedSignal("WMGuide"):Connect(function()
  if shows==current then pop.Enabled=false end
 end)
 
--- After the tutorial the arrows only help when nothing has happened for a while.
-local PATIENCE=20
-local changed,closest,helping=os.clock(),nil,false
-local function progress() changed=os.clock() closest=nil helping=false end
-for _,key in {"Goal","GoalIcon","Destination","Guide","Count","HandItems","RackItems"} do player:GetAttributeChangedSignal("WM"..key):Connect(progress) end
 local step,nextLook=nil,0
 local function think(root,hum)
  local guide=attr("Guide")
  local teaching=attr("Starter")==false or guide~=nil and guide>=1 and guide<=5
- step=resolve(root,hum)
- hud:SetAttribute("Hint",if teaching and step then step.hint else nil)
- hud:SetAttribute("HintIcon",if teaching and step then step.icon else nil)
- hud:SetAttribute("HintAt",if teaching and step then step.at else nil)
- if step and not teaching then
-  if REST[attr("Goal")] then progress() end
-  -- Somebody on the way needs no help. Once the arrows are there they stay until the goal is reached.
-  local dist=level(step.at-root.Position)
-  if not helping and (not closest or dist<closest-12) then closest=dist changed=os.clock() end
-  helping=os.clock()-changed>PATIENCE
-  if not helping then step=nil end
- end
+ step=if teaching then resolve(root,hum) else nil
+ hud:SetAttribute("Hint",if step then step.hint else nil)
+ hud:SetAttribute("HintIcon",if step then step.icon else nil)
+ hud:SetAttribute("HintAt",if step then step.at else nil)
+ -- Switched off in the settings. The card of the tutorial stays.
+ local off=attr("ArrowsOff")==true
+ if off then step=nil end
+ if teaching or off then table.clear(spots) else findSpots(root.Position) end
+ near.Enabled=#spots>0
  hud:SetAttribute("Arrows",step~=nil or nil)
  mark.Adornee=step and step.thing or nil
  mark.Enabled=mark.Adornee~=nil
  far.Enabled=step~=nil
- if not step then clearWay() hideArrow() zone.CFrame=HIDDEN return end
+ if not step then clearWay() hideArrow(main) zone.CFrame=HIDDEN return end
  look.FilterDescendantsInstances={player.Character,folder,(business())}
  if step.still then clearWay() else findWay(root,step) end
  if step.bay then
@@ -572,14 +621,23 @@ run.PreRender:Connect(function(dt)
  local camera=workspace.CurrentCamera
  -- Nothing to show during the opening flight either.
  if not root or not camera or attr("Flight") then
-  if step then step=nil clearWay() hideArrow() drawWay(Vector3.zero,false,true) far.Enabled=false mark.Enabled=false zone.CFrame=HIDDEN end
+  if step then step=nil clearWay() hideArrow(main) drawWay(Vector3.zero,false,true) far.Enabled=false mark.Enabled=false zone.CFrame=HIDDEN end
+  if #spots>0 or near.Enabled then table.clear(spots) near.Enabled=false drawRing() for _,o in padArrows do hideArrow(o) end end
   return
  end
  if os.clock()>=nextLook then nextLook=os.clock()+.2 think(root,hum) end
- drawWay(root.Position,step~=nil and step.drive==true,step==nil)
- if step then
-  drawArrow(step,root.Position,camera)
+ for i,o in padArrows do
+  local s=spots[i]
   -- On the pad itself the disc says enough.
-  if step.pad and level(step.at-root.Position)<DISC then hideArrow() end
+  if s and level(s.at-root.Position)>=DISC then drawArrow(o,s,camera,i) else hideArrow(o) end
+ end
+ if step then
+  colour(ORANGE)
+  drawWay(root.Position,step.drive==true,false)
+  drawArrow(main,step,camera)
+  if step.pad and level(step.at-root.Position)<DISC then hideArrow(main) end
+ else
+  colour(GREEN)
+  drawRing(root,hum)
  end
 end)

@@ -3,6 +3,10 @@ local L={}
 L.codes=table.freeze({"en","de","es","fr","pt","it","pl"})
 L.names=table.freeze({en="English",de="Deutsch",es="Español",fr="Français",pt="Português (BR)",it="Italiano",pl="Polski"})
 local rows={
+ settings={"Settings","Einstellungen","Ajustes","Réglages","Configurações","Impostazioni","Ustawienia"},
+ arrows={"Arrows","Pfeile","Flechas","Flèches","Setas","Frecce","Strzałki"},
+ untilRestart={"Until the new start","Bis zum Neustart","Hasta reiniciar","Avant le nouveau départ","Até o recomeço","Al nuovo inizio","Do nowego startu"},
+ factoryBuilt={"Factory built","Fabrik ausgebaut","Fábrica construida","Usine construite","Fábrica construída","Fabbrica costruita","Fabryka zbudowana"},
  language={"Language","Sprache","Idioma","Langue","Idioma","Lingua","Język"},
  confirm={"Confirm","Bestätigen","Confirmar","Confirmer","Confirmar","Conferma","Potwierdź"},
  Empty={"Empty","Leer","Vacío","Vide","Vazio","Vuoto","Pusto"},
@@ -78,6 +82,9 @@ local rows={
  buy={"Buy","Kaufen","Comprar","Acheter","Comprar","Compra","Kup"},
  worker={"Worker","Mitarbeiter","Empleado","Employé","Funcionário","Addetto","Pracownik"},
  chair={"Chair","Stuhl","Silla","Chaise","Cadeira","Sedia","Krzesło"},
+ Shelf3={"Third shelf","Drittes Regal","Tercer estante","3e étagère","3ª estante","3º scaffale","Trzeci regał"},
+ Shelf4={"Fourth shelf","Viertes Regal","Cuarto estante","4e étagère","4ª estante","4º scaffale","Czwarty regał"},
+ HallMore={"More supply shelves","Mehr Materialregale","Más estantes de material","Plus d’étagères","Mais estantes de material","Più scaffali materiali","Więcej regałów"},
  Shelf2={"Second shelf","Zweites Regal","Segundo estante","2e étagère","2ª estante","2º scaffale","Drugi regał"},
  Pickup={"Pickup","Pickup","Camioneta","Pick-up","Picape","Pick-up","Pickup"},
  Van={"Van","Van","Furgoneta","Fourgon","Van","Furgone","Furgon"},
@@ -170,8 +177,6 @@ local rows={
  loadLine={"Machines turn wood into furniture.","Maschinen machen aus Holz Möbel.","Las máquinas convierten madera en muebles.","Les machines transforment le bois en meubles.","Máquinas transformam madeira em móveis.","Le macchine trasformano il legno in mobili.","Maszyny zamieniają drewno w meble."},
  loadStore={"Sell your furniture in your own store.","Verkaufe deine Möbel im eigenen Markt.","Vende tus muebles en tu propia tienda.","Vends tes meubles dans ton propre magasin.","Venda seus móveis na sua própria loja.","Vendi i tuoi mobili nel tuo negozio.","Sprzedawaj meble we własnym sklepie."},
  music={"Music","Musik","Música","Musique","Música","Musica","Muzyka"},
- musicOn={"on","an","sí","oui","ligada","sì","wł."},
- musicOff={"off","aus","no","non","desligada","no","wył."},
  shopHello={"Hi! What do you need?","Hallo! Was brauchst du?","¡Hola! ¿Qué necesitas?","Salut ! Il te faut quoi ?","Oi! Do que você precisa?","Ciao! Di cosa hai bisogno?","Cześć! Czego potrzebujesz?"},
  shopThanks={"Thanks! Good luck!","Danke! Viel Erfolg!","¡Gracias! ¡Suerte!","Merci ! Bonne chance !","Obrigado! Boa sorte!","Grazie! Buon lavoro!","Dzięki! Powodzenia!"},
  shopLeave={"Leave","Verlassen","Salir","Sortir","Sair","Esci","Wyjdź"},
@@ -282,7 +287,7 @@ local rows={
  loseTitle={"You lose","Das ist weg","Pierdes","Tu perds","Você perde","Perdi","Tracisz"},
  loseText={"Buildings, stations, vehicles, workers, goods and money","Ausbau, Stationen, Fahrzeuge, Mitarbeiter, Ware und Geld","Edificios, puestos, vehículos, personal, mercancía y dinero","Bâtiments, postes, véhicules, employés, marchandises et argent","Construções, estações, veículos, equipe, mercadorias e dinheiro","Edifici, postazioni, veicoli, personale, merci e denaro","Budynki, stanowiska, pojazdy, pracowników, towary i pieniądze"},
  keepTitle={"You keep","Das bleibt","Conservas","Tu gardes","Você mantém","Conservi","Zachowujesz"},
- keepText={"Company, gems, permanent perks and language","Firma, Edelsteine, dauerhafte Vorteile und Sprache","Empresa, gemas, ventajas permanentes e idioma","Entreprise, gemmes, avantages permanents et langue","Empresa, gemas, vantagens permanentes e idioma","Azienda, gemme, vantaggi permanenti e lingua","Firmę, klejnoty, stałe ulepszenia i język"},
+ keepText={"Company, gems, permanent perks and settings","Firma, Edelsteine, dauerhafte Vorteile und Einstellungen","Empresa, gemas, ventajas permanentes y ajustes","Entreprise, gemmes, avantages permanents et réglages","Empresa, gemas, vantagens permanentes e configurações","Azienda, gemme, vantaggi permanenti e impostazioni","Firmę, klejnoty, stałe ulepszenia i ustawienia"},
  cancel={"Cancel","Abbrechen","Cancelar","Annuler","Cancelar","Annulla","Anuluj"},
  failed={"Save unavailable. Nothing changed. Please rejoin.","Spielstand nicht verfügbar. Alles unverändert. Bitte erneut beitreten.","Datos no disponibles. Sin cambios. Vuelve a entrar.","Données indisponibles. Rien de modifié. Reconnecte-toi.","Dados indisponíveis. Nada mudou. Entre novamente.","Dati non disponibili. Nessuna modifica. Rientra.","Brak dostępu do zapisu. Bez zmian. Dołącz ponownie."},
  TableSaw={"Auto saw","Säge-Automat","Sierra automática","Scie automatique","Serra automática","Sega automatica","Piła automatyczna"},
@@ -618,7 +623,7 @@ function L.text(code,key)
    if key=="Shelf"..name.."Packed" then return L.text(code,"Goods"..name.."Carton") end
   end
   -- The second worker, jack, shelf and forklift share the name of the first.
-  local twin=({HallShelfB="HallShelf",PorterB="Porter",PorterJackB="PorterJack",Lift2="Lift",HallShelfC="HallShelf",PorterC="Porter",PorterJackC="PorterJack"})[key]
+  local twin=({HallMoreB="HallMore",HallMoreC="HallMore",HallShelfB="HallShelf",PorterB="Porter",PorterJackB="PorterJack",Lift2="Lift",HallShelfC="HallShelf",PorterC="Porter",PorterJackC="PorterJack"})[key]
   if twin then return L.text(code,twin) end
   local better,packed=key:match("^(Table%a+)2$"),key=="ShelfTablePacked"
   if better then return L.text(code,"upgrade").." · "..L.text(code,better) end

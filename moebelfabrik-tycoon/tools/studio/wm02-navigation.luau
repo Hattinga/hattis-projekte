@@ -8,7 +8,9 @@ end
 local function world(p,height)
  return Vector3.new(4600+p.X/.28,height,-p.Y/.28)
 end
-local function nextPoint(position,destination,target)
+-- ahead: how many metres of road in front of the driver the arrow looks, more at speed so that it turns before the junction.
+local function nextPoint(position,destination,target,ahead)
+ ahead=ahead or 10
  local hops=roads.paths[destination]
  if not hops then return target,(target-position).Magnitude*.28 end
  local origin,finish=flat(position),flat(target)
@@ -39,8 +41,8 @@ local function nextPoint(position,destination,target)
  for _=1,#points do
   local edge=points[i]-prev
   local span=edge.Magnitude
-  if not chosen and span>.001 and length+span>=10 then
-   chosen=prev+edge*((10-length)/span)
+  if not chosen and span>.001 and length+span>=ahead then
+   chosen=prev+edge*(math.max(ahead-length,0)/span)
   end
   length+=span
   prev=points[i]

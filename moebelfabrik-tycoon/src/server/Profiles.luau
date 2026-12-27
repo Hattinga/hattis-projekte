@@ -24,11 +24,12 @@ local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
 	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true, stats=true,
-	life=true, targets=true, shop=true}
+	life=true, targets=true, shop=true, off=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
+local OFF_FIELDS = {music=true, arrows=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
 local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=true, Chair=true, ChairSold=true,
 	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true,
@@ -93,6 +94,11 @@ local function validate(data: any, ownerUserId: number): string?
 	-- SYS-01: absent until the starter kit is collected. The build catalogue checks names and order.
 	if progress.language~=nil and not table.find({"en","de","es","fr","pt","it","pl"}, progress.language) then
 		return "INVALID_PROGRESS"
+	end
+	-- F15: what the player has switched off. Absent while everything is on.
+	if progress.off~=nil then
+		if not record(progress.off, OFF_FIELDS) then return "INVALID_PROGRESS" end
+		for _, value in progress.off do if value~=true then return "INVALID_PROGRESS" end end
 	end
 	-- R0-02: absent on older saves. 1 to 5 is the tutorial sale that comes next, 6 finished, 0 skipped.
 	local guide=progress.guide

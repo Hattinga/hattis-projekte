@@ -24,7 +24,9 @@ end
 local function at(lane,s)
  local f=(s/lane.step)%lane.count
  local i=math.floor(f)
- return lane[i+1]:Lerp(lane[(i+1)%lane.count+1],f-i)
+ -- A curve through the points, so nothing turns with a jerk at them.
+ local a,b,c,d,t=lane[(i-1)%lane.count+1],lane[i+1],lane[(i+1)%lane.count+1],lane[(i+2)%lane.count+1],f-i
+ return b+(c-a)*(.5*t)+(a*2-b*5+c*4-d)*(.5*t*t)+(b*3-a-c*3+d)*(.5*t*t*t)
 end
 
 local cars={}

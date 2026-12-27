@@ -35,8 +35,9 @@ end)
 run:BindToRenderStep("WMDriveView",Enum.RenderPriority.Camera.Value+1,function(dt)
  local camera=workspace.CurrentCamera
  local chassis=rig and rig:FindFirstChild("Chassis")
- if not chassis or camera.CameraType~=Enum.CameraType.Custom or gui.ReducedMotionEnabled then swing=0 wide=0 return end
- local speed=chassis.CFrame.LookVector:Dot(chassis.AssemblyLinearVelocity)
+ if camera.CameraType~=Enum.CameraType.Custom or gui.ReducedMotionEnabled then swing=0 wide=0 return end
+ -- After getting off the view goes back softly.
+ local speed=if chassis then chassis.CFrame.LookVector:Dot(chassis.AssemblyLinearVelocity) else 0
  local k=1-math.exp(-SOFT*dt)
  local turn=if speed>6 then math.clamp(chassis.AssemblyAngularVelocity.Y,-1.6,1.6) else 0
  swing+=(-turn*SWING*math.clamp((speed-6)/20,0,1)-swing)*k
@@ -46,7 +47,7 @@ run:BindToRenderStep("WMDriveView",Enum.RenderPriority.Camera.Value+1,function(d
  local arm=camera.CFrame.Position-focus
  if math.abs(swing)<.004 or arm.Magnitude<4 then return end
  -- In front of a wall next to the road, not behind it. Posts do not count.
- params.FilterDescendantsInstances={rig,player.Character}
+ params.FilterDescendantsInstances=if rig then {rig,player.Character} else {player.Character}
  local to=CFrame.Angles(0,swing,0)
  local way=to*arm
  local hit=workspace:Raycast(focus,way,params)
