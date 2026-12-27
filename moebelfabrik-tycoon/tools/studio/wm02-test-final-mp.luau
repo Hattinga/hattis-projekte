@@ -67,7 +67,7 @@ local function main()
  assert(#hits==0 and before[1]==after[1] and before[2]==after[2] and before[3]==after[3],"stranger got something")
  assert(q:GetAttribute("WMMoney")>=paid,"stranger paid")
  -- Remotes that need the own office, sent from the foreign one.
- local auto=q:GetAttribute("WMAuto") q.Character:PivotTo(folder:FindFirstChild("AutoOrder",true) and folder.AutoOrder:GetPivot() or q.Character:GetPivot()) task.wait(.3)
+ local auto=q:GetAttribute("WMAuto") q.Character:PivotTo(folder:FindFirstChild("Orders",true):GetPivot()) task.wait(.3)
  send(q,"trade","AutoWood3") send(q,"trade","OrderDeliverWood3") task.wait(.5)
  assert(q:GetAttribute("WMAuto")==auto,"remote office")
  -- The second player rides along in every vehicle of the first one: straight on, then a curve.

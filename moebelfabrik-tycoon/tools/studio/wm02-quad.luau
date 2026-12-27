@@ -190,11 +190,12 @@ local function weld(p,root)
  local w=Instance.new("WeldConstraint")
  w.Part0=root w.Part1=p w.Parent=p
 end
+V.ASPHALT=.022 -- metres above the ground of the yard, Z of assets/opus/f8-yard/net.py
 -- Parking place of a vehicle, for the centre of its chassis. With a trailer the place is the middle of the trailer and
 -- the tractor stands in front of it.
 function V.place(plot,kind,rig,place)
  place=place or V.park[kind]
- return plot:GetPivot()*CFrame.new(place[1]/.28,.25+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)*CFrame.new(0,0,-(rig:GetAttribute("Behind") or 0))
+ return plot:GetPivot()*CFrame.new(place[1]/.28,V.ASPHALT/.28+(rig:GetAttribute("Height") or 1.785714),-place[2]/.28)*CFrame.Angles(0,place[3],0)*CFrame.new(0,0,-(rig:GetAttribute("Behind") or 0))
 end
 -- Puts a vehicle somewhere, a trailer straight behind it.
 function V.put(rig,cf)

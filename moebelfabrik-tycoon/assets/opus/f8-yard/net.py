@@ -9,7 +9,7 @@ FY0,FY1,FX=HOF['y0']+.4,HOF['y1']-.4,HOF['x1']                       # the fence
 ISL={i['name']:i for i in N['inseln']}
 PADS={'H1':(-39,-7,-11,15),'H2':(4,36,28,48),'H3':(-39,-7,28,48),'H4':(4,36,-3,17),'Z':(11,37,-27,-14),'K':(-14,2,-36,-24)}  # footprints of the buildings
 # Heights. In the game already: dirt .010, tracks .016, hall floors .025, floors of storage and market .040
-Z=dict(asphalt=.022,patch=.030,line=.040,kerb=.052,pave=.052,joint=.060,line2=.070,path=.068,hall=.0175,store=.030)
+Z=dict(asphalt=.022,patch=.030,line=.040,kerb=.030,pave=.030,joint=.038,line2=.046,path=.046,hall=.0175,store=.030)
 def inrr(x,y,x0,x1,y0,y1,r,e=0):
     """Signed test: inside a rectangle with corner radii r=(SW,SO,NO,NW), grown by e."""
     if not(x0-e<=x<=x1+e and y0-e<=y<=y1+e): return False

@@ -38,7 +38,7 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
-**[F8](../evidence/F8.md) eingebaut** (Version 442, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy, Fahrten auf den Höfen der anderen fünf Plätze.
+**[F8](../evidence/F8.md) eingebaut** (Version 454, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
 
 **[F7](../evidence/F7.md) eingebaut** (Version 416, noch nicht veröffentlicht). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.
 

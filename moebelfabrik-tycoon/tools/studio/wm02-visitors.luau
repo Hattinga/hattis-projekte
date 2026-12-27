@@ -266,7 +266,7 @@ local function truck(s,way,brand)
  chassis.Transparency=1 chassis.Anchored=true chassis.CanCollide=true chassis.CanTouch=false
  rig.PrimaryPart=chassis
  rig.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
- local c={model=rig,root=chassis,rise=.25+(rig:GetAttribute("Height") or 2.5)}
+ local c={model=rig,root=chassis,rise=V.ASPHALT/.28+(rig:GetAttribute("Height") or 2.5)}
  rig:SetAttribute("Rise",c.rise)
  s.trucks[way]=c
  brand(s,rig)
@@ -281,10 +281,13 @@ local function truck(s,way,brand)
  end)
  return c
 end
--- Height of the road below both axles, in metres above the yard.
+-- Height of the road below both axles, in metres above the yard. Only the ground counts, a truck would hit itself at the start.
+local ground=RaycastParams.new()
+ground.FilterType=Enum.RaycastFilterType.Include
+ground.FilterDescendantsInstances={workspace.WerkstueckWM02.WMGround}
 local function level(s,x,y,last)
- local r=workspace:Raycast(s.plot:GetPivot()*Vector3.new(x/.28,20,-y/.28),Vector3.new(0,-60,0))
- return if r and r.Instance.Name=="Surface" then s.plot:GetPivot():PointToObjectSpace(r.Position).Y*.28 else last
+ local r=workspace:Raycast(s.plot:GetPivot()*Vector3.new(x/.28,20,-y/.28),Vector3.new(0,-60,0),ground)
+ return if r then s.plot:GetPivot():PointToObjectSpace(r.Position).Y*.28 else last
 end
 local AXLE=3
 local function drive(s,c,corners,seconds)

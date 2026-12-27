@@ -527,6 +527,12 @@ function construct(s,id)
   local cf=CFrame.new(x/.28,((bottom or 0)+h*.5)/.28,-y/.28)*CFrame.Angles(0,math.rad(yaw or 0),0)
   part(group,"Hull",(if villa[id] then V.villaFrame(s.plot) else s.plot:GetPivot())*cf,Vector3.new(w,h,d),true)
  end
+ if id=="Yard" then
+  -- The asphalt lies 2 cm above the ground, this floor lifts shoes and tyres onto it. Everything that measures heights
+  -- or free space keeps using the ground, so no query.
+  local floor=part(group,"Floor",s.plot:GetPivot()*CFrame.new(0,V.ASPHALT*.5/.28,-1/.28),Vector3.new(99.2,V.ASPHALT,112),true)
+  floor.CanQuery=false floor.CollisionGroup="WMFloor"
+ end
  if id=="Starter" then
   for _,o in templates[s.plot.Name]:GetChildren() do
    if o.Name:find("_Cut0_") or o.Name:find("_Cut0Tool_") then o:Clone().Parent=group end
