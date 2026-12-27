@@ -45,6 +45,7 @@ const word=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" ${FONT} fill="
 const out={
  logo:svg(512,512,bg(512,512,256,262)+`<g transform="translate(256 256) scale(.92) translate(-256 -258)">${mascot}</g>`),
  'mascot':svg(512,512,mascot),
+ cover:svg(1440,456,bg(1440,456,330,228)+`<g transform="translate(85 -10) scale(.93)">${mascot}</g>`+word(610,240,142,'AXOYARD','#fff')+word(615,358,92,'STUDIOS',HAT)),
  banner:svg(1920,1080,bg(1920,1080,470,540)+`<g transform="translate(140 206) scale(1.3)">${mascot}</g>`+word(860,560,186,'AXOYARD','#fff')+word(866,712,118,'STUDIOS',HAT)),
 }
 const dir=new URL('.',import.meta.url)

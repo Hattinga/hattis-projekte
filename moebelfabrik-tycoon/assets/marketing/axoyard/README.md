@@ -7,7 +7,8 @@ Roblox-Gruppe für alle Spiele von Jonas. Name gewählt am 27.12.2026, die Grupp
 | [logo-512.png](logo-512.png) | Symbol der Gruppe |
 | [logo-1024.png](logo-1024.png) | Symbol in groß, für Discord oder YouTube |
 | [mascot-1024.png](mascot-1024.png) | nur der Axolotl, ohne Hintergrund |
-| [banner-1920x1080.png](banner-1920x1080.png) | Titelbild. Der Inhalt liegt in der Mitte, oben und unten darf Roblox abschneiden |
+| [cover-1440x456.png](cover-1440x456.png) | Titelbild der Gruppe. Roblox nimmt nur 720x228 oder 1440x456 |
+| [banner-1920x1080.png](banner-1920x1080.png) | großes Bild für YouTube und Discord |
 
 Neu zeichnen: `node logo.mjs`, dann die SVG-Dateien mit Edge ohne Fenster als PNG aufnehmen (`msedge --headless=new --screenshot`).
 
