@@ -3,9 +3,10 @@
 `bash run.sh` baut, exportiert und importiert zurück. `run.sh check.py` prüft, `run.sh view.py -- <Ansicht>` und `run.sh icons.py -- <Name>` rendern. GLB: `~/RobloxUploads/OP_Auto.glb`, Rahmen `plot`, Maße nach `docs/design/R101.md`. Neu, ersetzt nichts.
 
 - Zahlen: `manifest.json` (125 Meshes, 27.712 Dreiecke, größtes Mesh unter 10.000).
-- Geprüft (`check.json`, 225 Prüfungen, 0 Fehler): Reimport, Flackern, Warentunnel 0,8 × 0,7 m, Halle, Gruppen untereinander, Drehteile in 12 Stellungen, Hocker- und Stuhlplätze (Schleifen bis Packen), Fahrgasse. Nicht in Studio getestet.
+- Geprüft (`check.json`, 236 Prüfungen, 0 Fehler): Reimport, Flackern, Warentunnel 0,8 × 0,7 m, Halle, Gruppen untereinander, Drehteile in 12 Stellungen, Hocker- und Stuhlplätze (Schleifen bis Packen), Fahrgasse. Dazu `motion.py`: die Wege der bewegten Köpfe, ohne Berührung. In Studio angesehen, siehe [F15](../../../docs/evidence/F15.md).
 
 Einbau
+- `install.mjs` tauscht die Meshes in `ServerStorage.OP_Plot`. Die Köpfe der Maschinen sind eigene Meshes, `op01-machine.luau` fährt sie: sägen, schleifen, montieren, lackieren, packen.
 - `collision` je Gruppe: `[x, y, Breite, Tiefe, Höhe, Unterkante]`. Die Maschinen sind volle Blöcke. Ware ohne Kollision bewegen.
 - `spin` nennt Achse (Blender) und Mitte. Die Achse ist immer die längste Kante der Meshbox. Auch `TSaw1`, `TSand1`, `TAsm1`, `TPaint1`, `TPack1` haben Drehteile.
 - `anchors`: Bandhöhe 0,90, Hochband 2,60, Paletten 1,20 × 1,00 × 0,144 m. Holzpalette liegt auf dem Hubtisch bei z 0,302.

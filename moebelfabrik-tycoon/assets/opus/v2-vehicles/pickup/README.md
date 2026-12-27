@@ -8,9 +8,9 @@ Länge 5,70, Breite mit Spiegeln 2,34, Höhe 2,22 m. Rad 0,50 × 0,36, Radstand 
 - Umfärben: `Pickup_3855FA` und `PickupGate_3855FA`. Glas `Pickup_83B4CB`. Farbnamen der übrigen Meshes sind neu.
 - Klappe: beide `PickupGate_*` um `moving.PickupGate.pivot`, Achse (-1,0,0), 0 bis 90 Grad. Offen liegt sie unter dem Ladeboden.
 - Ladeboden 1,10 m hoch, zwischen den Radkästen 1,43 m breit. Geprüft mit Quadern 0,42 × 0,42 × 0,45 m je Platz.
-- Sitze bei x = ±0,405. Eine hohe, 0,32 m breite Mittelkonsole verdeckt die inneren Arme, sie überschneiden sich darin weiter. Neben der Hüfte drückt sie 3,5 cm in den Oberkörper, das ist nötig, damit kein Arm herausragt.
+- Sitze bei x = ±0,405. Die Mittelkonsole ist so niedrig wie eine Armlehne. Zu zweit überschneiden sich deshalb die inneren Arme, die hohe Konsole davor sah wie ein schwarzer Kasten aus.
 
-**Geprüft in `verify.py`**: Radfreiheit bis 38 Grad und 11 cm, Klappe, Ladung und sechs Stellen auf Lücken (`gap 1` bis `gap 6`: Haubeneinlass, B-Säule, Fußraum, Heckecke, innerer Arm, Säulen durch die Scheiben). Rückseiten zählen dabei als unsichtbar, wie im Spiel.
+**Geprüft in `verify.py`**: Radfreiheit bis 38 Grad und 11 cm, Klappe, Ladung und sechs Stellen auf Lücken (`gap 1` bis `gap 6`: Haubeneinlass, B-Säule, Fußraum, Heckecke, Höhe der Konsole, Säulen durch die Scheiben). Rückseiten zählen dabei als unsichtbar, wie im Spiel.
 
 **Offen**: Nur in Blender geprüft. Türen, Haube und Federbeine sind fest.
 

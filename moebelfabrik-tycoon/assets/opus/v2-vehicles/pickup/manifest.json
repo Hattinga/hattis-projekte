@@ -1,8 +1,8 @@
 {
  "asset": "Pickup",
- "sha256": "97dc13d66525f34ccf4eb8933b7a51d894d2ce872ed8315729dd39632e22f9c7",
+ "sha256": "fc5895eff153e57eaa7712b4549f49b057e8a947a0fcfd5469d91ca84ffadffa",
  "frame": "local",
- "triangles": 16144,
+ "triangles": 16120,
  "forward": [
   0,
   -1,
@@ -284,7 +284,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 4360
+   "triangles": 4336
   },
   "Pickup_2F353C": {
    "center": [

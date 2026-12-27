@@ -1,6 +1,14 @@
 """OP_Auto: automatic table line, pallets, link belt and office. World = plot frame of docs/design/R101.md."""
 from common import *
 T=lambda x,y=Y,rot=0: at((x,y,0),(0,0,rot))
+BEAM=1.80     # parked height of the beam that carries the tool
+def gantry(g):
+    "Rails, beam and carriage. <g>Beam goes up and down, <g>Head also moves along x. OP01Motion drives both."
+    for s in(-1,1): C('Nickel',(s*1.055,.50,.775),(s*1.055,.50,1.945),.022,10)
+    with own(g+'Beam'):
+        B('Steel',-1.02,1.02,.465,.535,BEAM-.045,BEAM+.045)
+        for s in(-1,1): B('Steel',s*1.055-.045,s*1.055+.045,.455,.545,BEAM-.075,BEAM+.075)
+    with own(g+'Head'): B('Brand',-.11,.11,.36,.462,BEAM-.07,BEAM+.07,.008)
 def saw():
     g='TSaw0'; cx=CX['Saw']; group(g)
     with T(0): rollers(WOUT+.075,-3.4); legs((-3.6,-5.1,-6.55),fl=YARD); rollers(cx+1.30,WIN-.075); legs((-7.75,-9.3,-10.85))
@@ -12,31 +20,40 @@ def saw():
         for s in(-1,1): B('Brand',s*.33-.03,s*.33+.03,-.985,.62,1.885,2.22)
         B('Brand',-.367,.367,-.99,.625,2.20,2.255,.012); B('Brand',-.31,.31,.575,.612,1.93,2.21); B('Orange',-.34,.34,-.998,-.98,2.215,2.24)
         B('Panel',-.355,.355,.60,.95,1.94,2.02)
-        C('Steel',(0,.34,1.86),(0,.585,1.86),.13,16); C('Orange',(0,.31,1.86),(0,.345,1.86),.10,16)
-        with own(g+'SpinA'): star('Nickel',16,.200,.235,-.066,-.054,'xz',(0,1.86),0); C('Nickel',(0,-.22,1.86),(0,.30,1.86),.026,8); C('Nickel',(0,-.09,1.86),(0,-.03,1.86),.07,6)
+        # Saw head: blade beside the belt drive, motor behind the wood
+        gantry(g); z=1.64
+        with own(g+'Head'):
+            C('Orange',(0,.10,z+.15),(0,.38,z+.15),.105,16); B('Brand',-.045,.045,.10,.15,z-.03,z+.24,.008)
+            prism('Orange',[(r*math.cos(t),z+r*math.sin(t)) for r,ts in((.272,range(0,9)),(.248,range(8,-1,-1))) for t in[math.radians(20+17.5*i) for i in ts]],-.11,-.01,'xz')
+            B('Orange',-.03,.03,-.02,.11,z+.235,z+.262)
+        with own(g+'HeadSpinA'): star('Nickel',16,.200,.235,-.066,-.054,'xz',(0,z),0); C('Nickel',(0,-.10,z),(0,.105,z),.024,8); C('Nickel',(0,-.09,z),(0,-.03,z),.036,8)
         # Offcut bin on the deck
         for a,b,c,d in((-1.0,-.42,-.86,-.845),(-1.0,-.42,-.655,-.64),(-1.0,-.985,-.845,-.655),(-.435,-.42,-.845,-.655)): B('Brand',a,b,c,d,.774,.925)
         for i in range(7): 
             with at((-.93+i*.073,-.75,.865+.012*(i%3)),(.35*((i%3)-1),.5,.25*((i%2)*2-1))): box('Oak',(0,0,0),(.05,.13,.10),0)
-        # Feed roller
-        with own(g+'SpinB'): star('Orange',12,.055,.07,-.37,.37,'xz',(.78,1.72))
-        for y in(-.40,.40): B('Steel',.75,.81,y-.015,y+.015,1.68,1.945)
         tube('Nickel',[(-.5,.74,2.0),(-.5,.74,2.145),(-1.0,.74,2.145),(-1.0,.74,2.0)],.075,10,.10,3)
         for x in(-.5,-1.0): C('Orange',(x,.74,2.015),(x,.74,2.04),.10,12)
     group('TSaw1')
     with T(cx):
         portal('Brand','Orange'); x=-1.54
-        B('Brand',-1.755,-1.325,.10,.51,1.66,2.12); C('Orange',(x,-.12,1.875),(x,.12,1.875),.15,16); C('Steel',(x,-.145,1.875),(x,-.115,1.875),.11,16)
-        with own('TSaw1SpinA'): star('Nickel',16,.18,.21,-.36,-.348,'xz',(x,1.875),0); C('Nickel',(x,-.60+.0,1.875),(x,-.15,1.875),.024,8); C('Nickel',(x,-.39,1.875),(x,-.32,1.875),.065,6)
+        B('Brand',x-.20,x+.20,-.20,.34,1.90,2.115); z=1.62
+        with own('TSaw1Head'):
+            for s in(-1,1): C('Nickel',(x+s*.07,.17,z+.20),(x+s*.07,.17,z+.76),.018,8)
+            C('Orange',(x,.07,z+.14),(x,.29,z+.14),.10,16); B('Brand',x-.045,x+.045,.05,.10,z-.03,z+.22,.008); C('Steel',(x,.285,z+.14),(x,.31,z+.14),.075,12)
+        with own('TSaw1HeadSpinA'): star('Nickel',16,.18,.21,-.066,-.054,'xz',(x,z),0); C('Nickel',(x,-.10,z),(x,.055,z),.022,8); C('Nickel',(x,-.09,z),(x,-.03,z),.034,8)
     for s in(-1,1): solid('TSaw1',cx-1.54,Y+s*.56,.5,.18,2.18)
 def sand():
     g='TSand0'; cx=CX['Sand']; group(g); solid(g,cx+1.48,Y,.55,.9,.93); solid(g,cx-1.98,Y,1.55,.9,.93)
     with T(cx):
         belt(-2.745,1.745,arrows=(1.5,0,-2.25)); legs((1.55,-2.1,-2.62)); shell(g,cx)
-        for x,n in((-.46,'A'),(.40,'B')):
-            with own(g+'Spin'+n): star('Orange',8,.095,.15,-.62,.30,'xz',(x,1.775))
-            C('Steel',(x,.31,1.775),(x,.88,1.775),.07,12); C('Nickel',(x,.305,1.775),(x,.34,1.775),.12,12)
-            C('Brand',(x,.1,2.015),(x,.1,2.12),.21,14,.09); C('Nickel',(x,.1,2.11),(x,.1,2.17),.075,12)
+        gantry(g); z=1.62
+        with own(g+'Head'):
+            B('Brand',-.34,.34,-.42,.37,z+.165,z+.235,.010); B('Orange',-.341,.341,-.435,-.415,z+.17,z+.23)
+            for y in(-.425,.325):
+                for s in(-1,1): B('Steel',s*.17-.035,s*.17+.035,y-.012,y+.012,z-.04,z+.17)
+        for s,n in((-1,'A'),(1,'B')):
+            with own(g+'HeadSpin'+n): star('Orange',12,.115,.150,-.40,.30,'xz',(s*.17,z))
+            C('Brand',(s*.43,.1,2.015),(s*.43,.1,2.12),.21,14,.09); C('Nickel',(s*.43,.1,2.11),(s*.43,.1,2.17),.075,12)
         C('Nickel',(-.95,.1,2.185),(.72,.1,2.185),.085,12); C('Orange',(.71,.1,2.185),(.75,.1,2.185),.10,12); C('Orange',(-.99,.1,2.185),(-.94,.1,2.185),.10,12)
         tube('Nickel',[(-.8,.1,2.185),(-.8,.70,2.185),(-.8,.70,2.0)],.075,10,.10,3); B('Steel',-.92,-.68,.58,.82,2.015,2.05)
         # Spare sanding discs on the deck
@@ -57,13 +74,12 @@ def asm():
     g='TAsm0'; cx=CX['Asm']; group(g); solid(g,cx+1.48,Y,.55,.9,.93); solid(g,cx-1.98,Y,1.55,.9,.93)
     with T(cx):
         belt(-2.745,1.745,arrows=(1.5,0,-2.25)); legs((1.55,-2.1,-2.62)); shell(g,cx,bar=False)
-        B('Nickel',-1.10,1.10,-.09,.09,1.87,1.93)
-        for x,n in((-.42,'A'),(.42,'B')):
-            B('Brand',x-.13,x+.13,-.16,.13,1.80,1.935,.010); B('Orange',x-.10,x+.10,-.175,-.155,1.82,1.87)
-            with own(g+'Spin'+n): star('Nickel',4,.030,.042,1.66,1.795,'xy',(x,-.02)); C('Nickel',(x,-.02,1.605),(x,-.02,1.665),.012,6)
+        gantry(g)
+        with own(g+'Head'): B('Brand',-.27,.27,-.12,.37,1.70,1.86,.010); B('Orange',-.24,.24,-.135,-.115,1.73,1.80)
+        for x,n in((-.16,'A'),(.16,'B')):
+            with own(g+'HeadSpin'+n): star('Nickel',4,.030,.042,1.52,1.71,'xy',(x,-.02)); C('Nickel',(x,-.02,1.42),(x,-.02,1.525),.014,6)
             C('Brand',(x,0,2.01),(x,0,2.17),.13,14); C('Orange',(x,0,2.165),(x,0,2.205),.10,14)
-            tube('Seal',[(x,.125,1.86),(x,.45,1.86),(x,.78,1.62),(x,.875,1.50)],.018,6)
-            B('Brand',x-.20,x+.20,.70,.875,1.28,1.52,.010); B('Orange',x-.15,x+.15,.69,.71,1.34,1.40)
+            B('Brand',x-.14,x+.14,.70,.875,1.28,1.52,.010); B('Orange',x-.10,x+.10,.69,.71,1.34,1.40)
         B('Steel',-1.09,.66,-.94,-.90,.77,.815); B('Steel',-1.09,.66,-.56,-.53,.77,.815)
         group(g+'Supply')
         import random; R=random.Random(4)
@@ -89,15 +105,14 @@ def paint():
     g='TPaint0'; cx=CX['Paint']; group(g); solid(g,cx+1.48,Y,.55,.9,.93); solid(g,cx-1.98,Y,1.55,.9,.93)
     with T(cx):
         belt(-2.745,1.745,arrows=(1.5,0,-2.25)); legs((1.55,-2.1,-2.62)); shell(g,cx,bar=False,glass=-.50)
-        B('Nickel',-1.10,.60,-.05,.05,1.88,1.945)
-        for x,n in((-.62,'A'),(.14,'B')):
-            B('Brand',x-.09,x+.09,-.09,.09,1.815,1.94)
-            with own(g+'Spin'+n): star('Orange',8,.052,.066,1.63,1.68,'xy',(x,0)); C('Orange',(x,0,1.675),(x,0,1.81),.026,8)
-            C('Seal',(x,.07,1.86),(x,.86,1.86),.018,6)
+        gantry(g)
+        with own(g+'Head'): B('Brand',-.25,.25,-.07,.37,1.72,1.86,.010)
+        for x,n in((-.16,'A'),(.16,'B')):
+            with own(g+'HeadSpin'+n): star('Orange',8,.052,.066,1.50,1.55,'xy',(x,0)); C('Orange',(x,0,1.545),(x,0,1.73),.026,8)
         # Extraction: fan with a long shaft in front of the filter wall
         fx,fz=-.24,1.45; ring=[(.235,0),(.285,0),(.285,.10),(.235,.10)]; kit.lathe('Steel',ring,(fx,.78,fz),(0,1,0),20,True)
         with own(g+'SpinC'):
-            C('Nickel',(fx,.43,fz),(fx,.865,fz),.035,8)
+            C('Nickel',(fx,.64,fz),(fx,.865,fz),.035,8)
             for i in range(4):
                 with at((fx,.80,fz),(0,i*math.pi/2,0)): prism('Nickel',[(.031,-.029),(.21,-.075),(.21,.05),(.031,.029)],-.008,.008,'xz')
         for a in(-.90,.42):
@@ -145,17 +160,17 @@ def pack():
     g='TPack0'; cx=CX['Pack']; group(g); solid(g,cx+1.48,Y,.55,.9,.93); solid(g,-32.85,Y,3.2,.9,.93); solid(g,-34,10.5,.9,2.5,.93); solid(g,-20.9,YR,27.1,.9,.93); solid(g,-6.39,YR,.98,.9,.93)
     with T(cx):
         belt(-3.045,1.745,arrows=(1.5,0,-2.6)); legs((1.55,-2.25,-2.8)); shell(g,cx,bar=False)
-        # Foam roll across the belt, tape head
-        z=1.775
-        with own(g+'SpinA'): star('Foil',12,.118,.135,-.42,.50,'yz',(.05,z)); C('Foil',(-.47,.05,z),(.55,.05,z),.030,8)
-        for x in(-.50,.58): B('Steel',x-.025,x+.025,.0,.10,1.735,1.945)
-        with own(g+'SpinB'): star('Orange',8,.085,.10,-.16,.10,'xz',(-.80,1.74))
-        B('Steel',-.83,-.77,.105,.14,1.70,1.945); C('Nickel',(-.80,.102,1.74),(-.80,.14,1.74),.05,10)
+        # Tape head: the roll runs over the carton
+        gantry(g); z=1.62
+        with own(g+'Head'):
+            for s in(-1,1): B('Brand',-.045,.045,s*.19-.012,s*.19+.012,z-.04,z+.20)
+            B('Brand',-.10,.10,-.20,.37,z+.165,z+.235,.008); B('Orange',-.101,.101,-.215,-.195,z+.17,z+.23)
+        with own(g+'HeadSpinA'): star('Foil',12,.118,.135,-.165,.165,'xz',(0,z)); C('Foil',(0,-.185,z),(0,.185,z),.045,12)
         # Blank magazine at the back, tray in front
         B('Steel',-1.0,.9,.50,.525,.771,.90); B('Steel',-.99,.89,.505,.86,.773,.80)
         for x in(-1.0,.88): B('Brand',x-.017,x+.017,.495,.865,.769,1.30)
         for x in(-1.05,.63): B('Brand',x-.015,x+.015,-.92,-.52,.77,.86)
-        for x in(-.55,.15): B('Brand',x-.10,x+.10,-.35,.45,2.015,2.12,.01); C('Orange',(x,-.40,2.16),(x,.40,2.16),.055,10)
+        for x in(-.55,.15): B('Brand',x-.10,x+.10,-.35,.45,2.015,2.12,.01)
         group(g+'Supply')
         for i in range(4): B('Carton',-.95+.03*(i%2),.83-.02*(i%3),.545+i*.075,.575+i*.075,.803,1.50+.05*i)
         for i in range(5): dx=.012*((i*2)%3-1); B('Carton' if i%2==0 else 'OakDark',-1.0+dx,.58+dx,-.88+.01*(i%2),-.55-.008*(i%2),.777+i*.030,.804+i*.030)
@@ -179,12 +194,14 @@ def pack():
     for i in range(5): dx,dy=((0,0),(.012,-.010),(-.010,.008),(.008,.012),(-.006,-.012))[i]; pallet(x+dx,y+dy,.024+i*.1445)
     group('TPack1')
     with T(cx):
-        x=-1.66; kit.lathe('Orange',[(.668,0),(.79,0),(.79,.16),(.668,.16)],(x-.08,0,1.25),(1,0,0),28,True); kit.lathe('Steel',[(.685,0),(.765,0),(.765,.19),(.685,.19)],(x-.095,0,1.25),(1,0,0),28,True)
+        x=-1.66
+        with own('TPack1Ring'):   # turns around the belt and carries the film
+            kit.lathe('Orange',[(.668,0),(.79,0),(.79,.16),(.668,.16)],(x-.08,0,1.25),(1,0,0),28,True); C('Foil',(x-.33,.60,1.70),(x-.10,.60,1.70),.075,12); C('Foil',(x-.33,-.60,.80),(x-.10,-.60,.80),.075,12)
+        kit.lathe('Steel',[(.685,0),(.765,0),(.765,.19),(.685,.19)],(x-.095,0,1.25),(1,0,0),28,True)
         B('Brand',x-.22,x+.22,-.58,.58,.05,.60,.02); B('Steel',x-.25,x+.25,-.61,.61,FL,.07)
         for s in(-1,1): B('Brand',x-.14,x+.14,s*.72-.09,s*.72+.09,.05,1.30,.015); B('Steel',x-.17,x+.17,s*.73-.115,s*.73+.115,FL,.065); B('Panel',x-.10,x+.10,s*.812-.004,s*.812+.004,.35,1.15)
         for s in(-1,1): B('Brand',x+s*.19-.02,x+s*.19+.02,-.09,.09,1.98,2.20)
         B('Brand',x-.195,x+.195,.06,.095,1.985,2.115)
-        with own('TPack1SpinA'): star('Foil',12,.078,.09,x-.155,x+.155,'yz',(-.05,2.135))
     solid('TPack1',cx-1.66,Y,.5,1.7,2.1)
 def tin():
     group('TIn0'); x,y=-4.8,6.9; f=YARD
@@ -268,7 +285,7 @@ def build():
     for (g,k),bm in groups.items():
         if 'Spin' in g and bm.verts:
             lo=[min(v.co[i] for v in bm.verts) for i in range(3)]; hi=[max(v.co[i] for v in bm.verts) for i in range(3)]; s=[b-a for a,b in zip(lo,hi)]
-            i=s.index(max(s)); r=[s[j] for j in range(3) if j!=i]; assert abs(r[0]-r[1])<2e-3 and s[i]>max(r)*1.03,(g,s)
+            i=min(range(3),key=lambda i:abs(s[i-1]-s[i-2])); r=[s[j] for j in range(3) if j!=i]; assert abs(r[0]-r[1])<2e-3 and abs(s[i]-max(r))>.03*max(r),(g,s)
             assert g not in spin; spin[g]=dict(axis='xyz'[i],center=[round((a+b)/2,4) for a,b in zip(lo,hi)])
     finish('Auto','plot',45000,dict(collisionFormat='[x,y,width,depth,height,bottom]',collision=COLL,spin=spin,
         anchors=dict(beltTop=.9,linkTop=2.6,palletSize=[1.2,1.0,.144],palletFinished=[-4.7,12.2,.022],palletMagazine=[-4.7,14.4,.024],palletWood=[-4.8,6.9,.302]),replaces=[]))

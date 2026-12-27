@@ -110,14 +110,8 @@ for s in(-1,1):
             p=V((s*x,2.592,z)); f=lambda d,l:AB.ray_cast(p,V(d),l)[0]
             if f((0,1,0),.5) is None and f((0,-1,0),.3) is None and f((-s,0,0),.1) and f((s,0,0),.1): b.append((round(s*x,4),round(z,2)))
 ok(not b,'gap 4 tail corner closed',len(b),b[:1],b[-1:])
-b={}
-for k in('seat','mate'):
-    q=V(m[k]['point']); i=-math.copysign(1,q.x)      # inner arm: nothing of it may show on the far side or on top of the console
-    for y in rg(-.345,-.055,29):
-        for z in rg(.32,.58,13):
-            h=seen((q.x+i*.90,q.y-.12+(y+.20),q.z+z),(-i,0,0)); far=q.x+i*(.42+.135)
-            if h is None or (h[1].x-far)*i<=0: b[k]=b.get(k,0)+1
-ok(not b,'gap 5 inner arm covered by the console',b)
+h=seen((0,-.25,2.0),(0,0,-1))      # the console between the seats stays as low as an armrest
+ok(h is not None and h[1].z<1.10,'gap 5 console no higher than an armrest',h and round(h[1].z,3))
 b=[]
 for s in(-1,1):              # from outside through the panes at the foot of the far A pillar and the rest of the slits
     for e in((-2.6,-.9,2.0),(-2.4,-.5,2.0),(-2.6,-1.3,2.1),(-3,0,1.9),(-2.6,.6,2.0),(-2.6,1.0,2.1)):
