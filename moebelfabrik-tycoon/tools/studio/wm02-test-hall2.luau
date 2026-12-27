@@ -71,7 +71,9 @@ trip(true) trip(true) check("truck empty",M.used(s,"Rack")==0 and M.used(s,"Wood
 fill() local sold=0
 run(3200,function() fill() trip(true) end) check("wood used up",M.used(s,"ClosetIn")+M.used(s,"WoodRack")+M.used(s,"ClosetFeed")==0 and units()==72)
 check("full pallets on the truck",M.used(s,"Rack")==72) reload()
-before=s.profile.money while M.act(s,123,"Dealer",now) do sold+=1 end check("sold",sold==36 and s.profile.money-before==36*460)
+-- Every twentieth carton is a masterpiece and brings 230 more.
+local stars=0 for _,b in s.profile.batches do if M.master(b) then stars+=1 end end
+before=s.profile.money while M.act(s,123,"Dealer",now) do sold+=1 end check("sold",sold==36 and (stars==1 or stars==2) and s.profile.money-before==36*460+stars*230)
 -- A plan that no longer fits is not carried out. Goods are never doubled.
 act("WoodPallets",true) plan=M.liftPlan(s,true) check("load list",(function() local k=0 for _ in M.liftLoad(s,plan) do k+=1 end return k end)()==12)
 act("ClosetUnload",true) check("stale plan",not M.liftAct(s,plan,true) and units()==72)

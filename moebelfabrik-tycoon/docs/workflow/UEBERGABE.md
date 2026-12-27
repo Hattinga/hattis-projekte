@@ -16,6 +16,7 @@ Offen:
 
 - Reparaturen aus F14: `patch.py` exportiert nur geänderte Meshes, `install.mjs` tauscht sie im Place.
 - `trade/build.py` stürzt in Blender 5.2.3 beim Schreiben der Bibliothek ab, normales Speichern geht. `OP_Dealer.blend` enthält deshalb auch den Markt.
+- `F1_FixesDealer.glb` hat noch die alten Händlerfenster, ein neuer Einbau würde F14 rückgängig machen.
 - `F1_FixesWorld.glb` ist noch alt, das Manifest beschreibt schon den neuen Bau.
 - Wird Market4 neu eingebaut, muss `DoubleSided` an `KDesk_F3B62F`, `KDesk_10B673`, `KTill_3855FA` und `KTill_10B673` wieder gesetzt werden, sonst sind die Wartepunkte von oben unsichtbar.
 
