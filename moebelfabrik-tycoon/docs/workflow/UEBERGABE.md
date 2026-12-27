@@ -10,6 +10,7 @@ Offen:
 - Spielstart auf einem echten Server mit Version 511 testen, auch auf einem echten Handy.
 - Handy und Tablet sind eingeschaltet. Genre steht auf Simulation, Tycoon.
 - Testkauf im Shop: am 27.12.2026 von Jonas gemacht, Geld kam an.
+- Creator Dashboard: durchgesehen und eingestellt, [Liste](../plan/F10-panel.md)
 - Altersfragebogen: am 27.12.2026 mit Käufen auf Ja abgesendet, Einstufungen sind zugeteilt: „Minimal“, Brasilien 14. [Antworten](../plan/F10-altersfragen.md)
 - Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Übertragen am 27.12. um 16:15 versucht: Roblox verlangt ein vertrautes Gerät oder etwa 6 Stunden Wartezeit. Keine Anfrage offen. Jonas lässt den Umzug vorerst, das Spiel bleibt beim Nutzerkonto. Nur auf seinen Auftrag wieder aufnehmen.
 - **Nur mit eigenem Ja:** öffentlich schalten, nach `main` mergen.
