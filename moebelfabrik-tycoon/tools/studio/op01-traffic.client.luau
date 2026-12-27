@@ -49,6 +49,7 @@ local function build(lane,index,offset)
  hull.CanTouch=false hull.CanQuery=false hull.CanCollide=true
  hull.Size=Vector3.new(size.X*.86,size.Y*.8,size.Z)
  hull.Parent=model
+ car.hull=hull
  table.insert(car.parts,hull)
  table.insert(car.rests,{cf=CFrame.new(0,size.Y*.55,0)})
  table.insert(cars,car)
@@ -108,11 +109,27 @@ local function think()
  end
 end
 
+-- The hulls exist only on this device. A car waits for the vehicle in front of it, so one that touches it would hold it
+-- for good. It gives way as soon as the driver pushes for a moment and is solid again when the vehicle is away.
+local PUSH,NEAR=1.5,12/M
+local pushed=0
+local function giveWay()
+ local hum=players.LocalPlayer.Character and players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+ local seat=hum and hum.SeatPart
+ local chassis=seat and seat:IsA("VehicleSeat") and seat.Parent:FindFirstChild("Chassis")
+ local gas=chassis and (seat.Parent:GetAttribute("TestThrottle") or seat.ThrottleFloat) or 0
+ pushed=if math.abs(gas)>.3 and chassis.AssemblyLinearVelocity.Magnitude<2 then pushed+.1 else 0
+ for _,c in cars do
+  local near=chassis and (c.hull.Position-chassis.Position).Magnitude<NEAR+c.half
+  if near and pushed>PUSH then c.hull.CanCollide=false elseif not near then c.hull.CanCollide=true end
+ end
+end
+
 local clock=0
 run.RenderStepped:Connect(function(dt)
  dt=math.min(dt,.1)
  clock-=dt
- if clock<=0 then clock=.1 think() end
+ if clock<=0 then clock=.1 think() giveWay() end
  local eye=workspace.CurrentCamera.CFrame.Position
  local parts,frames={},{}
  for _,c in cars do
