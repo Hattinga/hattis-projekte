@@ -8,7 +8,8 @@ Offen:
 
 - Trailer: Roblox prüft ihn noch. Nachsehen unter Creator Dashboard, Place, Videos. Es gibt drei Uploads im Monat, einer ist verbraucht.
 - Spielstart auf einem echten Server mit Version 487 testen.
-- Handy und Tablet einschalten, beide sind noch aus. Genre und Altersfragebogen prüfen, siehe [F10](../plan/F10-veroeffentlichung.md).
+- Handy und Tablet einschalten, beide sind noch aus. Genre steht auf Simulation, Tycoon.
+- Altersfragebogen absenden, macht Jonas. [Antworten vorbereitet](../plan/F10-altersfragen.md). Vor dem Robux-Shop den Zufall bei Meisterstücken klären.
 - **Nur mit eigenem Ja:** öffentlich schalten, Robux-Produkte anlegen, nach `main` mergen.
 
 ## Offen an den Häusern

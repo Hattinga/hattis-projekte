@@ -19,11 +19,11 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 
 ## Das kann nur Jonas
 
-- [ ] Alterscheck und Anmeldung in zwei Schritten im Roblox-Konto
-- [ ] Fragebogen ausfüllen. Wichtig für uns: Käufe mit Robux mit „ja“ beantworten, sobald der Shop drin ist. Gewalt und Glücksspiel gibt es nicht.
+- [x] Ausweis-Check und Anmeldung in zwei Schritten, laut Dashboard am 27.12.2026 erledigt
+- [ ] Fragebogen absenden, die [Antworten sind vorbereitet](F10-altersfragen.md)
 - [ ] Handy und Tablet in den Spieleinstellungen einschalten, laut Notiz vom 23.12. sind beide aus
 - [ ] Eine Runde auf einem echten Handy spielen, am besten einem schwachen Android
-- [ ] 1.000 Robux oder das Abo für die Freigabe an alle
+- [x] Gebühr für die Freigabe an alle entfällt, weil Roblox Plus aktiv ist. Laut Dashboard fehlen dafür noch 100 sehr aktive Spieler
 - [ ] Auftrag zum Veröffentlichen geben
 
 ## Das mache ich
