@@ -1,6 +1,8 @@
 # F12 · Konzepte für Oberfläche und Ladebildschirm
 
-Stand 27.12.2026. Jonas: „die ui im game ist so eintönig man erkennt nirgents einen unterschied“. Das stimmt: Alle Fenster sind dunkelblau, alle Karten gleich, fast alle Knöpfe blau. Hier sind Entwürfe, **im Spiel ist noch nichts geändert.**
+Stand 27.12.2026. Jonas: „die ui im game ist so eintönig man erkennt nirgents einen unterschied“. Das stimmt: Alle Fenster sind dunkelblau, alle Karten gleich, fast alle Knöpfe blau. 
+
+**Entschieden am 27.12.2026:** Konzept 3 Möbelkatalog, dazu der Ladebildschirm Kino. Jonas: „baumarkt ui aufbau so wie im bild und style 3.“ und „loading screen will ich kino“. Gebaut, siehe [Beleg](../evidence/F12.md). Unten stehen die Entwürfe, aus denen er gewählt hat.
 
 ![Vergleich](ui/uebersicht.png)
 
@@ -12,7 +14,7 @@ Stand 27.12.2026. Jonas: „die ui im game ist so eintönig man erkennt nirgents
 | [4 Cartoon](ui/4-cartoon.png) | Dicke Ränder, knallige Kacheln | Fällt auf, viele Roblox-Spieler kennen den Stil | Sieht aus wie viele andere Spiele, lange Wörter werden eng | mittel |
 | [5 Leitstand](ui/5-leitstand.png) | Bildschirm einer Fabrik, Fenster am Rand | Spiel bleibt sichtbar, viel Platz für Zahlen | Wirkt technisch, für Jüngere trockener | mittel |
 
-## Empfehlung
+## Empfehlung vor der Wahl
 
 **2 Werkstatt.** Es ist das einzige Konzept, das nur zu diesem Spiel passt, und man erkennt jedes Fenster ohne Überschrift. Lange Texte bekommen eine klare Schrift, die Handschrift bleibt für Überschriften und Zettel. Wenn es schnell gehen soll, ist 1 der kleinste Umbau.
 

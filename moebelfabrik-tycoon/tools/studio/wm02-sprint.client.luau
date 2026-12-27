@@ -6,7 +6,7 @@ local player=game:GetService("Players").LocalPlayer
 local WALK,SPRINT,WIDER=game:GetService("StarterPlayer").CharacterWalkSpeed,26,6
 local RAMP=.28
 local hex=Color3.fromHex
-local ink,line,amber,ivory=hex("142B47"),hex("35557C"),hex("FFBF50"),hex("FFFCF1")
+local white,text,accent=hex("FFFFFF"),hex("26221E"),hex("E4472F")
 
 -- Below the HUD, so its windows cover the button.
 local gui=Instance.new("ScreenGui")
@@ -19,25 +19,26 @@ local button=Instance.new("TextButton")
 button.Name="Sprint"
 button.AnchorPoint=Vector2.one
 button.BorderSizePixel=0
-button.BackgroundColor3=ink
+button.BackgroundColor3=white
 button.BackgroundTransparency=.15
-button.Font=Enum.Font.GothamBlack
+button.FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy)
 button.Text="»"
-button.TextColor3=ivory
+button.TextColor3=text
 button.Visible=false
 Instance.new("UICorner",button).CornerRadius=UDim.new(.5,0)
 local edge=Instance.new("UIStroke",button)
 edge.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-edge.Thickness=2
-edge.Color=line
+edge.Thickness=3
+edge.Color=text
+edge.Enabled=false
 button.Parent=gui
 
 local held,latched=false,false
 local function latch(on)
  latched=on
- button.BackgroundColor3=if on then amber else ink
- button.TextColor3=if on then ink else ivory
- edge.Color=if on then ivory else line
+ button.BackgroundColor3=if on then accent else white
+ button.TextColor3=if on then white else text
+ edge.Enabled=on
 end
 button.Activated:Connect(function() latch(not latched) end)
 input.InputBegan:Connect(function(o,processed)

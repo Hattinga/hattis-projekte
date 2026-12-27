@@ -15,7 +15,7 @@ local world=workspace:WaitForChild("WerkstueckWM02")
 local function attr(key) return player:GetAttribute("WM"..key) end
 local function t(key) return L.text(attr("Language") or L.detect(player.LocaleId),key) end
 local hex=Color3.fromHex
-local ink,line,amber,ivory=hex("142B47"),hex("35557C"),hex("FFBF50"),hex("FFFCF1")
+local ink,line,amber,ivory=hex("26221E"),hex("4A443E"),hex("E4472F"),hex("FFFFFF")
 local function make(class,parent,set)
  local o=Instance.new(class)
  for key,value in set do o[key]=value end
@@ -26,14 +26,14 @@ local function round(o,n) make("UICorner",o,{CornerRadius=UDim.new(0,n)}) end
 
 -- Messages: one card at the right edge, one after the other. It lies under the windows of the HUD and a tap closes it.
 local cards=make("ScreenGui",pg,{Name="WM02Story",ResetOnSpawn=false,AutoLocalize=false,DisplayOrder=4,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
-local card=make("TextButton",cards,{Name="Card",AnchorPoint=Vector2.new(1,0),Size=UDim2.fromOffset(290,78),BackgroundColor3=ink,BorderSizePixel=0,AutoButtonColor=false,Text="",Visible=false,Selectable=false})
+local card=make("TextButton",cards,{Name="Card",AnchorPoint=Vector2.new(1,0),Size=UDim2.fromOffset(290,78),BackgroundColor3=ivory,BorderSizePixel=0,AutoButtonColor=false,Text="",Visible=false,Selectable=false})
 round(card,14)
-make("UIStroke",card,{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=amber,Thickness=1.5})
+make("UIStroke",card,{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=hex("E3DACD"),Thickness=1.5})
 local size=make("UIScale",card,{})
-local badge=make("TextLabel",card,{Position=UDim2.fromOffset(9,19),Size=UDim2.fromOffset(40,40),BackgroundColor3=amber,BorderSizePixel=0,Font=Enum.Font.GothamBlack,Text="L",TextColor3=ink,TextSize=24})
+local badge=make("TextLabel",card,{Position=UDim2.fromOffset(9,19),Size=UDim2.fromOffset(40,40),BackgroundColor3=amber,BorderSizePixel=0,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),Text="L",TextColor3=ivory,TextSize=24})
 round(badge,20)
-local from=make("TextLabel",card,{Position=UDim2.fromOffset(58,6),Size=UDim2.fromOffset(222,15),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextColor3=amber,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left})
-local message=make("TextLabel",card,{Position=UDim2.fromOffset(58,22),Size=UDim2.fromOffset(222,50),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextColor3=ivory,TextScaled=true,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top})
+local from=make("TextLabel",card,{Position=UDim2.fromOffset(58,6),Size=UDim2.fromOffset(222,15),BackgroundTransparency=1,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),TextColor3=hex("C23420"),TextSize=12,TextXAlignment=Enum.TextXAlignment.Left})
+local message=make("TextLabel",card,{Position=UDim2.fromOffset(58,22),Size=UDim2.fromOffset(222,50),BackgroundTransparency=1,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),TextColor3=ink,TextScaled=true,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top})
 make("UITextSizeConstraint",message,{MaxTextSize=15,MinTextSize=9})
 local queue,talking,closed={},false,false
 -- Every message goes through this event. While WMMentor is set, the guide character speaks it and the card stays away.
@@ -150,9 +150,9 @@ local function fly(plot)
   local dark=make("Frame",gui,{Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(),BorderSizePixel=0,ZIndex=1})
   local top=make("Frame",gui,{Size=UDim2.fromScale(1,0),BackgroundColor3=Color3.new(),BorderSizePixel=0,ZIndex=2})
   local bottom=make("Frame",gui,{AnchorPoint=Vector2.new(0,1),Position=UDim2.fromScale(0,1),Size=UDim2.fromScale(1,0),BackgroundColor3=Color3.new(),BorderSizePixel=0,ZIndex=2})
-  local text=make("TextLabel",safe,{AnchorPoint=Vector2.new(.5,1),Position=UDim2.new(.5,0,1,-6),BackgroundTransparency=1,Font=Enum.Font.GothamBold,Text="",TextColor3=ivory,TextScaled=true,TextWrapped=true})
+  local text=make("TextLabel",safe,{AnchorPoint=Vector2.new(.5,1),Position=UDim2.new(.5,0,1,-6),BackgroundTransparency=1,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),Text="",TextColor3=ivory,TextScaled=true,TextWrapped=true})
   make("UITextSizeConstraint",text,{MaxTextSize=26,MinTextSize=12})
-  local skip=make("TextButton",safe,{Name="Skip",AnchorPoint=Vector2.new(1,0),BackgroundColor3=ink,BackgroundTransparency=.15,BorderSizePixel=0,Font=Enum.Font.GothamBold,Text=t("skip").."  ›",TextColor3=ivory,TextSize=17,Size=UDim2.fromOffset(148,46),Position=UDim2.new(1,-14,0,12)})
+  local skip=make("TextButton",safe,{Name="Skip",AnchorPoint=Vector2.new(1,0),BackgroundColor3=ink,BackgroundTransparency=.15,BorderSizePixel=0,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),Text=t("skip").."  ›",TextColor3=ivory,TextSize=17,Size=UDim2.fromOffset(148,46),Position=UDim2.new(1,-14,0,12)})
   round(skip,13)
   make("UIStroke",skip,{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=line,Thickness=1.5})
   local function fit()

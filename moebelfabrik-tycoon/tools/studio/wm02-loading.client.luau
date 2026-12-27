@@ -120,151 +120,273 @@ local function rect(parent,x,y,w,h,color,radius,kind)
  f.Parent=parent
  return f
 end
-local function label(parent,x,y,w,h,msg,size,color,align,font)
+-- The catalog of the HUD uses heavy Nunito, but the client has to download that weight. Gotham is always there, so the text
+-- starts with it and changes over once Nunito has arrived. Gotham is wider and is set smaller.
+local NUNITO=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy)
+local arrived=false
+local texts={}
+local function write(o,size)
+ o.Font=Enum.Font.GothamBlack
+ o.TextSize=math.round(size*.8)
+ texts[o]=size
+end
+local function label(parent,x,y,w,h,msg,size,color,align)
  local l=rect(parent,x,y,w,h,nil,nil,"TextLabel")
  l.Text=msg
- l.Font=font or Enum.Font.GothamBold
- l.TextSize=size
+ write(l,size)
  l.TextColor3=rgb(color)
  l.TextXAlignment=align or Enum.TextXAlignment.Center
  return l
 end
 local LEFT,RIGHT=Enum.TextXAlignment.Left,Enum.TextXAlignment.Right
-local PANEL=158
-local root=rect(gui,0,0,0,0,"FFFFFF")
-root.Active=true
-local grad=Instance.new("UIGradient",root)
-grad.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("2583E6")),ColorSequenceKeypoint.new(.6,rgb("8FD0FF")),ColorSequenceKeypoint.new(1,rgb("DDF4FF"))})
-grad.Rotation=90
-local scale=Instance.new("UIScale",root)
-
--- The factory, drawn entirely with UI. Zero is the middle of the belt, up is negative.
-local scene=rect(root,0,0,0,0)
-local zoom=Instance.new("UIScale",scene)
-local function disc(x,y,d,color,clear)
- local f=rect(scene,x-d/2,y-d/2,d,d,color,d/2)
+-- Evenly spread colors, soft from one to the next.
+local function blend(f,turn,...)
+ local list,keys={...},{}
+ for i,c in list do keys[i]=ColorSequenceKeypoint.new((i-1)/(#list-1),rgb(c)) end
+ f.BackgroundColor3=rgb("FFFFFF")
+ f.BackgroundTransparency=0
+ local g=Instance.new("UIGradient",f)
+ g.Color=ColorSequence.new(keys)
+ g.Rotation=turn
+end
+-- Hard steps instead: two of them are the light and the dark side of a low-poly body, many are stripes.
+local function facets(f,turn,...)
+ local list,keys={...},{}
+ for i,c in list do
+  table.insert(keys,ColorSequenceKeypoint.new(if i==1 then 0 else (i-1)/#list+.002,rgb(c)))
+  table.insert(keys,ColorSequenceKeypoint.new(i/#list,rgb(c)))
+ end
+ f.BackgroundColor3=rgb("FFFFFF")
+ f.BackgroundTransparency=0
+ local g=Instance.new("UIGradient",f)
+ g.Color=ColorSequence.new(keys)
+ g.Rotation=turn
+ return f
+end
+local function fade(f,turn,from,to)
+ local g=Instance.new("UIGradient",f)
+ g.Transparency=NumberSequence.new(from,to)
+ g.Rotation=turn
+ return f
+end
+local function disc(parent,x,y,d,color,clear)
+ local f=rect(parent,x-d/2,y-d/2,d,d,color,d/2)
  f.BackgroundTransparency=clear or 0
  return f
 end
-disc(360,-250,190,"FFF3C4",.65)
-disc(360,-250,130,"FFE08A")
-local clouds={}
-for i,c in {{-470,-265,1},{560,-185,.8},{-690,-190,.7}} do
- local k=c[3]
- local g=rect(scene,c[1],c[2],0,0)
- for _,p in {{0,0,130,34},{20,-24,56,56},{63,-13,42,42}} do rect(g,p[1]*k,p[2]*k,p[3]*k,p[4]*k,"FFFFFF",math.min(p[3],p[4])*k/2).BackgroundTransparency=.08 end
- clouds[i]={g,c[1],c[2]}
+-- A square on its tip with a sunny and a shady side: mountains and tree tops.
+local function peak(parent,x,y,d,light,dark,radius)
+ local f=rect(parent,x-d/2,y-d/2,d,d,light,radius)
+ f.Rotation=45
+ return facets(f,-45,light,dark)
 end
-disc(-620,330,860,"8CD05F") disc(640,400,960,"8CD05F") disc(-250,480,1160,"6DBE4B") disc(330,560,1300,"5FB145")
-for _,c in {{-545,-30,1},{-625,-14,1.25},{-480,-10,.8},{520,-22,1.1},{600,-8,.85},{690,-16,1.2}} do
- local x,y,k=table.unpack(c)
- rect(scene,x-5*k,y-40*k,10*k,70*k,"8A5A38",3)
- disc(x,y-62*k,66*k,"2F8F4E")
- disc(x-12*k,y-72*k,36*k,"47AB5F")
+-- Lists of plain boxes: x, y, width, height, color, radius, rotation.
+local function boxes(parent,list)
+ for _,b in list do
+  local f=rect(parent,b[1],b[2],b[3],b[4],b[5],b[6])
+  if b[7] then f.Rotation=b[7] end
+ end
 end
+
+local root=rect(gui,0,0,0,0,"FFFFFF")
+root.Active=true
+-- The evening sky of the yard. The horizon is near the middle of the screen.
+local sky=Instance.new("UIGradient",root)
+sky.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("3F6FB4")),ColorSequenceKeypoint.new(.22,rgb("8FA3C4")),ColorSequenceKeypoint.new(.38,rgb("F6B98A")),ColorSequenceKeypoint.new(.54,rgb("FFDD93")),ColorSequenceKeypoint.new(1,rgb("FFE9BD"))})
+sky.Rotation=90
+local scale=Instance.new("UIScale",root)
+
+-- Three scenes, drawn entirely with UI. Zero is the lower edge of the picture in the middle, up is negative. The picture is 368
+-- high and up to 1240 wide. A scene is a set of layers, the nearer ones move faster. The size makes one unit a thousandth of
+-- the scale, offsets only know whole numbers and would jerk.
+local stage=rect(root,0,0,1000,1000)
+local zoom=Instance.new("UIScale",stage)
+local scenes={}
+local function scene(way)
+ local s={at=rect(stage,0,0,1000,1000),way=way,layers={}}
+ s.at.Visible=#scenes==0
+ table.insert(scenes,s)
+ return s
+end
+local function layer(s,depth)
+ local f=rect(s.at,0,0,1000,1000)
+ table.insert(s.layers,{at=f,depth=depth})
+ return f
+end
+
+-- Scene 1: the yard in the evening sun.
+local yard=scene(-1)
+local far=layer(yard,.12)
+disc(far,300,-232,330,"FFF0B8",.88)
+disc(far,300,-232,190,"FFF0B8",.72)
+disc(far,300,-232,96,"FFF8DC")
+peak(far,-470,-90,210,"D9A08C","B98490")
+peak(far,560,-80,190,"E8B08C","C4908E")
+local town=layer(yard,.28)
+for i,h in {92,140,112,176,128,150,104,74,120} do
+ facets(rect(town,-640+(i-1)*62+(if i>5 then 510 else 0),-120-h,52,h+10,"FFFFFF"),0,"F2BC8E","D3947F")
+end
+local hills=layer(yard,.5)
+boxes(hills,{{-820,-150,640,120,"B9A654",nil,-5},{-260,-168,620,120,"A79A4C",nil,4},{240,-172,640,120,"C2AC58",nil,-6}})
+for _,c in {{-590,-168,64},{-520,-160,48},{500,-172,70},{568,-164,52},{640,-176,82}} do
+ rect(hills,c[1]-4,c[2],8,70,"6B4630")
+ peak(hills,c[1],c[2]-8,c[3],"D9A23E","8C7A35",10)
+end
+local base=layer(yard,1)
 local smoke={}
-for i=1,4 do smoke[i]=rect(scene,0,0,20,20,"FFFFFF",40) end
-rect(scene,-334,-250,32,110,"C9573F",3)
-rect(scene,-340,-258,44,14,"A9432F",4)
-rect(scene,-334,-222,32,10,"F4EFE2")
--- Sawtooth roof: turned slabs whose lower half lies behind the wall.
-local w,h=160*math.cos(math.rad(22)),160*math.sin(math.rad(22))
-for i=0,4 do
- local tooth=rect(scene,-320+160*i-w/2,-168-h/2,w,h,"17897B")
+for i=1,3 do smoke[i]=disc(base,0,0,20,"FFF1DC") smoke[i].UICorner.CornerRadius=UDim.new(.5,0) end
+blend(rect(base,-800,-128,1600,140),90,"8A7468","4C4A58","2F3040")
+boxes(base,{{-302,-330,28,120,"C9573F"},{-308,-336,40,12,"8E3A2B"},{-302,-306,28,9,"F6EBDD"}})
+-- Sawtooth roof: turned slabs, their lower half lies behind the wall.
+for i=0,5 do
+ local tooth=facets(rect(base,-352+i*104,-250,116,44),90,"26324F","1B2540")
  tooth.Rotation=-22
- rect(tooth,w-13,8,8,h-14,"BFE9FF",2)
+ blend(rect(tooth,14,7,84,14),0,"FFF3C8","F2A45C")
 end
-rect(scene,-400,-176,800,176,"F6F0E1")
-rect(scene,-410,-178,820,20,"1FA592",4)
-rect(scene,-376,-146,752,146,"1D3A58",6)
-for i=0,3 do
- rect(scene,-301.5+i*200,-146,3,16,"0D1F35")
- rect(scene,-320+i*200,-131,40,8,"FFD27A",4)
+blend(rect(base,-360,-228,640,112),0,"FFF6E6","F3D9B6")
+boxes(base,{{-368,-236,656,20,"2F55E0"},{-368,-218,656,5,"1C2745"},{-360,-124,640,10,"1C2745"},{-336,-198,112,74,"B0713F"}})
+facets(rect(base,-336,-198,112,74),0,"C58348","AC6C39","C58348","AC6C39","C58348","AC6C39","C58348")
+-- Shop windows with light in them, awnings above.
+for _,x in {-200,-94} do
+ blend(rect(base,x,-186,90,58),90,"FFE7A6","F7B765")
+ rect(base,x+43,-186,4,58,"1C2745")
+ facets(rect(base,x-5,-202,100,20,"FFFFFF"),0,"2F55E0","FFF8EC","2F55E0","FFF8EC","2F55E0","FFF8EC","2F55E0")
 end
-for i=0,8 do rect(scene,-362+i*82,-112,66,34,"2C5478",4) end
-rect(scene,-1000,0,2000,17,"0D1F35")
-rect(scene,-1000,2,2000,5,"3B5A7D")
-local tread=rect(scene,0,0,0,0)
-for x=-960,960,60 do rect(tread,x,2,5,5,"0D1F35") end
--- Goods on the belt: boards, the piece in wood, the painted piece, the carton. They change inside the machines.
-local WOOD,GAP,COUNT,SPEED=rgb("E7B36A"),160,9,70
-local paints={rgb("FF5A52"),rgb("19B8A6"),rgb("FFBF50"),rgb("C75BE0")}
-local kinds={
- {{-26,-50,52,9},{-22,-41,7,41},{15,-41,7,41},{-15,-22,30,5}},
- {{-24,-34,48,8},{-24,-74,7,74},{17,-26,7,26},{-24,-74,30,8},{-24,-58,24,6}},
- {{-38,-46,76,9},{-32,-37,8,37},{24,-37,8,37},{-24,-34,48,6}},
-}
+-- The gate tower with the chair of the company.
+boxes(base,{{30,-272,172,156,"2F55E0"},{30,-272,16,156,"4F74F2"},{48,-198,136,82,"1C2745"}})
+blend(rect(base,56,-190,120,74),90,"FFDE93","E98F4A")
+boxes(base,{{56,-172,120,3,"1C2745"},{56,-154,120,3,"1C2745"},{103,-262,6,50,"FFFFFF"},{103,-236,30,6,"FFFFFF"},{127,-236,6,24,"FFFFFF"}})
+-- Light falling out of the gate, long shadows, the road.
+fade(rect(base,56,-116,120,70,"FFD27A"),90,.45,1)
+fade(rect(base,-360,-116,390,26,"1B1A28"),90,.45,1)
+for i=0,6 do rect(base,-680+i*220,-34,110,6,"F6E3C4").BackgroundTransparency=.35 end
+local truck=rect(base,0,0,0,0)
+fade(rect(truck,-8,-12,250,26,"14131F",12),0,.35,.75)
+boxes(truck,{{60,-112,176,94,"FFF9EE"},{60,-52,176,16,"2F55E0"},{0,-24,236,12,"1C2745"},{4,-82,54,62,"E4472F",8}})
+facets(rect(truck,60,-112,176,8,"FFFFFF"),90,"FFFFFF","E9D6BC")
+blend(rect(truck,10,-74,28,26),0,"FFF3CF","9FB9D6")
+boxes(truck,{{140,-102,5,38,"26221E"},{140,-82,24,5,"26221E"},{159,-82,5,18,"26221E"},{0,-38,8,9,"FFF0A8"}})
+for _,x in {30,170,206} do disc(truck,x,-12,30,"17161F") disc(truck,x,-12,12,"C9BFB2") end
+local near=layer(yard,1.8)
+-- Timber in front of the camera, out of the light.
+boxes(near,{{430,-44,300,12,"2A2028"},{440,-32,18,40,"2A2028"},{620,-32,18,40,"2A2028"},{444,-62,270,16,"5A3B2C"},{452,-80,240,16,"6E4931"},{474,-98,214,16,"5A3B2C"},{452,-82,240,3,"F2A45C"}})
+
+-- Scene 2: the line inside the hall.
+local hall=scene(1)
+local wall=layer(hall,.4)
+blend(rect(wall,-760,-460,1520,480),90,"1D2238","343450","4A3F50")
+for i=0,4 do
+ local x=-560+i*250
+ blend(rect(wall,x,-340,150,170),90,"FFF0BE","FFC873","EF9552")
+ boxes(wall,{{x+72,-340,6,170,"232840"},{x,-262,150,5,"232840"}})
+end
+boxes(wall,{{-760,-372,1520,16,"121628"},{-760,-404,1520,8,"121628"}})
+for i=0,4 do
+ local x=-600+i*280
+ rect(wall,x,-392,150,7,"121628").Rotation=-14
+ fade(rect(wall,x-60,-330,120,420,"FFD78C"),90,.8,1).Rotation=24
+end
+local line=layer(hall,1)
+blend(rect(line,-800,-116,1600,130),90,"7A5A50","4A3A44","2B2630")
+for i=0,3 do fade(rect(line,-560+i*300,-110,170,70,"FFC873"),90,.6,1).Rotation=-12 end
+boxes(line,{{-800,-146,1600,14,"1C2745"},{-800,-146,1600,4,"5B78E8"}})
+for i=0,6 do rect(line,-600+i*200,-132,10,44,"1C2745") end
+-- Goods on the belt: boards, the raw stool, the red stool. They change inside the machines.
+local WOOD,RED,GAP,COUNT,SPEED=rgb("F0BE7C"),rgb("E4472F"),200,7,46
 local goods={}
 for i=1,COUNT do
- local g=rect(scene,0,0,0,0)
- local boards,piece,box=rect(g,0,0,0,0),rect(g,0,0,0,0),rect(g,0,0,0,0)
- for k=0,2 do rect(boards,-34+k*3,-9-k*9,64,7,if k==1 then "D79C50" else "E7B36A",2) end
+ local g=rect(line,0,0,0,0)
+ local boards,stool=rect(g,0,0,0,0),rect(g,0,0,0,0)
+ boxes(boards,{{-32,-9,64,7,"E3A964"},{-28,-18,62,7,"F0BE7C"}})
  local parts={}
- for _,r in kinds[(i-1)%3+1] do table.insert(parts,rect(piece,r[1],r[2],r[3],r[4],"E7B36A",2)) end
- rect(box,-30,-50,60,50,"D9A066",3)
- rect(box,-6,-50,12,50,"C48747")
- rect(box,8,-22,14,10,"FFFCF1",2)
- goods[i]={at=g,boards=boards,piece=piece,box=box,parts=parts,paint=paints[(i-1)%4+1]}
+ for k,r in {{-24,-48,48,8},{-20,-40,7,40},{13,-40,7,40},{-14,-20,28,5}} do parts[k]=rect(stool,r[1],r[2],r[3],r[4],"F0BE7C") end
+ goods[i]={at=g,from=i*GAP,boards=boards,stool=stool,parts=parts}
 end
-local machines={}
-for i,color in {"2B66E0","19B877","F28B19"} do
- local m=rect(scene,0,0,0,0)
- rect(m,-50,-104,100,104,color,10)
- rect(m,-50,-104,100,16,"FFFFFF",8).BackgroundTransparency=.78
- rect(m,-38,-82,76,44,"0D1F35",8)
- rect(m,-58,-12,116,12,"0D1F35",4)
- rect(m,30,-118,14,16,"142B47",3)
- machines[i]={at=m,lamp=rect(m,31,-126,12,12,"FF8A3C",6),parts={}}
+local lamps={}
+local MACHINES={-150,260}
+for i,x in MACHINES do
+ facets(rect(line,x-74,-214,148,82),0,"FFF7EA","FFF7EA","FFF7EA","E3CDB4")
+ boxes(line,{{x-82,-232,164,22,"2F55E0"},{x-60,-202,96,42,"1C2745"},{x-78,-132,156,44,"F3E3CE"},{x-3,-132,3,44,"C9B49C"},{x+44,-248,8,18,"1C2745"}})
+ blend(rect(line,x-54,-196,84,30),0,"FFD27A","7FA6E8")
+ lamps[i]=rect(line,x+41,-258,14,12,"FFE08A")
 end
-local saw,paint,pack=machines[1],machines[2],machines[3]
-for i=1,3 do saw.parts[i]=rect(saw.at,-17,-77,34,34,"C9D6E4",3) end
-rect(saw.at,-5,-65,10,10,"2B66E0",5)
-for i=1,4 do
- local p=rect(paint.at,-47.5+i*16.5,-56,12,12,"FFFFFF",3)
- p.BackgroundColor3=paints[i]
- paint.parts[i]=p
-end
-rect(pack.at,-20,-62,40,18,"D9A066",3)
-pack.parts[1]=rect(pack.at,-24,-80,48,7,"C9D6E4",2)
-pack.parts[2]=rect(pack.at,-3,-82,6,8,"C9D6E4")
+local post=layer(hall,1.8)
+boxes(post,{{560,-420,46,440,"141322"},{606,-420,8,440,"F2A45C"},{-560,-420,38,440,"141322"},{-522,-420,6,440,"D98A4E"}})
 
--- Below the belt: state, progress, tip and the way out.
-local panel=rect(root,0,0,0,PANEL,"142B47")
-local content=rect(panel,0,0,0,PANEL)
-local status=label(content,0,10,0,24,"",20,"FFFCF1",LEFT)
-local percent=label(content,0,10,90,24,"0 %",20,"FFBF50",RIGHT)
-local track=rect(content,0,38,0,14,"0D1F35",7)
-local fill=rect(track,2,2,0,10,"FFFFFF",5)
-local shine=Instance.new("UIGradient",fill)
-shine.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("FF9A2E")),ColorSequenceKeypoint.new(.5,rgb("FFE2A6")),ColorSequenceKeypoint.new(1,rgb("FF9A2E"))})
-local badge=rect(content,0,78,34,34,"FFBF50",17)
-label(badge,0,0,34,34,"!",25,"142B47",nil,Enum.Font.GothamBlack)
-local tip=label(content,46,62,0,66,"",21,"DCE8F4",LEFT)
-tip.TextWrapped=true
-local skip=rect(content,0,62,170,66,"24476F",14,"TextButton")
-skip.Font=Enum.Font.GothamBold
-skip.TextColor3=rgb("FFFCF1")
-skip.TextSize=20
-local skipEdge=Instance.new("UIStroke",skip)
-skipEdge.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-skipEdge.Color=rgb("4A6E9A")
-skipEdge.Thickness=2
+-- Scene 3: the furniture market.
+local market=scene(-1)
+local room=layer(market,.45)
+blend(rect(room,-760,-460,1520,480),0,"F7E2C4","EFC99C")
+blend(rect(room,-420,-316,840,196),90,"8FB0CE","FFD79A","F9B774")
+for i,h in {60,96,74,120,84,54,100,70} do facets(rect(room,-400+(i-1)*102,-150-h,70,h),0,"EFB288","D3947F") end
+for i=0,4 do rect(room,-424+i*210,-320,10,204,"1C2745") end
+boxes(room,{{-424,-322,850,10,"1C2745"},{-760,-128,1520,14,"1C2745"},{-760,-378,1520,16,"2F55E0"}})
+for i=0,3 do facets(rect(room,-420+i*210,-314,210,24),0,"2F55E0","FFF8EC","2F55E0","FFF8EC","2F55E0","FFF8EC","2F55E0","FFF8EC") end
+local floor=layer(market,1)
+blend(rect(floor,-800,-116,1600,130),90,"D99A5E","A86A40","6E4431")
+for i=0,3 do fade(rect(floor,-470+i*280,-116,180,90,"FFE7A6"),90,.45,1).Rotation=-10 end
+-- Furniture on white stands with price tags.
+local stands={
+ {-320,"9B4FC8",{{-34,-104,68,104},{-26,-94,52,24,"5F2C80"},{-26,-62,52,24,"5F2C80"},{-26,-30,52,22,"5F2C80"}}},
+ {-110,"1FA58F",{{-26,-96,9,96},{-26,-90,40,14},{-26,-66,40,10},{-26,-46,58,10},{23,-40,9,40}}},
+ {100,"E4472F",{{-34,-64,68,11},{-28,-54,10,54},{18,-54,10,54},{-20,-28,40,7}}},
+ {310,"F2A73B",{{-55,-60,110,12},{-47,-50,11,50},{36,-50,11,50},{-38,-40,76,8}}},
+}
+for _,p in stands do
+ local at=rect(floor,p[1],-104,0,0)
+ rect(at,-80,14,176,12,"3A2520",6).BackgroundTransparency=.65
+ facets(rect(at,-78,0,156,20,"FFFFFF"),90,"FFFFFF","E6D2B8")
+ for _,b in p[3] do rect(at,b[1]*1.4,b[2]*1.4,b[3]*1.4,b[4]*1.4,b[5] or p[2]) end
+ local tag=label(at,44,1,28,18,"$",20,"FFFFFF")
+ tag.BackgroundTransparency=0
+ tag.BackgroundColor3=rgb("26221E")
+end
+for i=0,3 do
+ local x=-390+i*250
+ boxes(floor,{{x-2,-420,4,86,"1C2745"},{x-22,-336,44,12,"26221E"},{x-16,-324,32,5,"FFE9A8"}})
+end
+local plant=layer(market,1.8)
+for _,x in {-600,500} do
+ rect(plant,x-26,-50,52,60,"3A2520",6)
+ for k=-1,1 do peak(plant,x+k*34,-84-(1-math.abs(k))*30,56,"6F7F3A","3C4A2C",8) end
+end
+
+-- Golden dust floats through all scenes.
+local dust={}
+for i=1,6 do dust[i]=disc(stage,0,0,4+i%3*2,"FFF3C8",.35) end
+-- The scenes change behind this veil.
+local veil=rect(root,0,0,0,0,"26221E")
+veil.BackgroundTransparency=1
+local shade=fade(rect(root,0,0,0,280,"1E1714"),90,1,.04)
 
 local title=rect(root,0,0,0,0)
-local names,strokes={},{}
-for i,color in {"142B47","FFFCF1"} do
- local l=label(title,0,if i==1 then 5 else 0,0,0,"",60,color,nil,Enum.Font.GothamBlack)
- local s=Instance.new("UIStroke",l)
- s.Color=rgb("142B47")
- s.LineJoinMode=Enum.LineJoinMode.Round
- names[i]=l strokes[i]=s
-end
-local plates={rect(title,-105,0,210,46,"142B47",12),rect(title,-105,0,210,46,"FFBF50",12)}
-for _,p in plates do p.Rotation=-3 end
-label(plates[2],0,0,210,46,"TYCOON",40,"142B47",nil,Enum.Font.GothamBlack)
+local name=label(title,0,0,0,0,"Furniture Factory",100,"FFFFFF",LEFT)
+local edge=Instance.new("UIStroke",name)
+edge.Color=rgb("26221E")
+edge.Transparency=.25
+edge.LineJoinMode=Enum.LineJoinMode.Round
+local plate=rect(title,2,0,190,58,"E4472F",29)
+label(plate,0,0,190,56,"Tycoon",46,"FFFFFF")
+
+-- The bars of the cinema are as high as the screen and mostly outside. The finished progress line is where they open.
+local upper=rect(root,0,0,0,0,"26221E")
+local lower=rect(root,0,0,0,0,"26221E")
+local track=rect(lower,0,0,0,6,"4A4038")
+local fill=rect(track,0,0,0,6,"FFFFFF")
+local shine=Instance.new("UIGradient",fill)
+shine.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,rgb("E4472F")),ColorSequenceKeypoint.new(.5,rgb("FF9A6E")),ColorSequenceKeypoint.new(1,rgb("E4472F"))})
+local content=rect(lower,0,0,0,0)
+local status=label(content,0,13,0,32,"",29,"CFC3B6",LEFT)
+local percent=label(content,0,13,100,32,"0 %",32,"FFFFFF",RIGHT)
+local tip=label(content,0,50,0,76,"",32,"FFFFFF",LEFT)
+tip.TextWrapped=true
+tip.TextYAlignment=Enum.TextYAlignment.Top
+local skip=rect(content,0,0,190,66,"FFFFFF",33,"TextButton")
+write(skip,26)
+skip.TextColor3=rgb("26221E")
 
 -- Everything is laid out in a picture at least 540 high and 600 wide, then scaled to the screen.
-local barWidth,spacing=0,260
+local barWidth=0
 local function layout()
  local size=gui.AbsoluteSize
  if size.X<1 or size.Y<1 then return end
@@ -274,38 +396,55 @@ local function layout()
  local left,right=math.max(0,from.X/s),math.max(0,W-to.X/s)
  local top,bottom=math.max(0,from.Y/s),math.max(0,H-to.Y/s)
  if safe.AbsoluteSize.X<1 then left,right,top,bottom=0,0,0,0 end
- local below=PANEL+bottom
+ -- Upright screens have room for the button below the tip.
+ local upright=W<760 and H>640
+ local over,under=38+top,(if upright then 200 else 132)+bottom
+ local spare=math.max(0,H-over-under-W*(if upright then .85 else .46))/2
+ over+=spare under+=spare
+ local high=H-over-under
  scale.Scale=s
  root.Size=UDim2.fromOffset(W,H)
- local z=math.clamp(math.min((H-below-160)/240,W/900),1,1.7)
+ veil.Size=UDim2.fromOffset(W,H)
+ local z=math.max(high/368,W/1240)
  zoom.Scale=z
- scene.Position=UDim2.fromOffset(W/2,H-below)
- spacing=math.min(260,W/z*.31)
- panel.Position=UDim2.fromOffset(0,H-below+16*z)
- panel.Size=UDim2.fromOffset(W,below)
- local inner=math.min(W-2*math.max(left,right)-48,900)
- content.Position=UDim2.fromOffset((W-inner)/2,0)
- content.Size=UDim2.fromOffset(inner,PANEL)
- status.Size=UDim2.fromOffset(inner-90,24)
- percent.Position=UDim2.fromOffset(inner-90,10)
- track.Size=UDim2.fromOffset(inner,14)
- barWidth=inner-4
- tip.Size=UDim2.fromOffset(inner-236,66)
- skip.Position=UDim2.fromOffset(inner-170,62)
- local two=W<760 and H>640
- local tall,wide=if two then 148 else 72,math.min(W-30,840)
- title.Position=UDim2.fromOffset(W/2,math.max(top+8,(H-below-250*z-tall-44)/2))
- for i,l in names do
-  l.Text=if two then "FURNITURE\nFACTORY" else "FURNITURE FACTORY"
-  l.TextSize=if two then 84 else wide/11.1
-  l.Position=UDim2.fromOffset(-wide/2,if i==1 then 5 else 0)
-  l.Size=UDim2.fromOffset(wide,tall)
-  -- Strokes are measured in pixels of the screen.
-  strokes[i].Thickness=5*s
- end
- plates[1].Position=UDim2.fromOffset(-105,tall+1)
- plates[2].Position=UDim2.fromOffset(-105,tall-3)
+ -- Narrow pictures look to the right of the middle, that is where the gate and the truck are.
+ stage.Position=UDim2.fromOffset(W/2-math.max(0,620-W/z/2)*.4*z,H-under)
+ upper.Size=UDim2.fromOffset(W,H)
+ upper.Position=UDim2.fromOffset(0,over-H)
+ lower.Size=UDim2.fromOffset(W,H)
+ lower.Position=UDim2.fromOffset(0,H-under)
+ track.Size=UDim2.fromOffset(W,6)
+ barWidth=W
+ local inner=W-left-right-72
+ content.Position=UDim2.fromOffset(left+36,spare*.4)
+ content.Size=UDim2.fromOffset(inner,132)
+ status.Size=UDim2.fromOffset(inner-110,32)
+ percent.Position=UDim2.fromOffset(inner-100,13)
+ tip.Size=UDim2.fromOffset(if upright then inner else inner-220,76)
+ skip.Position=UDim2.fromOffset(inner-190,if upright then 124 else 52)
+ local tall=math.min(if arrived then 100 else 80,inner/(if arrived then 7.2 else 9.6))
+ shade.Position=UDim2.fromOffset(0,H-under-278)
+ shade.Size=UDim2.fromOffset(W,280)
+ title.Position=UDim2.fromOffset(left+36,H-under-tall-84)
+ name.TextSize=tall
+ -- Strokes are measured in pixels of the screen.
+ edge.Thickness=4*s
+ name.Size=UDim2.fromOffset(inner,tall)
+ plate.Position=UDim2.fromOffset(2,tall+2)
 end
+task.spawn(function()
+ local ask=Instance.new("GetTextBoundsParams")
+ ask.Text="Tycoon"
+ ask.Font=NUNITO
+ -- Comes back when the font is loaded.
+ if not pcall(function() game:GetService("TextService"):GetTextBoundsAsync(ask) end) then return end
+ arrived=true
+ for o,size in texts do
+  o.FontFace=NUNITO
+  o.TextSize=size
+ end
+ layout()
+end)
 for _,g in {gui,safe} do
  g:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
  g:GetPropertyChangedSignal("AbsolutePosition"):Connect(layout)
@@ -317,6 +456,8 @@ local input=game:GetService("UserInputService")
 local closed=false
 local phase,since,shown=1,start,0
 local waited=0
+-- Seconds per scene.
+local STAY,current=9,1
 local motion=run.PreRender:Connect(function(dt)
  -- Thirty pictures a second are enough, the phone is busy loading.
  waited+=dt
@@ -327,57 +468,72 @@ local motion=run.PreRender:Connect(function(dt)
  local goal=if phase>=6 then 1 elseif phase==5 then math.min(.99,.4+.6*assets.done/math.max(1,assets.total)) else (phase-1+.8*(1-math.exp((since-os.clock())/5)))/10
  goal=math.max(goal,shown)
  shown+=(goal-shown)*math.min(1,dt*(if phase>=6 then 14 else 5))
- fill.Size=UDim2.fromOffset(math.max(10,barWidth*shown),10)
+ fill.Size=UDim2.fromOffset(math.max(10,barWidth*shown),6)
  percent.Text=math.round(shown*100).." %"
- shine.Offset=Vector2.new(now*.7%2-1,0)
- for i,c in clouds do c[1].Position=UDim2.fromOffset(c[2]+30*math.sin(now*.12+i),c[3]) end
- for i,p in smoke do
-  local f=(now*.35+i/4)%1
-  local d=20+f*34
-  p.Size=UDim2.fromOffset(d,d)
-  p.Position=UDim2.fromOffset(-318+f*46-d/2,-262-f*62-d/2)
-  p.BackgroundTransparency=.15+.85*f
+ shine.Offset=Vector2.new(now*.5%2-1,0)
+ local part=now%STAY
+ local index=math.floor(now/STAY)%#scenes+1
+ local s=scenes[index]
+ if index~=current then
+  scenes[current].at.Visible=false
+  s.at.Visible=true
+  current=index
  end
- tread.Position=UDim2.fromOffset(now*SPEED%60,0)
- for i,g in goods do
-  local x=(now*SPEED+i*GAP)%(COUNT*GAP)-COUNT*GAP/2
-  g.at.Position=UDim2.fromOffset(x,0)
-  local stage=if x<-spacing then 1 elseif x<0 then 2 elseif x<spacing then 3 else 4
-  if stage~=g.stage then
-   g.stage=stage
-   g.boards.Visible=stage==1
-   g.piece.Visible=stage==2 or stage==3
-   g.box.Visible=stage==4
-   for _,p in g.parts do p.BackgroundColor3=if stage==3 then g.paint else WOOD end
+ veil.BackgroundTransparency=if now<1 then 1 else math.clamp(math.min(part,STAY-part)/.5,0,1)
+ -- The camera drifts sideways, only the visible scene moves.
+ for _,l in s.layers do l.at.Position=UDim2.fromScale(s.way*(part/STAY-.5)*.1*l.depth,0) end
+ for i,p in dust do
+  p.Position=UDim2.fromScale(((i*.19+now*.008*(1+i%3))%1.2)-.6,-.12-i*.03+.012*math.sin(now*.6+i*2))
+ end
+ if s==yard then
+  -- The truck rolls in and stops in front of the gate.
+  local gone=1-(1-math.min(1,part/7))^3
+  truck.Position=UDim2.fromScale(.42-.26*gone,-.036+(if gone<.99 then .0008*math.sin(now*30) else 0))
+  for i,p in smoke do
+   local f=(now*.22+i/3)%1
+   local d=20+f*40
+   p.Size=UDim2.fromOffset(d,d)
+   p.Position=UDim2.fromScale((-288+f*60-d/2)/1000,(-342-f*50-d/2)/1000)
+   p.BackgroundTransparency=.3+.7*f
   end
+ elseif s==hall then
+  for _,g in goods do
+   local x=(now*SPEED+g.from)%(COUNT*GAP)-COUNT*GAP/2
+   g.at.Position=UDim2.fromScale(x/1000,-.146)
+   local stage=if x<MACHINES[1] then 1 elseif x<MACHINES[2] then 2 else 3
+   if stage~=g.stage then
+    g.stage=stage
+    g.boards.Visible=stage==1
+    g.stool.Visible=stage>1
+    for _,p in g.parts do p.BackgroundColor3=if stage==3 then RED else WOOD end
+   end
+  end
+  for i,l in lamps do l.BackgroundColor3=if math.sin(now*5+i*2)>0 then rgb("FFE08A") else rgb("E4472F") end
  end
- for i,m in machines do
-  m.at.Position=UDim2.fromOffset((i-2)*spacing,.8*math.sin(now*22+i))
-  m.lamp.BackgroundColor3=if math.sin(now*8+i*2)>0 then rgb("FFE08A") else rgb("FF8A3C")
- end
- for i,p in saw.parts do p.Rotation=(i-1)*30+now*400%360 end
- for i,p in paint.parts do
-  local tall=12+10*(1+math.sin(now*4+i*1.6))
-  p.Size=UDim2.fromOffset(12,tall)
-  p.Position=UDim2.fromOffset(-47.5+i*16.5,-44-tall)
- end
- local press=8*(1+math.sin(now*5))
- pack.parts[1].Position=UDim2.fromOffset(-24,-80+press)
- pack.parts[2].Size=UDim2.fromOffset(6,8+press)
 end)
 local function close()
  if closed then return end
  closed=true
  root.Active=false
  skip.Interactable=false
- -- The picture slides up and shows the yard behind it.
- local out=tween:Create(root,TweenInfo.new(.35,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.fromScale(0,-1.05)})
- out.Completed:Once(function()
-  motion:Disconnect()
-  gui:Destroy()
-  safe:Destroy()
+ -- The bars meet in the middle, then they open and the yard is behind them.
+ local shut=TweenInfo.new(.22,Enum.EasingStyle.Quad,Enum.EasingDirection.In)
+ local open=TweenInfo.new(.4,Enum.EasingStyle.Quad,Enum.EasingDirection.InOut)
+ tween:Create(upper,shut,{Position=UDim2.fromScale(0,-.495)}):Play()
+ local met=tween:Create(lower,shut,{Position=UDim2.fromScale(0,.5)})
+ met.Completed:Once(function()
+  for _,f in {stage,veil,shade,title} do f.Visible=false end
+  root.BackgroundTransparency=1
+  tween:Create(upper,open,{Position=UDim2.fromScale(0,-1.05)}):Play()
+  local out=tween:Create(lower,open,{Position=UDim2.fromScale(0,1.05)})
+  out.Completed:Once(function()
+   motion:Disconnect()
+   gui:Destroy()
+   safe:Destroy()
+  end)
+  out:Play()
  end)
- out:Play()
+ met:Play()
 end
 skip.Activated:Connect(close)
 safe.Parent=pg

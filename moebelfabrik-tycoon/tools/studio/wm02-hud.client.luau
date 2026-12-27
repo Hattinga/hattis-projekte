@@ -24,9 +24,23 @@ local function t(key) return L.text(lang,key) end
 local function attr(key) return player:GetAttribute("WM"..key) end
 
 local hex=Color3.fromHex
-local ink,deep,blue=hex("142B47"),hex("0D1F35"),hex("2B66E0")
-local ivory,amber,green=hex("FFFCF1"),hex("FFBF50"),hex("19B877")
-local mute,red,line=hex("8FA6C0"),hex("FF8A7A"),hex("35557C")
+-- Colours of the furniture catalogue. The windows with their own look have their own part.
+local P={
+ white=hex("FFFFFF"),text=hex("26221E"),tile=hex("F3EDE4"),slot=hex("EBE2D5"),hair=hex("E3DACD"),mute=hex("6F665C"),faint=hex("8D8378"),
+ accent=hex("E4472F"),bad=hex("B8341D"),ok=hex("2C6E49"),sun=hex("FFCF6B"),amber=hex("E09A1A"),gold=hex("8F5400"),
+ -- Income and spending on the dark money chip.
+ up=hex("7FE0A6"),down=hex("FF9C8C"),night=hex("231A3A"),
+ goals={bg=hex("E7F1EA"),tab=hex("D0E4D7"),mute=hex("55635A"),own=hex("FFE3A3")},
+ redo={bg=hex("DDF3F0"),main=hex("0F766E"),dark=hex("0B4F4A"),hair=hex("A9CFCA"),mute=hex("46605D"),risk=hex("FBE3DE")},
+ office={bg=hex("E3EEFA"),tab=hex("CBDDF1"),hair=hex("D5E2F0"),head=hex("1D4F91"),mute=hex("4C6078")},
+ trade={bg=hex("F4D9B8"),card=hex("FBEBD3"),hair=hex("D3B48E"),mute=hex("5C4A36")}
+}
+-- These pictures are plain white, so they need a colour on light cards. All others keep their own colours.
+local glyphs={Arrow=true,Check=true,Close=true,Dealer=true,Globe=true,Hand=true,Lock=true,Market=true,Recover=true,Tap=true}
+local function paint(o,id)
+ Icons.apply(o,id)
+ o.ImageColor3=if glyphs[id] then P.text else P.white
+end
 
 local gui=Instance.new("ScreenGui")
 gui.Name="WM02HUD"
@@ -62,7 +76,7 @@ local function label(parent,name,x,y,w,h,size,color,align)
  o.Size=UDim2.fromOffset(w,h)
  o.BackgroundTransparency=1
  o.TextColor3=color
- o.Font=Enum.Font.GothamBold
+ o.FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy)
  o.TextXAlignment=align or Enum.TextXAlignment.Left
  o.Text=""
  o.TextScaled=true
@@ -70,7 +84,8 @@ local function label(parent,name,x,y,w,h,size,color,align)
  o.Parent=parent
  return o
 end
-local function icon(parent,name,x,y,size,id)
+-- The tint only reaches the plain white pictures.
+local function icon(parent,name,x,y,size,id,tint)
  local o=Instance.new("ImageLabel")
  o.Name=name
  o.BackgroundTransparency=1
@@ -78,6 +93,7 @@ local function icon(parent,name,x,y,size,id)
  o.Size=UDim2.fromOffset(size,size)
  o.Parent=parent
  if id then Icons.apply(o,id) end
+ if tint and glyphs[id] then o.ImageColor3=tint end
  return o
 end
 -- Windows that cover the game. Markers and actions pause while one is open.
@@ -139,17 +155,16 @@ local function pictureOf(id)
 end
 
 -- Status: money, what the hands and the ATV carry, next step, progress
-local panel=block(gui,"Factory",8,10,340,92,ink,14)
-outline(panel,line)
+local panel=block(gui,"Factory",8,10,340,92,P.white,14)
 local scale=Instance.new("UIScale",panel)
+block(panel,"Chip",5,6,130,38,P.text,10)
 icon(panel,"Coin",9,8,34,"Coin")
-local money=label(panel,"Balance",48,9,86,32,25,ivory)
+local money=label(panel,"Balance",48,9,86,32,25,P.white)
 local function slots(name,x,glyph)
- local head=icon(panel,name.."Icon",x,13,24,glyph)
+ local head=icon(panel,name.."Icon",x,13,24,glyph,P.text)
  local cells={}
  for i=1,2 do
-  local cell=block(panel,name..i,x+27+(i-1)*37,8,34,34,deep,8)
-  outline(cell,line)
+  local cell=block(panel,name..i,x+27+(i-1)*37,8,34,34,P.slot,8)
   cells[i]={cell,icon(cell,"Icon",2,2,30)}
  end
  return cells,x+27,head
@@ -157,14 +172,15 @@ end
 local handCells,handX=slots("Hand",136,"Hand")
 local rackCells,rackX,rackHead=slots("Quad",238,"Quad")
 -- Pickup and van hold more than two places: best goods and the filling as a number.
-local rackSum=label(panel,"RackSum",rackX+36,10,38,30,14,ivory,center)
+local rackSum=label(panel,"RackSum",rackX+36,10,38,30,14,P.text,center)
 rackSum.Visible=false
-local goalIcon=icon(panel,"GoalIcon",10,47,26)
-local goal=label(panel,"Goal",43,49,226,22,15,amber)
-local range=label(panel,"Distance",272,49,58,22,15,ivory,right)
-local track=block(panel,"Track",12,79,264,5,deep,3)
-local fill=block(track,"Fill",0,0,0,5,green,3)
-local count=label(panel,"Built",280,74,50,15,12,mute,right)
+local goalTile=block(panel,"GoalTile",8,46,30,30,P.tile,8)
+local goalIcon=icon(panel,"GoalIcon",10,48,26)
+local goal=label(panel,"Goal",43,49,226,22,15,P.text)
+local range=label(panel,"Distance",272,49,58,22,15,P.bad,right)
+local track=block(panel,"Track",12,79,264,5,P.slot,3)
+local fill=block(track,"Fill",0,0,0,5,P.ok,3)
+local count=label(panel,"Built",280,74,50,15,12,P.mute,right)
 
 local function fillCells(cells,x,list)
  local index=1
@@ -188,61 +204,61 @@ local function fillCells(cells,x,list)
  end
 end
 
-local tools=block(gui,"Tools",0,0,246,44,ink,12)
+local tools=block(gui,"Tools",0,0,246,44,P.white,12)
 tools.BackgroundTransparency=1
-local recover=block(tools,"Recover",0,0,44,44,ink,12,"TextButton")
-outline(recover,line)
+local recover=block(tools,"Recover",0,0,44,44,P.white,12,"TextButton")
 icon(recover,"Quad",4,3,36,"Quad")
-icon(recover,"Turn",25,24,17,"Recover").ImageColor3=amber
-local settings=block(tools,"Language",50,0,44,44,ink,12,"TextButton")
-outline(settings,line)
-icon(settings,"Globe",9,5,26,"Globe")
-local code=label(settings,"Code",0,30,44,12,10,amber,center)
+icon(recover,"Turn",25,24,17,"Recover",P.accent)
+local settings=block(tools,"Language",50,0,44,44,P.white,12,"TextButton")
+icon(settings,"Globe",9,5,26,"Globe",P.text)
+local code=label(settings,"Code",0,30,44,12,10,P.text,center)
 
-local firm=block(tools,"Company",100,0,44,44,ink,12,"TextButton")
-outline(firm,line)
-local firmMark=block(firm,"Mark",7,10,30,16,blue,3)
-for _,x in {11,30} do block(firm,"Post",x,26,3,9,ivory,1) end
-local again=block(tools,"Restart",150,0,44,44,ink,12,"TextButton")
-local againEdge=outline(again,line)
+local firm=block(tools,"Company",100,0,44,44,P.white,12,"TextButton")
+local firmMark=block(firm,"Mark",7,10,30,16,P.accent,3)
+for _,x in {11,30} do block(firm,"Post",x,26,3,9,P.text,1) end
+local again=block(tools,"Restart",150,0,44,44,P.white,12,"TextButton")
+-- The thick borders of these buttons only show while something waits there.
+local againEdge=outline(again,P.redo.main,3)
+againEdge.Enabled=false
 icon(again,"Gem",9,3,26,"Gem")
-local gemCount=label(again,"Count",2,29,40,13,11,ivory,center)
+local gemCount=label(again,"Count",2,29,40,13,11,P.text,center)
 
-local cup=block(tools,"Goals",0,50,44,44,ink,12,"TextButton")
-local cupEdge=outline(cup,line)
+local cup=block(tools,"Goals",0,50,44,44,P.white,12,"TextButton")
+local cupEdge=outline(cup,P.ok,3)
+cupEdge.Enabled=false
 icon(cup,"Trophy",6,6,32,"Trophy")
 
 -- Robux shop. While a big order runs the button shows the time that is left.
-local premium=block(tools,"Premium",50,50,44,44,ink,12,"TextButton")
-local premiumEdge=outline(premium,line)
+local premium=block(tools,"Premium",50,50,44,44,P.night,12,"TextButton")
+local premiumEdge=outline(premium,P.sun,3)
+premiumEdge.Enabled=false
 icon(premium,"Bag",7,3,30,"Dealer")
-label(premium,"Sign",24,20,18,14,13,amber,center).Text="+"
-local premiumTime=label(premium,"Time",2,30,40,12,10,green,center)
+label(premium,"Sign",24,20,18,14,13,P.sun,center).Text="+"
+local premiumTime=label(premium,"Time",2,30,40,12,10,P.up,center)
 
 -- Tutorial (UI-02): one big card that stays until the task is done. What to do, why, and where with arrow and distance.
 -- Never Active: WM02Mentor takes active frames for windows.
-local guide=block(gui,"Guide",0,0,440,96,ink,16)
+local guide=block(gui,"Guide",0,0,440,96,P.white,16)
 guide.Visible=false
-local card={on=false,scale=Instance.new("UIScale",guide),edge=outline(guide,amber,2.5)}
+local card={on=false,scale=Instance.new("UIScale",guide),edge=outline(guide,P.ok,0),can=true}
 do
- local tile=block(guide,"Tile",10,12,72,72,deep,13)
- card.icon=icon(tile,"Icon",4,4,64)
- card.what=label(guide,"What",94,8,264,30,23,ivory)
- card.why=label(guide,"Why",94,38,336,20,15,hex("C9D8EA"))
+ local tile=block(guide,"Tile",10,10,76,76,P.tile,13)
+ card.icon=icon(tile,"Icon",3,3,70)
+ card.what=label(guide,"What",94,8,264,30,23,P.text)
+ card.why=label(guide,"Why",94,38,336,20,15,P.mute)
  card.arrow=icon(guide,"Direction",94,61,26,"Arrow")
- card.arrow.ImageColor3=amber
- card.where=label(guide,"Where",127,61,196,26,19,amber)
- card.step=label(guide,"Step",354,12,36,20,14,mute,right)
- card.bonus=label(guide,"Bonus",326,63,104,22,16,green,right)
- card.skip=block(guide,"Skip",396,2,42,38,ink,12,"TextButton")
- icon(card.skip,"X",13,11,16,"Close").ImageColor3=mute
+ card.arrow.ImageColor3=P.accent
+ card.where=label(guide,"Where",127,61,196,26,19,P.bad)
+ card.step=label(guide,"Step",354,12,36,20,14,P.mute,right)
+ card.bonus=label(guide,"Bonus",326,63,104,22,16,P.ok,right)
+ card.skip=block(guide,"Skip",396,2,42,38,P.white,12,"TextButton")
+ icon(card.skip,"X",13,11,16,"Close",P.mute)
 end
 
-local notice=block(gui,"Notice",0,0,340,40,ink,10)
-outline(notice,line)
+local notice=block(gui,"Notice",0,0,340,40,P.white,12)
 notice.Visible=false
-block(notice,"Bar",0,8,4,24,amber,2)
-local message=label(notice,"Text",14,3,316,34,14,ivory)
+block(notice,"Bar",5,8,4,24,P.accent,2)
+local message=label(notice,"Text",14,3,316,34,14,P.text)
 message.TextWrapped=true
 
 local function layout()
@@ -251,7 +267,7 @@ local function layout()
  local top=if low() then 4 else 10
  -- While the card is there the panel only shows money and goods, so nothing competes with the task.
  panel.Size=UDim2.fromOffset(340,if card.on then 50 else 92)
- for _,o in {goalIcon,goal,range,track,count} do o.Visible=not card.on end
+ for _,o in {goalTile,goalIcon,goal,range,track,count} do o.Visible=not card.on end
  local w,h=340*scale.Scale,panel.Size.Y.Offset*scale.Scale
  panel.Position=UDim2.fromOffset(8,top)
  local under=narrow() or card.on and low()
@@ -296,8 +312,8 @@ local function update()
  local balance=attr("Money") or 0
  if balance~=shown and panel.Visible then
   -- A short bump makes income and spending noticeable.
-  money.TextColor3=if balance>shown then green else red
-  TweenService:Create(money,TweenInfo.new(.9),{TextColor3=ivory}):Play()
+  money.TextColor3=if balance>shown then P.up else P.down
+  TweenService:Create(money,TweenInfo.new(.9),{TextColor3=P.white}):Play()
  end
  shown=balance
  money.Text="$ "..balance
@@ -315,7 +331,7 @@ local function update()
  again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
  cup.Visible=firm.Visible
  premium.Visible=attr("Premium")==true and not teaching
- againEdge.Color=if attr("RestartReady") then amber else line
+ againEdge.Enabled=attr("RestartReady")==true
  gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
  layout()
@@ -329,7 +345,7 @@ local function update()
   rackSum.Text=(attr("Rack") or 0).."/"..most
  else fillCells(rackCells,rackX,attr("RackItems")) end
  goal.Text=goalText()
- Icons.apply(goalIcon,pictureOf(attr("GoalIcon") or ""))
+ paint(goalIcon,pictureOf(attr("GoalIcon") or ""))
  goalIcon.Visible=not card.on
  local built,total=attr("Count") or 0,math.max(1,attr("Total") or 1)
  count.Text=built.." / "..total
@@ -346,7 +362,8 @@ local function showNotice()
  token+=1
  local current=token
  message.Text=attr("Hint") or ""
- notice.Visible=message.Text~=""
+ -- In the hardware store the seller says thank you instead.
+ notice.Visible=message.Text~="" and not (gui:GetAttribute("Full") and message.Text==t("bought"))
  task.delay(3.5,function() if token==current then notice.Visible=false end end)
 end
 player:GetAttributeChangedSignal("WMNotice"):Connect(function() task.defer(showNotice) end)
@@ -361,21 +378,19 @@ end)
 
 -- Main action at the bottom. Also works when the figure hides the marker in the world.
 local markers={}
-local action=block(gui,"Action",0,0,290,64,ink,16,"TextButton")
+local action=block(gui,"Action",0,0,290,64,P.white,18,"TextButton")
 action.AnchorPoint=Vector2.new(.5,1)
 action.Position=UDim2.new(.5,0,1,-24)
 action.Visible=false
-outline(action,amber,2)
-local tile=block(action,"Tile",6,6,52,52,deep,11)
+local tile=block(action,"Tile",6,6,52,52,P.tile,13)
 local actionIcon=icon(tile,"Icon",3,3,46)
-local title=label(action,"Title",67,9,172,23,17,ivory)
-local verb=label(action,"Verb",67,33,172,20,14,amber)
-local key=label(action,"Key",246,14,36,36,18,ink,center)
-key.BackgroundColor3=amber
+local title=label(action,"Title",67,9,172,23,17,P.text)
+local verb=label(action,"Verb",67,33,172,20,14,P.ok)
+local key=label(action,"Key",246,14,36,36,18,P.white,center)
+key.BackgroundColor3=P.accent
 key.BackgroundTransparency=0
-Instance.new("UICorner",key).CornerRadius=UDim.new(0,9)
+Instance.new("UICorner",key).CornerRadius=UDim.new(0,18)
 local tap=icon(key,"Tap",6,6,24,"Tap")
-tap.ImageColor3=ink
 local input=game:GetService("UserInputService")
 icon(key,"Pad",3,3,30).Visible=false
 local active
@@ -483,15 +498,17 @@ local function padSign(pad)
  local function change()
   entry.open=pad:GetAttribute("WMOpen")==true
   if not entry.open or entry.tag then return end
-  local tag=block(gui,"Marker",0,0,152,56,ink,11)
+  local tag=block(gui,"Marker",0,0,152,56,P.white,12)
   tag.AnchorPoint=Vector2.new(.5,1)
   tag.Visible=false
   tag.ZIndex=0
-  outline(tag,line)
-  icon(tag,"Icon",4,9,38,pictureOf(pad.Name:sub(1,-4)))
-  entry.heading=label(tag,"Title",46,4,102,29,13,ivory)
+  -- Affordable: green border and full picture. Too expensive: no border and a pale picture.
+  entry.edge=outline(tag,P.ok,3)
+  block(tag,"Tile",3,8,40,40,P.slot,9)
+  entry.icon=icon(tag,"Icon",4,9,38,pictureOf(pad.Name:sub(1,-4)),P.text)
+  entry.heading=label(tag,"Title",46,4,102,29,13,P.text)
   entry.heading.TextWrapped=true
-  entry.cost=label(tag,"Price",46,34,102,18,15,amber)
+  entry.cost=label(tag,"Price",46,34,102,18,15,P.ok)
   entry.tag=tag
  end
  pad:GetAttributeChangedSignal("WMOpen"):Connect(change)
@@ -561,7 +578,10 @@ RunService.PreRender:Connect(function()
   local long=t(pad.Name:sub(1,-4))
   info.heading.Text=if pad.Name:find("Max") or pad.Name:find("Lux") then long else long:match("^.* · (.+)$") or long
   info.cost.Text=if info.price==0 then t("free") else "$ "..info.price
-  info.cost.TextColor3=if pad:GetAttribute("WMReady") then amber else red
+  local able=pad:GetAttribute("WMReady")==true
+  info.cost.TextColor3=if able then P.ok else P.bad
+  info.edge.Enabled=able
+  info.icon.ImageTransparency=if able then 0 else .35
   info.tag.Visible=true
  end
  -- Getting on in the tutorial: the bubble of Roblox only comes while the seat is in the picture, this button always.
@@ -588,8 +608,10 @@ RunService.PreRender:Connect(function()
   else head,text,picture,ok=describe(active) end
   title.Text=head
   verb.Text=text
-  verb.TextColor3=if ok then amber elseif ok==false then red else ivory
-  if picture then Icons.apply(actionIcon,picture) else actionIcon.Visible=false end
+  card.can=ok==true
+  verb.TextColor3=if ok then P.ok elseif ok==false then P.bad else P.mute
+  key.BackgroundColor3=if ok then P.accent else P.mute
+  if picture then paint(actionIcon,picture) else actionIcon.Visible=false end
  end
 end)
 local pressing=false
@@ -613,19 +635,18 @@ action.Activated:Connect(function()
 end)
 
 -- Road guide
-local pin=block(gui,"Waypoint",0,0,42,42,ink,21)
+local pin=block(gui,"Waypoint",0,0,42,42,P.white,21)
 pin.AnchorPoint=Vector2.new(.5,1)
 pin.Visible=false
-outline(pin,amber,2)
+outline(pin,P.accent,3)
 local pinIcon=icon(pin,"Icon",5,5,32)
-local compass=block(gui,"RoadGuide",0,0,178,52,ink,14)
-outline(compass,line)
+local compass=block(gui,"RoadGuide",0,0,178,52,P.white,14)
 compass.Visible=false
-block(compass,"Disc",5,5,42,42,deep,21)
+block(compass,"Disc",5,5,42,42,P.tile,21)
 local arrow=icon(compass,"Direction",11,11,30,"Arrow")
-arrow.ImageColor3=amber
-local destinationLabel=label(compass,"Destination",54,6,118,21,15,ivory)
-local distanceLabel=label(compass,"Distance",54,27,118,19,14,amber)
+arrow.ImageColor3=P.accent
+local destinationLabel=label(compass,"Destination",54,6,118,21,15,P.text)
+local distanceLabel=label(compass,"Distance",54,27,118,19,14,P.bad)
 local guidePoint
 local nextGuide=0
 -- The road guide has something to say. While the card is there it says it.
@@ -695,7 +716,7 @@ RunService.PreRender:Connect(function()
  pin.Visible=not gui:GetAttribute("Arrows") and not compass.Visible and inView and metres>5 and (p.X>470 or p.Y>200) and not modal()
  if pin.Visible then
   pin.Position=UDim2.fromOffset(p.X,p.Y)
-  Icons.apply(pinIcon,pictureOf(attr("GoalIcon") or ""))
+  paint(pinIcon,pictureOf(attr("GoalIcon") or ""))
  end
 end)
 
@@ -726,7 +747,7 @@ do
    elseif at=="shop" then t(if dest=="Dealer" then "dealer" else "market")
    elseif at=="home" then t("plot") else nil
   local picture=gui:GetAttribute("HintIcon") or what or ""
-  Icons.apply(card.icon,pictureOf(if at=="shop" and hint~="hintPark" and hint~="hintBuy" and hint~="hintSupply" and hint~="hintSell" then dest else picture))
+  paint(card.icon,pictureOf(if at=="shop" and hint~="hintPark" and hint~="hintBuy" and hint~="hintSupply" and hint~="hintSell" then dest else picture))
   -- A new task announces itself.
   local now=(hint or "").."|"..(goal or "").."|"..(what or "").."|"..(dest or "")
   if now~=shown then shown=now since=os.clock() end
@@ -737,16 +758,16 @@ do
   local pulse=.5+.5*math.sin(now*6)
   local hint=gui:GetAttribute("Hint")
   -- The button that does the task breathes.
-  local ready=card.on and (active~=nil or card.ride~=nil) and verb.TextColor3==amber and hint~=nil and hint~="hintLoad"
+  local ready=card.on and (active~=nil or card.ride~=nil) and card.can and hint~=nil and hint~="hintLoad"
   press.Scale=if ready then 1+.05*pulse else 1
   local stow=gui:FindFirstChild("Extras") and gui.Extras:FindFirstChild("Stow")
-  if stow then stow.BackgroundColor3=if card.on and hint=="hintLoad" then blue:Lerp(green,pulse) else blue end
+  if stow then stow.BackgroundColor3=if card.on and hint=="hintLoad" then P.accent:Lerp(P.text,.6*pulse) else P.accent end
   if not guide.Visible then return end
   place=gui:GetAttribute("HintAt")
   if now>=nextText then nextText=now+.15 words() end
   local fresh=math.clamp(1-(now-since)/.9,0,1)
-  card.edge.Color=amber:Lerp(green,fresh)
-  card.edge.Thickness=2.5+3*fresh
+  card.edge.Enabled=fresh>0
+  card.edge.Thickness=5*fresh
   local camera=workspace.CurrentCamera
   local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
   local text,turn="",nil
@@ -772,23 +793,22 @@ end
 -- Speedometer: only for whoever drives. 1 stud is 0.28 m.
 do
  local FULL,COUNT=80,21
- local dial=block(gui,"Speed",0,0,108,108,ink,54)
+ local dial=block(gui,"Speed",0,0,108,108,P.white,54)
  dial.AnchorPoint=Vector2.one
  dial.Visible=false
- outline(dial,line,2)
  local dialScale=Instance.new("UIScale",dial)
- block(dial,"Disc",22,22,64,64,deep,32)
+ block(dial,"Disc",22,22,64,64,P.tile,32)
  local ticks={}
  for i=1,COUNT do
   local angle=-125+250*(i-1)/(COUNT-1)
   local a=math.rad(angle)
-  local mark=block(dial,"Tick",54+43*math.sin(a),54-43*math.cos(a),4,if i%5==1 then 13 else 9,line,2)
+  local mark=block(dial,"Tick",54+43*math.sin(a),54-43*math.cos(a),4,if i%5==1 then 13 else 9,P.hair,2)
   mark.AnchorPoint=Vector2.one*.5
   mark.Rotation=angle
   ticks[i]=mark
  end
- local number=label(dial,"Number",24,34,60,32,28,ivory,center)
- local unit=label(dial,"Unit",34,66,40,13,11,mute,center)
+ local number=label(dial,"Number",24,34,60,32,28,P.text,center)
+ local unit=label(dial,"Unit",34,66,40,13,11,P.mute,center)
  unit.Text="km/h"
  local shown,lit,clock=0,0,0
  -- Bottom right. On touch above the jump button, which has another size on a tablet.
@@ -826,7 +846,7 @@ do
   number.Text=tostring(math.round(shown))
   local n=math.clamp(math.round(shown/FULL*COUNT),0,COUNT)
   if n~=lit then
-   for i=math.min(n,lit)+1,math.max(n,lit) do ticks[i].BackgroundColor3=if i>n then line elseif i>17 then red elseif i>11 then amber else green end
+   for i=math.min(n,lit)+1,math.max(n,lit) do ticks[i].BackgroundColor3=if i>n then P.hair elseif i>17 then P.accent elseif i>11 then P.amber else P.ok end
    lit=n
   end
   dial.Visible=true
@@ -837,26 +857,26 @@ end
 shop=Shop.build({gui=gui,remote=remote,block=block,outline=outline,label=label,icon=icon,t=t,attr=attr,modal=modal,stationName=stationName,map=map})
 table.insert(dialogs,shop)
 local function closer(parent,x,y)
- local b=block(parent,"Close",x,y,44,40,deep,11,"TextButton")
- icon(b,"X",11,9,22,"Close")
+ local b=block(parent,"Close",x,y,44,40,P.tile,20,"TextButton")
+ icon(b,"X",12,10,20,"Close",P.text)
  return b
 end
 
-local premiumBox=Premium.build({gui=gui,block=block,outline=outline,label=label,icon=icon,closer=closer,t=t,attr=attr,ink=ink,deep=deep,line=line,ivory=ivory,mute=mute,blue=blue,amber=amber,green=green})
+local premiumBox=Premium.build({gui=gui,block=block,outline=outline,label=label,icon=icon,closer=closer,t=t,attr=attr})
 table.insert(dialogs,premiumBox)
 premium.Activated:Connect(function() if not modal() then premiumBox.Visible=true end end)
 do
  local function show()
   local left=attr("Boost") or 0
   premiumTime.Text=if left>0 then Premium.clock(left) else ""
-  premiumEdge.Color=if left>0 then green else line
+  premiumEdge.Enabled=left>0
  end
  player:GetAttributeChangedSignal("WMBoost"):Connect(show)
  show()
 end
 
 -- Secondary actions: move goods between hands and ATV, or pick something else from the shelf
-local extras=block(gui,"Extras",0,0,520,50,ink,0)
+local extras=block(gui,"Extras",0,0,520,50,P.white,0)
 extras.BackgroundTransparency=1
 extras.AnchorPoint=Vector2.new(.5,1)
 extras.Position=UDim2.new(.5,0,1,-96)
@@ -873,11 +893,12 @@ row.Padding=UDim.new(0,7)
 local function request(id) remote:FireServer(id,attr("TransferRevision")) end
 local moves,moveIcon={},nil
 for i,id in {"Stow","Take"} do
- local b=block(extras,id,0,0,176,48,blue,12,"TextButton")
+ local b=block(extras,id,0,0,176,48,P.accent,24,"TextButton")
  b.LayoutOrder=i
- local head=icon(b,"Icon",7,6,36,if id=="Stow" then "Quad" else "Hand")
+ block(b,"Disc",4,4,40,40,P.white,20)
+ local head=icon(b,"Icon",7,7,34,if id=="Stow" then "Quad" else "Hand",P.text)
  if id=="Stow" then moveIcon=head end
- moves[id]=label(b,"Text",50,8,120,32,15,ivory)
+ moves[id]=label(b,"Text",50,8,120,32,15,P.white)
  b.Activated:Connect(function() request(id) end)
 end
 -- The same two moves with one key. It keeps its direction while more goods fit, so unloading does not flip back.
@@ -885,11 +906,11 @@ do
  local KEY,PAD=Enum.KeyCode.R,Enum.KeyCode.ButtonY
  local badges={}
  for id in moves do
-  local b=label(extras[id],"Key",174,9,30,30,16,ink,center)
-  b.BackgroundColor3=amber
+  local b=label(extras[id],"Key",174,9,30,30,16,P.white,center)
+  b.BackgroundColor3=P.text
   b.BackgroundTransparency=0
   b.Text=KEY.Name
-  Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
+  Instance.new("UICorner",b).CornerRadius=UDim.new(0,15)
   badges[id]={b,icon(b,"Pad",3,3,24)}
  end
  local way,last,lastAt=nil,nil,0
@@ -923,9 +944,8 @@ local picks={ShelfWood="Wood",ShelfCut="Boards",ShelfSanded="Sanded",ShelfRaw="S
  ShelfChairCut="ChairKit",ShelfChairSanded="ChairSanded",ShelfChairRaw="Chair",ShelfChairPainted="ChairPaint",ShelfChairPacked="ChairCarton",ShelfTablePacked="TableCarton",ShelfClosetPacked="ClosetCarton",ShelfSofaPacked="SofaCarton",ShelfVitrinePacked="VitrineCarton",ShelfBedPacked="BedCarton",ShelfDresserPacked="DresserCarton",ShelfTableLux="TableLux",ShelfClosetLux="ClosetLux",ShelfSofaLux="SofaLux",ShelfVitrineLux="VitrineLux",ShelfBedLux="BedLux",ShelfDresserLux="DresserLux",ShelfPallet="Pallet",ShelfScrews="Screws",ShelfPaint="Lacquer",ShelfWrap="Wrap"}
 local pickButtons={}
 for id,picture in picks do
- local b=block(extras,id,0,0,50,50,ink,12,"TextButton")
- outline(b,line,2)
- icon(b,"Icon",4,4,42,picture)
+ local b=block(extras,id,0,0,50,50,P.tile,12,"TextButton")
+ icon(b,"Icon",4,4,42,picture,P.text)
  b.Visible=false
  b.Activated:Connect(function() request(id) end)
  pickButtons[id]=b
@@ -959,20 +979,19 @@ RunService.Heartbeat:Connect(function()
 end)
 
 -- What the current package is worth. Server figures, shown at a station and with goods in hand.
-value=block(gui,"Value",0,0,216,112,ink,14)
+value=block(gui,"Value",0,0,216,112,P.white,14)
 value.AnchorPoint=Vector2.new(1,0)
 value.Visible=false
-outline(value,line)
+block(value,"Tile",7,4,42,40,P.tile,10)
 local valueIcon=icon(value,"Icon",9,5,38)
-local valueTitle=label(value,"Title",54,10,152,28,17,ivory)
+local valueTitle=label(value,"Title",54,10,152,28,17,P.text)
 local rows={}
 for i,id in {"material","work","value"} do
- local color=if id=="value" then amber else ivory
  local y=if id=="value" then 88 else 29+i*18
- local name=label(value,id.."Label",12,y,128,17,14,if id=="value" then amber else mute)
- rows[id]={name,label(value,id,140,y,64,17,14,color,right)}
+ local name=label(value,id.."Label",12,y,128,17,14,if id=="value" then P.text else P.mute)
+ rows[id]={name,label(value,id,140,y,64,17,14,if id=="value" then P.ok else P.text,right)}
 end
-block(value,"Rule",12,84,192,1,line,0)
+block(value,"Rule",12,85,192,1,P.hair,0)
 RunService.PreRender:Connect(function()
  local stage,material,work=attr("QuoteStage"),attr("QuoteMaterial"),attr("QuoteWork")
  local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
@@ -985,7 +1004,7 @@ RunService.PreRender:Connect(function()
  -- Below the player list on a monitor, under the other panels on a narrow phone.
  value.Position=UDim2.new(1,-10,0,if narrow() then notice.AbsolutePosition.Y+(if notice.Visible then 46 else 0) elseif low() then (if again.Visible and gui.AbsoluteSize.X-226<tools.AbsolutePosition.X+200 then 54 else 4) else 170)
  Icons.apply(valueIcon,Icons.stage[stage])
- valueTitle.TextColor3=if attr("QuoteMaster") then amber else ivory
+ valueTitle.TextColor3=if attr("QuoteMaster") then P.gold else P.text
  valueTitle.Text=if attr("QuoteMaster") then t("masterpiece") elseif stage=="Holzpaket" then t("Wood").." → "..t("Cut") else t(names[stage])
  rows.material[1].Text=t("material") rows.material[2].Text="$ "..material
  rows.work[1].Text=t("refine") rows.work[2].Text="+$ "..work
@@ -993,36 +1012,34 @@ RunService.PreRender:Connect(function()
 end)
 
 -- The language comes from the region. This window only opens from the settings.
-picker=block(gui,"Languages",0,0,330,312,ink,18)
+picker=block(gui,"Languages",0,0,330,312,P.white,18)
 picker.AnchorPoint=Vector2.one*.5
 picker.Position=UDim2.fromScale(.5,.5)
 picker.Visible=false
 picker.Active=true
 table.insert(dialogs,picker)
-outline(picker,line,2)
 local fit=Instance.new("UIScale",picker)
-icon(picker,"Globe",16,13,30,"Globe").ImageColor3=amber
-local heading=label(picker,"Title",56,13,210,30,21,ivory)
+icon(picker,"Globe",16,13,30,"Globe",P.text)
+local heading=label(picker,"Title",56,13,210,30,21,P.text)
 local dismiss=closer(picker,274,9)
-local apply=block(picker,"Confirm",16,252,298,48,blue,12,"TextButton")
-local applyText=label(apply,"Text",10,8,278,32,18,ivory,center)
+local apply=block(picker,"Confirm",16,252,298,48,P.accent,24,"TextButton")
+local applyText=label(apply,"Text",10,8,278,32,18,P.white,center)
 -- Skipping the tutorial costs the remaining bonuses, so it asks first.
-local ask=block(gui,"SkipGuide",0,0,360,176,ink,18)
+local ask=block(gui,"SkipGuide",0,0,360,176,P.white,18)
 ask.AnchorPoint=Vector2.one*.5
 ask.Position=UDim2.fromScale(.5,.5)
 ask.Visible=false
 ask.Active=true
 table.insert(dialogs,ask)
-outline(ask,line,2)
 local askScale=Instance.new("UIScale",ask)
-local askTitle=label(ask,"Title",20,16,320,30,21,ivory)
-local askLoss=label(ask,"Loss",20,56,232,34,15,mute)
+local askTitle=label(ask,"Title",20,16,320,30,21,P.text)
+local askLoss=label(ask,"Loss",20,56,232,34,15,P.mute)
 askLoss.TextWrapped=true
-local askSum=label(ask,"Sum",256,58,84,30,20,red,right)
-local askStay=block(ask,"Stay",20,108,184,50,blue,12,"TextButton")
-local askStayText=label(askStay,"Text",8,9,168,32,17,ivory,center)
-local askSkip=block(ask,"Skip",214,108,126,50,deep,12,"TextButton")
-local askSkipText=label(askSkip,"Text",8,9,110,32,15,mute,center)
+local askSum=label(ask,"Sum",256,58,84,30,20,P.bad,right)
+local askStay=block(ask,"Stay",20,108,184,50,P.accent,25,"TextButton")
+local askStayText=label(askStay,"Text",8,9,168,32,17,P.white,center)
+local askSkip=block(ask,"Skip",214,108,126,50,P.tile,25,"TextButton")
+local askSkipText=label(askSkip,"Text",8,9,110,32,15,P.text,center)
 askStay.Activated:Connect(function() ask.Visible=false end)
 askSkip.Activated:Connect(function() ask.Visible=false skipRemote:FireServer() end)
 card.skip.Activated:Connect(function()
@@ -1034,18 +1051,18 @@ card.skip.Activated:Connect(function()
 end)
 
 -- Company: two words and a colour, shown on the board at the entrance
-local firmBox=block(gui,"CompanyDialog",0,0,392,330,ink,18)
+local firmBox=block(gui,"CompanyDialog",0,0,392,330,P.white,18)
 firmBox.AnchorPoint=Vector2.one*.5
 firmBox.Position=UDim2.fromScale(.5,.5)
 firmBox.Visible=false
 firmBox.Active=true
 table.insert(dialogs,firmBox)
-outline(firmBox,line,2)
 local firmScale=Instance.new("UIScale",firmBox)
-local firmTitle=label(firmBox,"Title",20,13,290,30,21,ivory)
-closer(firmBox,336,9).Activated:Connect(function() firmBox.Visible=false end)
-local board=block(firmBox,"Board",16,58,360,64,blue,10)
-local boardText=label(board,"Text",14,10,332,44,28,ivory,center)
+-- The header is the board in the colour of the company.
+local board=block(firmBox,"Board",6,6,380,118,P.accent,14)
+local boardText=label(board,"Text",24,60,332,44,28,P.white,center)
+local firmTitle=label(firmBox,"Title",20,13,290,30,21,P.white)
+closer(firmBox,336,12).Activated:Connect(function() firmBox.Visible=false end)
 local pick={1,1,1}
 local words={}
 local swatches={}
@@ -1053,34 +1070,35 @@ local function drawFirm()
  board.BackgroundColor3=hex(Company.colors[pick[3]])
  boardText.Text=Company.name(pick[1],pick[2])
  boardText.TextColor3=Company.ink(pick[3])
+ firmTitle.TextColor3=boardText.TextColor3
  words[1].Text=Company.first[pick[1]] words[2].Text=Company.second[pick[2]]
- for i,s in swatches do s.Color=if i==pick[3] then ivory else ink end
+ for i,s in swatches do s.Enabled=i==pick[3] end
 end
 for i,list in {Company.first,Company.second} do
  local x=16+(i-1)*184
- words[i]=label(firmBox,"Word"..i,x+46,132,84,44,16,ivory,center)
+ words[i]=label(firmBox,"Word"..i,x+46,132,84,44,16,P.text,center)
  for side,step in {-1,1} do
-  local b=block(firmBox,"Step"..i..side,if step<0 then x else x+132,132,44,44,deep,11,"TextButton")
-  icon(b,"Arrow",11,11,22,"Arrow").Rotation=step*90
+  local b=block(firmBox,"Step"..i..side,if step<0 then x else x+132,132,44,44,P.tile,22,"TextButton")
+  icon(b,"Arrow",11,11,22,"Arrow",P.text).Rotation=step*90
   b.Activated:Connect(function() pick[i]=(pick[i]-1+step)%#list+1 drawFirm() end)
  end
 end
 for i,color in Company.colors do
  local b=block(firmBox,"Color"..i,16+(i-1)*46,188,38,38,hex(color),19,"TextButton")
- swatches[i]=outline(b,ink,3)
+ swatches[i]=outline(b,P.text,3)
  b.Activated:Connect(function() pick[3]=i drawFirm() end)
 end
 local random=Random.new()
-local mix=block(firmBox,"Shuffle",16,260,130,52,deep,12,"TextButton")
-icon(mix,"Icon",10,15,22,"Recover").ImageColor3=amber
-local mixText=label(mix,"Text",38,11,84,30,15,ivory)
+local mix=block(firmBox,"Shuffle",16,260,130,52,P.tile,26,"TextButton")
+icon(mix,"Icon",12,15,22,"Recover",P.text)
+local mixText=label(mix,"Text",38,11,84,30,15,P.text)
 local function shuffle()
  pick[1]=random:NextInteger(1,#Company.first) pick[2]=random:NextInteger(1,#Company.second)
  drawFirm()
 end
 mix.Activated:Connect(shuffle)
-local firmSave=block(firmBox,"Save",156,260,220,52,blue,12,"TextButton")
-local firmSaveText=label(firmSave,"Text",10,10,200,32,18,ivory,center)
+local firmSave=block(firmBox,"Save",156,260,220,52,P.accent,26,"TextButton")
+local firmSaveText=label(firmSave,"Text",10,10,200,32,18,P.white,center)
 firmSave.Activated:Connect(function()
  firmBox.Visible=false
  companyRemote:FireServer(pick[1],pick[2],pick[3])
@@ -1108,25 +1126,25 @@ end
 for _,id in {"WMGuide","WMStarter"} do player:GetAttributeChangedSignal(id):Connect(offerFirm) end
 task.spawn(offerFirm)
 -- New start: conditions on the left, permanent perks on the right, a second page asks before the reset.
-local redo=block(gui,"RestartDialog",0,0,624,334,ink,18)
+local redo=block(gui,"RestartDialog",0,0,624,334,P.redo.bg,18)
 redo.AnchorPoint=Vector2.one*.5
 redo.Position=UDim2.fromScale(.5,.5)
 redo.Visible=false
 redo.Active=true
 table.insert(dialogs,redo)
-outline(redo,line,2)
 local redoScale=Instance.new("UIScale",redo)
 local drawRestart
 do -- keeps the names below out of the limit of 200 locals
-local redoTitle=label(redo,"Title",20,13,330,30,22,ivory)
+local redoTitle=label(redo,"Title",20,13,330,30,22,P.redo.dark)
+block(redo,"Chip",450,10,112,36,P.redo.dark,18)
 icon(redo,"Gem",460,13,30,"Gem")
-local redoGems=label(redo,"Gems",494,14,66,28,20,ivory)
+local redoGems=label(redo,"Gems",494,14,66,28,20,P.white)
 closer(redo,568,9).Activated:Connect(function() redo.Visible=false end)
-local page=block(redo,"Page",0,56,624,278,ink,18)
+local page=block(redo,"Page",0,56,624,278,P.redo.bg,18)
 page.BackgroundTransparency=1
-local needTitle=label(page,"Need",20,0,200,20,14,mute)
-local needCount=label(page,"Count",226,0,80,20,14,mute,right)
-local perkTitle=label(page,"Perks",322,0,286,20,14,mute)
+local needTitle=label(page,"Need",20,0,200,20,14,P.redo.mute)
+local needCount=label(page,"Count",226,0,80,20,14,P.redo.mute,right)
+local perkTitle=label(page,"Perks",322,0,286,20,14,P.redo.mute)
 local list=Instance.new("ScrollingFrame")
 list.Name="List"
 list.Position=UDim2.fromOffset(16,24)
@@ -1134,57 +1152,58 @@ list.Size=UDim2.fromOffset(294,184)
 list.BackgroundTransparency=1
 list.BorderSizePixel=0
 list.ScrollBarThickness=4
-list.ScrollBarImageColor3=mute
+list.ScrollBarImageColor3=P.redo.main
 list.ScrollingDirection=Enum.ScrollingDirection.Y
 list.Parent=page
-local go=block(page,"Go",16,216,592,48,blue,12,"TextButton")
-local goText=label(go,"Text",16,8,400,32,18,ivory)
+local go=block(page,"Go",16,216,592,48,P.redo.main,24,"TextButton")
+local goEdge=outline(go,P.redo.hair,1.5)
+local goText=label(go,"Text",20,8,400,32,18,P.white)
 icon(go,"Gem",520,10,28,"Gem")
-local goGems=label(go,"Gain",440,10,74,28,18,ivory,right)
-local last=label(page,"Last",30,76,262,80,17,mute,center)
+local goLock=icon(go,"Lock",556,13,22,"Lock",P.redo.mute)
+local goGems=label(go,"Gain",440,10,74,28,18,P.white,right)
+local last=label(page,"Last",30,76,262,80,17,P.redo.mute,center)
 last.TextWrapped=true
-local sure=block(redo,"Sure",0,56,624,278,ink,18)
+local sure=block(redo,"Sure",0,56,624,278,P.redo.bg,18)
 sure.BackgroundTransparency=1
 sure.Visible=false
 local warn={}
 for i,id in {"lose","keep"} do
- local card=block(sure,id,16+(i-1)*302,4,290,186,deep,13)
- icon(card,"Icon",14,14,24,if i==1 then "Close" else "Check").ImageColor3=if i==1 then red else green
- local body=label(card,"Text",16,50,258,122,17,ivory)
+ local card=block(sure,id,16+(i-1)*302,4,290,186,P.white,14)
+ icon(card,"Icon",14,14,24,if i==1 then "Close" else "Check",if i==1 then P.bad else P.ok)
+ local body=label(card,"Text",16,50,258,122,17,P.text)
  body.TextWrapped=true
  body.TextYAlignment=Enum.TextYAlignment.Top
- warn[id]={label(card,"Title",48,11,228,30,18,if i==1 then red else green),body}
+ warn[id]={label(card,"Title",48,11,228,30,18,if i==1 then P.bad else P.ok),body}
 end
-local back=block(sure,"Back",16,206,290,54,blue,12,"TextButton")
-local backText=label(back,"Text",10,11,270,32,18,ivory,center)
-local really=block(sure,"Really",318,206,290,54,deep,12,"TextButton")
-outline(really,red,2)
-local reallyText=label(really,"Text",10,11,270,32,18,red,center)
+local back=block(sure,"Back",16,206,290,54,P.redo.main,27,"TextButton")
+local backText=label(back,"Text",10,11,270,32,18,P.white,center)
+local really=block(sure,"Really",318,206,290,54,P.redo.risk,27,"TextButton")
+local reallyText=label(really,"Text",10,11,270,32,18,P.bad,center)
 local function row(index,picture,text,value,done)
- local r=block(list,"Row"..index,0,(index-1)*44,284,40,deep,10)
- icon(r,"Icon",6,4,32,picture)
- label(r,"Name",46,7,134,26,14,ivory).Text=text
- label(r,"Value",182,7,66,26,14,if done then green else amber,right).Text=value
- if done then icon(r,"Done",256,10,20,"Check").ImageColor3=green end
+ local r=block(list,"Row"..index,0,(index-1)*44,284,40,P.white,12)
+ icon(r,"Icon",6,4,32,picture,P.text)
+ label(r,"Name",46,7,134,26,14,P.text).Text=text
+ label(r,"Value",182,7,66,26,14,if done then P.ok else P.mute,right).Text=value
+ if done then icon(r,"Done",256,10,20,"Check",P.ok) end
 end
 local perkRows={}
 local perkIcon={Start="Coin",Sale="Dealer",Hands="Hand",Crew="Worker"}
 for i,id in {"Start","Sale","Hands","Crew"} do
- local r=block(page,"Perk"..id,318,24+(i-1)*47,290,43,deep,10)
- icon(r,"Icon",6,6,31,perkIcon[id])
- local p={name=label(r,"Name",46,3,140,21,14,ivory),effect=label(r,"Effect",46,23,70,17,13,green),pips={},level=0}
- for n=1,5 do p.pips[n]=block(r,"Pip"..n,120+(n-1)*15,29,12,6,line,3) end
- p.buy=block(r,"Buy",208,1,80,41,blue,9,"TextButton")
+ local r=block(page,"Perk"..id,318,24+(i-1)*47,290,43,P.white,12)
+ icon(r,"Icon",6,6,31,perkIcon[id],P.redo.main)
+ local p={name=label(r,"Name",46,3,140,21,14,P.text),effect=label(r,"Effect",46,23,70,17,13,P.ok),pips={},level=0}
+ for n=1,5 do p.pips[n]=block(r,"Pip"..n,120+(n-1)*15,29,12,6,P.hair,3) end
+ p.buy=block(r,"Buy",207,2,80,39,P.redo.main,20,"TextButton")
+ p.edge=outline(p.buy,P.redo.hair,1)
  p.gem=icon(p.buy,"Gem",44,9,22,"Gem")
- p.cost=label(p.buy,"Cost",6,8,34,24,16,ivory,right)
- p.max=icon(p.buy,"Max",29,10,22,"Check")
- p.max.ImageColor3=green
+ p.cost=label(p.buy,"Cost",6,8,34,24,16,P.white,right)
+ p.max=icon(p.buy,"Max",29,9,22,"Check",P.ok)
  p.buy.Activated:Connect(function()
   if not p.price or p.price>(attr("Gems") or 0) then return end
   -- The buttons are small on a phone, so gems need a second tap.
   if os.clock()-(p.asked or -9)>3 then
    p.asked=os.clock()
-   p.buy.BackgroundColor3=amber p.cost.TextColor3=ink
+   p.buy.BackgroundColor3=P.sun p.cost.TextColor3=P.text
    task.delay(3,drawRestart)
    return
   end
@@ -1208,15 +1227,17 @@ function drawRestart()
   local total=level*step
   -- Shorter work time is shown as speed.
   p.effect.Text=if id=="Start" then "+$ "..total elseif id=="Sale" then "+"..total.." %" else "+"..math.floor(100*total/(100-total)+.5).." %"
-  p.effect.TextColor3=if level>0 then green else mute
-  for n,pip in p.pips do pip.Visible=n<=most pip.BackgroundColor3=if n<=level then green else line end
+  p.effect.TextColor3=if level>0 then P.ok else P.mute
+  for n,pip in p.pips do pip.Visible=n<=most pip.BackgroundColor3=if n<=level then P.redo.main else P.hair end
   p.price=if cost>0 then cost else nil
   local able=p.price~=nil and p.price<=(attr("Gems") or 0)
   local asked=able and os.clock()-(p.asked or -9)<2.9
-  p.buy.BackgroundColor3=if asked then amber elseif able then blue else ink
+  p.buy.BackgroundColor3=if asked then P.sun elseif able then P.redo.main else P.white
   p.buy.AutoButtonColor=able
   p.cost.Text=tostring(cost)
-  p.cost.TextColor3=if asked then ink elseif able then ivory else mute
+  p.cost.TextColor3=if asked then P.text elseif able then P.white else P.mute
+  p.edge.Enabled=p.price~=nil and not able
+  p.gem.ImageTransparency=if able then 0 else .5
   p.cost.Visible=p.price~=nil p.gem.Visible=p.price~=nil p.max.Visible=p.price==nil
  end
  local need,gain,goals=(attr("Restart") or ""):match("^(%d+)|(%d+)|(.*)$")
@@ -1232,9 +1253,11 @@ function drawRestart()
  backText.Text=t("cancel") reallyText.Text=t("restartNow")
  if not need then redoTitle.Text=t("restart") list:ClearAllChildren() list:SetAttribute("Drawn",nil) list.CanvasSize=UDim2.new() return end
  goText.Text=t("restart") goGems.Text="+"..gain
- go.BackgroundColor3=if ready then blue else deep
+ go.BackgroundColor3=if ready then P.redo.main else P.redo.bg
+ goEdge.Enabled=not ready goLock.Visible=not ready
+ goGems.TextColor3=if ready then P.white else P.redo.mute
  go.AutoButtonColor=ready
- goText.TextColor3=if ready then ivory else mute
+ goText.TextColor3=if ready then P.white else P.redo.mute
  local n=1
  local balance=attr("Money") or 0
  -- The rows are only built again when one of them changes.
@@ -1274,32 +1297,35 @@ for _,key in {"Run","Gems","Perks","Restart","RestartReady","Missing","Money"} d
 end
 end
 -- Office: money and goods of this run on the left, the machines of the table line on the right.
-local desk=block(gui,"OfficeDialog",0,0,624,334,ink,18)
+local desk=block(gui,"OfficeDialog",0,0,624,334,P.office.bg,18)
 do
 desk.AnchorPoint=Vector2.one*.5
 desk.Position=UDim2.fromScale(.5,.5)
 desk.Visible=false
 desk.Active=true
 table.insert(dialogs,desk)
-outline(desk,line,2)
 Instance.new("UIScale",desk)
 icon(desk,"Icon",18,11,36,"Office")
-local head=label(desk,"Title",62,13,164,30,22,ivory)
+local head=label(desk,"Title",62,13,164,30,22,P.office.head)
 closer(desk,568,9).Activated:Connect(function() desk.Visible=false end)
-local left=label(desk,"Run",20,54,280,20,14,mute)
-local lineHead=label(desk,"Line",322,54,280,20,14,mute)
+local left=label(desk,"Run",20,54,280,20,14,P.office.head)
+local lineHead=label(desk,"Line",322,54,280,20,14,P.office.head)
+-- Two sheets of paper with ruled lines.
+for i,x in {16,318} do block(desk,"Sheet"..i,x,76,290,if i==1 then 250 else 249,P.white,12) end
 local figures={}
 for i,id in {"income","spent","profit","soldCount","stockCount","crewCount"} do
- local r=block(desk,id,16,78+(i-1)*41,290,37,deep,10)
- icon(r,"Icon",6,3,31,({"Coin","Market","Dealer","TableCarton","Shelf","Worker"})[i])
- figures[id]={label(r,"Name",46,6,136,25,14,ivory),label(r,"Value",184,6,96,25,15,amber,right)}
+ local r=block(desk,id,16,78+(i-1)*41,290,37,P.white,10)
+ if i<6 then block(r,"Rule",12,38,266,1,P.office.hair,0) end
+ icon(r,"Icon",6,3,31,({"Coin","Market","Dealer","TableCarton","Shelf","Worker"})[i],P.office.head)
+ figures[id]={label(r,"Name",46,6,136,25,14,P.text),label(r,"Value",184,6,96,25,15,P.text,right)}
 end
 local machines={}
 for i=1,5 do
- local r=block(desk,"Machine"..i,318,78+(i-1)*49,290,45,deep,10)
+ local r=block(desk,"Machine"..i,318,78+(i-1)*49,290,45,P.white,10)
+ if i<5 then block(r,"Rule",12,46,266,1,P.office.hair,0) end
  local picture=icon(r,"Icon",6,5,35,"AutoSaw")
- local lamp=block(r,"Lamp",262,14,17,17,line,9)
- machines[i]={label(r,"Name",48,3,142,20,14,ivory),label(r,"State",48,23,208,18,13,mute),lamp,label(r,"Stock",196,3,58,20,13,mute,right),r,picture}
+ local lamp=block(r,"Lamp",262,14,17,17,P.hair,9)
+ machines[i]={label(r,"Name",48,3,142,20,14,P.text),label(r,"State",48,23,208,18,13,P.office.mute),lamp,label(r,"Stock",196,3,58,20,13,P.office.mute,right),r,picture}
 end
 -- The second office switches the right side: the lines, income per furniture, workers that wait.
 local views={
@@ -1318,9 +1344,9 @@ local GOODS,STAFF=7,8
 local view=1
 local viewTabs={}
 for i,picture in {"TableCarton","ClosetCarton","SofaCarton","VitrineCarton","BedCarton","DresserCarton","Coin","Worker"} do
- local b=block(desk,"View"..i,232+(i-1)*41,8,38,44,deep,10,"TextButton")
+ local b=block(desk,"View"..i,232+(i-1)*41,8,38,44,P.office.tab,10,"TextButton")
  icon(b,"Icon",4,7,30,picture)
- viewTabs[i]={b,outline(b,line)}
+ viewTabs[i]={b,outline(b,P.text,2.5)}
  b:SetAttribute("View",i)
 end
 -- Five rows fit: the newest furniture.
@@ -1339,7 +1365,8 @@ local function draw()
  for i,row in viewTabs do
   row[1].Visible=more~=nil and run>=opens[i]
   if row[1].Visible then row[1].Position=UDim2.fromOffset(232+place*41,8) place+=1 end
-  row[1].BackgroundColor3=if i==view then line else deep
+  row[1].BackgroundColor3=if i==view then P.white else P.office.tab
+  row[2].Enabled=i==view
  end
  local income,spent,sold,goods,crew=(attr("Office") or ""):match("^(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$")
  if not income then desk.Visible=false return end
@@ -1347,7 +1374,7 @@ local function draw()
  for id,text in {income="$ "..income,spent="$ "..spent,profit=(if profit<0 then "-$ " else "$ ")..math.abs(profit),soldCount=sold,stockCount=goods,crewCount=crew} do
   figures[id][1].Text=t(id) figures[id][2].Text=text
  end
- figures.profit[2].TextColor3=if profit<0 then red else green
+ figures.profit[2].TextColor3=if profit<0 then P.bad else P.ok
  if view==STAFF then
   -- Everybody who waits, with the reason.
   list={}
@@ -1365,7 +1392,7 @@ local function draw()
    m[1].Text=if id then stationName(id) else t("allWork")
    local reason=id and attr("Crew"..id)
    m[2].Text=if id then t(({needWood="woodMissing",needInput="goodsMissing",needSupply="supplyMissing",shelfFull="shelfIsFull"})[reason] or reason) else ""
-   m[3].BackgroundColor3=if id then amber else green
+   m[3].BackgroundColor3=if id then P.amber else P.ok
   elseif id and view==GOODS then
    local income,count="0","0"
    local at,place=0,table.find(furniture,id)
@@ -1378,7 +1405,7 @@ local function draw()
    Icons.apply(m[6],pictureOf(id))
    m[1].Text=t(views[1][i])
    m[2].Text=if not state then t("build") elseif state=="NeedSupply" then t("supplyMissing") elseif state=="NeedWood" then t("woodMissing") elseif state=="Fill" then t("fill") else t("line"..state)
-   m[3].BackgroundColor3=if state=="Run" then green elseif state=="Blocked" then amber elseif state=="NeedSupply" or state=="NeedWood" then red else line
+   m[3].BackgroundColor3=if state=="Run" then P.ok elseif state=="Blocked" then P.amber elseif state=="NeedSupply" or state=="NeedWood" then P.accent else P.hair
    m[4].Text=if limit and limit~="0" then stock.."/"..limit else ""
   end
  end
@@ -1395,41 +1422,48 @@ for _,id in crewIds do table.insert(watched,"Crew"..id) end
 for _,id in watched do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
 end
 -- Orders of the supply trucks and prices of the furniture store.
-local trade=block(gui,"TradeDialog",0,0,624,334,ink,18)
+local trade=block(gui,"TradeDialog",0,0,624,334,P.trade.bg,18)
 do
 trade.AnchorPoint=Vector2.one*.5
 trade.Position=UDim2.fromScale(.5,.5)
 trade.Visible=false
 trade.Active=true
 table.insert(dialogs,trade)
-outline(trade,line,2)
 Instance.new("UIScale",trade)
 local picture=icon(trade,"Icon",18,11,36)
-local head=label(trade,"Title",62,13,380,30,22,ivory)
+local head=label(trade,"Title",62,13,380,30,22,P.text)
 closer(trade,568,9).Activated:Connect(function() trade.Visible=false end)
 local remote=storage:WaitForChild("WMTrade")
-local orders,prices=block(trade,"Orders",0,56,624,278,ink,18),block(trade,"Prices",0,56,624,278,ink,18)
+local orders,prices=block(trade,"Orders",0,56,624,278,P.trade.bg,18),block(trade,"Prices",0,56,624,278,P.trade.bg,18)
+-- Round plus and minus buttons, pale at the end of their range.
+local function stepper(b,on)
+ b.BackgroundColor3=if on then P.text else P.tile
+ b:FindFirstChild("Text").TextColor3=if on then P.white else P.faint
+end
 local ways={}
 for i,way in {"Deliver","Fetch"} do
- local card=block(orders,way,16+(i-1)*302,4,290,258,deep,12)
+ local card=block(orders,way,16+(i-1)*302,4,290,258,P.trade.card,14)
  icon(card,"Icon",10,8,44,if way=="Deliver" then "Delivery" else "Driver")
- local w={name=label(card,"Name",62,10,216,22,16,ivory),state=label(card,"State",62,33,216,18,13,mute),rows={}}
+ local w={name=label(card,"Name",62,10,216,22,16,P.text),state=label(card,"State",62,33,216,18,13,P.trade.mute),rows={}}
  for k,what in {"Wood1","Wood3","Set"} do
-  local b=block(card,what,10,62+(k-1)*63,270,57,blue,11,"TextButton")
-  icon(b,"Icon",7,8,41,({"WoodPallet","WoodPallets","Screws"})[k])
-  w.rows[what]={b,label(b,"Name",56,7,204,22,15,ivory),label(b,"Info",56,30,204,19,14,amber)}
+  local b=block(card,what,10,62+(k-1)*63,270,57,P.white,12,"TextButton")
+  local picture=icon(b,"Icon",7,8,41,({"WoodPallet","WoodPallets","Screws"})[k])
+  -- To order: round red arrow. Not now: thin border, pale picture and the reason, a lock while a building is missing.
+  local go=block(b,"Go",236,29,24,24,P.accent,12)
+  icon(go,"Arrow",4,4,16,"Arrow").Rotation=90
+  w.rows[what]={b,label(b,"Name",56,7,204,22,15,P.text),label(b,"Info",56,30,204,19,14,P.text),picture,outline(b,P.trade.hair,1.5),go,icon(b,"Lock",30,31,20,"Lock",P.trade.mute)}
   b.Activated:Connect(function() if b.AutoButtonColor then remote:FireServer("Order"..way..what) end end)
  end
  ways[way]=w
 end
 local goods={}
 for i=1,8 do
- local r=block(prices,"Price"..i,16+(i-1)%2*302,4+(i-1)//2*65,290,59,deep,11)
- local p={row=r,picture=icon(r,"Icon",7,8,43),name=label(r,"Name",56,7,118,21,14,ivory),info=label(r,"Info",56,31,118,18,13,mute),value=label(r,"Value",196,9,46,22,15,amber,center),share=label(r,"Share",196,31,46,18,12,mute,center)}
+ local r=block(prices,"Price"..i,16+(i-1)%2*302,4+(i-1)//2*65,290,59,P.white,12)
+ local p={row=r,picture=icon(r,"Icon",7,8,43),name=label(r,"Name",56,7,118,21,14,P.text),info=label(r,"Info",56,31,118,18,13,P.mute),value=label(r,"Value",196,9,46,22,15,P.text,center),share=label(r,"Share",196,31,46,18,12,P.mute,center)}
  for k,sign in {-1,1} do
-  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 176 else 244,9,if sign<0 then 20 else 40,41,blue,9,"TextButton")
+  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 176 else 244,9,if sign<0 then 20 else 40,41,P.text,20,"TextButton")
   b.Position=UDim2.fromOffset(if sign<0 then 152 else 246,9) b.Size=UDim2.fromOffset(40,41)
-  local l=label(b,"Text",6,5,28,30,22,ivory,center) l.Text=if sign<0 then "–" else "+"
+  local l=label(b,"Text",6,5,28,30,22,P.white,center) l.Text=if sign<0 then "–" else "+"
   b.Activated:Connect(function() if p.kind and p.level+sign>=1 and p.level+sign<=5 then remote:FireServer("Price"..p.kind..p.level+sign) end end)
   p[k]=b
  end
@@ -1437,22 +1471,22 @@ for i=1,8 do
  goods[i]=p
 end
 -- Third page: minimum stock for the reorders of the office.
-local auto=block(trade,"Auto",0,56,624,278,ink,18)
+local auto=block(trade,"Auto",0,56,624,278,P.trade.bg,18)
 local pageTabs={}
 for i,id in {"Orders","Auto"} do
- local b=block(trade,"Tab"..id,450+(i-1)*56,9,50,42,deep,11,"TextButton")
+ local b=block(trade,"Tab"..id,450+(i-1)*56,9,50,42,P.trade.card,12,"TextButton")
  icon(b,"Icon",8,4,34,if id=="Orders" then "Delivery" else "AutoOrder")
- pageTabs[id]={b,outline(b,line,2)}
+ pageTabs[id]={b,outline(b,P.text,3)}
 end
 local stocks={}
 for i,id in {"Wood","Set"} do
- local r=block(auto,id,16,8+(i-1)*128,592,118,deep,13)
+ local r=block(auto,id,16,8+(i-1)*128,592,118,P.white,14)
  icon(r,"Icon",16,27,64,if id=="Wood" then "WoodPallets" else "Screws")
- local a={name=label(r,"Name",98,18,280,26,19,ivory),least=label(r,"Least",98,48,280,20,14,mute),state=label(r,"State",98,76,280,22,15,green),
-  value=label(r,"Value",448,31,76,34,24,amber,center),unit=label(r,"Unit",448,66,76,18,12,mute,center),level=0,most=0}
+ local a={name=label(r,"Name",98,18,280,26,19,P.text),least=label(r,"Least",98,48,280,20,14,P.mute),state=label(r,"State",98,76,280,22,15,P.ok),
+  value=label(r,"Value",448,31,76,34,24,P.text,center),unit=label(r,"Unit",448,66,76,18,12,P.mute,center),level=0,most=0}
  for k,sign in {-1,1} do
-  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 392 else 528,33,52,52,blue,11,"TextButton")
-  label(b,"Text",10,8,32,36,28,ivory,center).Text=if sign<0 then "–" else "+"
+  local b=block(r,if sign<0 then "Less" else "More",if sign<0 then 392 else 528,33,52,52,P.text,26,"TextButton")
+  label(b,"Text",10,8,32,36,28,P.white,center).Text=if sign<0 then "–" else "+"
   b.Activated:Connect(function() local n=a.level+sign if n>=0 and n<=a.most then remote:FireServer("Auto"..id..n) end end)
   a[k]=b
  end
@@ -1471,8 +1505,8 @@ local function draw()
  Icons.apply(picture,if page=="Prices" then "Store4" else "OrderDesk")
  for id,tab in pageTabs do
   tab[1].Visible=plans~=nil and page~="Prices"
-  tab[1].BackgroundColor3=if id==page then line else deep
-  tab[2].Color=if id==page then amber else line
+  tab[1].BackgroundColor3=if id==page then P.white else P.trade.card
+  tab[2].Enabled=id==page
  end
  if page=="Auto" then
   for id,level,most,state in string.gmatch(plans,"(%a+):(%d):(%d):(%a+)") do
@@ -1482,9 +1516,8 @@ local function draw()
    a.value.Text=if a.level==0 then "–" elseif id=="Wood" then level else a.level*25 .." %"
    a.unit.Text=if id=="Wood" and a.level>0 then t("pallets") else ""
    a.state.Text=t(why[state] or state)
-   a.state.TextColor3=if state=="Off" then mute elseif state=="Enough" or state=="OnTheWay" or state=="Now" or state=="Stocked" then green else amber
-   a[1].BackgroundColor3=if a.level>0 then blue else ink
-   a[2].BackgroundColor3=if a.level<a.most then blue else ink
+   a.state.TextColor3=if state=="Off" then P.mute elseif state=="Enough" or state=="OnTheWay" or state=="Now" or state=="Stocked" then P.ok else P.bad
+   stepper(a[1],a.level>0) stepper(a[2],a.level<a.most)
   end
   return
  end
@@ -1492,15 +1525,20 @@ local function draw()
   for way,w in ways do w.name.Text=t(way) w.state.Text=t("DriverTruck") for _,row in w.rows do row[1].Visible=false end end
   for way,what,price,reason,state in string.gmatch(attr("Orders") or "","(%a+):(%w+):(%d+):(%a*):(%a*)") do
    local w=ways[way]
-   local b,name,info=table.unpack(w.rows[what])
+   local b,name,info,image,edge,go,lock=table.unpack(w.rows[what])
+   local able=reason==""
    w.state.Text=if state~="" then t("trip"..state) else t(if way=="Deliver" then "withFee" else "noFee")
-   w.state.TextColor3=if state~="" then green else mute
+   w.state.TextColor3=if state~="" then P.ok else P.trade.mute
    b.Visible=true
-   b.AutoButtonColor=reason==""
-   b.BackgroundColor3=if reason=="" then blue else ink
+   b.AutoButtonColor=able
+   b.BackgroundColor3=if able then P.white else P.trade.card
+   edge.Enabled=not able go.Visible=able
+   lock.Visible=reason=="Locked" or reason=="NoShelf"
+   image.ImageTransparency=if able then 0 else .5
+   name.TextColor3=if able then P.text else P.trade.mute
    name.Text=t(what)
    info.Text="$ "..price..(if reason~="" and reason~="OnTheWay" then " · "..t(reasons[reason] or reason) else "")
-   info.TextColor3=if reason=="" then amber else mute
+   info.TextColor3=if able then P.text elseif reason=="Cash" then P.bad else P.trade.mute
   end
  else
   local i=0
@@ -1511,11 +1549,10 @@ local function draw()
    Icons.apply(p.picture,if kind=="Stool" then "StoolPaint" else kind.."Paint")
    p.name.Text=t(kind:lower())
    p.info.Text=t("inShelf")..": "..stock
-   p.info.TextColor3=if stock=="0" then red else mute
+   p.info.TextColor3=if stock=="0" then P.bad else P.mute
    p.value.Text="$ "..price
    p.share.Text=levels[p.level].." %"
-   p[1].BackgroundColor3=if p.level>1 then blue else ink
-   p[2].BackgroundColor3=if p.level<5 then blue else ink
+   stepper(p[1],p.level>1) stepper(p[2],p.level<5)
   end
   for k,p in goods do p.row.Visible=k<=i end
  end
@@ -1539,37 +1576,38 @@ end
 for _,id in {"Orders","Prices","Auto","Language"} do player:GetAttributeChangedSignal("WM"..id):Connect(draw) end
 end
 -- Targets on the left, rankings on the right.
-local aims=block(gui,"GoalsDialog",0,0,624,334,ink,18)
+local aims=block(gui,"GoalsDialog",0,0,624,334,P.goals.bg,18)
 do
 aims.AnchorPoint=Vector2.one*.5
 aims.Position=UDim2.fromScale(.5,.5)
 aims.Visible=false
 aims.Active=true
 table.insert(dialogs,aims)
-outline(aims,line,2)
 Instance.new("UIScale",aims)
 local remote=storage:WaitForChild("WMTrade")
 local ranks=storage:WaitForChild("WMRanks")
 icon(aims,"Icon",18,11,36,"Trophy")
-local head=label(aims,"Title",62,13,250,30,22,ivory)
+local head=label(aims,"Title",62,13,250,30,22,P.text)
 closer(aims,568,9).Activated:Connect(function() aims.Visible=false end)
 local pictures={"Carton","SofaPaint","Coin"}
 local keys={"sold","produced","revenue"}
-local spans,later={},label(aims,"Later",40,130,242,90,16,mute,center)
+local spans,later={},label(aims,"Later",40,130,242,90,16,P.goals.mute,center)
 later.TextWrapped=true
 for k,span in {"Day","Week"} do
- local y=56+(k-1)*136
- local o={head=label(aims,span,20,y,286,18,14,mute),rows={}}
+ local y=54+(k-1)*137
+ local o={head=label(aims,span,20,y,286,18,14,P.goals.mute),rows={}}
  for i=1,3 do
-  local r=block(aims,span..i,16,y+20+(i-1)*37,290,34,deep,9,"TextButton")
-  icon(r,"Icon",5,3,28,pictures[i])
-  local bar=block(r,"Bar",40,24,166,5,line,3)
-  local a={row=r,name=label(r,"Name",40,3,112,18,13,ivory),count=label(r,"Count",153,4,53,16,12,mute,right),fill=block(bar,"Fill",0,0,0,5,green,3)}
-  a.claim=block(r,"Claim",214,2,72,30,blue,8,"TextButton")
-  a.gems=label(a.claim,"Gems",8,5,26,20,15,ivory,right)
+  local r=block(aims,span..i,16,y+19+(i-1)*38,290,36,P.white,10,"TextButton")
+  -- The border of a finished target sits inside its row, the rows are close together.
+  local frame=block(r,"Frame",3,3,284,30,P.white,8)
+  frame.BackgroundTransparency=1
+  local picture=icon(r,"Icon",4,2,32,pictures[i])
+  local bar=block(r,"Bar",40,25,166,5,P.goals.tab,3)
+  local a={row=r,edge=outline(frame,P.ok,3),picture=picture,bar=bar,name=label(r,"Name",40,4,112,18,13,P.text),count=label(r,"Count",153,5,53,16,12,P.goals.mute,right),fill=block(bar,"Fill",0,0,0,5,P.ok,3)}
+  a.claim=block(r,"Claim",213,3,72,30,P.ok,15,"TextButton")
+  a.gems=label(a.claim,"Gems",8,5,26,20,15,P.white,right)
   a.gem=icon(a.claim,"Gem",38,5,20,"Gem")
-  a.check=icon(a.claim,"Check",26,5,20,"Check")
-  a.check.ImageColor3=green
+  a.check=icon(a.claim,"Check",25,4,22,"Check",P.ok)
   -- The whole row collects, the button alone is small for a thumb.
   local function collect() if a.claim.AutoButtonColor then remote:FireServer("Claim"..span..i) end end
   a.claim.Activated:Connect(collect)
@@ -1581,31 +1619,32 @@ for k,span in {"Day","Week"} do
 end
 -- Masterpieces share the left side with the targets.
 local page
-local star=block(aims,"TabMasters",336,9,50,42,deep,11,"TextButton")
-local starEdge=outline(star,line,2)
+local star=block(aims,"TabMasters",336,9,50,42,P.goals.tab,12,"TextButton")
+local starEdge=outline(star,P.text,3)
 icon(star,"Icon",8,4,34,"Trophy")
-local help=label(aims,"Help",20,54,286,36,13,mute)
+local help=label(aims,"Help",20,54,286,36,13,P.goals.mute)
 help.TextWrapped=true
 local pieces={}
 for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do
- local r=block(aims,"Piece"..id,16+(i-1)%2*147,94+(i-1)//2*57,143,52,deep,10)
- pieces[id]={row=r,edge=outline(r,line,2),picture=icon(r,"Icon",6,6,40,({Stool="StoolPaint",Chair="ChairPaint"})[id] or id.."Paint"),
-  name=label(r,"Name",50,7,90,18,12,ivory),count=label(r,"Count",50,27,60,17,13,amber),gem=icon(r,"Gem",112,26,20,"Gem")}
+ local r=block(aims,"Piece"..id,16+(i-1)%2*147,94+(i-1)//2*57,143,52,P.white,12)
+ pieces[id]={row=r,edge=outline(r,P.ok,2),picture=icon(r,"Icon",4,4,44,({Stool="StoolPaint",Chair="ChairPaint"})[id] or id.."Paint"),
+  name=label(r,"Name",50,7,90,18,12,P.text),count=label(r,"Count",50,27,60,17,13,P.ok),gem=icon(r,"Gem",112,26,20,"Gem")}
 end
 local kinds={"Wealth","Revenue","Produced"}
 local kind=1
 local kindTabs={}
 for i,id in kinds do
- local b=block(aims,"Tab"..id,392+(i-1)*56,9,50,42,deep,11,"TextButton")
- icon(b,"Icon",8,4,34,({"Coin","Dealer","SofaPaint"})[i])
- kindTabs[i]={b,outline(b,line,2)}
+ local b=block(aims,"Tab"..id,392+(i-1)*56,9,50,42,P.goals.tab,12,"TextButton")
+ icon(b,"Icon",8,4,34,({"Coin","Dealer","SofaPaint"})[i],P.text)
+ kindTabs[i]={b,outline(b,P.text,3)}
 end
-local rankHead=label(aims,"RankTitle",322,56,286,18,14,mute)
-local none=label(aims,"Empty",322,150,286,24,16,mute,center)
+local rankHead=label(aims,"RankTitle",322,56,286,18,14,P.goals.mute)
+local none=label(aims,"Empty",322,150,286,24,16,P.goals.mute,center)
 local list={}
 for n=1,11 do
- local r=block(aims,"Rank"..n,318,if n==11 then 304 else 77+(n-1)*22,290,if n==11 then 24 else 20,deep,5)
- list[n]={r,label(r,"Place",6,2,24,16,13,mute),label(r,"Name",34,2,150,16,13,ivory),label(r,"Value",186,2,98,16,13,amber,right)}
+ local r=block(aims,"Rank"..n,318,if n==11 then 304 else 77+(n-1)*22,290,if n==11 then 24 else 20,if n==11 then P.ok else P.white,if n==11 then 12 else 6)
+ local color=if n==11 then P.white else P.text
+ list[n]={r,label(r,"Place",6,2,24,16,13,if n==11 then P.white else P.goals.mute),label(r,"Name",34,2,150,16,13,color),label(r,"Value",186,2,98,16,13,color,right)}
 end
 local function short(n)
  if n>=1e9 then return ("%.2f B"):format(n/1e9) elseif n>=1e7 then return ("%.1f M"):format(n/1e6) end
@@ -1623,22 +1662,33 @@ local function draw()
   a.gems.Text=gems
   local able=done=="0" and have==want
   a.gems.Visible=done=="0" a.gem.Visible=done=="0" a.check.Visible=done=="1"
-  a.claim.BackgroundColor3=if able then blue else ink
+  a.claim.BackgroundColor3=if able then P.ok else P.goals.bg
   a.claim.AutoButtonColor=able
-  a.gems.TextColor3=if able then ivory else mute
+  a.gems.TextColor3=if able then P.white else P.goals.mute
+  -- Running: plain with a bar. Ready: thick border and filled button. Collected: pale with a check.
+  local got=done=="1"
+  a.edge.Enabled=able
+  a.gem.ImageTransparency=if able then 0 else .4
+  a.claim.BackgroundTransparency=if got then 1 else 0
+  a.row.BackgroundTransparency=if got then .55 else 0
+  a.picture.ImageTransparency=if got then .5 else 0
+  a.bar.BackgroundTransparency=if got then .5 else 0
+  a.fill.BackgroundTransparency=if got then .6 else 0
+  a.name.TextColor3=if got then P.goals.mute else P.text
  end
- cupEdge.Color=if ready then amber else line
+ cupEdge.Enabled=ready
  if not aims.Visible then return end
  local masters=page=="Masters"
  local open=attr("Targets")~=nil and not masters
  head.Text=t(if masters then "masterpieces" else "targets")
  later.Visible=not open and not masters later.Text=t("targetsLater")
- star.BackgroundColor3=if masters then line else deep starEdge.Color=if masters then amber else line
+ star.BackgroundColor3=if masters then P.white else P.goals.tab starEdge.Enabled=masters
  help.Visible=masters help.Text=t("masterHelp")
  for id,n in string.gmatch(attr("Masters") or "","(%a+):(%d+)") do
   local o=pieces[id]
   o.name.Text=t(id:lower()) o.count.Text="× "..n
-  o.edge.Color=if n=="0" then line else amber
+  o.edge.Enabled=n~="0"
+  o.count.TextColor3=if n=="0" then P.goals.mute else P.ok
   o.picture.ImageTransparency=if n=="0" then .6 else 0
   o.gem.Visible=n=="0"
  end
@@ -1648,8 +1698,8 @@ local function draw()
   for _,a in o.rows do a.row.Visible=open end
  end
  for i,tab in kindTabs do
-  tab[1].BackgroundColor3=if i==kind then line else deep
-  tab[2].Color=if i==kind then amber else line
+  tab[1].BackgroundColor3=if i==kind then P.white else P.goals.tab
+  tab[2].Enabled=i==kind
  end
  rankHead.Text=t("rank"..kinds[kind])
  local entries=string.split(ranks:GetAttribute(kinds[kind]) or "",",")
@@ -1663,11 +1713,10 @@ local function draw()
   local own=tonumber(id)==player.UserId
   if own then place=n end
   r[2].Text=tostring(n) r[3].Text=name r[4].Text=sign..short(tonumber(value))
-  r[3].TextColor3=if own then amber else ivory
+  r[1].BackgroundColor3=if own then P.goals.own else P.white
  end
  none.Visible=entries[1]=="" none.Text=t("rankEmpty")
  local mine=string.split(attr("Scores") or "0|0|0","|")[kind]
- list[11][1].BackgroundColor3=line
  list[11][2].Text=if place then tostring(place) else "–"
  list[11][3].Text=t("rankYou") list[11][4].Text=sign..short(tonumber(mine) or 0)
 end
@@ -1702,11 +1751,15 @@ local function preview(id)
  selected=id
  heading.Text=L.text(id,"language")
  applyText.Text=L.text(id,"confirm")
- for other,b in choices do b.BackgroundColor3=if other==id then blue else deep end
+ for other,b in choices do
+  b.BackgroundColor3=if other==id then P.white else P.tile
+  b.UIStroke.Enabled=other==id
+ end
 end
 for i,id in L.codes do
- local b=block(picker,id,16+((i-1)%2)*152,56+math.floor((i-1)/2)*48,146,42,deep,10,"TextButton")
- label(b,"Text",8,8,130,26,15,ivory,center).Text=L.names[id]
+ local b=block(picker,id,16+((i-1)%2)*152,56+math.floor((i-1)/2)*48,146,42,P.tile,12,"TextButton")
+ outline(b,P.text,3)
+ label(b,"Text",8,8,130,26,15,P.text,center).Text=L.names[id]
  choices[id]=b
  b.Activated:Connect(function() preview(id) end)
 end

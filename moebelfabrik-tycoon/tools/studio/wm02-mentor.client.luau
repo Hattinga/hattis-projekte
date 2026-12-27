@@ -18,7 +18,7 @@ local route=require(player:WaitForChild("PlayerScripts"):WaitForChild("WM02Hud")
 local function attr(key) return player:GetAttribute("WM"..key) end
 local function t(key) return L.text(attr("Language") or L.detect(player.LocaleId),key) end
 local hex=Color3.fromHex
-local ink,line,amber,ivory=hex("142B47"),hex("35557C"),hex("FFBF50"),hex("FFFCF1")
+local white,text,accent=hex("FFFFFF"),hex("26221E"),hex("E4472F")
 local M=.28
 local flat=Vector3.new(1,0,1)
 local up=Vector3.yAxis
@@ -272,13 +272,12 @@ end
 -- A frame that follows her head, like the labels of the HUD. A BillboardGui stayed invisible here.
 local bubble=make("ScreenGui",pg,{Name="WM02Mentor",ResetOnSpawn=false,AutoLocalize=false,DisplayOrder=3,Enabled=false,ScreenInsets=Enum.ScreenInsets.None,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
 local function panel(parent,size)
- local f=make("Frame",parent,{Size=size,BackgroundColor3=ink,BorderSizePixel=0,Active=false})
- make("UICorner",f,{CornerRadius=UDim.new(0,12)})
- make("UIStroke",f,{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=amber,Thickness=1.5})
+ local f=make("Frame",parent,{Size=size,BackgroundColor3=white,BorderSizePixel=0,Active=false})
+ make("UICorner",f,{CornerRadius=UDim.new(0,14)})
  return f
 end
 local function words(parent,x,w)
- local o=make("TextLabel",parent,{Position=UDim2.fromOffset(x,4),Size=UDim2.new(1,-x-w,1,-8),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextColor3=ivory,TextScaled=true,TextWrapped=true,Text=""})
+ local o=make("TextLabel",parent,{Position=UDim2.fromOffset(x,4),Size=UDim2.new(1,-x-w,1,-8),BackgroundTransparency=1,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),TextColor3=text,TextScaled=true,TextWrapped=true,Text=""})
  make("UITextSizeConstraint",o,{MaxTextSize=20,MinTextSize=12})
  return o
 end
@@ -288,11 +287,11 @@ local cloudText=words(cloud,10,10)
 local gui=make("ScreenGui",pg,{Name="WM02MentorLine",ResetOnSpawn=false,AutoLocalize=false,DisplayOrder=4,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
 local strip=panel(gui,UDim2.fromOffset(300,42))
 strip.AnchorPoint=Vector2.new(.5,1) strip.Visible=false
-local badge=make("TextLabel",strip,{Position=UDim2.fromOffset(6,6),Size=UDim2.fromOffset(30,30),BackgroundColor3=amber,BorderSizePixel=0,Font=Enum.Font.GothamBlack,Text="L",TextColor3=ink,TextSize=18})
+local badge=make("TextLabel",strip,{Position=UDim2.fromOffset(6,6),Size=UDim2.fromOffset(30,30),BackgroundColor3=accent,BorderSizePixel=0,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),Text="L",TextColor3=white,TextSize=18})
 make("UICorner",badge,{CornerRadius=UDim.new(0,15)})
 local stripText=words(strip,42,8)
 -- Only a visit can be sent away, the tutorial has its own button.
-local away=make("TextButton",strip,{Name="Away",AnchorPoint=Vector2.new(1,.5),Position=UDim2.new(1,0,.5,0),Size=UDim2.fromOffset(44,44),BackgroundTransparency=1,Font=Enum.Font.GothamBlack,Text="×",TextColor3=hex("8FA6C0"),TextSize=26,Visible=false})
+local away=make("TextButton",strip,{Name="Away",AnchorPoint=Vector2.new(1,.5),Position=UDim2.new(1,0,.5,0),Size=UDim2.fromOffset(44,44),BackgroundTransparency=1,FontFace=Font.new("rbxasset://fonts/families/Nunito.json",Enum.FontWeight.Heavy),Text="×",TextColor3=hex("6F665C"),TextSize=26,Visible=false})
 local talk
 local last=""
 local function show()

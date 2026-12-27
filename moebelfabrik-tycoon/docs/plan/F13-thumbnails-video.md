@@ -16,7 +16,13 @@ Roblox zeigt auf der Startseite 2 bis 5 aktive Bilder und findet selbst heraus, 
 | 4 | **Fließband.** Aus Holz werden bunte Möbel | Automatisch produzieren | Leute, die gern Maschinen laufen sehen |
 | 5 | **Eigener Möbelmarkt.** Kunden kaufen, Kasse voll | Verkaufen, viel los | Leute, die Läden aufbauen |
 
-Entwürfe für 2 bis 5 sind in Arbeit.
+| 2 Hof | 3 Lkw |
+|---|---|
+| ![Hof](../../assets/marketing/entwurf-2-hof.png) | ![Lkw](../../assets/marketing/entwurf-3-lkw.png) |
+| **4 Fließband** | **5 Markt** |
+| ![Fließband](../../assets/marketing/entwurf-4-fliessband.png) | ![Markt](../../assets/marketing/entwurf-5-markt.png) |
+
+Alle vier sind Entwürfe. Möbel sind darin größer als im Spiel, beim Markt stehen Kasse und Möbel näher zusammen.
 
 **Regeln für alle:** nur Dinge aus dem Spiel, Figur groß im Vordergrund, kein Text im Bild, unten nichts Wichtiges (dort liegt die Spielerzahl), 1920 × 1080 und unter 3 MB.
 

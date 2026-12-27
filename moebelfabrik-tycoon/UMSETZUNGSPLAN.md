@@ -44,7 +44,7 @@
 | [F8](docs/evidence/F8.md) | Karte und Code | [Neuer Hof](docs/plan/F8-hof.md) als Firmengelände mit Straßen | Alle Hauptwege gefahren, echtes Handy offen |
 | [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produktliste](docs/plan/F9-produkte.md) wartet auf das Ja von Jonas |
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
-| [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Fünf Konzepte, dazu fünf Ladebildschirme, Jonas wählt |
+| [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
 | [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Plan und Entwürfe, Jonas entscheidet |
 
 ## So wird eine Phase ausführbar

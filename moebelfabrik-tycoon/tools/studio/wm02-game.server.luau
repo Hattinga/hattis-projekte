@@ -1499,7 +1499,75 @@ for _,name in {"Market","Dealer"} do
   end)
  end
 end
-local checkout=prompt(world.Market,"Checkout",pos(world.Market,25,9.3,1.3),"Baumarkt","Holz kaufen",12)
+-- The market has its own plan, the shift of the yard (pos) does not count here.
+local checkout=prompt(world.Market,"Checkout",world.Market:GetPivot()*CFrame.new(25/.28,1.3/.28,-9.3/.28),"Baumarkt","Holz kaufen",12)
+do -- Seller behind the counter, and one model of every ware for the view of the shop (module Shop of the HUD).
+ local wares=Instance.new("Folder")
+ wares.Name="WMWares"
+ local cargo=templates.Cargo
+ local function add(model,kind,origin,at)
+  for _,src in cargo:GetChildren() do
+   if not src.Name:match("^"..kind.."_") then continue end
+   local p=src:Clone()
+   p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false
+   p.CFrame=at*CFrame.new(src.Position-origin)*src.CFrame.Rotation
+   p.Parent=model
+  end
+ end
+ local up=Vector3.new(0,.084/.28,0)
+ for name,kind in {Wood1="Small",Wood2="Large",Screws="Screws",Lacquer="Lacquer",Wrap="Wrap",Pallet="Pallet",WoodPallet="Pallet",WoodPallets="Pallet"} do
+  local model=Instance.new("Model")
+  model.Name=name
+  if name:sub(1,4)=="Wood" and kind~="Pallet" then add(model,kind,cargo[kind.."_Oak"].Position,CFrame.identity)
+  else add(model,kind,cargo:GetAttribute(kind)+(if kind=="Pallet" then Vector3.zero else up),CFrame.identity) end
+  if name=="WoodPallet" or name=="WoodPallets" then
+   for layer=0,if name=="WoodPallet" then 1 else 3 do
+    for _,y in {-.2,.2} do add(model,"Large",cargo.Large_Oak.Position,CFrame.new(0,(.25+layer*.19)/.28,y/.28)) end
+   end
+  end
+  model.Parent=wares
+ end
+ wares.Parent=game.ReplicatedStorage
+ task.spawn(function()
+  local look=Instance.new("HumanoidDescription")
+  local skin,shirt=Color3.fromHex("D7A47C"),Color3.fromHex("F6F3EE")
+  look.HeadColor=skin look.LeftArmColor=skin look.RightArmColor=skin look.TorsoColor=shirt
+  look.LeftLegColor=Color3.fromHex("3B4A5A") look.RightLegColor=look.LeftLegColor
+  local ok,model=pcall(function() return players:CreateHumanoidModelFromDescription(look,Enum.HumanoidRigType.R15) end)
+  if not ok or not model then warn("WM seller",model) return end
+  local root,hum=Crew.clean(model,true)
+  model.Name="Seller"
+  model.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
+  model.PrimaryPart=root
+  -- Orange cap and apron.
+  local head=model:FindFirstChild("Head")
+  local wide=if head then head.Size else Vector3.one
+  for _,row in if head then {{Vector3.new(wide.X*1.04,wide.Y*.3,wide.Z*1.04),Vector3.new(0,wide.Y*.4,0)},{Vector3.new(wide.X*.9,.07,wide.Z*.55),Vector3.new(0,wide.Y*.28,-wide.Z*.75)}} else {} do
+   local p=Instance.new("Part")
+   p.Name="Cap" p.Color=Color3.fromHex("E36124") p.Material=Enum.Material.SmoothPlastic p.Size=row[1]
+   p.CanCollide=false p.CanQuery=false p.CanTouch=false p.Massless=true
+   local weld=Instance.new("Weld",p)
+   weld.Part0=head weld.Part1=p weld.C0=CFrame.new(row[2])
+   p.Parent=model
+  end
+  local chest=model:FindFirstChild("UpperTorso")
+  if chest then
+   local apron=Instance.new("Part")
+   apron.Name="Apron" apron.Color=Color3.fromHex("E36124") apron.Material=Enum.Material.SmoothPlastic
+   apron.Size=Vector3.new(chest.Size.X*.82,chest.Size.Y*1.25,.12)
+   apron.CanCollide=false apron.CanQuery=false apron.CanTouch=false apron.Massless=true
+   local weld=Instance.new("Weld",apron)
+   weld.Part0=chest weld.Part1=apron weld.C0=CFrame.new(0,-chest.Size.Y*.18,-chest.Size.Z*.5-.03)
+   apron.Parent=model
+  end
+  root.CFrame=checkout.Parent.CFrame*CFrame.new(0,-1.3/.28+hum.HipHeight+root.Size.Y*.5,-1.75/.28)*CFrame.Angles(0,math.pi,0)
+  model.Parent=world.Market
+  local idle=Instance.new("Animation")
+  idle.AnimationId="rbxassetid://507766388"
+  local played,track=pcall(function() return hum.Animator:LoadAnimation(idle) end)
+  if played then track.Looped=true track:Play() end
+ end)
+end
 checkout.Parent:SetAttribute("WMTrade","Checkout")
 local shopRemote=game.ReplicatedStorage:WaitForChild("WMShop")
 local function parked(s)
