@@ -1,8 +1,8 @@
 {
  "asset": "OP_Houses",
  "sha256": {
-  "OP_HousesW.glb": "870d38b11ba709abd4c8e7219530283e5b4c0463b07d4c13af20a6dc4af0d05a",
-  "OP_HousesE.glb": "0cb14eb1c72a2ddeb9249ef37935459843e5807096e508ba2a1b217e05bf8e33"
+  "OP_HousesW.glb": "ebca531612c56e000d5c64a252e6d04107ea265e6b5a0991b3262629787dcba7",
+  "OP_HousesE.glb": "ec10513666a3817183df498937fc38c7aa7aa38bfbdb9f13840dbb8d9fb3357d"
  },
  "frame": "world",
  "objects": {
@@ -1726,7 +1726,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 170
+   "triangles": 172
   },
   "HousesE_06_03_EED9AE": {
    "file": "OP_HousesE.glb",
@@ -1747,17 +1747,17 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 152
+   "triangles": 154
   },
   "HousesE_06_03_5F9DB8": {
    "file": "OP_HousesE.glb",
    "center": [
-    169.70338,
+    169.7428,
     -34.85489,
     3.33017
    ],
    "size": [
-    84.58618,
+    84.50735,
     60.2354,
     9.19657
    ],
@@ -2062,7 +2062,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesE_06_04_DDA486": {
    "file": "OP_HousesE.glb",
@@ -2083,18 +2083,18 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 358
+   "triangles": 360
   },
   "HousesE_06_04_5F9DB8": {
    "file": "OP_HousesE.glb",
    "center": [
     192.54416,
-    31.54486,
+    31.6498,
     6.09282
    ],
    "size": [
     131.02898,
-    70.4476,
+    70.23771,
     11.2609
    ],
    "color": [
@@ -2341,12 +2341,12 @@
    "file": "OP_HousesE.glb",
    "center": [
     287.45123,
-    -169.53033,
+    -169.46474,
     0.12696
    ],
    "size": [
     67.68282,
-    16.17929,
+    16.04813,
     9.85
    ],
    "color": [
@@ -2713,7 +2713,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesE_07_03_DDA486": {
    "file": "OP_HousesE.glb",
@@ -2761,12 +2761,12 @@
    "file": "OP_HousesE.glb",
    "center": [
     297.87964,
-    -63.62883,
+    -63.51817,
     2.35082
    ],
    "size": [
     76.32233,
-    105.1456,
+    104.92429,
     10.07343
    ],
    "color": [
@@ -2782,12 +2782,12 @@
    "file": "OP_HousesE.glb",
    "center": [
     298.54163,
-    -62.55454,
+    -63.44919,
     -0.20118
    ],
    "size": [
     56.26575,
-    96.50182,
+    98.29113,
     4.13743
    ],
    "color": [
@@ -2881,7 +2881,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesE_07_03_A3C2D3": {
    "file": "OP_HousesE.glb",
@@ -2950,12 +2950,12 @@
    "file": "OP_HousesE.glb",
    "center": [
     296.44357,
-    -61.60161,
+    -62.333,
     -1.01918
    ],
    "size": [
     43.9585,
-    99.0126,
+    100.47539,
     3.77343
    ],
    "color": [
@@ -3999,13 +3999,13 @@
   "HousesW_03_02_3B6EA2": {
    "file": "OP_HousesW.glb",
    "center": [
-    -185.71614,
-    -142.48183,
+    -186.52631,
+    -142.63394,
     -1.42121
    ],
    "size": [
-    98.30115,
-    28.78799,
+    99.92148,
+    29.09222,
     5.5253
    ],
    "color": [
@@ -4057,7 +4057,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesW_03_02_EED9AE": {
    "file": "OP_HousesW.glb",
@@ -4104,12 +4104,12 @@
   "HousesW_03_02_F0B23F": {
    "file": "OP_HousesW.glb",
    "center": [
-    -184.66159,
+    -185.57683,
     -159.49767,
     -3.19479
    ],
    "size": [
-    100.08539,
+    101.91586,
     65.88479,
     3.48919
    ],
@@ -4204,7 +4204,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 324
+   "triangles": 326
   },
   "HousesW_03_02_A3C2D3": {
    "file": "OP_HousesW.glb",
@@ -4693,12 +4693,12 @@
    "file": "OP_HousesW.glb",
    "center": [
     -221.66135,
-    55.4383,
+    56.11714,
     2.94765
    ],
    "size": [
     65.7645,
-    19.84664,
+    21.20433,
     2.92508
    ],
    "color": [
@@ -4798,12 +4798,12 @@
    "file": "OP_HousesW.glb",
    "center": [
     -216.90808,
-    54.66844,
+    55.21655,
     3.00069
    ],
    "size": [
     65.63489,
-    21.29801,
+    22.39422,
     2.079
    ],
    "color": [
@@ -5065,7 +5065,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesW_04_03_EED9AE": {
    "file": "OP_HousesW.glb",
@@ -5175,12 +5175,12 @@
   "HousesW_04_03_C08B55": {
    "file": "OP_HousesW.glb",
    "center": [
-    -67.36324,
+    -67.25357,
     -81.01885,
     1.79746
    ],
    "size": [
-    131.74458,
+    131.52522,
     90.9304,
     9.33
    ],
@@ -5212,7 +5212,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 540
+   "triangles": 542
   },
   "HousesW_04_03_A3C2D3": {
    "file": "OP_HousesW.glb",
@@ -5758,19 +5758,19 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 150
+   "triangles": 152
   },
   "HousesW_04_05_5F9DB8": {
    "file": "OP_HousesW.glb",
    "center": [
-    -97.71072,
-    128.56506,
-    7.72284
+    -97.57828,
+    128.39381,
+    7.64784
    ],
    "size": [
-    14.6264,
-    15.50763,
-    7.57333
+    14.36151,
+    15.16513,
+    7.42333
    ],
    "color": [
     95,
@@ -5968,7 +5968,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 368
+   "triangles": 370
   }
  },
  "collision": [

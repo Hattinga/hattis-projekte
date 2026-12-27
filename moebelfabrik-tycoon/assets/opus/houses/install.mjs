@@ -1,8 +1,8 @@
-// node install.mjs <church id> <town id> [go]: prints the Luau that swaps the repaired houses in. Without "go" it only checks.
+// node install.mjs <json> <id of each file in it> [go]: prints the Luau that swaps the repaired meshes in. Without "go" it only checks.
 import fs from 'node:fs';
-const [church,town,go]=process.argv.slice(2);const o=JSON.parse(fs.readFileSync(new URL('clipping_fix.json',import.meta.url))).objects;
-const rows=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{f:v.file[3]==='C'?1:2,path:v.path,p:v.position,s:v.size,op:v.oldPosition,os:v.oldSize,c:v.center,m:v.sizeMetres}]));
-console.log(`local D=game:GetService("HttpService"):JSONDecode([==[${JSON.stringify(rows)}]==]) local IDS={${church},${town}} local GO=${go==='go'}`+String.raw`
+const [json,...ids]=process.argv.slice(2),go=ids.at(-1)==='go'&&ids.pop();const {files,objects:o}=JSON.parse(fs.readFileSync(new URL(json,import.meta.url))),names=Object.keys(files);if(ids.length!==names.length)throw 'one id per file: '+names;
+const rows=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{f:names.indexOf(v.file)+1,path:v.path,p:v.position,s:v.size,op:v.oldPosition,os:v.oldSize,c:v.center,m:v.sizeMetres}]));
+console.log(`local D=game:GetService("HttpService"):JSONDecode([==[${JSON.stringify(rows)}]==]) local IDS={${ids}} local GO=${!!go}`+String.raw`
 assert(game.PlaceId==79033653140107 and not game:GetService("RunService"):IsRunning())
 local function v(a) return Vector3.new(a[1],a[2],a[3]) end
 local function up(a) return Vector3.new(a[1],a[3],-a[2]) end

@@ -123,7 +123,7 @@ def bay_doors(kind,h,accent):
 def shop(kind,h,top,accent):
     g='Shop'; X=25
     # real walls: outer cladding, inner lining, dealer with side windows
-    wins=[R(q-2.6,q+2.6,.9,6) for q in(-10,-2,6)] if kind=='Dealer' else [R(q-3.3,q+3.3,5.3,6.5) for q in(-10,-2,6,12.2)][:3]
+    wins=[R(q-2.6,q+2.6,3.5,6.4) for q in(-10,-2,6)] if kind=='Dealer' else [R(q-3.3,q+3.3,5.3,6.5) for q in(-10,-2,6,12.2)][:3]
     with at(39.5,20,0,90):  # outward front of the free side wall; local x = +y
         for p in minus(R(-16,16,0,h),wins): plate(g,WALL,p,.3,.3)
         cladding(g,(PANEL,WALL),-16,16,.72,h-.3,[[(a-.12 if i in(0,3) else a+.12,b-.12 if i<2 else b+.12) for i,(a,b) in enumerate(w)] for w in wins],0,2.9); plate(g,GREY,R(-16,16,.02,.66),0,.14)
