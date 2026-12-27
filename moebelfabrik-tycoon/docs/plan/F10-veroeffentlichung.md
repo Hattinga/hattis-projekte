@@ -1,0 +1,67 @@
+# F10 · Was bis zur Veröffentlichung fehlt
+
+Stand 27.12.2026, Regeln von Roblox am selben Tag nachgelesen. Veröffentlicht wird nur auf Auftrag von Jonas.
+
+## Empfehlung
+
+Zuerst für **Spieler ab 16** öffnen: kostet nichts und reicht für den ersten echten Test. Danach **für alle**, denn viele Tycoon-Spieler dürften jünger sein. Dafür verlangt Roblox mehr.
+
+| | Ab 16 | Für alle |
+|---|---|---|
+| Konto mindestens 2 Tage alt, ohne Verstöße | ja | ja |
+| Alterscheck | Gesicht oder Ausweis | unter 18 Gesicht, ab 18 Ausweis |
+| Anmeldung in zwei Schritten (2FA) | – | ja |
+| Fragebogen zum Inhalt | erste Frage reicht, dann ohne Altersfreigabe | ganz, Ergebnis höchstens „Moderate“ |
+| Gebühr | – | 1.000 Robux einmalig **oder** 2 Monate am Stück Roblox Plus oder Premium |
+| Prüfung durch Roblox | – | Prüfung für „Kids and Select“ |
+
+Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spieler hält und nicht gesperrt wird. [Quelle](https://create.roblox.com/docs/en-us/production/publishing/publish-experiences-and-places.md)
+
+## Das kann nur Jonas
+
+- [ ] Alterscheck und Anmeldung in zwei Schritten im Roblox-Konto
+- [ ] Fragebogen ausfüllen. Wichtig für uns: Käufe mit Robux mit „ja“ beantworten, sobald der Shop drin ist. Gewalt und Glücksspiel gibt es nicht.
+- [ ] Handy und Tablet in den Spieleinstellungen einschalten, laut Notiz vom 23.12. sind beide aus
+- [ ] Eine Runde auf einem echten Handy spielen, am besten einem schwachen Android
+- [ ] 1.000 Robux oder das Abo für die Freigabe an alle
+- [ ] Auftrag zum Veröffentlichen geben
+
+## Das mache ich
+
+| Muss vorher | Stand |
+|---|---|
+| Fahrzeuge hängen an wartenden Stadtautos fest | behoben, [Beleg](../evidence/F8.md) |
+| Neuer Hof gespeichert und geprüft | fast fertig |
+| Test mit mehr als zwei Spielern, der Server fasst sechs | offen |
+| Ganzer Lauf ohne Testgeld | offen |
+| Speicherbereich für alle: Tester speichern in `Friends1`. Entscheiden, ob sie ihren Stand behalten | offen |
+| Icon und erstes Vorschaubild | fertig, zeigen noch die alten Fahrzeuge |
+| 2 bis 4 weitere Vorschaubilder, 1920 × 1080 und unter 3 MB | offen |
+| Name und Beschreibung in sieben Sprachen, erster Satz erklärt das Spiel | offen |
+
+| Hilft beim Start | Warum |
+|---|---|
+| Fünf bis zehn echte Neulinge zuschauen | Roblox misst, wie viele in den ersten 60 und 180 Sekunden gehen |
+| Kurzes Video aus dem Spiel | geht zusätzlich zu den Bildern |
+| Robux-Shop nach [F9](F9-robux-shop.md) | für den ersten Test ab 16 nicht nötig |
+| Kleine Werbung | erst wenn die Neulinge bleiben |
+
+## Wie Roblox Spiele empfiehlt
+
+Am meisten zählt: Klicken Leute auf das Bild, bleiben sie die ersten Minuten, kommen sie an anderen Tagen wieder, und wie lange spielen sie (höchstens 60 Minuten am Tag zählen). Danach: mit Freunden spielen und Ausgaben. **Ohne eigenes Vorschaubild wird ein Spiel gar nicht empfohlen.** Spieler aus Werbung und Suche zählen dafür nicht. [Quelle](https://create.roblox.com/docs/en-us/discovery.md)
+
+## Reihenfolge
+
+1. Hof sichern, Gehwege und die Höfe der anderen Plätze prüfen.
+2. Neuen Stand für die eingeladenen Tester veröffentlichen, Handy testen.
+3. Neulinge beobachten, Anfang verbessern.
+4. Bilder, Name und Beschreibung fertig machen, Test mit sechs Spielern.
+5. Ab 16 öffnen und Zahlen ansehen.
+6. Shop bauen, dann für alle öffnen.
+
+## Nicht geklärt
+
+- Die genauen Regeln für „Kids and Select“ und für Freunde habe ich nicht gelesen.
+- Eine Websuche fand kein Roblox-Spiel mit dem Namen „Furniture Factory Tycoon“. In Roblox selbst habe ich nicht gesucht.
+- Mit Käufen und Einnahmen können Steuern und Regeln für Minderjährige dazukommen. Das vor dem Auszahlen klären.
+- Weitere Regeln: [Altersfreigabe](https://create.roblox.com/docs/production/promotion/content-ratings.md), [Vorschaubilder](https://create.roblox.com/docs/en-us/production/publishing/thumbnails.md), [Werbung](https://create.roblox.com/docs/en-us/production/promotion/ads-manager.md).

@@ -40,6 +40,10 @@
 | [F3](docs/evidence/F3.md) | Gameplay | Tutorial mit großer Aufgabenkarte | Was, wo und warum bei jedem Schritt sichtbar. Im Simulator bestanden, echte Neulinge offen |
 | [F4](docs/evidence/F4.md) | Karte | Prüfung mit 20 Agenten und Reparaturen | Schwere Fehler behoben und im Spiel geprüft |
 | [F6](docs/evidence/F6.md) | Alle | Prüfung des ganzen Spiels, Wegweiser, Pfeile und Gehwege | Tests mit einem Spieler bestanden, mehrere Spieler und echtes Handy offen |
+| [F7](docs/evidence/F7.md) | Alle | Neue Fahrzeuge, Baumarkt, Lenkung, Sprache | Im Spiel geprüft, echtes Handy offen |
+| [F8](docs/evidence/F8.md) | Karte und Code | [Neuer Hof](docs/plan/F8-hof.md) als Firmengelände mit Straßen | Alle Hauptwege gefahren, echtes Handy offen |
+| [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Konzept, Jonas entscheidet |
+| [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
 
 ## So wird eine Phase ausführbar
 
