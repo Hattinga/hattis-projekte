@@ -37,11 +37,6 @@ ${eye(168)}${eye(344)}
 <g transform="translate(256 168)" fill="${DARK}">${teeth}<circle r="23"/><circle r="10" fill="${HAT}"/></g>
 <rect x="94" y="222" width="324" height="36" rx="18" fill="${HAT}" stroke="${DARK}" stroke-width="18"/>
 <rect x="103" y="243" width="306" height="10" rx="5" fill="${HATD}" opacity=".7"/>`
-// Carpenter's pencil in the corner of the mouth, for the second version of the logo.
-const pencil=`<g transform="translate(292 360) rotate(14)"><path d="M0 -13H104L142 0L104 13H0Z" fill="${DARK}" stroke="${DARK}" stroke-width="18" stroke-linejoin="round"/>
-<path d="M0 -13H104V13H0Z" fill="#2F7DE1"/><path d="M0 4H104V13H0Z" fill="#1F5CB0"/><path d="M0 -9H100" stroke="#8FC0FF" stroke-width="4"/>
-<path d="M104 -13L142 0L104 13Z" fill="#F6D7A7"/><path d="M127 -5.2L142 0L127 5.2Z" fill="${DARK}"/></g>
-<path d="M284 366Q300 359 312 346" fill="none" stroke="${DARK}" stroke-width="12" stroke-linecap="round"/>`
 const bg=(w,h,x,y)=>{let r='';for(let i=0;i<20;i+=2){const a=i*18*Math.PI/180,b=(i+1)*18*Math.PI/180,l=2600;r+=`<path d="M${x} ${y}L${f(x+l*Math.cos(a))} ${f(y+l*Math.sin(a))}L${f(x+l*Math.cos(b))} ${f(y+l*Math.sin(b))}Z"/>`}
  return `<rect width="${w}" height="${h}" fill="#1FA7A0"/><g fill="#35BDB2">${r}</g>`}
 const svg=(w,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`
@@ -50,7 +45,6 @@ const word=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" ${FONT} fill="
 const out={
  logo:svg(512,512,bg(512,512,256,262)+`<g transform="translate(256 256) scale(.92) translate(-256 -258)">${mascot}</g>`),
  'mascot':svg(512,512,mascot),
- 'logo-pencil':svg(512,512,bg(512,512,256,262)+`<g transform="translate(256 256) scale(.92) translate(-256 -258)">${mascot}${pencil}</g>`),
  banner:svg(1920,1080,bg(1920,1080,470,540)+`<g transform="translate(140 206) scale(1.3)">${mascot}</g>`+word(860,560,186,'AXOYARD','#fff')+word(866,712,118,'STUDIOS',HAT)),
 }
 const dir=new URL('.',import.meta.url)
