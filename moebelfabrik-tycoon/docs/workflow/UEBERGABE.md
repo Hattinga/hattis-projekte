@@ -11,7 +11,7 @@ Offen:
 - Handy und Tablet sind eingeschaltet. Genre steht auf Simulation, Tycoon.
 - Testkauf im Shop, macht Jonas.
 - Altersfragebogen: Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe. Käufe auf Ja stellen und neu absenden, macht Jonas. [Antworten vorbereitet](../plan/F10-altersfragen.md). Meisterstücke sind kein Zufall mehr.
-- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Übertragen am 27.12. um 16:15 versucht: Roblox verlangt ein vertrautes Gerät oder etwa 6 Stunden Wartezeit. Noch keine Anfrage offen, das Spiel gehört weiter dem Nutzerkonto.
+- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Übertragen am 27.12. um 16:15 versucht: Roblox verlangt ein vertrautes Gerät oder etwa 6 Stunden Wartezeit. Keine Anfrage offen. Jonas lässt den Umzug vorerst, das Spiel bleibt beim Nutzerkonto. Nur auf seinen Auftrag wieder aufnehmen.
 - **Nur mit eigenem Ja:** öffentlich schalten, nach `main` mergen.
 
 ## Offen an den Häusern
