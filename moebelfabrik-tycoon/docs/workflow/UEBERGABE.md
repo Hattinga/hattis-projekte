@@ -1,15 +1,14 @@
 # Übergabe · Stand 27.12.2026 mittags
 
-**Sauber:** Place gespeichert (Version 487), Testattribute entfernt, 90 Skripte im Place und im Repo gleich. Nichts veröffentlicht. Trailer, Kirche und Häuser sind fertig, [Beleg](../evidence/F13.md).
+**Sauber:** Place gespeichert (Version 487), Testattribute entfernt, 90 Skripte im Place und im Repo gleich. Version 487 ist privat veröffentlicht, die alten Server sind beendet. Bilder, Texte und Trailer sind bei Roblox, [Beleg](../evidence/F13.md#hochgeladen).
 
 ## Release auf Roblox
 
-Wartet auf das Ja von Jonas:
+Offen:
 
-- Stand 487 privat veröffentlichen, zuletzt veröffentlicht ist 389. Danach alle laufenden Server beenden, alte Server können neue Spielstände nicht lesen.
-- Thumbnails 1–5 (`assets/marketing/entwurf-*.png`), [Name und Beschreibung](../../assets/marketing/STORE.md) eintragen.
-- Trailer hochladen. Vorher nachsehen, ob es Robux kostet. In ihm sind Avatare echter Freunde zu sehen.
-- Geräte, Genre und Altersfragebogen prüfen, siehe [F10](../plan/F10-veroeffentlichung.md).
+- Trailer: Roblox prüft ihn noch. Nachsehen unter Creator Dashboard, Place, Videos. Es gibt drei Uploads im Monat, einer ist verbraucht.
+- Spielstart auf einem echten Server mit Version 487 testen.
+- Handy und Tablet einschalten, beide sind noch aus. Genre und Altersfragebogen prüfen, siehe [F10](../plan/F10-veroeffentlichung.md).
 - **Nur mit eigenem Ja:** öffentlich schalten, Robux-Produkte anlegen, nach `main` mergen.
 
 ## Offen an den Häusern

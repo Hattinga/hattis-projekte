@@ -1,10 +1,10 @@
 # Projektstatus · 27.12.2026
 
-**Hier weitermachen:** [Übergabe](UEBERGABE.md). Trailer und Kirche sind fertig (Version 487), es fehlt das Hochladen zu Roblox.
+**Hier weitermachen:** [Übergabe](UEBERGABE.md). Version 487 ist privat veröffentlicht, Bilder, Texte und Trailer sind bei Roblox.
 
 **WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
 
-**Privat veröffentlicht** am 23.12.2026 auf Auftrag von Jonas, zuletzt am 24.12.2026 um 14:38 nach Speicherstand 389 (F4, Kartenreparaturen). Alle aktiven Spielskripte stimmten vorher mit dem Repo überein, ein neuer Spieltest lief dabei nicht. Nur Jonas und Mitwirkende können beitreten. Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Start auf einem echten Server. Handy und Tablet sind in den Spieleinstellungen noch ausgeschaltet. Zugang für Tester und öffentliche Freigabe erst durch Jonas.
+**Privat veröffentlicht** am 23.12.2026 auf Auftrag von Jonas, zuletzt am 27.12.2026 um 13:26 mit Version 487 (F6 bis F13). Danach wurden alle laufenden Server beendet. Alle aktiven Spielskripte stimmten vorher mit dem Repo überein, ein neuer Spieltest lief dabei nicht. Nur Jonas und Mitwirkende können beitreten. Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Start auf einem echten Server. Handy und Tablet sind in den Spieleinstellungen noch ausgeschaltet. Zugang für Tester und öffentliche Freigabe erst durch Jonas.
 
 **[R0-02](../evidence/R002.md) spielbar** (Version 225). Fünf Handstationen vom Holz bis zum verpackten Hocker und eine neue Oberfläche mit eigenen Icons. Ganze Kette, Tutorial, Überspringen und Firmenwahl (T05) mit einem Client bestanden, 24 echte Spielstände laden. Offen: gefahrene Runde, zwei Clients, Geräusche der neuen Stationen.
 
@@ -40,17 +40,17 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
-**[F9](../evidence/F9.md) Schritt 1 eingebaut** (Version 464, noch nicht veröffentlicht). Robux-Shop mit doppeltem Verkauf, Großauftrag und Geldpaketen. Unsichtbar, bis die Produkte in Roblox angelegt sind.
+**[F9](../evidence/F9.md) Schritt 1 eingebaut** (Version 464, privat veröffentlicht mit 487). Robux-Shop mit doppeltem Verkauf, Großauftrag und Geldpaketen. Unsichtbar, bis die Produkte in Roblox angelegt sind.
 
-**[F11](../evidence/F11.md) eingebaut** (Version 464, noch nicht veröffentlicht). Der Ladebildschirm wartet auf alle Modelle, Bilder und Töne. Offen: echtes Handy.
+**[F11](../evidence/F11.md) eingebaut** (Version 464, privat veröffentlicht mit 487). Der Ladebildschirm wartet auf alle Modelle, Bilder und Töne. Offen: echtes Handy.
 
-**[F12](../evidence/F12.md) und [F13](../evidence/F13.md) eingebaut** (Version 479, noch nicht veröffentlicht). Neue Oberfläche, Ladebildschirm mit Spielbildern, Musik, Dev-Panel für den Besitzer am PC und ein Trailer. Offen: echtes Handy, Musik nach Gehör.
+**[F12](../evidence/F12.md) und [F13](../evidence/F13.md) eingebaut** (Version 479, privat veröffentlicht mit 487). Neue Oberfläche, Ladebildschirm mit Spielbildern, Musik, Dev-Panel für den Besitzer am PC und ein Trailer. Offen: echtes Handy, Musik nach Gehör.
 
-**[F8](../evidence/F8.md) eingebaut** (Version 454, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
+**[F8](../evidence/F8.md) eingebaut** (Version 454, privat veröffentlicht mit 487). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
 
-**[F7](../evidence/F7.md) eingebaut** (Version 416, noch nicht veröffentlicht). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.
+**[F7](../evidence/F7.md) eingebaut** (Version 416, privat veröffentlicht mit 487). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.
 
-**[F6](../evidence/F6.md) eingebaut** (Version 400, noch nicht veröffentlicht). Ganzes Spiel geprüft und Fehler behoben: Speichern, Fahrzeuge, Geld, Linien, Aufgaben, Oberfläche. Dazu 20 Wegweiser. Test mit zwei Spielern bestanden. Offen: mehr als zwei Spieler, echtes Handy.
+**[F6](../evidence/F6.md) eingebaut** (Version 400, privat veröffentlicht mit 487). Ganzes Spiel geprüft und Fehler behoben: Speichern, Fahrzeuge, Geld, Linien, Aufgaben, Oberfläche. Dazu 20 Wegweiser. Test mit zwei Spielern bestanden. Offen: mehr als zwei Spieler, echtes Handy.
 
 **[F4](../evidence/F4.md) eingebaut** (Version 389, privat veröffentlicht). 20 Agenten haben die Karte geprüft. Behoben: Loch im Boden am Südrand, unsichtbare Wand, durchsichtige Ladenwände und mehr. Offene Funde im Beleg.
 
