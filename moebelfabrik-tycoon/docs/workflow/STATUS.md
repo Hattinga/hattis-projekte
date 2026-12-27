@@ -42,6 +42,8 @@
 
 **[F11](../evidence/F11.md) eingebaut** (Version 464, noch nicht veröffentlicht). Der Ladebildschirm wartet auf alle Modelle, Bilder und Töne. Offen: echtes Handy.
 
+**[F12](../evidence/F12.md) und [F13](../evidence/F13.md) eingebaut** (Version 479, noch nicht veröffentlicht). Neue Oberfläche, Ladebildschirm mit Spielbildern, Musik, Dev-Panel für den Besitzer am PC und ein Trailer. Offen: echtes Handy, Musik nach Gehör.
+
 **[F8](../evidence/F8.md) eingebaut** (Version 454, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
 
 **[F7](../evidence/F7.md) eingebaut** (Version 416, noch nicht veröffentlicht). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.

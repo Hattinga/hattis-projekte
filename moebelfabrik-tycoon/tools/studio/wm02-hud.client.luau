@@ -1786,6 +1786,15 @@ settings.Activated:Connect(function()
  picker.Visible=not picker.Visible
 end)
 dismiss.Activated:Connect(function() picker.Visible=false end)
+do -- The free place beside the last language: music on or off. Only on this device, the module WM02Music listens.
+ local b=block(picker,"Music",168,200,146,42,P.white,12,"TextButton")
+ outline(b,P.hair,1.5)
+ local text=label(b,"Text",8,6,130,30,15,P.text,center)
+ local function draw() text.Text="♪ "..t("music")..": "..t(if attr("MusicOff") then "musicOff" else "musicOn") end
+ b.Activated:Connect(function() player:SetAttribute("WMMusicOff",not attr("MusicOff") or nil) end)
+ for _,key in {"MusicOff","Language"} do player:GetAttributeChangedSignal("WM"..key):Connect(function() task.defer(draw) end) end
+ draw()
+end
 apply.Activated:Connect(function()
  storage:WaitForChild("WMLanguage"):FireServer(selected)
  picker.Visible=false

@@ -1,0 +1,28 @@
+{
+ "fps": 60,
+ "frames": 1800,
+ "rand": 0.5,
+ "klappe": 0.25,
+ "hits": [240, 600, 960, 1320, 1620],
+ "texte": [
+  {"von": 252, "bis": 348, "text": "ONE SAW"},
+  {"von": 966, "bis": 1074, "text": "SIX PRODUCTION LINES"}
+ ],
+ "logo": {"von": 1620, "zeile1": "FURNITURE FACTORY", "zeile2": "TYCOON"},
+ "shots": [
+  {"id": 1,  "name": "bauplatz", "stand": "A", "von": 0,    "bis": 240,  "vorlauf": 0,   "start": "blende"},
+  {"id": 2,  "name": "saege",    "stand": "A", "von": 240,  "bis": 360,  "vorlauf": 0,   "start": "blitz", "ton": [["sand", 0, 2.0, 0.5]]},
+  {"id": 3,  "name": "saege2",   "stand": "A", "von": 360,  "bis": 450,  "vorlauf": 0,   "start": "schnitt", "ton": [["sand", 0, 1.3, 0.35]]},
+  {"id": 4,  "name": "verkauf",  "stand": "A", "von": 450,  "bis": 600,  "vorlauf": 0,   "start": "schnitt", "balken": false, "ton": [["sale", 1.0, 1.0, 0.9]]},
+  {"id": 5,  "name": "halle",    "stand": "C", "von": 600,  "bis": 780,  "vorlauf": 0,   "start": "blitz", "ton": [["buy", 0, 0.6, 0.7], ["buy", 0.5, 0.6, 0.5], ["buy", 1.0, 0.6, 0.5], ["buy", 1.5, 0.6, 0.5], ["buy", 2.0, 0.6, 0.5]]},
+  {"id": 6,  "name": "maschinen","stand": "C", "von": 780,  "bis": 960,  "vorlauf": 0,   "start": "wisch", "ton": [["buy", 0, 0.6, 0.6], ["buy", 0.5, 0.6, 0.6], ["buy", 1.0, 0.6, 0.6], ["buy", 1.5, 0.6, 0.6], ["buy", 2.0, 0.6, 0.6], ["hum", 0.5, 2.5, 0.4]]},
+  {"id": 7,  "name": "team",     "stand": "C", "von": 960,  "bis": 1020, "vorlauf": 0,   "start": "blitz", "ton": [["sand", 0, 1.0, 0.35]]},
+  {"id": 8,  "name": "band",     "stand": "C", "von": 1020, "bis": 1080, "vorlauf": 0,   "start": "schnitt", "ton": [["hum", 0, 1.0, 0.5]]},
+  {"id": 9,  "name": "quad",     "stand": "C", "von": 1080, "bis": 1170, "vorlauf": 1.2, "start": "wisch", "ton": [["engine", 0, 1.5, 0.6, 1.8]]},
+  {"id": 10, "name": "lkw",      "stand": "C", "von": 1170, "bis": 1230, "vorlauf": 1.0, "start": "schnitt", "ton": [["engine", 0, 1.0, 0.6, 1.0]]},
+  {"id": 11, "name": "sattelzug","stand": "C", "von": 1230, "bis": 1320, "vorlauf": 0.6, "start": "schnitt", "ton": [["engine", 0, 1.5, 0.7, 0.75]]},
+  {"id": 12, "name": "hof",      "stand": "C", "von": 1320, "bis": 1470, "vorlauf": 0,   "start": "blitz", "ton": [["buy", 0, 0.6, 0.7], ["buy", 0.5, 0.6, 0.6], ["buy", 1.0, 0.6, 0.6], ["buy", 1.5, 0.6, 0.6], ["buy", 2.0, 0.6, 0.6]]},
+  {"id": 13, "name": "markt",    "stand": "C", "von": 1470, "bis": 1530, "vorlauf": 0,   "start": "schnitt", "ton": [["sale", 0.2, 0.8, 0.6]]},
+  {"id": 14, "name": "flug",     "stand": "C", "von": 1530, "bis": 1800, "vorlauf": 0,   "start": "wisch"}
+ ]
+}

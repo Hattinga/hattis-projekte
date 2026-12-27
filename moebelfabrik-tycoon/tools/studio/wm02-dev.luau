@@ -276,7 +276,7 @@ local texts={
  NoRoom="Hier ist kein Platz für das Fahrzeug.",NoBody="Die Figur ist gerade nicht da."
 }
 -- Landing places, plot metres in the first plan like the pads, and away from every pad.
-local halls={Yard={-13.6,-16},H1={-22,-3.8},H2={24,24.5},H3={-19.3,20.8},H4={23.7,-6.2}}
+local halls={Yard={-13.6,-16},H1={-21.1,-2.9},H2={24,24.5},H3={-19.3,20.8},H4={23.7,-6.2}}
 local sizes={Quad={6,7,10,0},Truck={9,10,31,2.4},TruckBig={10,12,42,9.7}}
 local GAP=.2
 -- o: sessions, M, V, Ranks, sync, construct, clearPlot, pos, world. game is only given by the test.
@@ -325,6 +325,17 @@ function D.open(o)
   st.boost=if on then M.BOOST else 0
   d.progress.shop=if next(shop) then shop else nil
   d.profile.revision+=1
+ end
+ -- Sales during a premium test are booked as bought dollars. Without a real purchase that note goes away with the test.
+ local function unbook(st)
+  local shop,past=st.s.data.progress.shop,st.frozen.progress.shop or {}
+  if not st.premium or not shop then return end
+  st.premium=nil
+  if #(shop.receipts or {})~=#(past.receipts or {}) then return end
+  shop=table.clone(shop)
+  local extra=math.min(shop.extra or 0,past.extra or 0)
+  shop.extra=if extra>0 then extra else nil
+  st.s.data.progress.shop=if next(shop) then shop else nil
  end
  local function body(p)
   local c=p.Character
@@ -387,7 +398,9 @@ function D.open(o)
   end)
  end
  local function none() return true end
- -- Without the save: view, places and switches. cheat means that it changes what the session earns, so it freezes, too.
+ -- Going back to normal is no cheat.
+ local function more(v) return v~=1 and v~=false end
+ -- Without the save: view, places and switches. cheat tells whether it changes what the session earns, so it freezes, too.
  local tools={
   Open={run=function() end},
   Test={check=function(on) return type(on)=="boolean" end,run=function(p,s,st,on)
@@ -395,7 +408,7 @@ function D.open(o)
    if s.save.done or s.save.closing then return "Closed" end
    if on then st.test=true freeze(st,shot(s.data)) return end
    if st.frozen then
-    double(st,false) boost(st,false)
+    double(st,false) boost(st,false) unbook(st)
     s.data.profile.revision+=1
     if R.problem(s.data,time()) then return "Broken" end
     s.save.read=st.read
@@ -413,7 +426,7 @@ function D.open(o)
     end)
    end
   end},
-  Fast={cheat=true,check=function(n) return n==1 or n==5 or n==20 end,run=function(p,s,st,n)
+  Fast={cheat=more,check=function(n) return n==1 or n==5 or n==20 end,run=function(p,s,st,n)
    st.fast=n
    if n>1 then hurry(p,s,st) end
   end},
@@ -439,16 +452,18 @@ function D.open(o)
    V.display(s,true)
   end},
   -- A test, no purchase: no receipt, nothing that could be saved. Only while the save is frozen.
-  Double={cheat=true,check=function(on) return type(on)=="boolean" end,run=function(_,s,st,on)
+  Double={cheat=more,check=function(on) return type(on)=="boolean" end,run=function(_,s,st,on)
    if not st.test then return "OnlyTest" end
    if on and s.data.double and not st.double then return "Owned" end
    double(st,on)
+   if on then st.premium=true end
    o.sync(s)
   end},
-  Order={cheat=true,check=function(on) return type(on)=="boolean" end,run=function(_,s,st,on)
+  Order={cheat=more,check=function(on) return type(on)=="boolean" end,run=function(_,s,st,on)
    if not st.test then return "OnlyTest" end
    if on==(st.boost>0) then return end
    boost(st,on)
+   if on then st.premium=true end
    o.sync(s)
   end}
  }
@@ -479,7 +494,7 @@ function D.open(o)
   if st.busy or os.clock()<st.next then return end
   st.next=os.clock()+GAP st.busy=true
   local ok,why=pcall(function(...)
-   local cheats=act or tool.cheat
+   local cheats=act or tool.cheat and tool.cheat(...)
    if cheats and (s.save.done or s.save.closing) then return "Closed" end
    local data=if cheats and st.test and not st.frozen then shot(s.data) else nil
    -- No waiting between here and the frozen save.

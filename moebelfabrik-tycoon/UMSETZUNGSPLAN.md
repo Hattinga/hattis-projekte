@@ -45,7 +45,7 @@
 | [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produktliste](docs/plan/F9-produkte.md) wartet auf das Ja von Jonas |
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
 | [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
-| [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Plan und Entwürfe, Jonas entscheidet |
+| [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [Beleg](docs/evidence/F13.md). Hochladen nur auf Auftrag |
 
 ## So wird eine Phase ausführbar
 

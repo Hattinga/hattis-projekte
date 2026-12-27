@@ -1781,6 +1781,10 @@ local function updateBays()
   if bay.pr.Parent:GetAttribute("WMReserved")~=id then bay.pr.Parent:SetAttribute("WMReserved",id) end
  end
 end
+-- Developer panel, only the creator of the game gets it.
+if script:FindFirstChild("Dev") then
+ task.spawn(function() require(script.Dev).open({sessions=sessions,M=M,V=V,Ranks=Ranks,sync=sync,construct=construct,clearPlot=clearPlot,pos=pos,world=world}) end)
+end
 world.WMEntry.Enabled=true
 workspace.SpawnLocation.Enabled=false
 players.PlayerAdded:Connect(join)
