@@ -46,6 +46,7 @@
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
 | [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
 | [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [Beleg](docs/evidence/F13.md). Hochladen nur auf Auftrag |
+| [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Start erst nach dem fertigen Spiel. Ein neues Spiel startet nur mit dem Workflow |
 
 ## So wird eine Phase ausführbar
 
