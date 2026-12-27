@@ -1,6 +1,6 @@
 # Axoyard Studios
 
-Roblox-Gruppe für alle Spiele von Jonas. Name gewählt am 27.12.2026, die Gruppe ist noch nicht angelegt. In der Gruppensuche gab es an dem Tag keinen Treffer. Markenrechte sind nicht geprüft.
+Roblox-Gruppe für alle Spiele von Jonas. Angelegt am 27.12.2026: [Gruppe 290017909](https://www.roblox.com/communities/290017909/Axoyard-Studios). In der Gruppensuche gab es an dem Tag keinen Treffer. Markenrechte sind nicht geprüft.
 
 | Datei | Wofür |
 |---|---|
@@ -31,7 +31,7 @@ Willkommen bei Axoyard Studios! Wir bauen Tycoons zum Selbermachen: Lkw fahren, 
 
 ## Gruppe anlegen
 
-Macht Jonas selbst, kostet 100 Robux.
+Erledigt am 27.12.2026, 100 Robux. So ging es:
 
 1. Auf roblox.com links „Gruppen“ oder „Communitys“ öffnen und eine neue anlegen.
 2. Name und Beschreibung von oben einsetzen, `logo-512.png` als Symbol.

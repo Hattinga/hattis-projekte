@@ -11,7 +11,7 @@ Offen:
 - Handy und Tablet sind eingeschaltet. Genre steht auf Simulation, Tycoon.
 - Den Shop zu den Testern bringen: F15 privat veröffentlichen und alle alten Server beenden. Danach macht Jonas einen Testkauf.
 - Altersfragebogen: Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe. Käufe auf Ja stellen und neu absenden, macht Jonas. [Antworten vorbereitet](../plan/F10-altersfragen.md). Meisterstücke sind kein Zufall mehr.
-- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Jonas legt die Gruppe an und überträgt das Spiel.
+- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Erst F15 veröffentlichen, dann das Spiel übertragen.
 - **Nur mit eigenem Ja:** öffentlich schalten, nach `main` mergen.
 
 ## Offen an den Häusern
