@@ -38,6 +38,10 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
+**[F9](../evidence/F9.md) Schritt 1 eingebaut** (Version 460, noch nicht veröffentlicht). Robux-Shop mit doppeltem Verkauf, Großauftrag und Geldpaketen. Unsichtbar, bis die Produkte in Roblox angelegt sind.
+
+**[F11](../evidence/F11.md) eingebaut** (Version 460, noch nicht veröffentlicht). Der Ladebildschirm wartet auf alle Modelle, Bilder und Töne. Offen: echtes Handy.
+
 **[F8](../evidence/F8.md) eingebaut** (Version 454, noch nicht veröffentlicht). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
 
 **[F7](../evidence/F7.md) eingebaut** (Version 416, noch nicht veröffentlicht). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.

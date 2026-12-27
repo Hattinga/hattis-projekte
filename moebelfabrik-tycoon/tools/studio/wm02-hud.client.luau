@@ -13,6 +13,7 @@ local map=workspace:WaitForChild("WerkstueckWM02")
 -- Everything that may yield comes before the first connection.
 local route=require(script:WaitForChild("Navigation"))
 local Shop=require(script:WaitForChild("Shop"))
+local Premium=require(script:WaitForChild("Premium"))
 local remote=storage:WaitForChild("WMShop")
 local actionEvent=storage:WaitForChild("WMAction")
 local skipRemote=storage:WaitForChild("WMSkipGuide")
@@ -211,6 +212,13 @@ local cup=block(tools,"Goals",0,50,44,44,ink,12,"TextButton")
 local cupEdge=outline(cup,line)
 icon(cup,"Trophy",6,6,32,"Trophy")
 
+-- Robux shop. While a big order runs the button shows the time that is left.
+local premium=block(tools,"Premium",50,50,44,44,ink,12,"TextButton")
+local premiumEdge=outline(premium,line)
+icon(premium,"Bag",7,3,30,"Dealer")
+label(premium,"Sign",24,20,18,14,13,amber,center).Text="+"
+local premiumTime=label(premium,"Time",2,30,40,12,10,green,center)
+
 -- Tutorial (UI-02): one big card that stays until the task is done. What to do, why, and where with arrow and distance.
 -- Never Active: WM02Mentor takes active frames for windows.
 local guide=block(gui,"Guide",0,0,440,96,ink,16)
@@ -249,6 +257,7 @@ local function layout()
  local under=narrow() or card.on and low()
  tools.Position=if under then UDim2.fromOffset(8,top+h+6) else UDim2.fromOffset(8+w+8,top)
  cup.Position=if under then UDim2.fromOffset(200,0) else UDim2.fromOffset(0,50)
+ premium.Position=if under then UDim2.fromOffset(250,0) else UDim2.fromOffset(50,50)
  local below=top+h+(if under then 56 else 6)
  -- In the middle of the top, on a small phone beside the money, on a narrow one below it.
  local from=8+w+8+(if under then 0 elseif again.Visible then 202 else 102)
@@ -305,6 +314,7 @@ local function update()
  firm.Visible=attr("Starter")==true and not teaching
  again.Visible=not teaching and (attr("Starter")==true or (attr("Run") or 0)>0)
  cup.Visible=firm.Visible
+ premium.Visible=attr("Premium")==true and not teaching
  againEdge.Color=if attr("RestartReady") then amber else line
  gemCount.Text=tostring(attr("Gems") or 0)
  firmMark.BackgroundColor3=hex(Company.colors[tonumber((attr("Company") or ""):match("%d+$")) or 1])
@@ -830,6 +840,19 @@ local function closer(parent,x,y)
  local b=block(parent,"Close",x,y,44,40,deep,11,"TextButton")
  icon(b,"X",11,9,22,"Close")
  return b
+end
+
+local premiumBox=Premium.build({gui=gui,block=block,outline=outline,label=label,icon=icon,closer=closer,t=t,attr=attr,ink=ink,deep=deep,line=line,ivory=ivory,mute=mute,blue=blue,amber=amber,green=green})
+table.insert(dialogs,premiumBox)
+premium.Activated:Connect(function() if not modal() then premiumBox.Visible=true end end)
+do
+ local function show()
+  local left=attr("Boost") or 0
+  premiumTime.Text=if left>0 then Premium.clock(left) else ""
+  premiumEdge.Color=if left>0 then green else line
+ end
+ player:GetAttributeChangedSignal("WMBoost"):Connect(show)
+ show()
 end
 
 -- Secondary actions: move goods between hands and ATV, or pick something else from the shelf
@@ -1671,6 +1694,7 @@ local function fitDialogs()
  desk.UIScale.Scale=redoScale.Scale
  trade.UIScale.Scale=redoScale.Scale
  aims.UIScale.Scale=redoScale.Scale
+ premiumBox.UIScale.Scale=redoScale.Scale
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDialogs)
 fitDialogs()

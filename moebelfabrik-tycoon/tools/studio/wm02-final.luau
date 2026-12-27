@@ -142,7 +142,7 @@ return function(M,h)
  end
  function M.scores(s)
   local life=s.progress.life or {}
-  return {Wealth=M.wealth(s),Revenue=life.revenue or 0,Produced=life.produced or 0}
+  return {Wealth=math.max(0,M.wealth(s)-M.bought(s)),Revenue=life.revenue or 0,Produced=life.produced or 0}
  end
  -- Part of M.act: whether the id belongs here, the reason of a refusal and what follows the commit.
  function M.finalAct(s,id)

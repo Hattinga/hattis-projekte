@@ -1,6 +1,6 @@
 # F9 · Konzept für den Robux-Shop
 
-Stand 27.12.2026, Vorschlag. Noch nichts gebaut, Jonas entscheidet. Alle Preise sind Startwerte zum Testen.
+Stand 27.12.2026, von Jonas angenommen. Schritt 1 ist [eingebaut](../evidence/F9.md), Schritt 2 und 3 noch nicht. Alle Preise sind Startwerte zum Testen.
 
 ## Idee
 

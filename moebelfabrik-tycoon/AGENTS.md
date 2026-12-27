@@ -21,7 +21,7 @@ Zuerst STATUS.md lesen, danach nur, was die Aufgabe braucht. Rollen und Übergab
 
 - **Git:** Auf `dev` arbeiten. Geprüfte Schritte dort committen und pushen, kurze englische Nachricht, kein KI-Mitautor. Merge nach `main` nur auf Auftrag von Jonas.
 - **Studio:** Jedes Skript gibt es doppelt, im Repo und im Place. Nach jeder Änderung Prüfsummen vergleichen. Speichern ist erlaubt, Veröffentlichen nur auf Auftrag.
-- **Vor dem Speichern:** Testattribute (`WMSaveScope`, `WMTestMoney`, `WMTestMates`) und Testobjekte entfernen.
+- **Vor dem Speichern:** Testattribute (`WMSaveScope`, `WMTestMoney`, `WMTestMates`, `WMTestPremium`) und Testobjekte entfernen.
 - **Spielstände:** Alte Stände müssen immer laden. Nach Änderungen am Format zusätzlich mit einem alten Stand 40 Sekunden still stehen.
 - **Texte:** Immer in allen sieben Sprachen, in `wm02-text.luau`.
 - **Zielgerät:** Schwaches Android-Handy (Galaxy A06). Neue Oberflächen dort im Simulator ansehen.

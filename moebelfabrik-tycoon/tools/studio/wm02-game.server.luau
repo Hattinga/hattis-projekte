@@ -254,6 +254,7 @@ local function say(p,key,arg,bonus,careful)
  local msg=L.text(lang,key)
  if key=="unlocked" then msg..=" · "..L.text(lang,arg)
  elseif key=="mates" then msg..=" +"..arg.." %"
+ elseif key=="premiumMoney" then msg..=" · +$ "..arg
  elseif key=="sold" or key=="masterSold" then msg..=" · +$ "..arg
   if bonus then msg..=" · "..L.text(lang,"bonus").." +$ "..bonus
   elseif careful then msg..=" · "..L.text(lang,"careful").." +"..M.CAREFUL.." %" end
@@ -976,6 +977,7 @@ local function track(s)
  s.player:SetAttribute("WMStep",n)
  pcall(analytics.LogOnboardingFunnelStepEvent,analytics,s.player,n,M.steps[n])
 end
+local shopWith -- purchases with Robux, opened below
 local function sync(s)
  s.dirty=nil s.nextSync=os.clock()+.5
  track(s)
@@ -1048,6 +1050,7 @@ local function sync(s)
  syncOffice(s)
  syncTrade(s)
  syncFinal(s)
+ shopWith.show(s)
  if s.rig then V.display(s) end
  s.last=load
 end
@@ -1281,6 +1284,7 @@ restartRemote.OnServerEvent:Connect(function(p,what,a,b)
  if sessions[p]==s and c and c==p.Character then c:PivotTo(pos(s.plot,-13.6,-16,1.2)) end
 end)
 restartRemote.Parent=game.ReplicatedStorage
+shopWith=require(script.Receipts).open({sessions=sessions,M=M,sync=sync,say=say})
 local function join(p)
  if sessions[p] or joining[p] then return end
  joining[p]=true
@@ -1335,6 +1339,7 @@ local function join(p)
  s.first=data.progress.language==nil and not data.started and data.count==0 and M.legacy(data).run==0 and not data.progress.life
  if s.first then scout(p) end
  sessions[p]=s
+ shopWith.join(s)
  p:SetAttribute("WMLanguage",tongue)
  -- Without a saved language the HUD confirms this one as soon as the loading screen is gone.
  p:SetAttribute("WMLanguageConfirmed",data.progress.language~=nil)
@@ -1634,6 +1639,7 @@ players.PlayerRemoving:Connect(function(p)
  local s=sessions[p]
  if not s then return end
  sessions[p]=nil
+ shopWith.leave(s)
  for _,bay in bays do if bay.owner==p then release(bay) end end
  task.spawn(function() Ranks.write(p,M.scores(s.data)) Ranks.forget(p) end)
  s.plot:SetAttribute("Owner",nil)

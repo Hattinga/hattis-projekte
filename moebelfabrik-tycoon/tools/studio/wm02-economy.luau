@@ -862,6 +862,7 @@ local helpers={life=life,at=at,free=free,copy=copy,commit=commit,convert=convert
 require(script.Line)(M,helpers)
 require(script.Market)(M,helpers)
 require(script.Final)(M,helpers)
+require(script.Premium)(M)
 -- Ends the work at a station, by the owner or the crew.
 function M.finish(s,id,now)
  local st=M.stations[id]
@@ -1084,12 +1085,16 @@ function M.act(s,owner,id,now)
   if not mine then return false,"Invalid" end
   if reason then return false,reason end
  end
+ -- Pass and big order pay on top. Wood that goes back only brings its price, or it would be a source of money.
+ local extra=if goal and goal~="Holzpaket" and payout then payout*M.surplus(s) else 0
+ p.money+=extra
  -- The first empty pallet comes with the last machine. Profiles wants one revision per saved entry.
  for name,fill in M.fills do if fill.supply=="Pallet" and fill.part==id then c.stock[name]=1 p.revision+=1 end end
  local change=p.money-s.profile.money
  commit(s,c)
  if switch then s[switch]=not s[switch] or nil end
  if after then after() end
+ M.surplusPaid(s,extra)
  if change~=0 then
   local stats=table.clone(s.progress.stats or {})
   local key=if change>0 then "income" else "spent"
@@ -1131,7 +1136,7 @@ function M.act(s,owner,id,now)
  if due then s.due[due[1]]=due[2] end
  if id=="Starter" then s.started=true end
  if M.prices[id] then s.built[id]=true s.count+=1 end
- return true,id,payout,bonus
+ return true,id,if payout then payout+extra else nil,bonus
 end
 -- Everything the next run asks for. nil after the last run.
 function M.restart(s)
@@ -1170,6 +1175,12 @@ function M.rebirth(s,owner,run)
  s.progress.rebirth={run=run+1,gems=gems,perks=table.clone(past.perks),goals={}}
  s.profile=p
  s.progress.stats=nil
+ -- Bought dollars are gone with the others. Receipts and the time of a big order stay.
+ if s.progress.shop then
+  local shop=table.clone(s.progress.shop)
+  shop.extra=nil
+  s.progress.shop=shop
+ end
  s.started=false s.built={} s.stock={} s.due={} s.count=0 s.vehicle="Quad"
  for _,L in M.lines do s[L.off]=nil end
  s.prices={} s.auto={} s.reserved={} s.waiting={} s.trips={} s.visitor=nil s.offer=nil

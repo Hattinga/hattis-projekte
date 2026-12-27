@@ -67,7 +67,9 @@ act("KShelfTake","Reserved") act("MarketPay","NoCustomer") M.marketCall(s,"KTill
 local cash=s.profile.money act("MarketPay",true) check("one unit sold",s.profile.money==cash+391 and M.marketStock(s,"SofaKarton")==1 and s.waiting.KTill==nil and s.progress.rebirth.goals.MarketSale==true)
 act("MarketPay","NoCustomer") check("not paid twice",s.profile.money==cash+391)
 M.marketCancel(s,"SofaKarton") check("free again",M.marketFree(s,"SofaKarton")==1) check("last one",M.marketDecide(s,1,0)=="Buy" and M.marketDecide(s,1,0)=="Empty")
-M.marketCall(s,"KTill","SofaKarton") act("MarketPay",true) check("sold out, sample stays",M.marketStock(s,"SofaKarton")==0 and s.built.KShow1==true and next(s.profile.batches)==nil)
+-- The pass doubles the money of a sale in the own market, too. The figures of the office below stay the normal ones.
+cash=s.profile.money s.double=true M.marketCall(s,"KTill","SofaKarton") act("MarketPay",true) s.double=nil check("pass in the market",s.profile.money==cash+782)
+check("sold out, sample stays",M.marketStock(s,"SofaKarton")==0 and s.built.KShow1==true and next(s.profile.batches)==nil)
 check("numbers",s.progress.stats.MarketSold==2 and s.progress.stats.Market==782 and s.progress.stats.SofaSold==2)
 M.marketCall(s,"KDesk","SofaKarton") check("desk",M.station(s,"KDesk",now).action=="MarketHand") cash=s.profile.money act("MarketHand",true) act("MarketHand","NoCustomer") check("no money at the desk",s.profile.money==cash) reload()
 -- Reservations end with the session, goods and money stay.
