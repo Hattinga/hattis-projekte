@@ -3,7 +3,8 @@ local SHEET="rbxassetid://84975890414464"
 local own={sand={.65,4.65,true},hum={5.7,9.7,true},engine={10.75,14.75,true},lift={15.8,19.8,true},
  tape={20.45,21.3},sale={21.55,22.55},done={22.8,23.5},buy={23.75,24.35},click={24.6,24.67}}
 local library={saw={"9114769852",true},drill={"9114242640",true},spray={"9119525650",true},drop={"9113466745"},birds={"9112831284",true}}
-local A={}
+local A={ids={SHEET}}
+for _,row in library do table.insert(A.ids,"rbxassetid://"..row[1]) end
 -- far is the distance in studs where it fades out. Without far the sound is not placed in the world.
 function A.new(parent,name,volume,far)
  local s=Instance.new("Sound")

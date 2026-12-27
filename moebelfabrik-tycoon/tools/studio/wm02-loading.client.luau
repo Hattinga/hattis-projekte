@@ -1,4 +1,4 @@
--- WM-02C. Only local essentials gate entry. The city streams independently.
+-- WM-02C. The screen stays until map, save, plot and controls are there and every model, picture and sound around them is loaded.
 local run=game:GetService("RunService")
 if game.PlaceId~=79033653140107 then return end
 local first=game:GetService("ReplicatedFirst")
@@ -6,7 +6,41 @@ local player=game:GetService("Players").LocalPlayer
 local pg=player:WaitForChild("PlayerGui")
 local L=require(first:WaitForChild("WMText"))
 local Icons=require(first:WaitForChild("WMIcons"))
--- The HUD icons load while this screen is up. Entry does not wait for them.
+local Audio=require(first:WaitForChild("WMAudio"))
+-- Everything that has to be fetched. Parts of the map arrive one after another (streaming), so the map is searched until
+-- nothing new turns up. An asset that fails is tried once more and then left out, one broken file must not lock anybody out.
+local provider=game:GetService("ContentProvider")
+local assets={done=0,total=0,failed=0,moved=os.clock(),ready=false}
+local fetched={}
+local function fetch(list)
+ assets.total+=#list
+ local open,at=0,1
+ for _=1,8 do
+  open+=1
+  task.spawn(function()
+   while at<=#list do
+    local from=at
+    at+=20
+    local chunk=table.move(list,from,math.min(from+19,#list),1,{})
+    local broken={}
+    pcall(provider.PreloadAsync,provider,chunk,function(id,state)
+     if state==Enum.AssetFetchStatus.Failure or state==Enum.AssetFetchStatus.TimedOut then broken[id]=true end
+    end)
+    if next(broken) then
+     broken={}
+     pcall(provider.PreloadAsync,provider,chunk,function(id,state) if state~=Enum.AssetFetchStatus.Success then broken[id]=true end end)
+     for id in broken do assets.failed+=1 warn("WM asset missing",id) end
+    end
+    assets.done+=#chunk
+    assets.moved=os.clock()
+   end
+   open-=1
+  end)
+ end
+ while open>0 do task.wait() end
+end
+-- Pictures of the HUD and sounds need no map and start at once.
+local interface=false
 task.spawn(function()
  local list={}
  for _,id in Icons.sheets do
@@ -14,8 +48,32 @@ task.spawn(function()
   image.Image=id
   table.insert(list,image)
  end
- game:GetService("ContentProvider"):PreloadAsync(list)
+ for _,id in Audio.ids do
+  local sound=Instance.new("Sound")
+  sound.SoundId=id
+  table.insert(list,sound)
+ end
+ fetch(list)
+ interface=true
 end)
+local function fresh()
+ local list={}
+ for _,o in workspace:GetDescendants() do
+  local key=if o:IsA("MeshPart") then o.MeshId..o.TextureID elseif o:IsA("Decal") then o.Texture elseif o:IsA("SurfaceAppearance") then o.ColorMap..o.NormalMap else ""
+  if key~="" and not fetched[key] then fetched[key]=true table.insert(list,o) end
+ end
+ return list
+end
+local function fetchMap(root)
+ pcall(player.RequestStreamAroundAsync,player,root.Position,20)
+ local quiet=0
+ while quiet<3 do
+  local list=fresh()
+  if #list>0 then quiet=0 fetch(list) else quiet+=1 task.wait(.3) end
+ end
+ while not interface do task.wait() end
+ assets.ready=true
+end
 local function t(key) return L.text(player:GetAttribute("WMLanguage") or L.detect(player.LocaleId),key) end
 -- The picture fills the whole screen, the empty second gui only measures the notch and the rounded corners.
 local function screen(name,insets)
@@ -245,9 +303,10 @@ local motion=run.PreRender:Connect(function(dt)
  if waited<.03 then return end
  dt=waited waited=0
  local now=os.clock()-start
- -- Every finished step counts a quarter. Within a step the bar only creeps on, so it never looks stuck.
- local goal=if phase>=5 then 1 else (phase-1+.8*(1-math.exp((since-os.clock())/5)))/4
- shown+=(goal-shown)*math.min(1,dt*(if phase>=5 then 14 else 5))
+ -- The first four steps count a tenth each and creep on, so the bar never looks stuck. The rest is the share of the loaded files.
+ local goal=if phase>=6 then 1 elseif phase==5 then math.min(.99,.4+.6*assets.done/math.max(1,assets.total)) else (phase-1+.8*(1-math.exp((since-os.clock())/5)))/10
+ goal=math.max(goal,shown)
+ shown+=(goal-shown)*math.min(1,dt*(if phase>=6 then 14 else 5))
  fill.Size=UDim2.fromOffset(math.max(10,barWidth*shown),10)
  percent.Text=math.round(shown*100).." %"
  shine.Offset=Vector2.new(now*.7%2-1,0)
@@ -325,9 +384,10 @@ task.spawn(function()
  end
 end)
 local last,limit=0,start+30
+local SKIP=20
 local function step()
  if not game:IsLoaded() then return 1,t("map") end
- if workspace:GetAttribute("WM02Active")~=true then return 5,"" end
+ if workspace:GetAttribute("WM02Active")~=true then return 6,"" end
  local world=workspace:FindFirstChild("WerkstueckWM02")
  local name=player:GetAttribute("WMPlot")
  local plot=world and name and world:FindFirstChild(name)
@@ -345,17 +405,27 @@ local function step()
  if not pg:FindFirstChild("WM02HUD") or not (player:GetAttribute("WMStarter") or pad:FindFirstChild("Disc")) then
   return 4,t("controls")
  end
- return 5,t("plot").." "..t("plot"..name).." · "..t("Ready")
+ if not assets.started then
+  assets.started=true
+  assets.moved=os.clock()
+  task.spawn(fetchMap,root)
+ end
+ if not assets.ready then return 5,t("models") end
+ return 6,t("plot").." "..t("plot"..name).." · "..t("Ready")
 end
 while not closed do
  local now,msg=step()
  if now~=last then last=now phase=now since=os.clock() end
  local elapsed=os.clock()-start
- status.Text=msg..(phase<5 and string.rep(".",1+math.floor(elapsed*2)%3) or "")
+ status.Text=msg..(phase<6 and string.rep(".",1+math.floor(elapsed*2)%3) or "")
  skip.Text=t("skip").."  ›"
- if phase==5 and elapsed>1.6 then task.wait(.25) close() break end
+ -- Nobody should land in half a map by accident, so the way out only comes when it takes long.
+ skip.Visible=elapsed>SKIP
+ if phase==6 and elapsed>1.6 then task.wait(.25) close() break end
  -- Waiting for the save does not use up the time for the plot and the controls.
  if player:GetAttribute("WMLoad") then limit=os.clock()+30 end
- if os.clock()>limit or elapsed>160 then close() break end
+ -- As long as files keep coming in there is no hurry.
+ if phase==5 then limit=assets.moved+30 end
+ if os.clock()>limit or elapsed>240 then close() break end
  task.wait(.1)
 end

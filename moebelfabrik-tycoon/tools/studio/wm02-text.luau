@@ -137,6 +137,7 @@ local rows={
  waiting={"Waiting for your save","Warte auf deinen Spielstand","Esperando datos","En attente des données","Aguardando dados","In attesa dei dati","Oczekiwanie na dane"},
  save={"Loading your save","Spielstand wird geladen","Cargando partida","Chargement des données","Carregando dados","Caricamento dati","Wczytywanie zapisu"},
  lot={"Loading player and lot","Spieler und Hof werden geladen","Cargando jugador y lote","Chargement du terrain","Carregando jogador e lote","Caricamento lotto","Wczytywanie działki"},
+ models={"Loading models and sounds","Modelle und Töne werden geladen","Cargando modelos y sonidos","Chargement des modèles et des sons","Carregando modelos e sons","Caricamento modelli e suoni","Wczytywanie modeli i dźwięków"},
  controls={"Preparing controls","Bedienung wird vorbereitet","Preparando controles","Préparation des commandes","Preparando controles","Preparazione comandi","Przygotowanie sterowania"},
  material={"Material","Material","Material","Matériau","Material","Materiale","Materiał"},
  value={"Sale value","Verkaufswert","Valor de venta","Prix de vente","Valor de venda","Valore di vendita","Cena sprzedaży"},
