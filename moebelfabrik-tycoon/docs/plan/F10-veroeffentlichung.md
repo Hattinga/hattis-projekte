@@ -38,12 +38,12 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 | Speicherbereich für alle: Tester speichern in `Friends1`. Entscheiden, ob sie ihren Stand behalten | offen |
 | Icon und erstes Vorschaubild | fertig, zeigen noch die alten Fahrzeuge |
 | 4 weitere Vorschaubilder, 1920 × 1080 und unter 3 MB | Entwürfe in [F13](F13-thumbnails-video.md) |
-| Name und Beschreibung in sieben Sprachen, erster Satz erklärt das Spiel | offen |
+| Name und Beschreibung in sieben Sprachen | [Entwurf](../../assets/marketing/STORE.md) fertig, nicht eingetragen |
 
 | Hilft beim Start | Warum |
 |---|---|
 | Fünf bis zehn echte Neulinge zuschauen | Roblox misst, wie viele in den ersten 60 und 180 Sekunden gehen |
-| Kurzes Video aus dem Spiel | geplant in [F13](F13-thumbnails-video.md), nach der neuen Oberfläche |
+| Kurzes Video aus dem Spiel | fertig, nicht hochgeladen, [Beleg](../evidence/F13.md) |
 | Robux-Shop nach [F9](F9-robux-shop.md) | für den ersten Test ab 16 nicht nötig |
 | Kleine Werbung | erst wenn die Neulinge bleiben |
 

@@ -461,7 +461,8 @@ local function stadt(meter)
    pcall(function() player:RequestStreamAroundAsync(p[1],2) end)
    warte(.5)
    local frei=boden(p[1])~=nil
-   for _,at in autos() do for _,q in p do if (at-q).Magnitude<34 then frei=false end end end
+   -- Die Gegenspur liegt rund 13 Studs daneben und darf befahren sein. Nur am Start braucht das Fahrzeug mehr Platz.
+   for _,at in autos() do for k,q in p do if (at-q).Magnitude<(if k<3 then 24 else 9) then frei=false end end end
    if frei then return p end
   end
  end

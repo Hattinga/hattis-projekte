@@ -1,5 +1,7 @@
 # Icon und Thumbnail
 
+Name und Beschreibung in sieben Sprachen: [STORE.md](STORE.md)
+
 [icon-512.png](icon-512.png) · [thumbnail-1920x1080.png](thumbnail-1920x1080.png)
 
 Reine 3D-Renders aus den Spielmodellen (Quad, Möbel, Ort, Fabrik), kein Bildgenerator. Die Figur ist der Roblox-Avatar von Jonas in Arbeitskleidung.
