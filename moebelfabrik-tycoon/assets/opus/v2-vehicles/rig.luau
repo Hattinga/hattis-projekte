@@ -145,7 +145,7 @@ local function trailer(rig,d,height,source)
  -- Pitch and roll stay small, the bend ends before the trailer touches the cab.
  ball.LimitsEnabled=true ball.UpperAngle=8 ball.TwistLimitsEnabled=true ball.TwistLowerAngle=-72 ball.TwistUpperAngle=72
  ball.Parent=joints
- -- Pulls the trailer straight in reverse, so it backs up like one long vehicle. WMRigs switches it.
+ -- Guides the trailer in reverse, else it folds up when pushed. WMRigs switches it and sets the bend.
  local line=Instance.new("AlignOrientation")
  line.Name="Straight" line.Mode=Enum.OrientationAlignmentMode.TwoAttachment line.AlignType=Enum.AlignType.PrimaryAxisParallel
  line.Attachment0=attach(bed,"Straight_A0",CFrame.Angles(0,math.pi/2,0)) line.Attachment1=attach(rig.Chassis,"Straight_A1",CFrame.Angles(0,math.pi/2,0))

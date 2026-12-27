@@ -153,6 +153,28 @@ local function state(rig)
  states[rig]=s
  return s
 end
+-- Forward a trailer follows by itself. Pushed in reverse it would fold up to the stop, so the constraint "Straight" guides it
+-- to the bend it has in a steady curve of this steering angle: the way back is the same as the way there. The bend starts
+-- where the trailer is and changes with the way driven, nothing swings while the truck stands.
+local MAXFOLD,FOLDING=math.rad(45),1
+local function fold(rig,s,angle,speed,dt,back)
+ local line=rig.Constraints:FindFirstChild("Straight")
+ local hitch,axle=rig.Constraints:FindFirstChild("Hitch"),rig.Constraints:FindFirstChild("BedL")
+ local a,b=line and line.Attachment0,line and line.Attachment1
+ local pin,wheel=hitch and hitch.Attachment1,axle and axle.Attachment0
+ if not a or not b or not pin or not wheel then return end
+ if not back then line.Enabled=false return end
+ if not line.Enabled then
+  local look=s.chassis.CFrame:VectorToObjectSpace(a.Parent.CFrame.LookVector)
+  s.fold=math.atan2(-look.X,-look.Z)
+ end
+ local arm=wheel.Position.Z-pin.Position.Z
+ local want=math.clamp(math.asin(math.clamp(arm*math.tan(angle)/s.base,-1,1)),-MAXFOLD,MAXFOLD)
+ local step=FOLDING*math.abs(speed)/arm*dt
+ s.fold+=math.clamp(want-s.fold,-step,step)
+ b.CFrame=CFrame.Angles(0,s.fold+math.pi/2,0)
+ line.Enabled=true
+end
 -- One step of the controls, -1 to 1, right and forward are positive. Only constraints are set, the engine solves them at
 -- its own rate, so a slow frame does not make the springs unstable.
 function R.drive(rig,throttle,steer)
@@ -209,9 +231,7 @@ function R.drive(rig,throttle,steer)
   joint.MotorMaxAcceleration=GEAR*change/r
   joint.AngularVelocity=-want*part/r
  end
- -- A trailer is held straight in reverse, forward it follows by itself.
- local line=rig.Constraints:FindFirstChild("Straight")
- if line then line.Enabled=throttle<0 and speed<2 end
+ fold(rig,s,angle,speed,dt,throttle<0 and speed<2 or speed<-1)
  s.frontL.MotorMaxTorque=torque s.frontR.MotorMaxTorque=torque
  s.steerL.TargetAngle=-math.deg(angle) s.steerR.TargetAngle=-math.deg(angle)
  local y=frame.UpVector.Y
@@ -226,5 +246,7 @@ function R.stop(rig)
  s.frontL.MotorMaxTorque=0 s.frontR.MotorMaxTorque=0
  s.steerL.TargetAngle=0 s.steerR.TargetAngle=0
  s.upright.Enabled=false
+ local line=rig:FindFirstChild("Constraints") and rig.Constraints:FindFirstChild("Straight")
+ if line then line.Enabled=false end
 end
 return R
