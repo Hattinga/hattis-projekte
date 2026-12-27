@@ -2,7 +2,17 @@
 -- the creator of the place (and in Studio). The server module Dev checks every call again. Only the creator reads it, so German only.
 local run=game:GetService("RunService")
 local player=game:GetService("Players").LocalPlayer
-if not run:IsStudio() and not (game.CreatorType==Enum.CreatorType.User and player.UserId==game.CreatorId) then return end
+local function mine()
+ if game.CreatorType==Enum.CreatorType.User then return player.UserId==game.CreatorId end
+ -- A place of a group: its owner has rank 255.
+ for _=1,3 do
+  local ok,rank=pcall(function() return player:GetRankInGroup(game.CreatorId) end)
+  if ok then return rank==255 end
+  task.wait(2)
+ end
+ return false
+end
+if not run:IsStudio() and not mine() then return end
 if workspace:GetAttribute("WM02Active")~=true then return end
 local remote=game:GetService("ReplicatedStorage"):WaitForChild("WMDev",120)
 if not remote then return end

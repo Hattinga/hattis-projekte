@@ -287,7 +287,19 @@ function D.open(o)
  local M,V,sessions=o.M,o.V,o.sessions
  local R=D.rules(M)
  local states=setmetatable({},{__mode="k"})
- local function allowed(p) return studio or game.CreatorType.Name=="User" and game.CreatorId>0 and p.UserId==game.CreatorId end
+ -- The place belongs to a user or to a group. Of a group only the owner counts, rank 255. Asked once when a player joins.
+ local owners=setmetatable({},{__mode="k"})
+ local function ask(p)
+  if studio or game.CreatorType.Name~="Group" or not (game.CreatorId>0) then return end
+  for _=1,3 do
+   local ok,rank=pcall(function() return p:GetRankInGroup(game.CreatorId) end)
+   if ok then owners[p]=rank==255 return end
+   task.wait(2)
+  end
+ end
+ local function allowed(p)
+  return studio or game.CreatorType.Name=="User" and game.CreatorId>0 and p.UserId==game.CreatorId or owners[p]==true
+ end
  local function stateOf(p,s)
   local st=states[p]
   if not st or st.s~=s then st={s=s,test=true,walk=1,fast=1,boost=0,next=0} states[p]=st end
@@ -518,6 +530,7 @@ function D.open(o)
    run=M.legacy(s.data).run,gems=M.legacy(s.data).gems})
  end
  local function admit(p)
+  ask(p)
   if remote or not allowed(p) then return end
   remote=Instance.new("RemoteEvent")
   remote.Name="WMDev"
@@ -525,6 +538,6 @@ function D.open(o)
   remote.Parent=game:GetService("ReplicatedStorage")
  end
  players.PlayerAdded:Connect(admit)
- for _,p in players:GetPlayers() do admit(p) end
+ for _,p in players:GetPlayers() do task.spawn(admit,p) end
 end
 return D

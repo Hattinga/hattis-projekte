@@ -1,0 +1,55 @@
+# Axoyard Studios
+
+Roblox-Gruppe für alle Spiele von Jonas. Name gewählt am 27.12.2026, die Gruppe ist noch nicht angelegt. In der Gruppensuche gab es an dem Tag keinen Treffer. Markenrechte sind nicht geprüft.
+
+| Datei | Wofür |
+|---|---|
+| [logo-512.png](logo-512.png) | Symbol der Gruppe |
+| [logo-1024.png](logo-1024.png) | Symbol in groß, für Discord oder YouTube |
+| [mascot-1024.png](mascot-1024.png) | nur der Axolotl, ohne Hintergrund |
+| [banner-1920x1080.png](banner-1920x1080.png) | Titelbild. Der Inhalt liegt in der Mitte, oben und unten darf Roblox abschneiden |
+
+Neu zeichnen: `node logo.mjs`, dann die SVG-Dateien mit Edge ohne Fenster als PNG aufnehmen (`msedge --headless=new --screenshot`).
+
+## Text der Gruppe
+
+**Name:** Axoyard Studios
+
+**Beschreibung:**
+
+```text
+Welcome to Axoyard Studios! We build tycoons where you really get your hands on things: drive the trucks, run the machines and grow your own business.
+
+🪚 First game: Furniture Factory Tycoon
+🔧 More games are in the works
+
+Join the group to hear about updates first.
+
+Willkommen bei Axoyard Studios! Wir bauen Tycoons zum Selbermachen: Lkw fahren, Maschinen bedienen, eigene Firma aufbauen.
+```
+
+## Gruppe anlegen
+
+Macht Jonas selbst, kostet 100 Robux.
+
+1. Auf roblox.com links „Gruppen“ oder „Communitys“ öffnen und eine neue anlegen.
+2. Name und Beschreibung von oben einsetzen, `logo-512.png` als Symbol.
+3. Beitritt für jeden offen lassen.
+
+## Spiel übertragen
+
+Vorher, am besten bevor das Spiel öffentlich ist:
+
+1. E-Mail bei Roblox bestätigt.
+2. Die Version mit der neuen Besitzerprüfung ist veröffentlicht, sonst fehlt danach das Entwickler-Panel.
+3. Im Creator Dashboard beim Spiel die Übertragung an die Gruppe starten und für die Gruppe annehmen. Die Anfrage gilt 7 Tage.
+
+Die Übertragung schließt alle Server und nimmt das Spiel offline, danach neu freigeben. Place und Universe behalten ihre Nummern. Das nächste Mal geht erst nach 30 Tagen. Ob man es zurücknehmen kann, schreibt Roblox nicht. Quelle: [Game ownership transfer](https://create.roblox.com/docs/projects/game-ownership-transfer).
+
+Danach prüfen, dazu schreibt Roblox nichts:
+
+- Alter Spielstand lädt.
+- Modelle, Bilder und Töne sind da. Sie gehören weiter dem Nutzerkonto.
+- Alle fünf Shop-Produkte zeigen einen Preis, Testkauf.
+- Vorabtester kommen noch hinein.
+- Entwickler-Panel mit F8.
