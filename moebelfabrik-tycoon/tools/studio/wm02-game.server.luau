@@ -965,6 +965,7 @@ local function syncFinal(s)
  list={}
  for kind in M.cartons do table.insert(list,kind..":"..((d.progress.life or {})["Master"..kind] or 0)) end
  p:SetAttribute("WMMasters",table.concat(list,","))
+ p:SetAttribute("WMPacked",M.toMaster(d))
  local r=M.scores(d)
  p:SetAttribute("WMScores",("%d|%d|%d"):format(r.Wealth,r.Revenue,r.Produced))
 end

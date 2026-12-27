@@ -74,7 +74,7 @@ return function(M,h)
  local function run(s,L,now)
   if not s.built[L.last] then return false end
   local cur,c,p=s,nil,nil
-  local dues,made={},0
+  local dues,made,packed={},0,0
   local function due(slot)
    local d=dues[slot]
    if d==nil then d=s.due[slot] end
@@ -128,7 +128,7 @@ return function(M,h)
    if b and not at(cur.profile,st.out) then
     edit()
     h.convert(p,p.batches[b.id],st,if id==L.last and s.built[L.kind.."Lux"] then L.kind else nil)
-    if id==L.last then made+=M.units(b) end
+    if id==L.last then made+=M.units(b) packed+=1 h.crown(s,p,at(p,st.out),packed) end
     dues[st.work]=false
     dues[st.out]=now+TRAVEL
    end
@@ -156,7 +156,7 @@ return function(M,h)
   end
   if not c then return false end
   h.commit(s,c)
-  if made>0 then h.life(s,"produced",made) end
+  if made>0 then h.life(s,"produced",made) h.life(s,"packed",packed) end
   for key,d in dues do s.due[key]=d or nil end
   return true
  end

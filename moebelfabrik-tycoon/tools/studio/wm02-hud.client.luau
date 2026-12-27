@@ -1624,6 +1624,10 @@ local starEdge=outline(star,P.text,3)
 icon(star,"Icon",8,4,34,"Trophy")
 local help=label(aims,"Help",20,54,286,36,13,P.goals.mute)
 help.TextWrapped=true
+-- Cartons since the last masterpiece.
+local packed=label(aims,"Packed",246,16,60,24,16,P.ok,right)
+local packTrack=block(aims,"PackedBar",20,46,286,6,P.goals.tab,3)
+local packFill=block(packTrack,"Fill",0,0,0,6,P.ok,3)
 local pieces={}
 for i,id in {"Stool","Chair","Table","Closet","Sofa","Vitrine","Bed","Dresser"} do
  local r=block(aims,"Piece"..id,16+(i-1)%2*147,94+(i-1)//2*57,143,52,P.white,12)
@@ -1684,6 +1688,8 @@ local function draw()
  later.Visible=not open and not masters later.Text=t("targetsLater")
  star.BackgroundColor3=if masters then P.white else P.goals.tab starEdge.Enabled=masters
  help.Visible=masters help.Text=t("masterHelp")
+ packed.Visible=masters packTrack.Visible=masters
+ packed.Text=(attr("Packed") or 0).."/20" packFill.Size=UDim2.fromScale((attr("Packed") or 0)/20,1)
  for id,n in string.gmatch(attr("Masters") or "","(%a+):(%d+)") do
   local o=pieces[id]
   o.name.Text=t(id:lower()) o.count.Text="× "..n

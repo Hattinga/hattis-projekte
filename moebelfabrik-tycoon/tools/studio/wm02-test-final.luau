@@ -75,13 +75,45 @@ what,stage=M.marketDecide(s,1,0) check("then the normal one",what=="Buy" and sta
 M.marketCall(s,"KTill","SofaLuxusKarton") cash=s.profile.money act("MarketPay",true) check("luxury price",s.profile.money-cash==math.floor(544*1.15+.5) and M.marketStock(s,"SofaLuxusKarton")==0 and M.marketStock(s,"SofaKarton")==1) M.marketCancel(s,"SofaKarton")
 s.profile.batches={} put("Vitrine","Large","Store1_1",true) local plan=M.staffPlan(s,"Stocker") check("helper takes luxury",plan.batch~=nil and M.staffAct(s,plan,"Stocker")) reload()
 s.profile.batches={} put("Sofa","Large","SofaBelt2",true) put("Vitrine","Large","VitrineBelt2",true) fill() for _=1,60 do now+=1 M.line(s,now) end check("palletizer",M.used(s,"MixOut")==4 and select(2,M.mixed(s))==100) reload()
--- Masterpieces: one in twenty, only when packed, half as much again, counted on sale, a gem for the first of a kind.
+-- Masterpieces: every twentieth carton, only when packed, half as much again, counted on sale, a gem for the first of a kind.
 do
- local rare,first=0,nil
- for n=1,20000 do if M.master({id="Normal"..n,stage="Karton"}) then rare+=1 first=first or n end end
- check("one in twenty",rare>850 and rare<1150) table.insert(out,("masterpieces: %d of 20000, first number %d"):format(rare,first))
+ local first,other="07",7
+ check("the mark decides",M.master({id="Normal"..first,stage="Karton"}) and not M.master({id="Normal"..other,stage="Karton"}) and not M.master({id="Normal100",stage="Karton"}))
  check("only packed",not M.master({id="Normal"..first,stage="Fertig"}) and not M.master({id="Normal"..first,stage="Holzpaket"}))
- local other=first+1 while M.master({id="Normal"..other,stage="Karton"}) do other+=1 end
+ -- 60 cartons, by hand, on a line with luxury finish and with a new join after every one: exactly number 20, 40 and 60.
+ full(5)
+ local hits={}
+ s.progress.life=nil
+ for k=1,60 do
+  s.profile.batches={} fill()
+  local size=if k%3==0 then "Large" else "Normal"
+  local slot
+  if k%2==1 then
+   local id=size.."Sanded"..700000+k
+   s.profile.batches[id]=State.newBatch(id,123,"Fertig","PackWork") s.due.Pack=now
+   check("pack by hand",M.finish(s,"Pack",now)) slot="PackOut"
+  else
+   local id=size.."Sofasanded"..700000+k
+   s.profile.batches[id]=State.newBatch(id,123,"Fertig","SofaPackWork") s.due.SofaPackWork=now
+   check("pack on the line",M.line(s,now)) slot="SofaPackOut"
+  end
+  local b=M.at(s,slot) check("carton "..k,b~=nil and M.cartonKind[M.stage(b)]~=nil and M.units(b)==(if size=="Large" then 2 else 1))
+  if M.master(b) then table.insert(hits,k) end
+  check("count "..k,s.progress.life.packed==k and M.toMaster(s)==k%20)
+  local was=M.master(b) reload() check("same after join "..k,M.master(M.at(s,slot))==was)
+ end
+ check("exactly every twentieth",table.concat(hits,",")=="20,40,60") table.insert(out,"masterpieces at carton "..table.concat(hits,","))
+ -- A save from before the count: cartons keep the old result, once.
+ do
+  s.profile.batches={} local old={}
+  for n=1,16 do local id="NormalSanded"..n+300 old[n]=Random.new(n+300):NextInteger(1,20)==1 s.profile.batches[id]=State.newBatch(id,123,"Karton","Shelf"..(n+1)//2 .."_"..2-n%2) end
+  local lucky=1 while Random.new(lucky):NextInteger(1,20)~=1 do lucky+=1 end
+  s.profile.batches.NormalSanded301=nil local id="NormalSanded"..lucky s.profile.batches[id]=State.newBatch(id,123,"Karton","Shelf1_1")
+  s.progress.life={produced=500,sold=3} reload()
+  check("old result kept",M.master(M.at(s,"Shelf1_1")) and s.progress.life.packed==1 and s.progress.life.produced==500)
+  for n=2,16 do check("old carton "..n,M.master(M.at(s,"Shelf"..(n+1)//2 .."_"..2-n%2))==old[n]) end
+  local ids={} for i in s.profile.batches do ids[i]=true end reload() for i in s.profile.batches do check("only once",ids[i]) end
+ end
  full(5) s.profile.batches={}
  local function lay(id,place) s.profile.batches[id]=State.newBatch(id,123,"Karton",place) end
  local plain=M.quote({id="LargeSofaluxe"..other,stage="Karton"},s).value

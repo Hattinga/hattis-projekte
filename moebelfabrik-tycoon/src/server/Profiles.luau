@@ -34,8 +34,8 @@ local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=
 	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true,
 	Bed=true, BedSold=true, Dresser=true, DresserSold=true,
 	Market=true, MarketSold=true}
--- Master<kind> counts the sold masterpieces per kind of furniture.
-local LIFE_FIELDS = {sold=true, produced=true, revenue=true, MasterStool=true, MasterChair=true, MasterTable=true,
+-- Master<kind> counts the sold masterpieces per kind of furniture, packed all cartons. Every twentieth is a masterpiece.
+local LIFE_FIELDS = {sold=true, produced=true, packed=true, revenue=true, MasterStool=true, MasterChair=true, MasterTable=true,
 	MasterCloset=true, MasterSofa=true, MasterVitrine=true, MasterBed=true, MasterDresser=true}
 local TARGET_FIELDS = {d=true, d1=true, d2=true, d3=true, dDone=true, w=true, w1=true, w2=true, w3=true, wDone=true}
 local SHOP_FIELDS = {receipts=true, boost=true, extra=true}

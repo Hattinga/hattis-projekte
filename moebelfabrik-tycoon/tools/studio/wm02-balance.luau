@@ -109,7 +109,7 @@ do
  for i,v in sales do sales[i]=("%d:%02d"):format(v//60,v%60) end
  table.insert(out,"sales at "..table.concat(sales,", "))
 end
--- Second pass: two hours a day, every daily and weekly target claimed, one masterpiece in twenty.
+-- Second pass: two hours a day, every daily and weekly target claimed, every twentieth carton a masterpiece.
 for _,extra in {false,true} do
 table.insert(out,if extra then "with target gems and masterpieces" else "restart gems only")
 local s=M.new(123) s.started=true

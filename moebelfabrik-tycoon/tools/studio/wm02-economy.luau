@@ -533,6 +533,16 @@ function M.unpack(data,now)
  if next(s.prices) and not s.built.KShelf then return nil end
  if next(s.auto) and not s.built.AutoOrder then return nil end
  M.resumeTrips(s,now)
+ -- Until 27.12.2026 the number of a package drew the masterpieces. Cartons from then keep their result.
+ local life=s.progress.life
+ if life and life.produced and not life.packed then
+  local drawn={}
+  for _,b in p.batches do
+   if M.cartonKind[M.stage(b)] and Random.new(tonumber(b.id:match("%d+$"))):NextInteger(1,20)==1 then table.insert(drawn,b) end
+  end
+  for _,b in drawn do M.mark(p,b) end
+  life.packed=1
+ end
  -- Loading may bring an older save up to date. Storage refuses changed data under the same revision.
  p.revision+=1
  return s
@@ -540,12 +550,19 @@ end
 function M.units(b)
  return if b.id:sub(1,6)=="Normal" then 1 else 2
 end
--- One packed piece in twenty is a masterpiece and sells for half as much again. The number of the package decides,
--- so nothing extra is saved and the result stays the same after a new join.
-M.MASTER=1.5
-function M.master(b)
- local number=tonumber(b.id:match("%d+$"))
- return M.cartonKind[M.stage(b)]~=nil and number~=nil and Random.new(number):NextInteger(1,20)==1
+-- Every twentieth packed carton is a masterpiece and sells for half as much again. No chance is involved.
+-- Its number gets a leading zero, no other package has one. life.packed counts the cartons over all runs.
+M.MASTER,M.EVERY=1.5,20
+function M.master(b) return M.cartonKind[M.stage(b)]~=nil and b.id:find("%D0%d+$")~=nil end
+function M.toMaster(s) return ((s.progress.life or {}).packed or 0)%M.EVERY end
+function M.mark(p,b)
+ p.batches[b.id]=nil
+ b.id=b.id:gsub("%d+$","0%0")
+ p.batches[b.id]=b
+end
+-- For the carton that was just packed, before the commit. n is its place in the count.
+local function crown(s,p,b,n)
+ if (M.toMaster(s)+n)%M.EVERY==0 then M.mark(p,b) end
 end
 -- Friends in the same server raise the sale price. mates lives in the session only.
 M.MATE,M.MATES=5,3
@@ -857,7 +874,7 @@ local function life(s,key,n)
  l[key]=(l[key] or 0)+n
  s.progress.life=l
 end
-local helpers={life=life,at=at,free=free,copy=copy,commit=commit,convert=convert,refill=refill,held=held,goods=goods,placeOf=placeOf,
+local helpers={life=life,crown=crown,at=at,free=free,copy=copy,commit=commit,convert=convert,refill=refill,held=held,goods=goods,placeOf=placeOf,
  batch=function(uid,owner,slot) return State.newBatch(uid,owner,"Holzpaket",slot) end}
 require(script.Line)(M,helpers)
 require(script.Market)(M,helpers)
@@ -869,9 +886,11 @@ function M.finish(s,id,now)
  if not at(s.profile,st.work) or now<s.due[id] then return false end
  local c,p=copy(s)
  convert(p,at(p,st.work),st)
+ local packs=id=="Pack" or id=="ChairPack"
+ if packs then crown(s,p,at(p,st.out),1) end
  commit(s,c)
  s.due[id]=nil
- if id=="Pack" or id=="ChairPack" then life(s,"produced",M.units(at(s.profile,st.out))) end
+ if packs then life(s,"produced",M.units(at(s.profile,st.out))) life(s,"packed",1) end
  return true
 end
 -- What the owner just packed at a hand station.
