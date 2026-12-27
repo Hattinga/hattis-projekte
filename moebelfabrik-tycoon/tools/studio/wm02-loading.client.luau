@@ -59,18 +59,23 @@ end)
 local function fresh()
  local list={}
  for _,o in workspace:GetDescendants() do
-  local key=if o:IsA("MeshPart") then o.MeshId..o.TextureID elseif o:IsA("Decal") then o.Texture elseif o:IsA("SurfaceAppearance") then o.ColorMap..o.NormalMap else ""
+  local key=if o:IsA("MeshPart") then o.MeshId..o.TextureID elseif o:IsA("Decal") then o.Texture elseif o:IsA("SurfaceAppearance") and o.Parent:IsA("MeshPart") then "Surface"..o.Parent.MeshId else ""
   if key~="" and not fetched[key] then fetched[key]=true table.insert(list,o) end
  end
  return list
 end
 local function fetchMap(root)
  pcall(player.RequestStreamAroundAsync,player,root.Position,20)
- local quiet=0
- while quiet<3 do
-  local list=fresh()
-  if #list>0 then quiet=0 fetch(list) else quiet+=1 task.wait(.3) end
- end
+ local ok,why=pcall(function()
+  local quiet=0
+  while quiet<3 do
+   local list=fresh()
+   if #list>0 then fetch(list) end
+   -- A running factory shows a new piece now and then, that is no reason to wait.
+   if #list>15 then quiet=0 else quiet+=1 task.wait(.3) end
+  end
+ end)
+ if not ok then warn("WM loading",why) end
  while not interface do task.wait() end
  assets.ready=true
 end
