@@ -251,6 +251,8 @@ local function leise()
  end
  local hilfen=workspace:FindFirstChild("WMGuideParts")
  if hilfen then hilfen.Parent=nil merke(function() hilfen.Parent=workspace end) end
+ local ida=b.tat=="verkauf" and workspace:FindFirstChild("Ida") -- die Helferin laeuft sonst vor die Kamera
+ if ida then ida.Parent=nil merke(function() ida.Parent=workspace end) end
  pcall(function() starter:SetCoreGuiEnabled(Enum.CoreGuiType.All,false) end)
  merke(function() pcall(function() starter:SetCoreGuiEnabled(Enum.CoreGuiType.All,true) end) end)
  pcall(function() starter:SetCore("TopbarEnabled",false) end)
@@ -261,7 +263,7 @@ local function leise()
  merke(function() for g in versteckt do if g.Parent then g.Enabled=true end end end)
  oberflaeche()
 end
--- Mitarbeiter tragen im Spiel die Avatare echter Freunde. Fuer das oeffentliche Video bekommen sie die neutrale Kleidung, die das Spiel ohne Freunde nimmt.
+-- Mitarbeiter sind im Spiel echte Freunde, und so bleiben sie im Film (Jonas, 27.12.). neutral=1 zieht ihnen Firmenkleidung und Helm an.
 -- Klassischer Kopf mit Gesicht und Bauhelm ueber dem echten Kopf. Der Kopf eines Freundes hat ohne seine Textur kein Gesicht.
 local function helm(kopf,haut)
  local function teil(form,groesse,lage,farbe)
@@ -283,7 +285,7 @@ local function helm(kopf,haut)
  setze(kopf,{LocalTransparencyModifier=1})
 end
 local function neutral()
- if AUFTRAG.freunde then return end
+ if not AUFTRAG.neutral then return end
  local haut,hemd,hose=Color3.fromHex("D7A47C"),Color3.fromHex("3855FA"),Color3.fromHex("263745")
  for _,m in firma:GetDescendants() do
   if not m:IsA("Model") or not (m.Name:find("^Crew") or m.Name=="Driver") or not m:FindFirstChildOfClass("Humanoid") then continue end
@@ -332,6 +334,7 @@ local function ware()
  -- Pakete und Leute wuerden ohne Halle in der Luft stehen.
  for _,m in firma:GetChildren() do
   if m.Name~="Goods" and not m.Name:find("^Crew") and not m.Name:find("^Guest") and not m.Name:find("^Lift") then continue end
+  if b.weg=="tisch" and m.Name~="Goods" then continue end -- die Halle steht, die Leute arbeiten weiter
   for _,o in m:GetDescendants() do
    if o:IsA("BasePart") or o:IsA("Decal") then unsichtbar[o]=true o.LocalTransparencyModifier=1
    elseif o:IsA("BillboardGui") and o.Enabled then unsichtbar[o]=true o.Enabled=false end
@@ -438,10 +441,19 @@ local function stadt(meter)
   end
  end
  table.sort(wahl,function(x,y) return x.bend<y.bend end)
+ -- Die geradesten Stuecke liegen alle auf derselben Strasse. Darum nur Anfaenge mit Abstand, sonst blockiert ein Auto alle zugleich.
+ local orte={}
+ for _,w in wahl do
+  local nah=false
+  for _,o in orte do if (o.p[1]-w.p[1]).Magnitude<90 then nah=true break end end
+  if not nah then table.insert(orte,w) end
+  if #orte==14 then break end
+ end
+ wahl=orte
  local cam=workspace.CurrentCamera
  local bis=os.clock()+25
  while os.clock()<bis do
-  for i=1,math.min(8,#wahl) do
+  for i=1,#wahl do
    local p=wahl[i].p
    -- Autos sind nur in der Naehe der Kamera im Bild.
    cam.CameraType=Enum.CameraType.Scriptable

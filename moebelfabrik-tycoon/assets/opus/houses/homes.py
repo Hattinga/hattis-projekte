@@ -17,11 +17,11 @@ def canopy(k,x,y,z,w,col,d=1.15,wood='Oak'):
         k.beam(wood,(X-q*.12,y-d+.2,z-.06),(X-q*.12,y-.02,z-.75),.1);k.box(wood,X-q*.12,y-.05,z-.95,.12,.1,1.15,'n')
 def lamp(k,x,y,z=2):
     k.box('Slate',x,y-.07,z,.13,.14,.05,'nb');k.box('Gold',x,y-.08,z-.22,.12,.13,.22,'tn')
-def dormer(k,x,yw,D,h,rise,z,wall,roof,w=1.7,ht=1.45,trim='White'):
+def dormer(k,x,yw,D,h,rise,z,wall,roof,w=1.7,ht=1.45,trim='White',wh=1.05):
     """Gabled dormer on the front slope of a ridge-along-x roof; front wall at y=yw."""
     s=rise/(D/2);base=h+s*(yw+D/2);top=z+ht;r=.75
     with k.at(x,yw,0):
-        k.wall(wall,(-w/2,0),(w/2,0),base,top,[lite(0,max(base+.22,top-1.15),w-.55,1.05,sill=0)],r,trim=trim)
+        k.wall(wall,(-w/2,0),(w/2,0),base,top,[lite(0,max(base+.22,top-1.15),w-.55,wh,sill=0)],r,trim=trim)
         L=(top-base)/s
         k.poly(wall,[(-w/2,0,base),(-w/2,0,top),(-w/2,L,top)]);k.poly(wall,[(w/2,0,top),(w/2,0,base),(w/2,L,top)])
         E=(top+r-base)/s+.1
@@ -61,8 +61,8 @@ def traufe(k,v,r):
             back=[glass(-1.2,.32,2.6,2.2,mull=(1/3,2/3)),win(-4.4,1.2),win(3.6,1.2)],
             left=[win(-1.6,1.2),lite(-1.1,4.2,1.1,1.3),lite(1.1,4.2,1.1,1.3)],right=[lite(2.2,1.2),win(0,4.2,1.7,1.35)],gable=g)
         k.gable(R,w,d,h,g,.7,.55)
-        for x in(-3.6,.2,4)[::2 if v['n']%2 else 1]:dormer(k,x,-3.35,d,h,g,3.75,v['wall2'],R)
-        with k.at(0,0,0,180):dormer(k,0,-3.2,d,h,g,3.85,v['wall2'],R,2.6)
+        for x in(-3.6,.2,4)[::2 if v['n']%2 else 1]:dormer(k,x,-3.35,d,h,g,3.75,v['wall2'],R,wh=.74)
+        with k.at(0,0,0,180):dormer(k,0,-3.2,d,h,g,3.85,v['wall2'],R,2.6,wh=.62)
         canopy(k,.2,-d/2,2.75,2.2,R);steps(k,.2,-d/2);lamp(k,-.65,-d/2,2.1)
         k.chimney(-4.4,1.1,h+2.2,h+g+.6)
         with k.at(-3.6,-d/2-.55):bench(k,0,0)

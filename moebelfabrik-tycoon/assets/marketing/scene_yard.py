@@ -1,7 +1,7 @@
 """Draft thumbnail 2 "hof": the full company yard in the real town, with the hero in front.
 blender -b --factory-startup -P scene_yard.py -- hof [scale%] [samples] [out.png]
 Also holds what scene_truck.py shares: world, light, render, grade. Reuses the helpers of scene.py without running it."""
-import bpy,sys,math,json,random,os,tempfile
+import bpy,bmesh,sys,math,json,random,os,tempfile
 import numpy as np
 from pathlib import Path
 from mathutils import Vector as V,Matrix as M
@@ -67,6 +67,16 @@ def world():
     "Opens the world and returns the matrix yard -> world."
     if not os.path.exists(WORLD):build()
     bpy.ops.wm.open_mainfile(filepath=WORLD);q=list(bpy.context.scene['yard']);bpy.context.view_layer.update();return M([q[i:i+4] for i in(0,4,8,12)])
+def soft_edge(X,x=-47.9):
+    "Hedge and fence along the west edge throw no shadow: on the pale kerb it reads as a blue strip."
+    I=X.inverted()
+    for o in list(bpy.context.scene.objects):
+        if o.type!='MESH' or not o.name.startswith(('Plants_','Fence_','Posts_')):continue
+        Q=I@o.matrix_world;side=lambda p:(Q@p.center).x<x
+        if not any(map(side,o.data.polygons)):continue
+        c=o.copy();c.data=o.data.copy();bpy.context.scene.collection.objects.link(c);c.visible_shadow=False
+        for k,keep in((c,True),(o,False)):
+            b=bmesh.new();b.from_mesh(k.data);bmesh.ops.delete(b,geom=[f for f in b.faces if ((Q@f.calc_center_median()).x<x)!=keep],context='FACES');b.to_mesh(k.data);b.free()
 def haze(k=.0009,col=(.56,.78,.95,1)):
     "Distance haze as in f1-horizon/render.py. Call it before the hero is loaded."
     for m in bpy.data.materials:
@@ -137,11 +147,14 @@ def stand(rig,cam,right,up,dist,turn=0,lean=0):
     "Hero in front of the camera: his origin (feet) in camera metres, face to the lens."
     rig.matrix_world=cam.matrix_world@M.Translation((right,up,-dist))@M.Rotation(RAD(-90+lean),4,'X')@M.Rotation(RAD(turn),4,'Z')
 if __name__=='__main__':
-    kind,pct,spp,out=options('entwurf-2-hof.png');X=world();haze(.0006);Y=lambda x,y,d=0,z=.022:X@M.Translation((x,y,z))@M.Rotation(RAD(d),4,'Z')
+    kind,pct,spp,out=options('entwurf-2-hof.png');X=world();soft_edge(X);haze(.0006);Y=lambda x,y,d=0,z=.022:X@M.Translation((x,y,z))@M.Rotation(RAD(d),4,'Z')
     vehicle('pickup/Pickup',Y(-28.4,-36,180));vehicle('van/Van',Y(-23.9,-36,180));vehicle('truck/Truck',Y(-19.4,-35.5,180))
     semi(Y(-24,-20.4,-90))
     cam=camera(X@V((-45,-82,27)),X@V((9,0,9)),26);h=helpers();T,Rx,Ry,Rz=[h[k] for k in('T','Rx','Ry','Rz')]
     stand(h["rig"],cam,.80,-1.66,2.32,turn=-16,lean=4)
     h['hero'].pose(h['put'],h['mat'],(0,0,1.0),Rz(0)@Ry(3),Rz(4)@Ry(-6),dict(Right=((-.78,-.18,1.77),(-.6,.2,-1),0),Left=((.45,-.20,1.04),(1,.35,-.1),0)),
         {q:((k*.08,0,-1),(k*.02,0,-1),Rz(k*10)) for q,k in(('Left',1),('Right',-1))})
-    bpy.context.view_layer.update();f=h['rig'].matrix_world@V((0,-.1,1.7));light(cam,f);render(out,pct,spp)
+    bpy.context.view_layer.update();f=h['rig'].matrix_world@V((0,-.1,1.7));light(cam,f)
+    import grip;grip.test({'hero':h['rig']});render(out,pct,spp)
+    if os.environ.get('ZOOM'):
+        W=h['rig'].matrix_world;c=cam.matrix_world.translation;grip.zooms(os.environ['ZOOM'],{n:(W@V(p),c.lerp(W@V(p),.2)) for n,p in dict(right=(-.75,-.2,1.75),left=(.45,-.2,1.04),hat=(-.3,0,1.95)).items()})

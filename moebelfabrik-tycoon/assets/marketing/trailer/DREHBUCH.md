@@ -27,7 +27,7 @@ Aus einem leeren Bauplatz mit einer Säge wird ein großer Hof. Alles ist im Spi
 
 - **Kein Morgenlicht:** Im Spiel ist es immer 16:06 Uhr. `licht=morgen` oder `licht=gold` ändert es nur auf diesem Gerät. Ohne ist es ehrlicher, Roblox will das Spiel so sehen, wie es ist.
 - **Bauen im Takt (5, 6, 12):** Der Hof ist schon fertig. Die Teile werden nur auf diesem Gerät kurz entfernt und fallen mit der Bewegung aus dem Spiel wieder herein.
-- **Mitarbeiter:** Im Spiel tragen sie die Avatare echter Freunde. Für das Video bekommen sie neutrale Kleidung (`freunde=1` schaltet das ab).
+- **Mitarbeiter:** Im Spiel tragen sie die Avatare echter Freunde. So bleiben sie auch im Video. `neutral=1` zieht ihnen neutrale Kleidung und einen Helm an.
 - **Töne:** Motor, Kauf, Verkauf und ein Schleifton für die Säge kommen aus `OP_Sounds.wav`. Der echte Sägeton kommt aus der Roblox-Bibliothek und liegt nicht als Datei vor. Die Aufnahme selbst ist stumm.
 
 ## Spielstände herstellen

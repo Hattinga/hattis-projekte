@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parent))
 from scene_yard import *
-import bpy,json
+import bpy,json,grip
 kind,pct,spp,out=options('entwurf-3-lkw.png');X=world();haze(.0006);Y=lambda x,y,d=0,z=.022:X@M.Translation((x,y,z))@M.Rotation(RAD(d),4,'Z')
 S=Y(42.5,52.4,-90);semi(S,wings=150)                                    # trailer, front to the west, its left side to the south
 h=helpers();T,Rx,Ry,Rz,goods,rig,put,mat=[h[k] for k in('T','Rx','Ry','Rz','goods','rig','put','mat')]
@@ -26,8 +26,11 @@ cam=camera(S@V((9.4,-3.9,1.6)),S@V((0,-1.75,2.35)),25.5)
 if __name__=='__main__':
     P=lambda x,y,d=0,z=0:S@M.Translation((x,y,z))@M.Rotation(RAD(d),4,'Z')
     bpy.context.view_layer.update()
-    stand(rig,cam,1.03,-1.59,2.5,turn=-18)
+    stand(rig,cam,1.03,-1.62,2.5,turn=-18,lean=5)
     h['hero'].pose(put,mat,(0,0,1.0),Rz(0),Rz(10),dict(Right=((-.285,-.42,1.18),(-1,.2,-.4),0),Left=((.285,-.42,1.18),(1,.2,-.4),0)),
         {q:((k*.08,0,-1),(k*.02,0,-1),Rz(k*10)) for q,k in(('Left',1),('Right',-1))})
-    goods(G3,'ChairCarton',T(0,-.50,1.0),.92)
-    bpy.context.view_layer.update();light(cam,rig.matrix_world@V((0,-.1,1.7)),sun_yaw=68);render(out,pct,spp)
+    goods('stations/Goods.blend','Carton',T(0,-.53,1.135),1.12);bpy.context.view_layer.update();grip.carry(h['hero'],rig,.2352,1.135,(-.42,-.40,-.38,-.36,-.34,-.32,-.30,-.28,-.26))
+    bpy.context.view_layer.update();grip.test({'hero':rig},goods=True)
+    light(cam,rig.matrix_world@V((0,-.1,1.7)),sun_yaw=68);render(out,pct,spp)
+    if os.environ.get('ZOOM'):
+        W=rig.matrix_world;c=cam.matrix_world.translation;grip.zooms(os.environ['ZOOM'],dict(carton=(W@V((0,-.3,1.3)),c.lerp(W@V((0,-.3,1.3)),.35)),side=(W@V((0,-.3,1.25)),W@V((1.3,-1,1.2))),hat=(W@V((0,0,2)),W@V((-.6,-2.2,2.2)))))

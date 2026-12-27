@@ -33,14 +33,14 @@ def church(k):
         k.poly('White',[(x,y,5.4) for x,y,_ in o][::-1])
     # tower
     with k.at(0,-6):
-        for i,op in enumerate(([dict(aw(0,.35,2.3,3.9,c='Brown',mull=(0,),bars=(.36,.62),sill=0),trim='Gold'),aw(0,6.1,1.1,2.6,mull=(0,))],[aw(0,5.4,1,2.4,mull=(0,))],[],[aw(0,5.4,1,2.4,mull=(0,))])):
+        for i,op in enumerate(([dict(aw(0,.35,2.3,3.9,c='Brown',mull=(0,),bars=(.36,.62),sill=0),trim='Gold'),aw(0,6.1,1.1,2.6,mull=(0,))],[aw(-1.1,5.4,.9,2.4,mull=(0,))],[],[aw(1.1,5.4,.9,2.4,mull=(0,))])):
             with k.at(0,0,0,90*i):k.wall(Q,(-2.5,-2.5),(2.5,-2.5),0,10,op,0,.9 if i else 0)
         for x in(-1.9,1.9):k.box('Stone',x,-2.53,0,1.2,.06,.9,'nb')
         def ring(r,z,h,c='White'):k.rings(c,[[(sx*e,sy*e,zz) for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))] for e,zz in((2.5,z),(r,z+h*.45),(r,z+h),(2.5,z+h+.12))],'')
         ring(2.78,9.8,.4);ring(2.95,15.1,.5)
         for i in range(4):
             with k.at(0,0,0,90*i):
-                k.wall(Q,(-2.5,-2.5),(2.5,-2.5),10,15.6,[aw(0,10.75,1.7,2.35,c='Dark',slats=5,sur='White')])
+                k.wall(Q,(-2.5,-2.5),(2.5,-2.5),10,15.6,[aw(0,11.5,1.5,1.5,c='Dark',slats=3,sur='White')] if i!=2 else [])
                 with k.at(0,-2.5,14.12):
                     n=16;disc(k,'Gold',.86,-.12,0,n);disc(k,'White',.74,-.16,-.12,n)
                     for j in range(4):
@@ -77,8 +77,12 @@ def factory(k,i,seed):
     top=lambda n,L:[glass(-L/2+L*(j+.5)/n,h-2.75,L/n-1.25,1.45,mull=(1/3,2/3)) for j in range(n)]
     with k.at(cx,cy):
         gates=[dict(k='gate',c='White' if M!='White' else 'Metal',r=(x,1.0,4.2,4.0),deep=.45,ribs=6,lite=1,trim='Dark') for x in gx[:4] if x<11]
-        k.wall(M,(-18,-13),(18,-13),0,h,gates+[g for g in top(4,36)],0,1.0,trim=T,pc=T)
-        for a,b,L in(((18,-13),(18,13),26),((-18,13),(-18,-13),26)):k.wall(M,a,b,0,h,top(3,26),0,1.0,trim=T,pc=T)
+        # front: band above the dock canopies (top 5.68), last window ends before the office wing
+        fz=max(h-2.75,5.8);front=[glass(u,fz,w_,min(1.45,h-1-fz),mull=(1/3,2/3)) for u,w_ in((-13.5,7.75),(-4.5,7.75),(4.5,7.75),(12.35,5.5))]
+        k.wall(M,(-18,-13),(18,-13),0,h,gates+front,0,1.0,trim=T,pc=T)
+        # right side: the office wing stands before u -13 to -2 up to 6.96, windows only above or beside it
+        side=[glass(1.1,h-2.75,5.2,1.45,mull=(1/3,2/3)),top(3,26)[2]]+([glass(-26/3,7.2,7.4,1.0,mull=(1/3,2/3))] if h>9.2 else [])
+        for a,b,o in(((18,-13),(18,13),side),((-18,13),(-18,-13),top(3,26))):k.wall(M,a,b,0,h,o,0,1.0,trim=T,pc=T)
         k.wall(M,(18,13),(-18,13),0,h,top(4,36)+[door(15.2,A,1.02 if 0 else .3,1.3,2.3)],0,1.0,trim=T,pc=T)
         # corner posts, piers, coloured crown
         for q in(-1,1):

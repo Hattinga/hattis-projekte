@@ -1,8 +1,8 @@
 {
  "asset": "OP_Houses",
  "sha256": {
-  "OP_HousesW.glb": "be23fd1e653875305e51a4d1a0b3d8a6b32e714c1de77197a20ffbbc9f8a7b3a",
-  "OP_HousesE.glb": "d666c584eb425dca8b3b3867fa28305fdf5cbb9d4ae255ff1086f240eea423da"
+  "OP_HousesW.glb": "870d38b11ba709abd4c8e7219530283e5b4c0463b07d4c13af20a6dc4af0d05a",
+  "OP_HousesE.glb": "0cb14eb1c72a2ddeb9249ef37935459843e5807096e508ba2a1b217e05bf8e33"
  },
  "frame": "world",
  "objects": {
@@ -634,7 +634,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 2337
+   "triangles": 2343
   },
   "HousesE_05_04_3B6EA2": {
    "file": "OP_HousesE.glb",
@@ -991,7 +991,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 2439
+   "triangles": 2445
   },
   "HousesE_05_05_3B6EA2": {
    "file": "OP_HousesE.glb",
@@ -1327,7 +1327,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1358
+   "triangles": 1366
   },
   "HousesE_06_02_3B6EA2": {
    "file": "OP_HousesE.glb",
@@ -1873,7 +1873,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 60
+   "triangles": 68
   },
   "HousesE_06_03_A3C2D3": {
    "file": "OP_HousesE.glb",
@@ -3007,7 +3007,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1134
+   "triangles": 1142
   },
   "HousesE_07_04_3B6EA2": {
    "file": "OP_HousesE.glb",
@@ -3287,12 +3287,12 @@
    "center": [
     319.24792,
     71.46021,
-    5.47528
+    5.53122
    ],
    "size": [
     90.90118,
     28.53334,
-    6.63946
+    6.75133
    ],
    "color": [
     47,
@@ -4687,7 +4687,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 2227
+   "triangles": 2233
   },
   "HousesW_03_04_3B6EA2": {
    "file": "OP_HousesW.glb",
@@ -4981,7 +4981,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 745
+   "triangles": 751
   },
   "HousesW_04_03_3B6EA2": {
    "file": "OP_HousesW.glb",
@@ -5282,12 +5282,12 @@
    "center": [
     -63.49434,
     -74.71786,
-    1.31805
+    1.37398
    ],
    "size": [
     135.89881,
     91.72075,
-    8.75118
+    8.86305
    ],
    "color": [
     47,
@@ -5422,7 +5422,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 509
+   "triangles": 515
   },
   "HousesW_04_04_EED9AE": {
    "file": "OP_HousesW.glb",

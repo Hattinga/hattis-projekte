@@ -1,6 +1,6 @@
 {
  "asset": "OP_Landmarks",
- "sha256": "43b6f2695d876c70729e20277cc3fa7f4a5c5d82e4280418868e898d77a2eb18",
+ "sha256": "c6815d7b66654bd6d3a71e3223f8531b777a98e04c4114f37003b19f2a6fc96b",
  "frame": "world",
  "objects": {
   "Church00_04_04_77493A": {
@@ -43,7 +43,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 296
+   "triangles": 261
   },
   "Church00_04_04_4B9A86": {
    "file": "OP_Landmarks.glb",
@@ -71,12 +71,12 @@
    "center": [
     -7.2012,
     1.85601,
-    16.8013
+    17.1763
    ],
    "size": [
     5.51107,
     5.51107,
-    11.43
+    10.68
    ],
    "color": [
     43,
@@ -85,7 +85,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 276
+   "triangles": 267
   },
   "Church00_04_04_5F9DB8": {
    "file": "OP_Landmarks.glb",
@@ -154,13 +154,13 @@
    "file": "OP_Landmarks.glb",
    "center": [
     -6.86862,
-    1.6418,
-    6.5313
+    0.95354,
+    6.56297
    ],
    "size": [
     10.75547,
-    5.40751,
-    11.79
+    4.03099,
+    11.85333
    ],
    "color": [
     192,
@@ -169,7 +169,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 224
+   "triangles": 114
   },
   "Church00_04_04_46535F": {
    "file": "OP_Landmarks.glb",
@@ -197,12 +197,12 @@
    "center": [
     -8.65621,
     7.88435,
-    5.5913
+    5.9663
    ],
    "size": [
     16.06895,
     20.28299,
-    10.75
+    11.5
    ],
    "color": [
     185,
@@ -211,7 +211,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1488
+   "triangles": 1478
   },
   "Church00_04_04_B4503B": {
    "file": "OP_Landmarks.glb",
@@ -253,7 +253,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 2221
+   "triangles": 2152
   },
   "Factory02_02_04_3B6EA2": {
    "file": "OP_Landmarks.glb",
@@ -358,7 +358,7 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 130
+   "triangles": 128
   },
   "Factory02_02_04_F0B23F": {
    "file": "OP_Landmarks.glb",
@@ -463,7 +463,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1516
+   "triangles": 1510
   },
   "Factory02_02_04_B9B4A6": {
    "file": "OP_Landmarks.glb",
@@ -526,7 +526,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 906
+   "triangles": 898
   },
   "Factory03_07_04_3B6EA2": {
    "file": "OP_Landmarks.glb",
@@ -610,7 +610,7 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 178
+   "triangles": 176
   },
   "Factory03_07_04_F0B23F": {
    "file": "OP_Landmarks.glb",
@@ -673,7 +673,7 @@
    ],
    "transparency": 0,
    "material": "Metal",
-   "triangles": 286
+   "triangles": 272
   },
   "Factory03_07_04_C08B55": {
    "file": "OP_Landmarks.glb",
@@ -715,7 +715,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1396
+   "triangles": 1390
   },
   "Factory03_07_04_B9B4A6": {
    "file": "OP_Landmarks.glb",
@@ -1198,7 +1198,7 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 178
+   "triangles": 176
   },
   "Factory05_06_04_F0B23F": {
    "file": "OP_Landmarks.glb",
@@ -1261,7 +1261,7 @@
    ],
    "transparency": 0,
    "material": "Metal",
-   "triangles": 690
+   "triangles": 676
   },
   "Factory05_06_04_C08B55": {
    "file": "OP_Landmarks.glb",
@@ -1303,7 +1303,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1364
+   "triangles": 1358
   },
   "Factory05_06_04_B9B4A6": {
    "file": "OP_Landmarks.glb",
@@ -1471,7 +1471,7 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 130
+   "triangles": 128
   },
   "Factory06_03_03_F0B23F": {
    "file": "OP_Landmarks.glb",
@@ -1576,7 +1576,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1548
+   "triangles": 1542
   },
   "Factory06_03_03_B9B4A6": {
    "file": "OP_Landmarks.glb",
@@ -1660,7 +1660,7 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1104
+   "triangles": 1090
   }
  },
  "collision": [

@@ -97,8 +97,14 @@ end
 -- A friend's avatar for each station, otherwise a neutral figure in company blue.
 local function friends(p)
  if p.UserId<=0 then return {} end
- local ok,page=pcall(function() return players:GetFriendsAsync(p.UserId):GetCurrentPage() end)
- return if ok then page else {}
+ -- Roblox sometimes refuses the list for a moment (too many requests). The figures load in the background anyway.
+ for _,pause in {3,8,20,0} do
+  local ok,page=pcall(function() return players:GetFriendsAsync(p.UserId):GetCurrentPage() end)
+  if ok then return page end
+  if pause==0 or not p.Parent then break end
+  task.wait(pause)
+ end
+ return {}
 end
 local function neutral()
  local d=Instance.new("HumanoidDescription")

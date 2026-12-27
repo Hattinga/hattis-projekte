@@ -14,6 +14,7 @@ def append(f,keep=lambda n:True):
     bpy.context.view_layer.update();return r
 group=lambda n:n.split('.')[0].rsplit('_',1)[0]
 code=(here/'scene.py').read_text(encoding='utf8');exec(code[code.index('# ---------- helpers'):code.index('# ---------- shots')],globals())   # mat, put, box, goods, hero ...
+import grip
 def new_rig(X=M.Identity(4)):
     global rig
     rig=bpy.data.objects.new('Rig',None);sc.collection.objects.link(rig);rig.matrix_world=X;return rig
@@ -34,7 +35,7 @@ def stand(x,y,z,turn,*pose):
     "Hero or customer with both feet on height z; turn 0 looks to -Y."
     r=new_rig(T(x,y,z)@Rz(turn));before=set(bpy.data.objects);hero.pose(put,mat,*pose);bpy.context.view_layer.update()
     low=min((o.matrix_world@v.co).z for o in set(bpy.data.objects)-before if 'Foot' in o.name for v in o.data.vertices)
-    r.matrix_world=T(x,y,2*z-low)@Rz(turn);bpy.context.view_layer.update();return r
+    r.matrix_world=T(x,y,2*z-low+.001)@Rz(turn);bpy.context.view_layer.update();return r
 def camera(p,t,lens,focus,stop=2.8,roll=0):
     cd=bpy.data.cameras.new('Cam');c=bpy.data.objects.new('Cam',cd);sc.collection.objects.link(c);sc.camera=c;cd.lens=lens;cd.clip_start=.05;cd.clip_end=3000
     c.matrix_world=M.Translation(p)@(V(t)-V(p)).to_track_quat('-Z','Y').to_matrix().to_4x4()@Rz(roll)
@@ -64,23 +65,31 @@ if __name__=='__main__':
     out=a[2] if len(a)>2 else str(here/'entwurf-4-fliessband.png')
     HALL=('Base','Back','Left','Right','Interior','BackGlass','LeftGlass','RightGlass','Lights','Roof','Skylights')
     hall=model('plot/Plot.blend',lambda g:g in HALL);no_shadow([o for o in hall if group(o.name) in('Roof','Skylights','Lights','Left','LeftGlass','Right','RightGlass')])
-    model('auto/Auto.blend',lambda g:g not in('TOffice0','TLink0','TPaint1','TPaint1SpinA','TPaint1SpinB'))
+    line=model('auto/Auto.blend',lambda g:g not in('TOffice0','TLink0','TPaint1','TPaint1SpinA','TPaint1SpinB'))
     lawn=box((-23,60,-.2),(200,80,.1),'8BC34A',0);hill=[ball((x,75,-6),(26,14,s),c) for x,s,c in((-62,20,'6DB33F'),(-30,25,'7CC04A'),(4,19,'6DB33F'))]
     # ---------- goods on the belt, raw (right) to painted (left)
     new_rig();Y,Z=8.8,.9
     G3,G5,G6,G7='line-c/Goods3.blend','r2vehicles/Goods5.blend','r3goods/Goods6.blend','r4goods/Goods7.blend'
     for f,n,x,s,t,c in((G3,'ChairKit',-14.6,1.2,0,None),(G3,'ChairSanded',-18.6,1.2,0,None),(G3,'Chair',-20.4,1.2,20,None),(G6,'Sofa',-21.4,1.5,0,None),
             (G3,'Chair',-22.75,1.95,-35,None),(G6,'Sofa',-23.68,2.05,-20,None),(G3,'ChairPaint',-25.15,1.35,-30,None),('line-b/Goods2.blend','StoolPaint',-26.05,1.6,-30,None),
-            (G6,'SofaPaint',-27.2,1.9,-22,None),(G7,'BedPaint',-28.2,1.9,-22,None),(G3,'ChairPaint',-29.0,1.6,-35,'F2B632')):
-        goods(f,n,T(x,Y,Z)@Rz(t),s,c)
+            (G6,'SofaPaint',-27.2,1.9,-22,None),(G7,'BedPaint',-28.2,1.9,-22,None)):
+        grip.fit(lambda u,e:goods(f,n,T(u,Y,Z)@Rz(t),e,c),x,s,[[o] for o in line])
     # ---------- hero with a finished chair
-    hx,hy=-27.25,5.0
-    r=stand(hx,hy,.025,-60,(0,0,.6),Rz(4)@Rx(2),Rz(-6)@Rx(-4)@Ry(5),dict(Left=((.53,-.24,1.37),(.8,.2,-.6),0),Right=((-.47,-.20,.66),(-.9,.1,.1),0)),FEET)
-    goods(G3,'ChairPaint',T(.53,-.24,1.37)@Ry(3)@Rz(15)@T(.155,.155,-.22),1.12,'E5383B')
+    hx,hy=-27.36,5.10
+    r=stand(hx,hy,.025,-67,(0,0,.6),Rz(4)@Rx(2),Rz(-6)@Rx(-4)@Ry(5),dict(Left=((.53,-.24,1.2),(.8,.2,-.6),0),Right=((-.47,-.20,.66),(-.9,.1,.1),0)),FEET)
+    # The hand holds the front leg of the chair. Leg line in the chair's own space, front leg between foot and seat.
+    SC=.97;foot,top=V((.164,-.164,0))*SC,V((.128,-.128,.37))*SC;at=foot.lerp(top,.42);hold=V((.545,-.35,1.22));up=V((-.10,0,1)).normalized();out_=V((.62,-.78,.06))
+    grip.grip(hero,r,'Left',hold,up,out_,(.5,.5,-.8),float(os.environ.get('DEEP','0')))
+    C=grip.basis(up,out_)@grip.basis(top-foot,(0,1,0)).transposed();goods(G3,'ChairPaint',M.Translation(hold-C@at)@C.to_4x4(),SC,'E5383B')
+    grip.test({'hero':r},goods=True)
     focus=V((hx,hy,1.3))
-    cam=camera((-29.2,3.9,1.86),(-26.27,6.55,1.20),24,focus)
+    cam=camera((-29.2,3.9,1.86),(-26.47,6.69,1.20),22.5,focus)
     sun((-.45,.62,-.62),3.6,(1,.88,.68),3)
     area(focus+V((-2.4,1.8,1.6)),focus,60,(.62,.80,1),1.2);area(cam.location+V((-.9,-.3,1.2)),focus,60,(1,.95,.88),1.4)
     area((-26,5.5,4.6),(-26,8.8,1),220,(1,.95,.88),5)
     for x in(-25.7,-21.2):area((x,8.1,2.0),(x,8.9,1),16,(1,.95,.88),.9)      # inside the machines
+    if os.environ.get('ZOOM'):
+        sc.render.engine='CYCLES'
     shoot(out,.75)
+    if os.environ.get('ZOOM'):
+        h=r.matrix_world@hold;grip.zooms(os.environ['ZOOM'],dict(cam=(h,cam.location.lerp(h,.35)),top=(h,h+V((-.5,-.2,.9))),out=(h,h+V((-.2,-1.0,-.1))),hat=(r.matrix_world@V((.42,-.1,1.3)),cam.location.lerp(h,.2))))

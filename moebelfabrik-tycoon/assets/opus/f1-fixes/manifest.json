@@ -3,7 +3,7 @@
  "files": {
   "F1_FixesDealer.glb": "89c1b1d1d03bcb0df8c5f8675e42cca2ccb38a9e28ea65541cd379ef4e11f658",
   "F1_FixesMarket.glb": "608fec56d6ad41fec2f63d142fd34f838cd1528dfdf50a83f4aba3f989bd00e6",
-  "F1_FixesWorld.glb": "d6f9fd1e1d6d0349f8ac567a8a8078eefddf8aa092c0cc13c3a6b86b8a8732d5",
+  "F1_FixesWorld.glb": "f275280467e6e48fb8973888e59bbffe299a44c1104914f0e5e974349dbcc5a1",
   "F1_FixesPlot.glb": "5e6707fdc2a308c8cefc9034d20fec43813082d20331e43f7a93c40b9dfa45f9"
  },
  "removeOnly": [],
@@ -657,8 +657,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1486,
-   "trianglesOld": 1516,
+   "triangles": 1480,
+   "trianglesOld": 1510,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_46535F",
@@ -694,8 +694,8 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 128,
-   "trianglesOld": 130,
+   "triangles": 126,
+   "trianglesOld": 128,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_5F9DB8",
@@ -768,8 +768,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 906,
-   "trianglesOld": 906,
+   "triangles": 898,
+   "trianglesOld": 898,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory02_02_04_F7F1E3",
@@ -842,8 +842,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1366,
-   "trianglesOld": 1396,
+   "triangles": 1360,
+   "trianglesOld": 1390,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_46535F",
@@ -879,8 +879,8 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 176,
-   "trianglesOld": 178,
+   "triangles": 174,
+   "trianglesOld": 176,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory03_07_04_5F9DB8",
@@ -1175,8 +1175,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1334,
-   "trianglesOld": 1364,
+   "triangles": 1328,
+   "trianglesOld": 1358,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_46535F",
@@ -1212,8 +1212,8 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 176,
-   "trianglesOld": 178,
+   "triangles": 174,
+   "trianglesOld": 176,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory05_06_04_5F9DB8",
@@ -1397,8 +1397,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1518,
-   "trianglesOld": 1548,
+   "triangles": 1512,
+   "trianglesOld": 1542,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_46535F",
@@ -1434,8 +1434,8 @@
    ],
    "transparency": 0,
    "material": "Glass",
-   "triangles": 128,
-   "trianglesOld": 130,
+   "triangles": 126,
+   "trianglesOld": 128,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_5F9DB8",
@@ -1508,8 +1508,8 @@
    ],
    "transparency": 0,
    "material": "SmoothPlastic",
-   "triangles": 1104,
-   "trianglesOld": 1104,
+   "triangles": 1090,
+   "trianglesOld": 1090,
    "studio": [
     {
      "path": "Workspace.WerkstueckWM02.OPTown.Factory06_03_03_F7F1E3",
