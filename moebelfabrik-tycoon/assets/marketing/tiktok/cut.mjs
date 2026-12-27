@@ -11,6 +11,8 @@ const los=a=>new Promise((ok,nein)=>{const p=spawn(ff,['-hide_banner','-v','erro
 const V0=process.env.LOCALAPPDATA+'/Roblox/Versions';
 const schrift=(fs.existsSync(V0)?fs.readdirSync(V0):[]).map(v=>`${V0}/${v}/content/fonts/Montserrat-Black.ttf`).find(p=>fs.existsSync(p))||'C:/Windows/Fonts/ariblk.ttf';
 fs.copyFileSync(schrift,path.join(W,'s.ttf'));
+// Ordner in ton/. Von Little Dudes Salven nur 2 bis 4, die erste ist zu lang fuer einen halben Takt.
+const ERZAEHLER='adam',HUSS='dude';
 const klappen={};
 function klappe(nr){ // letztes Bild mit Magenta (auch ein halbes), danach beginnt die Szene
  if(klappen[nr])return klappen[nr];
@@ -41,26 +43,22 @@ async function schneide(name,v){
  v.musik.forEach(([f,ab,bei,lang,laut],i)=>{const q=add('-i',path.join(root,'assets/audio/music',f));fa.push(`[${q}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=${ab}:${ab+lang},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${lang-.04}:d=0.04,volume=${laut},adelay=${Math.round(bei*1000)}:all=1[m${i}]`);musik.push(`[m${i}]`)});
  const st=add('-i',path.join(root,'assets/opus/audio/OP_Sounds.wav'));
  v.ton.forEach(([n,bei,lang,laut,h=1],i)=>{const [p,q]=TON[n],dd=Math.min(lang,(q-p)/h);fa.push(`[${st}:a]atrim=${p}:${p+dd*h},asetpts=PTS-STARTPTS,asetrate=${Math.round(44100*h)},aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.005,afade=t=out:st=${Math.max(0,dd-.05)}:d=0.05,volume=${laut*.7},adelay=${Math.round(bei*1000)}:all=1[t${i}]`);m.push(`[t${i}]`)});
- v.stimme.forEach(([n,bei],i)=>{const q=add('-i',path.join(K,'ton/<stimme>',n+'.wav'));fa.push(`[${q}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=90,acompressor=threshold=-18dB:ratio=3:makeup=2,volume=1.1,adelay=${Math.round(bei*1000)}:all=1[v${i}]`);m.push(`[v${i}]`)});
- v.huss.forEach((h,i)=>{const q=add('-i',path.join(K,'ton/<stimme>',`huss${i%4+1}.wav`));fa.push(`[${q}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=120,volume=1.6,adelay=${Math.round(h*1000)}:all=1[y${i}]`);m.push(`[y${i}]`)});
+ v.stimme.forEach(([n,bei],i)=>{const q=add('-i',path.join(K,'ton',ERZAEHLER,n+'.wav'));fa.push(`[${q}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=90,acompressor=threshold=-18dB:ratio=3:makeup=2,volume=1.1,adelay=${Math.round(bei*1000)}:all=1[v${i}]`);m.push(`[v${i}]`)});
+ v.huss.forEach((h,i)=>{const q=add('-i',path.join(K,'ton',HUSS,`huss${i%3+2}.wav`));fa.push(`[${q}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=120,volume=1.6,adelay=${Math.round(h*1000)}:all=1[y${i}]`);m.push(`[y${i}]`)});
  const bildf=teile.map((_,i)=>`[${i}:v]`).join('')+`concat=n=${teile.length}:v=1:a=0,fps=${FPS},setpts=N/${FPS}/TB,${d.join(',')},format=yuv420p[v]`;
  const stumm=path.join(W,name+'-v.mp4');fs.writeFileSync(path.join(W,name+'-f.txt'),bildf);
  await los(['-y',...teile.flatMap(f=>['-i',f]),'-/filter_complex',name+'-f.txt','-map','[v]','-frames:v',String(N),'-c:v','libx264','-preset','medium','-crf','18','-maxrate','25M','-bufsize','50M','-r',String(FPS),'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',stumm]);
- const fassung=async(aus,spuren,filter,stimme)=>{
+ const fassung=async(aus,spuren,filter)=>{
   const g=filter.join(';')+`;${spuren.join('')}amix=inputs=${spuren.length}:normalize=0:duration=longest,apad,atrim=0:${sek}`,raw=path.join(W,aus+'.wav');
   // Eingaben beginnen im Bildteil bei teile.length, hier bei 0.
   const g0=g.replace(/\[(\d+):a\]/g,(_,n)=>`[${n-teile.length}:a]`);fs.writeFileSync(path.join(W,aus+'-a.txt'),g0+'[a]');
-  await los(['-y',...ein.map(x=>x.replace('<stimme>',stimme)),'-/filter_complex',aus+'-a.txt','-map','[a]',raw]);
+  await los(['-y',...ein,'-/filter_complex',aus+'-a.txt','-map','[a]',raw]);
   const r=spawnSync(ff,['-hide_banner','-i',raw,'-af','ebur128','-f','null','-']);const I=+String(r.stderr).match(/I:\s+(-?[\d.]+) LUFS/g).at(-1).match(/-?[\d.]+/)[0];
   await los(['-y','-i',stumm,'-i',raw,'-map','0:v','-map','1:a','-c:v','copy','-af',`volume=${(-14-I).toFixed(2)}dB,alimiter=limit=0.84:level=0`,'-c:a','aac','-b:a','192k','-ar','48000','-t',String(sek),'-movflags','+faststart',path.join(K,'ausgabe',aus+'.mp4')]);
   console.log(`${aus}.mp4 ${sek} s, ${(fs.statSync(path.join(K,'ausgabe',aus+'.mp4')).size/1e6).toFixed(1)} MB, vorher ${I} LUFS`);
  };
- // Je Stimme in ton/ eine Fassung, der Trend zusaetzlich ohne Musik.
- if(!v.stimme.length)return fassung(name,[...musik,...m],fa,'');
- for(const st of fs.readdirSync(path.join(K,'ton'))){
-  await fassung(name+'-'+st,[...musik,...m],fa,st);
-  if(v.stimme.length>2)await fassung(name+'-'+st+'-ohne-musik',m,fa.filter(x=>!/\[m\d+\]$/.test(x)),st);
- }
+ await fassung(name,[...musik,...m],fa);
+ if(v.stimme.length>2)await fassung(name+'-ohne-musik',m,fa.filter(x=>!/\[m\d+\]$/.test(x)));
 }
 for(const n of nur.length?nur:Object.keys(V))await schneide(n,V[n]);
 fs.rmSync(W,{recursive:true,force:true});
