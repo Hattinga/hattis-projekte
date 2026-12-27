@@ -2,7 +2,7 @@
 
 Stand 27.12.2026, Version 511. **Abgesendet am 27.12.2026** im Auftrag von Jonas, mit den Antworten unten. Fragen aus der [Anleitung von Roblox](https://create.roblox.com/docs/production/promotion/content-ratings.md).
 
-**Ergebnis laut Vorschau:** Roblox-Stufe „Minimal“, PEGI 3, USK ohne Altersgrenze, ESRB Everyone, überall mit Hinweis auf Käufe. Ausnahmen: Brasilien 14 Jahre (vorher alle Altersstufen), Indonesien 13+. Keine regionalen Sperren. Die neuen Einstufungen waren direkt nach dem Absenden noch „Pending“.
+**Ergebnis laut Vorschau:** Roblox-Stufe „Minimal“, PEGI 3, USK ohne Altersgrenze, ESRB Everyone, überall mit Hinweis auf Käufe. Ausnahmen: Brasilien 14 Jahre (vorher alle Altersstufen), Indonesien 13+. Keine regionalen Sperren. Kurz nach dem Absenden zugeteilt („Assigned“), Käufe werden angezeigt.
 
 **Wo:** [Creator Dashboard, Content ratings](https://create.roblox.com/dashboard/creations/experiences/10776116608/content-rating) → „Start questionnaire“. Antworten lassen sich später ändern. Es zählt nur, was wir gebaut haben, nicht Avatare oder Chat der Spieler.
 
@@ -51,6 +51,6 @@ Seit Version 491 wird genau jeder 20. gepackte Karton ein Meisterstück, der Sta
 ## Nach dem Absenden
 
 - [ ] Der Sprachchat ist an. An den Antworten ändert das nichts, der Textchat reicht für „Ja“.
-- [ ] Prüfen, dass die Einstufungen zugeteilt sind und Käufe zeigen.
+- [x] Geprüft, dass die Einstufungen zugeteilt sind und Käufe zeigen.
 
 Nach jeder Änderung, die eine Antwort betrifft, den Fragebogen neu absenden.
