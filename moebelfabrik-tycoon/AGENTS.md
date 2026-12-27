@@ -11,7 +11,7 @@ Roblox-Tycoon „Furniture Factory Tycoon“. Place 79033653140107, Universe 107
 | Speichern | `src/server`, in Studio `ServerScriptService.Factory` |
 | Tests | `tools/studio/wm02-test-*.luau`, ältere in `tools/tests` |
 | Modelle | `assets/opus`, Regeln in [BRIEF.md](assets/opus/BRIEF.md) |
-| Icon und Thumbnail | [assets/marketing](assets/marketing/README.md) |
+| Icon, Thumbnail und TikToks | [assets/marketing](assets/marketing/README.md), [TikToks](assets/marketing/tiktok/README.md) |
 | Belege | `docs/evidence`, erwartete Ergebnisse in der [Abnahmematrix](docs/qa/ABNAHME.md) |
 | Fachregeln | [CORE](docs/design/CORE.md), [HANDEL](docs/design/HANDEL.md), [ART](docs/design/ART.md), [LOCALIZATION](docs/technical/LOCALIZATION.md) |
 
