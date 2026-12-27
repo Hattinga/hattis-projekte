@@ -47,7 +47,7 @@ local function follow(q,pts,drive)
   local done=seg>=#line-1 and left<6
   if (c.Position-last).Magnitude>4 then still=time() last=c.Position end
   if not done and time()-still>2.5 then
-   backs+=1 back=time()+1.6 still=back
+   backs+=1 back=time()+(if big then 3 else 1.6) still=back
    local hit={}
    local op=OverlapParams.new()
    op.FilterType=Enum.RaycastFilterType.Exclude
@@ -72,7 +72,7 @@ local function follow(q,pts,drive)
   local angle=math.atan2(a.X,-a.Z)
   -- A point inside the turning circle is never reached, a person backs up then.
   if math.abs(angle)<.9 or time()<back then round=nil else round=round or time() end
-  if round and time()-round>2.5 then backs+=1 back=time()+1.6 still=back round=nil end
+  if round and time()-round>2.5 then backs+=1 back=time()+(if big then 3 else 1.6) still=back round=nil end
   if time()<back then
    drive(-1,-math.clamp(angle*2,-1,1))
   else

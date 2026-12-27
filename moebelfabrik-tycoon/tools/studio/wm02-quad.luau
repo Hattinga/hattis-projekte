@@ -231,12 +231,46 @@ function V.home(plot,rigs,kind,seen)
 end
 -- The part that carries the goods: the trailer behind a tractor, the vehicle itself otherwise.
 function V.bed(rig) local t=rig:FindFirstChild("Trailer") return t and t:FindFirstChild("Bed") or rig:FindFirstChild("Chassis") end
+-- Street lamps and signs stand right at the kerb. The two trucks swing over it in a bend and would hang there, so thin posts do not stop them.
+do
+ local P=game:GetService("PhysicsService")
+ for _,name in {"WMLamp","WMTruck"} do if not P:IsCollisionGroupRegistered(name) then P:RegisterCollisionGroup(name) end end
+ P:CollisionGroupSetCollidable("WMLamp","WMTruck",false)
+ local function thin(p)
+  if p:IsA("BasePart") and (p.Name=="Lamp" or p.Name=="Schild" and math.max(p.Size.X,p.Size.Z)<1) then p.CollisionGroup="WMLamp" end
+ end
+ local map=workspace:FindFirstChild("WerkstueckWM02")
+ local street=map and map:FindFirstChild("OPStreet")
+ for _,posts in {map and map:FindFirstChild("WMSolids") or false,street and street:FindFirstChild("Hulls") or false} do
+  if posts then
+   for _,p in posts:GetChildren() do thin(p) end
+   posts.ChildAdded:Connect(thin)
+  end
+ end
+end
 -- Doors open and close for everybody, OP01Motion swings them. Closed side walls stop people.
 function V.doors(rig,open)
  if (rig:GetAttribute("Open")==true)==open then return end
  rig:SetAttribute("Open",open)
  local t=rig:FindFirstChild("Trailer")
  for _,p in if t then t:GetChildren() else {} do if p.Name:find("^BedSide") then p.CanCollide=not open end end
+end
+-- Goods go in or out of a van or pickup: its doors open by themselves for a moment. Doors opened by hand stay open.
+local born,brief=setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"})
+local OPENFOR=3.5
+local function peek(rig)
+ local chassis=rig:FindFirstChild("Chassis")
+ if not chassis or not rig:GetAttribute("Gate") or rig:FindFirstChild("Trailer") then return end
+ local function moving() return not chassis.Anchored and chassis.AssemblyLinearVelocity.Magnitude>4 end
+ -- What lies on a vehicle that has just been put there was not loaded now.
+ if time()-(born[rig] or 0)<3 or moving() or rig:GetAttribute("Open") and not brief[rig] then return end
+ local first=not brief[rig]
+ brief[rig]=time()+OPENFOR
+ V.doors(rig,true)
+ if first then task.spawn(function()
+  while rig.Parent and brief[rig] and time()<brief[rig] and not moving() do task.wait(.1) end
+  if brief[rig] then brief[rig]=nil V.doors(rig,false) end
+ end) end
 end
 -- Seat for a friend. On the ATV it is the front rack.
 local function mateSeat(player,rig,kind)
@@ -297,7 +331,11 @@ function V.spawn(player,plot,parent,kind)
  local rig=templates["Rig"..kind]:Clone()
  rig.Name=kind
  rig:SetAttribute("Owner",player.UserId)
+ born[rig]=time()
  R.build(rig,kind)
+ if kind:find("^Truck") then
+  for _,p in rig:GetDescendants() do if p:IsA("BasePart") and p.CollisionGroup=="Default" then p.CollisionGroup="WMTruck" end end
+ end
  local seat=rig.Seat
  local chassis=rig.Chassis
  for _,p in rig:GetDescendants() do
@@ -337,7 +375,7 @@ function V.spawn(player,plot,parent,kind)
   local function name() handle.ActionText=L.text(player:GetAttribute("WMLanguage"),if rig:GetAttribute("Open") then "close" else "open") end
   name()
   rig:GetAttributeChangedSignal("Open"):Connect(name)
-  handle.Triggered:Connect(function() if not seat.Occupant then V.doors(rig,not rig:GetAttribute("Open")) end end)
+  handle.Triggered:Connect(function() if not seat.Occupant then brief[rig]=nil V.doors(rig,not rig:GetAttribute("Open")) end end)
   handle.Parent=p
   p.Parent=rig
  end
@@ -373,6 +411,7 @@ function V.spawn(player,plot,parent,kind)
   -- A trailer has walls on both sides for the forklift, they open as soon as it stands.
   -- In a sharp bend a wall would swing into the cab. A forklift that still stands at the truck gets out first.
   local bed=rig:FindFirstChild("Trailer") and V.bed(rig)
+  brief[rig]=nil
   if value then V.doors(rig,bed~=nil and bed.CFrame.LookVector:Dot(chassis.CFrame.LookVector)>.71)
   elseif bed and rig:GetAttribute("Fork") then
    local from,till=bed.Position,time()+20
@@ -579,7 +618,10 @@ function V.display(s,all)
  end
  local char=s.player.Character
  for id,old in s.shown do
-  if all or not s.data.profile.batches[id] then old.model:Destroy() s.shown[id]=nil end
+  if all or not s.data.profile.batches[id] then
+   if old.rig and not all then peek(old.rig) end
+   old.model:Destroy() s.shown[id]=nil
+  end
  end
  local fork,forks={},{}
  for _,name in {"lift","lift2"} do
@@ -609,12 +651,12 @@ function V.display(s,all)
   local vehicle,pair,side=slot:match("^(%a+)(%d+)_(%d)$")
   local bed=beds[vehicle]
   local worker=slot:match("^Crew(%a+)$")
-  local anchor
+  local anchor,own
   if lifted then anchor=lift[1].holder
   elseif slot:sub(1,4)=="Hand" then anchor=char and char:FindFirstChild("HumanoidRootPart")
   elseif worker then anchor=s.crew[worker] and s.crew[worker].root
   elseif bed then
-   local own=s.rigs[vehicle] or s.trucks[vehicle] and s.trucks[vehicle].model
+   own=s.rigs[vehicle] or s.trucks[vehicle] and s.trucks[vehicle].model
    anchor=own and V.bed(own)
   elseif slot:sub(1,4)=="Rack" then anchor=s.rigs.Quad and s.rigs.Quad.Chassis end
   local rise=0
@@ -633,6 +675,8 @@ function V.display(s,all)
   local key=stage.."|"..slot.."|"..rise
   local old=s.shown[id]
   if old and old.key==key and old.anchor==anchor then continue end
+  if own and not all then peek(own) end
+  if old and old.rig and old.rig~=own then peek(old.rig) end
   if old then old.model:Destroy() s.shown[id]=nil end
   local floor,stack=floors[slot],stacks[vehicle]
   local placed=spot or floor or stack or racks[vehicle]
@@ -738,7 +782,7 @@ function V.display(s,all)
    glow.Parent=model:FindFirstChildWhichIsA("BasePart")
   end
   model.Parent=group
-  s.shown[id]={key=key,anchor=anchor,model=model}
+  s.shown[id]={key=key,anchor=anchor,model=model,rig=own}
  end
  for name,stack in stacks do
   for i,at in stack.at do

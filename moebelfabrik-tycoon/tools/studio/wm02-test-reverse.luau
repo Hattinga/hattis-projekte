@@ -35,7 +35,7 @@ for i,case in cases do
   local function bend() local l=c.CFrame:VectorToObjectSpace(bed.CFrame.LookVector) return math.deg(math.atan2(-l.X,-l.Z)) end
   local function wait(seconds,gas,steer,fn) local t=time() while time()-t<seconds do R.drive(rig,gas,steer) if fn then fn() end beat:Wait() end end
   wait(1,0,0)
-  local most,up,jerk,skid,gap,trace=0,1,0,0,0,{}
+  local most,up,jerk,skid,slide,gap,trace=0,1,0,0,0,0,{}
   local last,lastTime=bend(),time()
   for _,step in case[2] do
    wait(step[1],step[2],step[3],function()
@@ -44,6 +44,8 @@ for i,case in cases do
     most=math.max(most,math.abs(b)) up=math.min(up,c.CFrame.UpVector.Y,bed.CFrame.UpVector.Y)
     local wheel=(rig.Trailer.BedWheelL.Position+rig.Trailer.BedWheelR.Position)*.5
     skid=math.max(skid,math.abs(bed.CFrame:VectorToObjectSpace(bed:GetVelocityAtPosition(wheel)).X))
+    local rear=(rig.WheelRL.Position+rig.WheelRR.Position)*.5
+    slide=math.max(slide,math.abs(c.CFrame:VectorToObjectSpace(c:GetVelocityAtPosition(rear)).X))
     gap=math.max(gap,(rig.Constraints.Hitch.Attachment0.WorldPosition-rig.Constraints.Hitch.Attachment1.WorldPosition).Magnitude)
    end)
    table.insert(trace,("%.0f"):format(bend()))
@@ -53,7 +55,7 @@ for i,case in cases do
   local b=bend()
   local good=b>=case[3] and b<=case[4] and most<66 and up>.95 and jerk<120 and gap<.3
   if not good then bad+=1 end
-  out[i]=("%s %s: bend %s, most %.0f, fastest %.0f deg/s, trailer tyres sideways %.1f, up %.3f, hitch gap %.2f, end speed %.1f turning %.0f deg/s"):format(if good then "ok" else "FAIL",case[1],table.concat(trace," > "),most,jerk,skid,up,gap,speed,turn)
+  out[i]=("%s %s: bend %s, most %.0f, fastest %.0f deg/s, tyres sideways: trailer %.1f, tractor %.1f, up %.3f, hitch gap %.2f, end speed %.1f turning %.0f deg/s"):format(if good then "ok" else "FAIL",case[1],table.concat(trace," > "),most,jerk,skid,slide,up,gap,speed,turn)
   left-=1
  end)
 end

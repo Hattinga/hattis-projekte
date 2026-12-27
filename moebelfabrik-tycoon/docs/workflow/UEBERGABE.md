@@ -11,6 +11,7 @@ Offen:
 - Handy und Tablet sind eingeschaltet. Genre steht auf Simulation, Tycoon.
 - Den Shop zu den Testern bringen: F15 privat veröffentlichen und alle alten Server beenden. Danach macht Jonas einen Testkauf.
 - Altersfragebogen: Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe. Käufe auf Ja stellen und neu absenden, macht Jonas. [Antworten vorbereitet](../plan/F10-altersfragen.md). Meisterstücke sind kein Zufall mehr.
+- Umzug in eine Roblox-Gruppe: Jonas will alle Spiele in einer Gruppe haben und sucht den Namen. Danach Besitzerprüfung im Entwickler-Panel anpassen, Modelle, Töne und Produkte prüfen.
 - **Nur mit eigenem Ja:** öffentlich schalten, nach `main` mergen.
 
 ## Offen an den Häusern

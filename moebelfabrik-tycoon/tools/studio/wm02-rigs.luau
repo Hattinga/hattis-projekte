@@ -156,7 +156,13 @@ end
 -- Forward a trailer follows by itself. Pushed in reverse it would fold up to the stop, so the constraint "Straight" guides it
 -- to the bend it has in a steady curve of this steering angle: the way back is the same as the way there. The bend starts
 -- where the trailer is and changes with the way driven, nothing swings while the truck stands.
-local MAXFOLD,FOLDING=math.rad(45),1
+local MAXFOLD,FOLDING=math.rad(45),.6
+-- Distance from the hitch to the axle of the trailer.
+local function armOf(rig)
+ local hitch,axle=rig.Constraints:FindFirstChild("Hitch"),rig.Constraints:FindFirstChild("BedL")
+ local pin,wheel=hitch and hitch.Attachment1,axle and axle.Attachment0
+ return pin and wheel and wheel.Position.Z-pin.Position.Z
+end
 local function fold(rig,s,angle,speed,dt,back)
  local line=rig.Constraints:FindFirstChild("Straight")
  local hitch,axle=rig.Constraints:FindFirstChild("Hitch"),rig.Constraints:FindFirstChild("BedL")
@@ -207,7 +213,13 @@ function R.drive(rig,throttle,steer)
  slip=math.sign(s.slip)*math.max(0,math.abs(s.slip)-FREE)
  local over=math.clamp((math.abs(math.deg(slip))-SLIDE)/EASE,0,1)
  local full=math.rad(car.lock)
- local angle=s.steer*R.lock(rig,speed)*(if s.steer*slip<0 then 1-over else 1)
+ local back=throttle<0 and speed<2 or speed<-1
+ -- Beyond this angle the trailer has no steady curve any more and its tail is thrown sideways in reverse.
+ if back then
+  if s.arm==nil then s.arm=armOf(rig) or false end
+  if s.arm then full=math.min(full,math.atan(math.sin(MAXFOLD)*s.base/s.arm)) end
+ end
+ local angle=s.steer*math.min(full,R.lock(rig,speed))*(if s.steer*slip<0 then 1-over else 1)
  angle=math.clamp(angle+slip,-full,full)
  -- Wanted speed of the wheels, how fast it may change and the force of the front axle per mass.
  local want,change,force=0,car.coast,30
@@ -231,7 +243,7 @@ function R.drive(rig,throttle,steer)
   joint.MotorMaxAcceleration=GEAR*change/r
   joint.AngularVelocity=-want*part/r
  end
- fold(rig,s,angle,speed,dt,throttle<0 and speed<2 or speed<-1)
+ fold(rig,s,angle,speed,dt,back)
  s.frontL.MotorMaxTorque=torque s.frontR.MotorMaxTorque=torque
  s.steerL.TargetAngle=-math.deg(angle) s.steerR.TargetAngle=-math.deg(angle)
  local y=frame.UpVector.Y

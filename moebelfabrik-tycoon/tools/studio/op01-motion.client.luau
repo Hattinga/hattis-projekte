@@ -604,6 +604,23 @@ local function watchLift(st,model)
   entry.mast=mast and mast:WaitForChild("Joint",20)
  end
  if not root then return end
+ -- Wheels roll with the way driven. Only this client turns them.
+ entry.wheels={} entry.way=0
+ local function wheel(o)
+  if not o:IsA("BasePart") or not (if truck then o:GetAttribute("Art") and o.Name:find("^Truck[LR]%a+%d?_") and (o.Name:find("Front") or o.Name:find("Back")) else o.Name:find("^LiftWheel")) then return end
+  local rel=root.CFrame:ToObjectSpace(o.CFrame)
+  local joint=o:FindFirstChildOfClass("Weld")
+  if truck then
+   joint=Instance.new("Weld")
+   joint.Name="Roll" joint.Part0=root joint.Part1=o joint.C0=rel joint.Parent=o
+   for _,c in o:GetChildren() do if c:IsA("WeldConstraint") then c:Destroy() end end
+  elseif not joint or joint.Part0~=root then return end
+  -- A rim turns as fast as the tyre around it.
+  local radius=if truck then .48/M elseif o.Name:find("Front") then .26/M else .21/M
+  entry.wheels[joint]={rel,radius}
+ end
+ for _,o in model:GetDescendants() do wheel(o) end
+ model.DescendantAdded:Connect(function(o) task.defer(wheel,o) end)
  local function read()
   local text=model:GetAttribute("Path")
   if not text then return end
@@ -633,6 +650,18 @@ local function watchLift(st,model)
  model.ChildAdded:Connect(sit)
  for _,c in model:GetChildren() do task.spawn(sit,c) end
 end
+local function roll(e,cf)
+ local d=e.root.CFrame:VectorToObjectSpace(cf.Position-e.root.Position)
+ e.root.CFrame=cf
+ if d.Magnitude>20 or math.abs(d.Z)<.0005 then return end
+ e.way-=d.Z
+ for joint,w in e.wheels do
+  if not joint.Parent then e.wheels[joint]=nil continue end
+  local rel=w[1]
+  local now=CFrame.new(rel.Position)*CFrame.Angles(-e.way/w[2]%(2*math.pi),0,0)*rel.Rotation
+  joint.C0=now*joint.C1
+ end
+end
 local function driveLift(e,eye)
  local path=e.path
  if path and not e.noise then e.noise=A.new(e.root,if e.truck then "engine" else "lift",if e.truck then .22 else .16,if e.truck then 110 else 70) if e.truck then e.noise.PlaybackSpeed=.8 end end
@@ -656,8 +685,8 @@ local function driveLift(e,eye)
    for _,o in e.root:GetConnectedParts(true) do o.LocalTransparencyModifier=fade end
   end
  end
- if e.truck then e.root.CFrame=e.pivot*CFrame.new(at(2)/M,e.truck+at(5)/M,-at(3)/M)*CFrame.Angles(0,at(4),0)*CFrame.Angles(at(6),0,0) return end
- e.root.CFrame=e.pivot*CFrame.new(at(2)/M,.02/M,-at(3)/M)*CFrame.Angles(0,at(4),0)
+ if e.truck then roll(e,e.pivot*CFrame.new(at(2)/M,e.truck+at(5)/M,-at(3)/M)*CFrame.Angles(0,at(4),0)*CFrame.Angles(at(6),0,0)) return end
+ roll(e,e.pivot*CFrame.new(at(2)/M,.02/M,-at(3)/M)*CFrame.Angles(0,at(4),0))
  e.lift.C0=CFrame.new(0,at(5)/M,0)
  if e.mast then e.mast.C0=CFrame.new(0,at(5)/M*.5,0) end
 end
