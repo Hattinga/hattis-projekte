@@ -21,7 +21,7 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 
 - [x] Ausweis-Check und Anmeldung in zwei Schritten, laut Dashboard am 27.12.2026 erledigt
 - [ ] Fragebogen absenden, die [Antworten sind vorbereitet](F10-altersfragen.md)
-- [ ] Handy und Tablet in den Spieleinstellungen einschalten, laut Notiz vom 23.12. sind beide aus
+- [x] Handy und Tablet in den Spieleinstellungen eingeschaltet (27.12.)
 - [ ] Eine Runde auf einem echten Handy spielen, am besten einem schwachen Android
 - [x] Gebühr für die Freigabe an alle entfällt, weil Roblox Plus aktiv ist. Laut Dashboard fehlen dafür noch 100 sehr aktive Spieler
 - [ ] Auftrag zum Veröffentlichen geben

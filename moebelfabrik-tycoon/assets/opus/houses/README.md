@@ -21,6 +21,6 @@ Ersetzt alle 87 Wohn- und Ladengebäude der Nachbarschaft, dazu Kirche und fünf
 
 `bash run.sh -P build.py`, dann `landmarks.py`, `verify.py`, `sheet.py`, `views.py -- Fahrt1 Fahrt2 Ort Kirche Fabrik`. Ergebnis in `check.json`. `TAIL=9000 bash run.sh -P audit.py -- <Ordner>` meldet Fenster, Schilder und Gauben, die Dach oder Wand schneiden.
 
-27.12.: Behoben: Kirche, Fensterbänder der Fabriken, Oberkante der Gaubenfenster (traufe), Werkstattschild. Offen: Unterkante der Gaubenfenster liegt im Dach (traufe, cafe, doppel), Balkon vor den Fenstern (giebel), Schuppen vor der Terrassentür (Haus 83). Geänderte Meshes mit Lage in Studio: `clipping_fix.json` (F9_Church.glb, F9_Town.glb). Fabriken kommen aus `f1-fixes`, die Zellen E_06_03 und E_07_03 ohne die Häuser 30 und 82.
+27.12.: Behoben: Kirche, Fensterbänder der Fabriken, Oberkante der Gaubenfenster (traufe), Werkstattschild. Ebenfalls behoben (F10_Town.glb, F10_Dealer.glb, `clipping_fix2.json`): Gaubenfenster, Balkone, Terrassentüren der Doppelhäuser, Händlerfenster. Kleine Änderungen: beide Stände bauen, `patch.py` exportiert die Unterschiede, `node install.mjs clipping_fix2.json <Town-ID> <Dealer-ID> [go]` tauscht sie. Geänderte Meshes mit Lage in Studio: `clipping_fix.json` (F9_Church.glb, F9_Town.glb). Fabriken kommen aus `f1-fixes`, die Zellen E_06_03 und E_07_03 ohne die Häuser 30 und 82.
 
 Offen: kein Test in Studio. Wasserturm unverändert. `views/_*.png` sind veraltete Zwischenbilder und können weg.

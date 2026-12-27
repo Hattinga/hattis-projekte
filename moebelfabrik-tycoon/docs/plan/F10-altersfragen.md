@@ -21,13 +21,13 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 | Blut, Wunden | Nein | gibt es nicht |
 | Gruselige oder verstörende Inhalte | Nein | gibt es nicht |
 | Sex, Anzüglichkeit, Dating | Nein | gibt es nicht |
-| Glücksspiel, auch nur gezeigt | Nein | keine Wetten, Automaten oder Casinos. Zum Meisterstück siehe unten |
+| Glücksspiel, auch nur gezeigt | Nein | keine Wetten, Automaten oder Casinos. Meisterstücke sind kein Zufall, siehe unten |
 | Schimpfwörter | Nein | in den Spieltexten keine. Firmennamen kommen aus festen Wortlisten, die Musik hat keinen Gesang |
 | Alkohol, Tabak, Drogen | Nein | in Namen, Texten und Modellen der Stadt nichts gefunden |
 | Ekelhumor | Nein | die Toilette ist nur Einrichtung |
 | Käufe mit echtem Geld oder Robux | **Nein, mit Shop Ja** | alle Produktnummern stehen auf 0, der Shop ist unsichtbar |
 | Auszahlbare Gewinne, NFTs | Nein | gibt es nicht |
-| Zufallsgegenstände gegen Robux | **Nein, mit Shop erst klären** | siehe unten |
+| Zufallsgegenstände gegen Robux | Nein | siehe unten |
 | Bezahlte Gegenstände tauschen | Nein | Spieler können nichts tauschen |
 | Spieler können miteinander reden oder Inhalte teilen | **Ja** | Textchat von Roblox, Sprachchat ist eingeschaltet |
 | Blockieren, Melden, Chat-Moderation | **Ja** (alle drei) | hat Roblox eingebaut |
@@ -42,13 +42,9 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 | Eigene Aufnahmen im Spiel teilen | Nein | keine solche Funktion |
 | Endloser Feed mit Videos oder Tönen, die von selbst starten | Nein | es gibt keinen Feed, nur Hintergrundmusik |
 
-## Vor dem Robux-Shop klären: Meisterstücke
+## Meisterstücke: kein Zufall mehr
 
-Etwa jedes zwanzigste verpackte Möbel wird zufällig ein Meisterstück und bringt 50 % mehr. Heute ist das harmlos, weil niemand Robux ausgeben kann.
-
-Mit den geplanten **Geldpaketen** könnte es zählen: Roblox behandelt auch Zufall als bezahlt, für den man gekauftes Spielgeld ausgibt, zum Beispiel für Material. Dann müssten die Chancen vor dem Kauf dastehen, und in manchen Ländern wäre es gesperrt. Ob unser Fall darunter fällt, sagt die Regel nicht eindeutig. [Regel](https://create.roblox.com/docs/production/monetization/paid-random-items.md)
-
-**Vorschlag:** Vor dem Shop den Zufall abschaffen, also sichtbar jedes 20. Möbel zum Meisterstück machen. Dann bleibt die Antwort sicher „Nein“.
+Seit Version 491 wird genau jeder 20. gepackte Karton ein Meisterstück, der Stand ist im Spiel sichtbar. Die Antwort bleibt damit auch mit Geldpaketen „Nein“. [Beleg](../evidence/F14.md), [Regel](https://create.roblox.com/docs/production/monetization/paid-random-items.md)
 
 ## Vor dem Absenden von Jonas bestätigen
 
