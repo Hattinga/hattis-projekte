@@ -1,6 +1,6 @@
 # Projektstatus · 27.12.2026
 
-**Hier weitermachen:** [Übergabe](UEBERGABE.md). Version 491 ist privat veröffentlicht, Bilder, Texte und Trailer sind bei Roblox. F15 ist gespeichert, aber noch nicht veröffentlicht.
+**Hier weitermachen:** [Übergabe](UEBERGABE.md). Version 511 (F15) ist privat veröffentlicht, Bilder, Texte und Trailer sind bei Roblox.
 
 **WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
 
@@ -40,7 +40,7 @@
 
 **[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
 
-**[F15](../evidence/F15.md) eingebaut** (Version 511, nicht veröffentlicht). Robux-Shop an, Maschinen arbeiten sichtbar, Stapler fährt Bögen, vier Regale je Halle, Prozent statt Kaufanweisung, Schalter für Musik und Pfeile. Offen: echter Kauf, echtes Handy.
+**[F15](../evidence/F15.md) eingebaut** (Version 511, privat veröffentlicht). Robux-Shop an, Maschinen arbeiten sichtbar, Stapler fährt Bögen, vier Regale je Halle, Prozent statt Kaufanweisung, Schalter für Musik und Pfeile. Offen: echter Kauf, echtes Handy.
 
 **[F14](../evidence/F14.md) eingebaut** (Version 491, privat veröffentlicht). Jeder 20. Karton ist ein Meisterstück, ohne Zufall. Balkone, Terrassentüren, Gauben und Händlerfenster repariert. Offen: echtes Handy.
 

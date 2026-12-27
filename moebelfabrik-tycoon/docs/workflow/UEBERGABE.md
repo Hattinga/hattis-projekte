@@ -1,17 +1,17 @@
 # Übergabe · Stand 27.12.2026 abends
 
-**Sauber:** Place mit [F15](../evidence/F15.md) gespeichert, Testattribute entfernt, 91 Skripte im Place und im Repo gleich. F15 ist noch nicht veröffentlicht. Version 491 ist privat veröffentlicht, [Beleg](../evidence/F14.md), die alten Server sind beendet. Bilder, Texte und Trailer sind bei Roblox, [Beleg](../evidence/F13.md#hochgeladen).
+**Sauber:** Version 511 mit [F15](../evidence/F15.md) ist privat veröffentlicht, die alten Server sind beendet. Version 512 ist gespeichert und löst nur die Paket-Verknüpfungen. Testattribute entfernt, 91 Skripte im Place und im Repo gleich. Bilder, Texte und Trailer sind bei Roblox, [Beleg](../evidence/F13.md#hochgeladen).
 
 ## Release auf Roblox
 
 Offen:
 
 - Trailer: Roblox prüft ihn noch. Nachsehen unter Creator Dashboard, Place, Videos. Es gibt drei Uploads im Monat, einer ist verbraucht.
-- Spielstart auf einem echten Server mit Version 491 testen, auch auf einem echten Handy.
+- Spielstart auf einem echten Server mit Version 511 testen, auch auf einem echten Handy.
 - Handy und Tablet sind eingeschaltet. Genre steht auf Simulation, Tycoon.
-- Den Shop zu den Testern bringen: F15 privat veröffentlichen und alle alten Server beenden. Danach macht Jonas einen Testkauf.
+- Testkauf im Shop, macht Jonas.
 - Altersfragebogen: Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe. Käufe auf Ja stellen und neu absenden, macht Jonas. [Antworten vorbereitet](../plan/F10-altersfragen.md). Meisterstücke sind kein Zufall mehr.
-- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Erst F15 veröffentlichen, dann das Spiel übertragen.
+- Umzug in die Roblox-Gruppe Axoyard Studios: Logo, Text und Ablauf liegen [bereit](../../assets/marketing/axoyard/README.md). Die [Gruppe](https://www.roblox.com/communities/290017909/Axoyard-Studios) steht. Als Nächstes das Spiel übertragen.
 - **Nur mit eigenem Ja:** öffentlich schalten, nach `main` mergen.
 
 ## Offen an den Häusern

@@ -42,10 +42,10 @@ Erledigt am 27.12.2026, 100 Robux. So ging es:
 Vorher, am besten bevor das Spiel öffentlich ist:
 
 1. E-Mail bei Roblox bestätigt.
-2. Die Version mit der neuen Besitzerprüfung ist veröffentlicht, sonst fehlt danach das Entwickler-Panel.
-3. Im Creator Dashboard beim Spiel die Übertragung an die Gruppe starten und für die Gruppe annehmen. Die Anfrage gilt 7 Tage.
+2. Erledigt: Die Version mit der neuen Besitzerprüfung ist veröffentlicht (511). Paket-Verknüpfungen sind gelöst (512). Bezahlte Zusatzdienste laufen keine.
+3. Im [Creator Dashboard unter Game details](https://create.roblox.com/dashboard/creations/experiences/10776116608/game-details) auf „Transfer Experience“, die Übertragung an die Gruppe starten und für die Gruppe annehmen. Die Anfrage gilt 7 Tage.
 
-Die Übertragung schließt alle Server und nimmt das Spiel offline, danach neu freigeben. Place und Universe behalten ihre Nummern. Das nächste Mal geht erst nach 30 Tagen. Ob man es zurücknehmen kann, schreibt Roblox nicht. Quelle: [Game ownership transfer](https://create.roblox.com/docs/projects/game-ownership-transfer).
+Die Übertragung schließt alle Server und nimmt das Spiel offline, danach neu freigeben. Place und Universe behalten ihre Nummern. Alle Rechte am Spiel werden gelöscht, Vorabtester vermutlich auch und müssen dann neu eingeladen werden. Studio trennt die Verbindung. Das nächste Mal geht erst nach 30 Tagen. Ob man es zurücknehmen kann, schreibt Roblox nicht. Quelle: [Game ownership transfer](https://create.roblox.com/docs/projects/game-ownership-transfer).
 
 Danach prüfen, dazu schreibt Roblox nichts:
 
