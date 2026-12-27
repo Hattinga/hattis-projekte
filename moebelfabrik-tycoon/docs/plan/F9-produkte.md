@@ -1,14 +1,14 @@
-# F9 · Produkte zum Anlegen
+# F9 · Produkte in Roblox
 
-Stand 27.12.2026. **Noch nichts angelegt.** Das passiert erst nach dem Ja von Jonas zu dieser Liste. Preise aus dem [Konzept](F9-robux-shop.md), Startwerte zum Testen.
+Stand 27.12.2026. **Alle fünf sind angelegt und im Spiel eingetragen**, auf Auftrag von Jonas („den schop endlich rein machen“). Preise aus dem [Konzept](F9-robux-shop.md), Startwerte zum Testen. Konten mit Roblox Plus sehen rund 20 % weniger.
 
 | Icon | Name in Roblox | Art | Robux | Schlüssel im Code | Nummer |
 |---|---|---|---|---|---|
-| <img src="../../assets/marketing/produkte/double.png" width="64"> | Double Sales | Game Pass | 299 | `Double` | offen |
-| <img src="../../assets/marketing/produkte/order.png" width="64"> | Big Order (15 min) | Produkt | 29 | `BigOrder` | offen |
-| <img src="../../assets/marketing/produkte/small.png" width="64"> | Small Money Pack | Produkt | 25 | `MoneySmall` | offen |
-| <img src="../../assets/marketing/produkte/medium.png" width="64"> | Medium Money Pack | Produkt | 75 | `MoneyMedium` | offen |
-| <img src="../../assets/marketing/produkte/large.png" width="64"> | Large Money Pack | Produkt | 179 | `MoneyLarge` | offen |
+| <img src="../../assets/marketing/produkte/double.png" width="64"> | Double Sales | Game Pass | 299 | `Double` | 2133953455 |
+| <img src="../../assets/marketing/produkte/order.png" width="64"> | Big Order (15 min) | Produkt | 29 | `BigOrder` | 3753535559 |
+| <img src="../../assets/marketing/produkte/small.png" width="64"> | Small Money Pack | Produkt | 25 | `MoneySmall` | 3753535848 |
+| <img src="../../assets/marketing/produkte/medium.png" width="64"> | Medium Money Pack | Produkt | 75 | `MoneyMedium` | 3753535851 |
+| <img src="../../assets/marketing/produkte/large.png" width="64"> | Large Money Pack | Produkt | 179 | `MoneyLarge` | 3753536050 |
 
 ## Texte
 
@@ -26,15 +26,14 @@ Im Spiel stehen eigene Texte in allen sieben Sprachen, der Preis kommt live von 
 
 **Pass und Großauftrag zusammen** bringen das Dreifache.
 
-## Einstellungen beim Anlegen
+## Einstellungen
 
 - **Außerhalb des Spiels verkaufen („Listed“): vorerst aus.** Dort sieht man weder den Geldbetrag noch die Warnung vor dem Neustart. Nach einem echten Testkauf neu entscheiden.
-- **Regionale Preise:** Bei Pässen sind sie von Haus aus an und dürfen so bleiben.
+- **Managed Pricing:** bei den vier Produkten aus. Dafür müsste Jonas eigene Bedingungen von Roblox annehmen.
 - **Icons:** 512 × 512, das Wichtige liegt im Kreis.
 
-## Ablauf nach dem Ja
+## Noch zu tun
 
-1. Die fünf Produkte im Creator Dashboard anlegen, Icons hochladen.
-2. Nummern in `tools/studio/wm02-premium.luau` eintragen. Ab dann ist der Shop-Knopf sichtbar.
-3. Für die Tester veröffentlichen und alle alten Server beenden.
-4. Jonas macht einen echten Testkauf, am besten das kleine Geldpaket. Prüfen, dass das Geld genau einmal kommt und nach dem Neubeitritt noch da ist.
+1. Altersfragebogen: Käufe auf **Ja** stellen und neu absenden (Jonas).
+2. Für die Tester veröffentlichen und alle alten Server beenden.
+3. Jonas macht einen echten Testkauf, am besten das kleine Geldpaket. Prüfen, dass das Geld genau einmal kommt und nach dem Neubeitritt noch da ist.

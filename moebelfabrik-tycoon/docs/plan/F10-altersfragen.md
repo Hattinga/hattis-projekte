@@ -8,7 +8,7 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 
 - App-Typ **Game**, alles zu Gewalt, Angst, Sex, Glücksspiel, Sprache, Drogen und Ekelhumor **Nein**.
 - **Ja** nur bei Chat und Kontakt zwischen Spielern, Blockieren, Melden, Chat-Moderation.
-- Käufe heute **Nein**. Sobald der Robux-Shop an ist: **Ja**, und den Fragebogen neu absenden.
+- Käufe **Ja**. Die Robux-Produkte sind seit dem 27.12.2026 angelegt. Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe: vor dem Veröffentlichen des Shops prüfen und neu absenden.
 - Zu erwarten ist die niedrigste Roblox-Stufe „Minimal“. Das ist eine Einschätzung, Roblox entscheidet.
 
 ## Antworten
@@ -25,7 +25,7 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 | Schimpfwörter | Nein | in den Spieltexten keine. Firmennamen kommen aus festen Wortlisten, die Musik hat keinen Gesang |
 | Alkohol, Tabak, Drogen | Nein | in Namen, Texten und Modellen der Stadt nichts gefunden |
 | Ekelhumor | Nein | die Toilette ist nur Einrichtung |
-| Käufe mit echtem Geld oder Robux | **Nein, mit Shop Ja** | alle Produktnummern stehen auf 0, der Shop ist unsichtbar |
+| Käufe mit echtem Geld oder Robux | **Ja** | Game Pass und vier Produkte, siehe [F9](F9-produkte.md) |
 | Auszahlbare Gewinne, NFTs | Nein | gibt es nicht |
 | Zufallsgegenstände gegen Robux | Nein | siehe unten |
 | Bezahlte Gegenstände tauschen | Nein | Spieler können nichts tauschen |
