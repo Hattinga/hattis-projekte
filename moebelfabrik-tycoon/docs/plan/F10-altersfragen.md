@@ -1,6 +1,8 @@
 # F10 · Antworten für den Altersfragebogen
 
-Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus der [Anleitung von Roblox](https://create.roblox.com/docs/production/promotion/content-ratings.md), im Fragebogen selbst ist nur die erste Seite angesehen. Der Wortlaut kann dort etwas anders sein.
+Stand 27.12.2026, Version 511. **Abgesendet am 27.12.2026** im Auftrag von Jonas, mit den Antworten unten. Fragen aus der [Anleitung von Roblox](https://create.roblox.com/docs/production/promotion/content-ratings.md).
+
+**Ergebnis laut Vorschau:** Roblox-Stufe „Minimal“, PEGI 3, USK ohne Altersgrenze, ESRB Everyone, überall mit Hinweis auf Käufe. Ausnahmen: Brasilien 14 Jahre (vorher alle Altersstufen), Indonesien 13+. Keine regionalen Sperren. Die neuen Einstufungen waren direkt nach dem Absenden noch „Pending“.
 
 **Wo:** [Creator Dashboard, Content ratings](https://create.roblox.com/dashboard/creations/experiences/10776116608/content-rating) → „Start questionnaire“. Antworten lassen sich später ändern. Es zählt nur, was wir gebaut haben, nicht Avatare oder Chat der Spieler.
 
@@ -8,8 +10,8 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 
 - App-Typ **Game**, alles zu Gewalt, Angst, Sex, Glücksspiel, Sprache, Drogen und Ekelhumor **Nein**.
 - **Ja** nur bei Chat und Kontakt zwischen Spielern, Blockieren, Melden, Chat-Moderation.
-- Käufe **Ja**. Die Robux-Produkte sind seit dem 27.12.2026 angelegt. Roblox zeigt schon eine Einstufung, aber ohne Hinweis auf Käufe: vor dem Veröffentlichen des Shops prüfen und neu absenden.
-- Zu erwarten ist die niedrigste Roblox-Stufe „Minimal“. Das ist eine Einschätzung, Roblox entscheidet.
+- Käufe **Ja**. Gewählt ist nur „Purchases of digital goods“, ohne Zufall und ohne Handel zwischen Spielern.
+- Die Roblox-Stufe bleibt laut Vorschau „Minimal“.
 
 ## Antworten
 
@@ -46,9 +48,9 @@ Stand 27.12.2026, Version 487. Vorbereitet, **nichts abgesendet**. Fragen aus de
 
 Seit Version 491 wird genau jeder 20. gepackte Karton ein Meisterstück, der Stand ist im Spiel sichtbar. Die Antwort bleibt damit auch mit Geldpaketen „Nein“. [Beleg](../evidence/F14.md), [Regel](https://create.roblox.com/docs/production/monetization/paid-random-items.md)
 
-## Vor dem Absenden von Jonas bestätigen
+## Nach dem Absenden
 
-- [ ] Der Sprachchat soll an bleiben. An der Antwort oben ändert das nichts, der Textchat reicht für „Ja“.
-- [ ] Selbst absenden, denn die Angaben gelten als deine eigenen. Falsche Angaben können zu einer Sperre führen.
+- [ ] Der Sprachchat ist an. An den Antworten ändert das nichts, der Textchat reicht für „Ja“.
+- [ ] Prüfen, dass die Einstufungen zugeteilt sind und Käufe zeigen.
 
 Nach jeder Änderung, die eine Antwort betrifft, den Fragebogen neu absenden.

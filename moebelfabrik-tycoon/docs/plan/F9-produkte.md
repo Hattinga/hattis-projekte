@@ -34,6 +34,6 @@ Im Spiel stehen eigene Texte in allen sieben Sprachen, der Preis kommt live von 
 
 ## Noch zu tun
 
-1. Altersfragebogen: Käufe auf **Ja** stellen und neu absenden (Jonas).
+1. Erledigt: Altersfragebogen mit Käufen auf **Ja** abgesendet (27.12.2026).
 2. Für die Tester veröffentlichen und alle alten Server beenden.
 3. Jonas macht einen echten Testkauf, am besten das kleine Geldpaket. Prüfen, dass das Geld genau einmal kommt und nach dem Neubeitritt noch da ist.
