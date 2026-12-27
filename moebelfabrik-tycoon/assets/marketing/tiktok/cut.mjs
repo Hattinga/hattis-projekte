@@ -49,7 +49,8 @@ async function schneide(name,v){
  const stumm=path.join(W,name+'-v.mp4');fs.writeFileSync(path.join(W,name+'-f.txt'),bildf);
  await los(['-y',...teile.flatMap(f=>['-i',f]),'-/filter_complex',name+'-f.txt','-map','[v]','-frames:v',String(N),'-c:v','libx264','-preset','medium','-crf','18','-maxrate','25M','-bufsize','50M','-r',String(FPS),'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',stumm]);
  const fassung=async(aus,spuren,filter)=>{
-  const g=filter.join(';')+`;${spuren.join('')}amix=inputs=${spuren.length}:normalize=0:duration=longest,apad,atrim=0:${sek}`,raw=path.join(W,aus+'.wav');
+  // Stille ab 0 als erste Spur, sonst beginnt die Mischung erst mit der ersten Spur und verschluckt alles davor.
+  const g=filter.join(';')+`;anullsrc=r=48000:cl=stereo:d=${sek}[null];[null]${spuren.join('')}amix=inputs=${spuren.length+1}:normalize=0:duration=longest,apad,atrim=0:${sek}`,raw=path.join(W,aus+'.wav');
   // Eingaben beginnen im Bildteil bei teile.length, hier bei 0.
   const g0=g.replace(/\[(\d+):a\]/g,(_,n)=>`[${n-teile.length}:a]`);fs.writeFileSync(path.join(W,aus+'-a.txt'),g0+'[a]');
   await los(['-y',...ein,'-/filter_complex',aus+'-a.txt','-map','[a]',raw]);
