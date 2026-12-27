@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Kalam:wght@700&family=Oswald:wght@700&family=Bangers&family=Titillium+Web:wght@600;700&display=block">
+<script src=icons.js></script>
+<style>*{box-sizing:border-box;margin:0}body{background:#11151c;width:1660px;padding:20px;font-family:Montserrat;font-weight:700;color:#fff}
+h1{font-size:34px;font-weight:900}.sub{font-size:17px;color:#b9c4d4;margin:4px 0 8px}h2{font-size:22px;margin:18px 0 3px}.d{font-size:16px;color:#b9c4d4;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:800px 800px;gap:20px}.fr{position:relative;width:800px;height:360px;overflow:hidden;border-radius:14px;line-height:1.1}
+.a{position:absolute}.f{display:flex;align-items:center}.c{justify-content:center}.g{flex:1}.i{display:inline-block;flex:none}
+.st{-webkit-text-stroke:var(--s,8px) #141018;paint-order:stroke fill}
+.slip{font-family:Kalam;color:#3a2a1a;background:#fff3c4;border-radius:2px;box-shadow:3px 5px 0 #0005}</style><body><script>
+const I=(n,s,x='')=>{const c=C[n],k=s/c[3];return `<span class=i style="width:${s}px;height:${s}px;background:url(../../../assets/opus/icons/OP_Icons${c[0]}.png) -${c[1]*k}px -${c[2]*k}px/${1024*k}px;${x}"></span>`}
+const at=(x,y,h,s='')=>`<div class=a style="left:${x}px;top:${y}px;${s}">${h}</div>`
+const fr=(h,bg)=>`<div class=fr style="background:${bg}">${h}</div>`
+const tip='Liefere ohne harten Stoß, dann gibt es einen Bonus.',msg=p=>p<50?'Karte wird geladen':'Modelle und Töne werden geladen'
+const pic=(n,x='center',z='cover')=>`url(${n}) ${x}/${z}`
+const T=[
+['1 · Fließband','Der Balken ist ein Fließband. Links geht Holz rein, rechts kommt der fertige Hocker raus. Jede Maschine ist ein Ladeschritt.',p=>{
+ const st=['Wood','Boards','Sanded','Stool','StoolPaint','Carton'],n=st.length
+ return fr(at(0,34,`<div style="width:800px;text-align:center;font-size:36px;font-weight:900;letter-spacing:-.5px">FURNITURE FACTORY <span style="color:#ffbf50">TYCOON</span></div>`)
+ +at(0,96,'','width:800px;height:4px;background:#2b4c78')
+ +['AutoSaw','AutoSand','AutoAssemble','AutoPaint','AutoPack'].map((m,i)=>at(88+i*134,104,I(m,112,(i+1)*18>p?'filter:grayscale(1) brightness(.55)':''))).join('')
+ +at(40,262,'','width:720px;height:22px;border-radius:11px;background:#0a1626;border:3px solid #35557c')
+ +at(43,265,'',`width:${714*p/100}px;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#ffbf50 0 22px,#f29a1f 22px 44px)`)
+ +st.map((s,i)=>{const x=40+i*132;return x<40+720*p/100?at(x-4,206,I(s,60)):''}).join('')
+ +at(40,300,`<div class=f style="width:720px;font-size:16px">${msg(p)}<span class=g></span><span style="color:#ffbf50;font-size:22px">${p} %</span></div><div style="font-size:14px;color:#a9bdd6;margin-top:5px">${tip}</div>`),'linear-gradient(#1b3a63,#0e2038)')}],
+['2 · Auftragszettel','Holzschild und Pinnwand. Jeder Ladeschritt ist ein Zettel und bekommt einen Stempel. Passt zum UI-Konzept „Werkstatt“.',p=>{
+ const s=[['Karte','Trophy',25],['Dein Hof','Hall2',50],['Möbel','StoolPaint',88],['Icons und Töne','Quad',100]]
+ return fr(at(0,0,'','width:800px;height:360px;border:14px solid #6f4320')
+ +at(262,0,'','width:4px;height:36px;background:#e8d9b0')+at(534,0,'','width:4px;height:36px;background:#e8d9b0')
+ +at(180,30,`<div style="width:440px;height:74px;border:4px solid #5f3818;border-radius:8px;background:linear-gradient(#b97a42,#96602e);display:flex;align-items:center;justify-content:center;gap:10px;font:700 28px Oswald;color:#fff0cf;letter-spacing:1px">FURNITURE FACTORY <span style="color:#ffd27a">TYCOON</span></div>`)
+ +s.map((z,i)=>at(56+i*176,128,`<div class=slip style="width:160px;height:138px;padding:14px 10px;transform:rotate(${[-2,1.5,-1,2][i]}deg);text-align:center;font-size:18px"><span class=a style="left:73px;top:-7px;width:15px;height:15px;border-radius:50%;background:#e23b2e;border:2px solid #8f1c13"></span>${i==0?I('Globe',62,'filter:brightness(0) opacity(.75)'):I(z[1],62)}<div style="margin-top:4px">${z[0]}</div>${p>=z[2]?'<div class=a style="left:36px;top:34px;border:4px solid #1b8145;color:#1b8145;font:700 24px Oswald;padding:2px 10px;transform:rotate(-12deg);background:#fff3c4cc">FERTIG</div>':p>(s[i-1]?.[2]??0)?`<div style="height:12px;border:2px solid #3a2a1a;border-radius:3px;margin-top:4px"><div style="height:8px;width:${100*(p-(s[i-1]?.[2]??0))/(z[2]-(s[i-1]?.[2]??0))}%;background:#e8772e"></div></div>`:''}</div>`)).join('')
+ +at(56,292,`<div class=f style="width:688px;font:700 19px Oswald;color:#3a200c">${p} %<span class=g></span><span style="font:700 17px Kalam">${tip}</span></div>`),'linear-gradient(#d9a970,#c48f56)')}],
+['3 · Kino','Große Bilder aus dem Spiel, sie wechseln beim Laden. Nur eine dünne Linie zeigt den Fortschritt.',p=>
+ fr(at(0,0,'','width:800px;height:360px;background:linear-gradient(#0000 35%,#050b14e6)')
+ +at(48,228,`<div style="font-size:42px;font-weight:900;letter-spacing:-1px">Furniture Factory Tycoon</div><div style="font-size:16px;margin-top:8px;color:#e6edf7">${p<50?'Bau deine Fabrik bis zum Riesengelände aus.':'Verkaufe deine Möbel im eigenen Markt.'}</div>`)
+ +at(48,318,'','width:704px;height:6px;border-radius:3px;background:#ffffff40')+at(48,318,'',`width:${7.04*p}px;height:6px;border-radius:3px;background:#ffbf50`)
+ +at(692,290,`<div style="width:60px;text-align:right;font-size:18px">${p} %</div>`),pic(p<50?'../bilder/hof.jpg':'../bilder/markt.jpg','50% 45%'))],
+['4 · Lieferfahrt','Der Balken ist eine Straße. Das Quad fährt vom Baumarkt zum Möbelhändler. Bunt und laut, passt zum UI-Konzept „Cartoon“.',p=>
+ fr(Array.from({length:9},(_,i)=>at(i*96-10,150-[40,80,20,96,60,110,36,74,50][i],'',`width:80px;height:200px;background:${i%2?'#7cc3f5':'#68b4ee'};border-radius:8px 8px 0 0`)).join('')
+ +at(-40,196,'','width:480px;height:160px;border-radius:50%;background:#6cc24a')+at(360,186,'','width:520px;height:180px;border-radius:50%;background:#58ad3b')
+ +at(0,22,`<div style="width:800px;text-align:center;font:400 56px Bangers;letter-spacing:2px"><span class=st style="--s:10px">FURNITURE FACTORY</span><br><span class=st style="--s:10px;color:#ffd21f;font-size:48px">TYCOON</span></div>`)
+ +at(0,236,'','width:800px;height:72px;background:#3b4254;border-top:6px solid #e9e4d8;border-bottom:6px solid #e9e4d8')
+ +Array.from({length:14},(_,i)=>at(10+i*58,268,'',`width:34px;height:7px;border-radius:3px;background:${i*58<p*7?'#ffd21f':'#ffffff70'}`)).join('')
+ +at(12,176,`<div style="width:70px;height:64px;border:5px solid #141018;border-radius:12px;background:#ff8a2a" class="f c">${I('Market',44)}</div>`)+at(718,176,`<div style="width:70px;height:64px;border:5px solid #141018;border-radius:12px;background:#2b8cff" class="f c">${I('Dealer',44)}</div>`)
+ +at(60+p*5.6,172,I('Carton',44,'margin-left:8px;margin-bottom:-43px;position:relative;z-index:2')+`<br>`+I('Quad',104,'transform:scaleX(-1);margin-top:-8px'))
+ +at(0,318,`<div style="width:800px;text-align:center;font:400 24px Bangers;letter-spacing:1px"><span class=st style="--s:6px">${p} % · ${msg(p)}</span></div>`),'linear-gradient(#3aa6f5,#bfe6ff 70%)')],
+['5 · Bauplan','Auf blauem Papier baut sich deine Halle auf: Boden, Pfosten, Wände, Dach, Tor. Gestrichelt ist, was noch lädt.',p=>{
+ const parts=[[15,150,262,500,14,'#cfd8e3'],[30,160,150,14,112,'#142b47'],[30,390,150,14,112,'#142b47'],[30,626,150,14,112,'#142b47'],[50,174,190,216,72,'#f4f6fa'],[50,404,190,92,72,'#f4f6fa'],[50,590,190,36,72,'#f4f6fa'],[50,174,166,452,24,'#2b66e0'],[72,140,122,520,30,'#24466f'],[88,496,190,94,72,'#ffbf50'],[95,330,72,140,48,'#2b66e0']]
+ return fr(at(0,0,'','width:800px;height:360px;background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 20px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 20px)')
+ +at(36,22,`<div style="font:700 27px Titillium Web;letter-spacing:1px">FURNITURE FACTORY TYCOON</div><div style="font:600 15px Titillium Web;color:#a8cbff">Plan Nr. 1 · Deine Fabrik</div>`)
+ +parts.map(q=>at(q[1],q[2],q[0]==95&&p>=95?'':'',`width:${q[3]}px;height:${q[4]}px;border-radius:2px;`+(p>=q[0]?`background:${q[5]};border:2px solid #ffffffc0`:'border:2px dashed #a8cbff'))).join('')
+ +(p>=50?[190,250,310].map(x=>at(x,204,'','width:46px;height:38px;background:#8fd0ff;border:3px solid #142b47')).join('')+at(420,204,'','width:56px;height:38px;background:#8fd0ff;border:3px solid #142b47'):'')
+ +at(130,290,'<div class=f style="width:540px;font:600 14px Titillium Web;color:#a8cbff">|<span class=g style="height:2px;background:#a8cbff"></span>&nbsp;Halle 1&nbsp;<span class=g style="height:2px;background:#a8cbff"></span>|</div>')
+ +at(690,20,`<div style="width:80px;height:80px;border:3px solid #a8cbff;border-radius:50%;font:700 26px Titillium Web" class="f c">${p} %</div>`)
+ +at(36,322,`<div style="font:600 16px Titillium Web">${msg(p)} · ${tip}</div>`),'#1d4f9e')}]]
+document.body.innerHTML='<h1>Fünf Ladebildschirme</h1><div class=sub>Links zu Beginn, rechts kurz vor Schluss</div>'+T.map(([t,d,f])=>`<h2>${t}</h2><div class=d>${d}</div><div class=grid>${f(42)}${f(90)}</div>`).join('')
+</script>

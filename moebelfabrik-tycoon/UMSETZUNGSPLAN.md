@@ -42,8 +42,10 @@
 | [F6](docs/evidence/F6.md) | Alle | Prüfung des ganzen Spiels, Wegweiser, Pfeile und Gehwege | Tests mit einem Spieler bestanden, mehrere Spieler und echtes Handy offen |
 | [F7](docs/evidence/F7.md) | Alle | Neue Fahrzeuge, Baumarkt, Lenkung, Sprache | Im Spiel geprüft, echtes Handy offen |
 | [F8](docs/evidence/F8.md) | Karte und Code | [Neuer Hof](docs/plan/F8-hof.md) als Firmengelände mit Straßen | Alle Hauptwege gefahren, echtes Handy offen |
-| [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), Produkte in Roblox fehlen |
+| [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produktliste](docs/plan/F9-produkte.md) wartet auf das Ja von Jonas |
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
+| [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Fünf Konzepte, dazu fünf Ladebildschirme, Jonas wählt |
+| [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Plan und Entwürfe, Jonas entscheidet |
 
 ## So wird eine Phase ausführbar
 
