@@ -56,23 +56,38 @@ task.spawn(function()
  fetch(list)
  interface=true
 end)
+-- Second value: whether something of the map itself is among it. Factories, figures and the goods in front of the camera change
+-- all the time.
 local function fresh()
- local list={}
+ local list,fixed={},false
+ local moving={}
+ local world=workspace:FindFirstChild("WerkstueckWM02")
+ for _,plot in if world then world:GetChildren() else {} do table.insert(moving,plot:FindFirstChild("Business")) end
+ for _,p in game:GetService("Players"):GetPlayers() do table.insert(moving,p.Character) end
+ table.insert(moving,workspace.CurrentCamera)
+ local function moves(o)
+  for _,m in moving do if o:IsDescendantOf(m) then return true end end
+  return false
+ end
  for _,o in workspace:GetDescendants() do
   local key=if o:IsA("MeshPart") then o.MeshId..o.TextureID elseif o:IsA("Decal") then o.Texture elseif o:IsA("SurfaceAppearance") and o.Parent:IsA("MeshPart") then "Surface"..o.Parent.MeshId else ""
-  if key~="" and not fetched[key] then fetched[key]=true table.insert(list,o) end
+  if key~="" and not fetched[key] then
+   fetched[key]=true
+   table.insert(list,o)
+   fixed=fixed or not moves(o)
+  end
  end
- return list
+ return list,fixed
 end
 local function fetchMap(root)
  pcall(player.RequestStreamAroundAsync,player,root.Position,20)
  local ok,why=pcall(function()
   local quiet=0
-  while quiet<3 do
-   local list=fresh()
+  while quiet<8 do -- more than two seconds without anything new, streaming has short gaps
+   local list,fixed=fresh()
    if #list>0 then fetch(list) end
-   -- A running factory shows a new piece now and then, that is no reason to wait.
-   if #list>15 then quiet=0 else quiet+=1 task.wait(.3) end
+   -- A running factory shows a new piece now and then, that is no reason to wait. Every new piece of the map is one.
+   if fixed or #list>15 then quiet=0 else quiet+=1 task.wait(.3) end
   end
  end)
  if not ok then warn("WM loading",why) end
