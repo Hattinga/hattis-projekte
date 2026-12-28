@@ -17,6 +17,39 @@ Jonas: „zuerst ab 16 und dann sobald die requrements für alle“. Also zuerst
 
 Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spieler hält und nicht gesperrt wird. [Quelle](https://create.roblox.com/docs/en-us/production/publishing/publish-experiences-and-places.md)
 
+## Ab 16 öffnen: Stand und Ablauf
+
+Im Dashboard nachgesehen am 28.12.2026. Es wurde nichts umgestellt, das Spiel ist weiter privat.
+
+| | Stand |
+|---|---|
+| Ausweis, 2FA, Fragebogen, Spielseite | laut Dashboard fertig |
+| Altersstufe | „Minimal“, die Spielseite zeigt „Ab 16 Jahren“ |
+| Veröffentlichte Version | 511 vom 27.12.2026, 16:03 Uhr |
+| Gespeicherte Version | 524, sauber und mit dem Repo gleich. Spielskripte wie in 511 |
+| Trailer | noch in Prüfung. Roblox meldet längere Wartezeiten, das hält den Start nicht auf |
+| Für alle | fehlt nur noch: 100 sehr aktive Spieler, Stand 0 |
+
+**1. Vorher am Handy (Jonas, etwa 15 Minuten).** Roblox-App öffnen, mit dem eigenen Konto „Furniture Factory Tycoon“ starten. Das prüft auch gleich einen echten Server.
+
+- [ ] Spiel lädt in erträglicher Zeit, kein schwarzer Bildschirm
+- [ ] Texte und Knöpfe sind lesbar, nichts verdeckt sich
+- [ ] Laufen, Sägen und Aufladen klappen mit dem Daumen
+- [ ] Quad fahren: lenkt gut, ruckelt nicht stark
+- [ ] Beim Möbelhandel verkaufen, das Geld kommt an
+- [ ] Musik und Geräusche sind nicht zu laut
+- [ ] Spiel schließen, neu starten: Geld und Käufe sind noch da
+
+**2. Öffnen (nur auf Auftrag von Jonas).** [Manage audience](https://create.roblox.com/dashboard/creations/experiences/10776116608/manage-audience) → „Release publicly on Roblox“ → „Continue“. Was danach kommt, ist nicht angesehen. Zeigt der Ablauf etwas anderes als ein Publikum ab 16 oder verlangt er Geld, abbrechen.
+
+**3. Direkt danach.**
+
+- [ ] Mit einem zweiten Konto ab 16 beitreten, das kein Tester ist
+- [ ] Spielseite: Bilder, Text und Altersangabe ansehen
+- [ ] Fehler im Creator Dashboard nach einer Stunde und am nächsten Tag ansehen
+
+**Wenn etwas schiefgeht:** Auf derselben Seite über „Manage access“ wieder auf privat stellen. Wie das nach dem Öffnen genau aussieht, beschreibt Roblox nicht.
+
 ## Das kann nur Jonas
 
 - [x] Ausweis-Check und Anmeldung in zwei Schritten, laut Dashboard am 27.12.2026 erledigt

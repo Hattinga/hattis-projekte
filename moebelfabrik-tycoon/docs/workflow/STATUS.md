@@ -1,11 +1,11 @@
 # Projektstatus · 28.12.2026
 
-**Nächster Schritt:** Version 511 auf einem echten Server und einem echten Handy starten und spielen. Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
+**Nächster Schritt:** Version 511 auf einem echten Handy spielen, dann ab 16 öffnen. [Ablauf](../plan/F10-veroeffentlichung.md#ab-16-öffnen-stand-und-ablauf). Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
 
 ## Aktueller Stand
 
 - **Veröffentlicht:** Version 511 ([F15](../evidence/F15.md)), privat, seit 27.12.2026 um 16:09. Die alten Server sind beendet.
-- **Gespeichert, nicht veröffentlicht:** Version 512. Sie löst nur Paket-Verknüpfungen, die Modelle sind gleich.
+- **Gespeichert, nicht veröffentlicht:** Version 524. Gegenüber 511 sind nur Paket-Verknüpfungen gelöst, die Modelle sind gleich.
 - **Roblox-Seite:** Bilder und Texte sind eingetragen. Den hochgeladenen Trailer prüft Roblox noch, [Beleg](../evidence/F13.md#hochgeladen).
 - **Zugang:** privat seit dem 23.12.2026. Wer beitreten kann, ist unterschiedlich vermerkt: [AGENTS.md](../../AGENTS.md) und [F10](../plan/F10-veroeffentlichung.md) nennen eingeladene Vorabtester, der frühere Status nur Jonas und Mitwirkende. Weitere Freigaben bestimmt Jonas.
 - **Server:** höchstens 6 Spieler, ein siebter wird mit Hinweis getrennt.
