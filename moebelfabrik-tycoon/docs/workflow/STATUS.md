@@ -1,4 +1,4 @@
-# Projektstatus · 27.12.2026
+# Projektstatus · 28.12.2026
 
 **Nächster Schritt:** Version 511 auf einem echten Server und einem echten Handy starten und spielen. Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
 
@@ -11,7 +11,7 @@
 - **Server:** höchstens 6 Spieler, ein siebter wird mit Hinweis getrennt.
 - **Spielstände:** Tester speichern im Bereich `Friends1`, Studio in `Studio`. Die Tester behalten ihren Stand, das öffentliche Spiel nutzt denselben Bereich.
 - **Geräte:** Handy und Tablet sind eingeschaltet, aber auf keinem echten Gerät getestet.
-- **Git:** Gearbeitet wird auf `dev`. `main` hat den Stand vom 23.12.2026, neuer Merge nur auf Auftrag von Jonas.
+- **Git:** Gearbeitet wird auf `dev`. `main` hat den Stand vom 28.12.2026, neuer Merge nur auf Auftrag von Jonas.
 
 Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Testfälle T01 bis T12 in der [Abnahmematrix](../qa/ABNAHME.md).
 
@@ -21,7 +21,7 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 
 - Spieltest auf einem echten Server mit Version 511. Belegt ist dort bisher nur der Testkauf von Jonas.
 - Echtes Handy: Bildrate, Ladezeit, Bedienung und Musik. Offen bei OP-01, QA-01, OPT-01, X-08, F1, F1-Quad, F2, F3, F6, F7, F8, F11, F12, F13, F14 und F15, dazu in den Belegen von R0-01 bis R5-01, RB-01, SYS-01, X-01 und X-06.
-- Drei bis sechs Spieler gleichzeitig. Version 511 lief noch mit keinem zweiten Spieler im Test.
+- Fünf und sechs Spieler gleichzeitig. Zwei und vier bestanden am 28.12.2026 in Studio, [QA-02](../evidence/QA02.md). Mehr schafft der PC nicht, das braucht echte Geräte.
 - Ein ganzer Lauf ohne Testgeld, [QA-01](../evidence/QA01.md).
 - Echte Neulinge: Verständlichkeit und Zeit bis zum ersten Verkauf ([X-05](../evidence/X05.md), [F1](../evidence/F1.md), [F3](../evidence/F3.md)).
 - Reihenfolge steht fest: zuerst ab 16, dann für alle, sobald die Bedingungen erfüllt sind. Auftrag zum Öffnen fehlt noch. Weitere Punkte: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
@@ -34,7 +34,6 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 - OP-01: Mehrspieler und beladene Fahrten mit den neuen Modellen.
 - X-03: Test mit echten Freunden.
 - X-04: Zahlen aus der Roblox-Auswertung ansehen.
-- X-08: Test mit zwei Clients für diesen Stand. Spätere Zwei-Spieler-Tests stehen in [F1](../evidence/F1.md), [F6](../evidence/F6.md) und [F8](../evidence/F8.md).
 - F4: offene Funde an der Karte, teils in [F6](../evidence/F6.md) erledigt.
 - F12 und F13: Musik nach Gehör beurteilen.
 - F15: alle Lkw-Fahrten wiederholen, übrige Shop-Produkte einzeln kaufen.
@@ -69,6 +68,7 @@ Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
 | [R4-01](../evidence/R401.md) | Halle 4, Betten, Kommoden, Möbelmarkt, Lieferung | 273 | spielbar, T11 bestanden, ein Client |
 | [R5-01](../evidence/R501.md) | Nachbestellung, Luxusmöbel, Villa, Ranglisten, Ziele | 281 | spielbar, T12 bestanden, ein Client |
 | [QA-01](../evidence/QA01.md), [OPT-01](../evidence/OPT01.md) | Prüfung und Optimierung | 286 | teilweise geprüft, zwei volle Fabriken laufen gleichzeitig |
+| [QA-02](../evidence/QA02.md) | Mehrspieler in Studio | 513 | zwei und vier Spieler bestanden, fünf und sechs offen |
 
 ### Ergänzungen
 

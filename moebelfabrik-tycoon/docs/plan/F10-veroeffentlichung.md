@@ -34,7 +34,7 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 | Fahrzeuge hängen an wartenden Stadtautos fest | behoben, [Beleg](../evidence/F8.md) |
 | Neuer Hof gespeichert und geprüft | fertig, [Beleg](../evidence/F8.md) |
 | Beim ersten Veröffentlichen mit dem Shop alle laufenden Server beenden, denn alte Server können Spielstände mit Käufen nicht lesen | offen |
-| Test mit mehr als zwei Spielern, der Server fasst sechs | offen |
+| Test mit mehr als zwei Spielern, der Server fasst sechs | vier bestanden am 28.12.2026, [Beleg](../evidence/QA02.md). Fünf und sechs brauchen echte Geräte |
 | Ganzer Lauf ohne Testgeld | offen |
 | Speicherbereich für alle | entschieden am 28.12.2026: Tester behalten ihren Stand. Das öffentliche Spiel speichert weiter in `Friends1`, keine Änderung am Code nötig. Namen und Bereich des Speichers nie ändern |
 | Icon und erstes Vorschaubild | fertig, zeigen noch die alten Fahrzeuge |
