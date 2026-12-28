@@ -22,7 +22,7 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 - Spieltest auf einem echten Server mit Version 511. Belegt ist dort bisher nur der Testkauf von Jonas.
 - Echtes Handy: Bildrate, Ladezeit, Bedienung und Musik. Offen bei OP-01, QA-01, OPT-01, X-08, F1, F1-Quad, F2, F3, F6, F7, F8, F11, F12, F13, F14 und F15, dazu in den Belegen von R0-01 bis R5-01, RB-01, SYS-01, X-01 und X-06.
 - Fünf und sechs Spieler gleichzeitig. Zwei und vier bestanden am 28.12.2026 in Studio, [QA-02](../evidence/QA02.md). Mehr schafft der PC nicht, das braucht echte Geräte.
-- Ein ganzer Lauf ohne Testgeld, [QA-01](../evidence/QA01.md).
+- Ein ganzer Lauf ohne Testgeld bis zum Neustart. 64 Minuten und 41 von 44 Käufen gespielt, Rest geschätzt, [QA-03](../evidence/QA03.md).
 - Echte Neulinge: Verständlichkeit und Zeit bis zum ersten Verkauf ([X-05](../evidence/X05.md), [F1](../evidence/F1.md), [F3](../evidence/F3.md)).
 - Reihenfolge steht fest: zuerst ab 16, dann für alle, sobald die Bedingungen erfüllt sind. Auftrag zum Öffnen fehlt noch. Weitere Punkte: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
 
@@ -69,7 +69,7 @@ Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
 | [R5-01](../evidence/R501.md) | Nachbestellung, Luxusmöbel, Villa, Ranglisten, Ziele | 281 | spielbar, T12 bestanden, ein Client |
 | [QA-01](../evidence/QA01.md), [OPT-01](../evidence/OPT01.md) | Prüfung und Optimierung | 286 | teilweise geprüft, zwei volle Fabriken laufen gleichzeitig |
 | [QA-02](../evidence/QA02.md) | Mehrspieler in Studio | 513 | zwei und vier Spieler bestanden, fünf und sechs offen |
-| [QA-03](../evidence/QA03.md) | Alle 24 Lkw-Fahrten, vier Fahrer gleichzeitig | 518 | bestanden, ganzer Lauf läuft noch |
+| [QA-03](../evidence/QA03.md) | Alle 24 Lkw-Fahrten, vier Fahrer gleichzeitig, Lauf ohne Testgeld | 518 | Fahrten bestanden, Lauf bei 41 von 44 Käufen beendet |
 
 ### Ergänzungen
 
