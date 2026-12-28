@@ -2,9 +2,9 @@
 
 Stand 27.12.2026, Regeln von Roblox am selben Tag nachgelesen. Veröffentlicht wird nur auf Auftrag von Jonas.
 
-## Empfehlung
+## Entschieden am 28.12.2026
 
-Zuerst für **Spieler ab 16** öffnen: kostet nichts und reicht für den ersten echten Test. Danach **für alle**, denn viele Tycoon-Spieler dürften jünger sein. Dafür verlangt Roblox mehr.
+Jonas: „zuerst ab 16 und dann sobald die requrements für alle“. Also zuerst für **Spieler ab 16** öffnen, danach **für alle**, sobald die Bedingungen von Roblox erfüllt sind. Den Startschuss gibt Jonas jeweils selbst.
 
 | | Ab 16 | Für alle |
 |---|---|---|
@@ -36,7 +36,7 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 | Beim ersten Veröffentlichen mit dem Shop alle laufenden Server beenden, denn alte Server können Spielstände mit Käufen nicht lesen | offen |
 | Test mit mehr als zwei Spielern, der Server fasst sechs | offen |
 | Ganzer Lauf ohne Testgeld | offen |
-| Speicherbereich für alle: Tester speichern in `Friends1`. Entscheiden, ob sie ihren Stand behalten | offen |
+| Speicherbereich für alle | entschieden am 28.12.2026: Tester behalten ihren Stand. Das öffentliche Spiel speichert weiter in `Friends1`, keine Änderung am Code nötig. Namen und Bereich des Speichers nie ändern |
 | Icon und erstes Vorschaubild | fertig, zeigen noch die alten Fahrzeuge |
 | 4 weitere Vorschaubilder, 1920 × 1080 und unter 3 MB | fertig, fünf neue hochgeladen, [Beleg](../evidence/F13.md#hochgeladen) |
 | Name und Beschreibung in sieben Sprachen | fertig, [Texte](../../assets/marketing/STORE.md) stehen bei Roblox |

@@ -9,7 +9,7 @@
 - **Roblox-Seite:** Bilder und Texte sind eingetragen. Den hochgeladenen Trailer prüft Roblox noch, [Beleg](../evidence/F13.md#hochgeladen).
 - **Zugang:** privat seit dem 23.12.2026. Wer beitreten kann, ist unterschiedlich vermerkt: [AGENTS.md](../../AGENTS.md) und [F10](../plan/F10-veroeffentlichung.md) nennen eingeladene Vorabtester, der frühere Status nur Jonas und Mitwirkende. Weitere Freigaben bestimmt Jonas.
 - **Server:** höchstens 6 Spieler, ein siebter wird mit Hinweis getrennt.
-- **Spielstände:** Tester speichern im Bereich `Friends1`, Studio in `Studio`.
+- **Spielstände:** Tester speichern im Bereich `Friends1`, Studio in `Studio`. Die Tester behalten ihren Stand, das öffentliche Spiel nutzt denselben Bereich.
 - **Geräte:** Handy und Tablet sind eingeschaltet, aber auf keinem echten Gerät getestet.
 - **Git:** Gearbeitet wird auf `dev`. `main` hat den Stand vom 23.12.2026, neuer Merge nur auf Auftrag von Jonas.
 
@@ -24,7 +24,7 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 - Drei bis sechs Spieler gleichzeitig. Version 511 lief noch mit keinem zweiten Spieler im Test.
 - Ein ganzer Lauf ohne Testgeld, [QA-01](../evidence/QA01.md).
 - Echte Neulinge: Verständlichkeit und Zeit bis zum ersten Verkauf ([X-05](../evidence/X05.md), [F1](../evidence/F1.md), [F3](../evidence/F3.md)).
-- Weitere Punkte und Entscheidungen von Jonas: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
+- Reihenfolge steht fest: zuerst ab 16, dann für alle, sobald die Bedingungen erfüllt sind. Auftrag zum Öffnen fehlt noch. Weitere Punkte: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
 
 **Aus einzelnen Paketen**
 

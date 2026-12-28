@@ -17,6 +17,9 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 - **D08 · Gültig.** [Variante B](ART.md) ist nach der Überarbeitung von Quad und Maschinen am 17.12.2026 für die Serie freigegeben (O01).
 - **D09 · Gültig.** [Mitarbeiter](FERTIGUNG.md) verwenden Freundesavatare. Die Größenfigur bleibt eine reine Maßhilfe.
 - **D10 · Gültig, 22.12.2026.** Halle 1 behält eine automatische Linie. Rückband und Laufwege lassen keinen zweiten Platz, er liegt in [Halle 2](R201.md).
+- **D11 · Gültig, 28.12.2026.** Tester behalten ihren Spielstand. Das öffentliche Spiel speichert weiter in `Friends1`.
+- **D12 · Gültig, 28.12.2026.** Hecken und Gartenzäune bleiben durchfahrbar, damit Fahrzeuge nicht hängen bleiben. Offene Frage aus [F4](../evidence/F4.md).
+- **D13 · Gültig, 28.12.2026.** Zuerst für Spieler ab 16 öffnen, danach für alle, sobald die Bedingungen von Roblox erfüllt sind. Ablauf in [F10](../plan/F10-veroeffentlichung.md).
 
 ## Offene Entscheidungen nach spätestem Klärungstermin
 
