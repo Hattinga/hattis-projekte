@@ -141,6 +141,9 @@ fn compare(a: &Frame, b: &Frame) -> (bool, bool) {
 pub struct Effects {
     options: Options,
     enabled: bool,
+    /// G picked NVIDIA on its own; switch to Motion if NVIDIA fails.
+    auto: bool,
+    fell_back: bool,
     cadence: Cadence,
     buffers: FrameBuffers,
     nvidia: nvidia::Backend,
@@ -167,6 +170,8 @@ impl Effects {
         Self {
             options,
             enabled: options.generation != Generation::Off,
+            auto: false,
+            fell_back: false,
             cadence: Cadence::default(),
             buffers: FrameBuffers::default(),
             nvidia: nvidia::Backend::default(),
@@ -197,10 +202,21 @@ impl Effects {
     }
 
     pub fn toggle(&mut self) {
+        self.toggle_with(nvidia::installed())
+    }
+
+    /// Without `--frame-gen`, the first G picks NVIDIA if its adapter is
+    /// installed next to the EXE, otherwise Motion.
+    fn toggle_with(&mut self, nvidia_installed: bool) {
         self.reset();
         self.enabled = !self.enabled;
         if self.options.generation == Generation::Off {
-            self.options.generation = Generation::Motion;
+            self.auto = nvidia_installed;
+            self.options.generation = if nvidia_installed {
+                Generation::Nvidia
+            } else {
+                Generation::Motion
+            };
         }
     }
 
@@ -248,7 +264,12 @@ impl Effects {
     }
 
     pub fn take_error(&mut self) -> Option<String> {
-        self.nvidia.error.take()
+        let err = self.nvidia.error.take()?;
+        Some(if self.fell_back {
+            format!("{err}. G uses Motion instead.")
+        } else {
+            err
+        })
     }
 
     pub fn deadline(&self) -> Option<Instant> {
@@ -298,7 +319,14 @@ impl Effects {
                 .and_then(|prev| motion::interpolate(prev, &frame, &mut self.buffers)),
             // Called for every frame so the runtime starts before the first pair.
             (true, Generation::Nvidia) => {
-                self.nvidia.run(&frame, previous.as_ref(), frame.ready_at)
+                let image = self.nvidia.run(&frame, previous.as_ref(), frame.ready_at);
+                if self.auto && self.nvidia.failed() {
+                    // Chosen automatically: keep smoothing with Motion.
+                    self.auto = false;
+                    self.fell_back = true;
+                    self.options.generation = Generation::Motion;
+                }
+                image
             }
             _ => None,
         };
@@ -509,13 +537,57 @@ mod tests {
         assert!(effects.deadline().is_none());
     }
 
+    /// Feeds frames until `done` holds. NVIDIA fails on first use in tests
+    /// because no FrameRushFruc.dll sits next to the test binary.
+    fn run_until(effects: &mut Effects, done: impl Fn(&Effects) -> bool) {
+        for seq in 0..400 {
+            if done(effects) {
+                return;
+            }
+            effects.process(sample(seq, 16), false);
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        panic!("condition not reached: {}", effects.status());
+    }
+
+    #[test]
+    fn g_prefers_installed_nvidia_and_falls_back_to_motion() {
+        let mut effects = Effects::new(Options::default());
+        effects.toggle_with(false);
+        assert!(effects.generation() == Generation::Motion);
+        let mut effects = Effects::new(Options::default());
+        effects.toggle_with(true);
+        assert!(effects.generation() == Generation::Nvidia);
+        run_until(&mut effects, |e| e.status().starts_with("FG MOTION"));
+        assert!(
+            effects
+                .take_error()
+                .unwrap()
+                .ends_with("G uses Motion instead.")
+        );
+        // Off and on again stays with Motion.
+        effects.toggle_with(true);
+        effects.toggle_with(true);
+        assert!(effects.generation() == Generation::Motion);
+    }
+
+    #[test]
+    fn explicit_nvidia_reports_failure_without_switching() {
+        let mut effects = Effects::new(Options {
+            generation: Generation::Nvidia,
+        });
+        run_until(&mut effects, |e| e.status().contains("RTX UNAVAILABLE"));
+        assert!(effects.status().starts_with("FG NVIDIA"));
+        assert!(!effects.take_error().unwrap().contains("Motion"));
+    }
+
     #[test]
     fn native_30_releases_original_once_and_cancels_on_reset() {
         let mut effects = Effects::new(Options::default());
         let rate = FrameRate::new(30_000, 1001).unwrap();
         effects.process(sample(0, 10), false);
         assert!(effects.deadline().is_none());
-        effects.toggle();
+        effects.toggle_with(false);
         let start = Instant::now() + Duration::from_secs(1);
         let a = bar(1, 24, start, rate);
         let b = bar(2, 32, start + rate.time_of_frame(1), rate);

@@ -26,8 +26,8 @@ nicht direkt auslesen.
 
 ## Eingebauter Modus Motion
 
-**G** schaltet die Berechnung ein und wieder aus. Ohne NVIDIA-Option
-verwendet FrameRush dazu die CPU. Zum Ausprobieren ohne Karte im
+**G** schaltet die Berechnung ein und wieder aus. Ohne installierten
+NVIDIA-Adapter verwendet FrameRush dazu die CPU. Zum Ausprobieren ohne Karte im
 entpackten Ordner in PowerShell starten.
 
 ```powershell
@@ -92,16 +92,18 @@ Latenz sind noch offen. Für Motion genügt die EXE allein.
 
 4. Für die installierte Kopie `-Installed` anhängen und FrameRush vorher
    schließen. `install.ps1 -Uninstall` entfernt die Dateien mit dem
-   Programmordner. Die Verknüpfung im Startmenü startet ohne Optionen, dort
-   wählt **G** also Motion. NVIDIA mit `--frame-gen nvidia` starten, etwa so,
-   ohne erneuten Build:
+   Programmordner. Danach nimmt **G** auch beim Start aus dem Startmenü
+   NVIDIA. Zum Ausprobieren mit Overlay ohne erneuten Build:
 
 ```powershell
 .\scripts\build-fruc.ps1 -SdkRoot C:\OpticalFlowSDK -SkipBuild -Launch -ViewerArgs @('--frame-gen','nvidia','--overlay')
 ```
 
-- `--frame-gen nvidia` wählt FRUC für **G**. Ohne diese Option nutzt **G**
-  den Modus Motion. `--rtx-deblur` aus der früheren Variante mit dem
+- Ohne `--frame-gen` nimmt **G** NVIDIA, sobald `FrameRushFruc.dll` neben
+  der EXE liegt, sonst Motion. Fällt NVIDIA dabei aus, wechselt **G** auf
+  Motion und meldet den Grund. `--frame-gen motion` bzw. `--frame-gen nvidia`
+  legen den Modus fest. Mit `nvidia` bleibt es bei einem Ausfall beim
+  Original. `--rtx-deblur` aus der früheren Variante mit dem
   NVIDIA VFX SDK gibt es nicht mehr. NGC bot dieses SDK beim Versuch am
   14.12.2026 nur mit einem Abo für NVIDIA AI Enterprise an.
 - `RTX WAITING` zeigt den Start oder eine laufende Berechnung an.

@@ -46,6 +46,7 @@ AUDIO:
 
 DISPLAY:
     --frame-gen <MODE>       off | motion | nvidia (30 to 60, also doubled HDMI)
+                             Without it, G uses nvidia if installed, else motion
     --present-mode <MODE>    fifo | mailbox | immediate      [default: fifo]
     --frame-latency <1-3>    Max. frames queued for display  [default: 1]
     --fullscreen             Start in borderless fullscreen

@@ -61,7 +61,7 @@ die Leiste wieder aus.
 | M | Ton aus/an |
 | + / − oder Pfeil hoch/runter | Lautstärke in 10-%-Schritten |
 | O | Statistik-Overlay an/aus |
-| G | Zwischenbilder an/aus. Standardmäßig aus, weil sie die Verzögerung erhöhen können |
+| G | Zwischenbilder an/aus, mit installiertem NVIDIA-Adapter über NVIDIA, sonst Motion. Standardmäßig aus, weil sie die Verzögerung erhöhen können |
 | D | anderes Capture-Gerät wählen |
 | R | sofort neu verbinden (nach einem Fehler) |
 | F1 | Tastenkürzel einblenden, mit F1, Esc oder × schließen |

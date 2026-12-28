@@ -156,5 +156,5 @@ Present timing differs from Motion. Steady one-second windows with FRUC showed p
 - Judge FRUC smoothness on the PS5 against Motion and effects off. If the late presents cause visible judder, compute midpoints one slot ahead or present them on a timer, as native 30 does for originals.
 - Measure FRUC cost and the `FALLBACK` rate on real footage. About 20% of synthetic pairs fell back, possibly because of the changing counter.
 - Check the `primes` count on real paired input. The worker continues across a byte-identical repeat or one within the cadence tolerance (`compare`) with the next sequence number. If the card's repeats differ more, every paired job primes and costs about twice as much.
-- `G` selects Motion unless the viewer starts with `--frame-gen nvidia`, and the Start-menu shortcut passes no options. NVIDIA from the Start menu needs a setting or a second shortcut. Not decided yet.
+- Resolved after the merge: without `--frame-gen`, the first `G` picks NVIDIA when `FrameRushFruc.dll` sits next to the EXE, otherwise Motion. If NVIDIA then fails, that automatic choice switches to Motion and the toast says so. An explicit `--frame-gen nvidia` keeps showing the original on failure.
 - Transfers use pageable memory. Upload and readback took 0.2–0.5 ms per 1080p frame in the probes, so pinned buffers are not a priority.
