@@ -1,6 +1,6 @@
 # F13 · Fünf Thumbnails und ein Video
 
-Stand 27.12.2026. Jonas: „ein gutes roblox spiel hat so 4-5 und ein video es muss von gameplay sein“. Nichts ist hochgeladen.
+Stand 27.12.2026. Jonas: „ein gutes roblox spiel hat so 4-5 und ein video es muss von gameplay sein“. Seit dem 27.12.2026 sind Bilder und Trailer hochgeladen, [Beleg](../evidence/F13.md#hochgeladen).
 
 ## Warum fünf
 
