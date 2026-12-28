@@ -31,12 +31,12 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 - WM-02: T02 bleibt offen bis zur Prüfung der Zufahrten im Vollausbau. [F8](../evidence/F8.md) hat die Zufahrten aller sechs Höfe voll ausgebaut gefahren, T02 ist danach nicht neu abgenommen.
 - R0-01: Blick eines zweiten Spielers auf das Sägen.
 - R0-02: gefahrene Runde und zwei Clients. Die fehlenden Geräusche kamen mit [QA-01](../evidence/QA01.md#geräusche), sind dort aber nicht angehört.
-- OP-01: Mehrspieler und beladene Fahrten mit den neuen Modellen.
+- OP-01: beladene Fahrten mit den neuen Modellen. Vier Fahrer gleichzeitig bestanden in Studio, [QA-03](../evidence/QA03.md).
 - X-03: Test mit echten Freunden.
 - X-04: Zahlen aus der Roblox-Auswertung ansehen.
 - F4: offene Funde an der Karte, teils in [F6](../evidence/F6.md) erledigt.
 - F12 und F13: Musik nach Gehör beurteilen.
-- F15: alle Lkw-Fahrten wiederholen, übrige Shop-Produkte einzeln kaufen.
+- F15: übrige Shop-Produkte einzeln kaufen.
 - Häuser und Händler: Punkte in der [Übergabe](UEBERGABE.md#offen-an-den-häusern).
 
 Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
@@ -69,6 +69,7 @@ Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
 | [R5-01](../evidence/R501.md) | Nachbestellung, Luxusmöbel, Villa, Ranglisten, Ziele | 281 | spielbar, T12 bestanden, ein Client |
 | [QA-01](../evidence/QA01.md), [OPT-01](../evidence/OPT01.md) | Prüfung und Optimierung | 286 | teilweise geprüft, zwei volle Fabriken laufen gleichzeitig |
 | [QA-02](../evidence/QA02.md) | Mehrspieler in Studio | 513 | zwei und vier Spieler bestanden, fünf und sechs offen |
+| [QA-03](../evidence/QA03.md) | Alle 24 Lkw-Fahrten, vier Fahrer gleichzeitig | 518 | bestanden, ganzer Lauf läuft noch |
 
 ### Ergänzungen
 
