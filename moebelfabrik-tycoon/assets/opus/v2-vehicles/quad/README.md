@@ -1,5 +1,7 @@
 # Quad, zweite Fassung
 
+> **Stand 28.12.2026:** Im Spiel seit [F7](../../../../docs/evidence/F7.md), dort angesehen. Auf einem echten Handy nicht geprüft.
+
 `bash run.sh build.py`, `verify.py`, `render.py <front rear side player ride game steer old backface backrear icon> [Ordner]`. Maße, Anschlusspunkte und Dreiecke stehen im Manifest.
 
 - 25 Meshes, 12.108 Dreiecke (altes Quad: 21 und 23.934). 2,22 m lang, 1,248 m breit, 1,18 m hoch, Bodenfreiheit 0,24 m.

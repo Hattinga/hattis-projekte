@@ -1,5 +1,7 @@
 # Van, zweite Fassung
 
+> **Stand 28.12.2026:** Im Spiel seit [F7](../../../../docs/evidence/F7.md), dort angesehen. Auf einem echten Handy nicht geprüft.
+
 Hoher Kastenwagen für Pakete: geschlossene Seiten, Schiebetür mit Laufschiene rechts (-X), zwei Hecktüren zum Öffnen.
 
 | | alt | neu |

@@ -20,4 +20,4 @@ Mit **100 Dollar auf einem leeren Grundstück** starten. Werkbank, Quad und ein 
 | Welche Werte sind vorläufig? Was wurde verworfen? | [Entscheidungsregister](ENTSCHEIDUNGEN.md) |
 | Wie sichern wir Besitz und verhindern doppelte Ware? | [Technischer Entwurf](../technical/ZIEL.md) |
 
-Frühere Regeln im [Prototyp](CORE-PROTOTYP.md) beschreiben den damaligen Stand. Neue Werte nur in der zuständigen Fachdatei pflegen.
+Frühere Regeln im [Prototyp](../archive/history/CORE-PROTOTYP.md) beschreiben den damaligen Stand. Neue Werte nur in der zuständigen Fachdatei pflegen.

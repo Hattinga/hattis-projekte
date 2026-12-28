@@ -1,76 +1,109 @@
 # Projektstatus · 27.12.2026
 
-**Hier weitermachen:** [Übergabe](UEBERGABE.md). Version 511 (F15) ist privat veröffentlicht, Bilder, Texte und Trailer sind bei Roblox.
+**Nächster Schritt:** Version 511 auf einem echten Server und einem echten Handy starten und spielen. Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
 
-**WM-02 in Arbeit** im [Masterplan](../../UMSETZUNGSPLAN.md). [21 Baukäufe](../evidence/WM02B.md), [Baumarkt, Tor, Ladebildschirm und Geometrieprüfung](../evidence/WM02C-F.md), [Zwei-Client-Test und Navigation](../evidence/WM02G.md) sowie [Quadfahrten und Einparken](../evidence/WM02H.md) im privaten Studio-Stand. T02 bleibt bis zur Prüfung der späteren Vollausbau-Zufahrten offen. Die beladenen Rückfahrten aller sechs Höfe sind bestanden. [SYS-01](../evidence/SYS01.md) speichert die Sprachwahl und prüft Paketübergaben mit zwei Clients. Das [Lagerregal](../evidence/SYS01.md) mit acht Fächern besteht T03 mit einem Client, Version 209. 22 echte Altprofile laden. Für SYS-01 offen: Regal mit zwei Clients. Nächster Auftrag für Gameplay ist [R0-01](../evidence/R001.md): T04 auf Hof West mit einem Client bestanden, die Figur sägt sichtbar mit (Version 215). Die Preisinfo ist eingebaut (Version 218). Es fehlt der Blick eines zweiten Spielers.
+## Aktueller Stand
 
-**Privat veröffentlicht** am 23.12.2026 auf Auftrag von Jonas, zuletzt am 27.12.2026 um 14:06 mit Version 491 (F14), davor um 13:26 mit Version 487 (F6 bis F13). Danach wurden alle laufenden Server beendet. Alle aktiven Spielskripte stimmten vorher mit dem Repo überein, der Spieltest dazu steht in [F14](../evidence/F14.md). Nur Jonas und Mitwirkende können beitreten. Spiel, HUD und Ladebildschirm laufen auch außerhalb von Studio, aber nur im privaten Place. Tester speichern im Bereich `Friends1`, Studio weiter in `Studio`. Servergröße in Roblox auf 6 gesetzt, ein siebter Spieler wird mit Hinweis getrennt. Offen: Start auf einem echten Server. Handy und Tablet sind eingeschaltet, auf einem echten Gerät aber nicht getestet. Zugang für Tester und öffentliche Freigabe erst durch Jonas.
+- **Veröffentlicht:** Version 511 ([F15](../evidence/F15.md)), privat, seit 27.12.2026 um 16:09. Die alten Server sind beendet.
+- **Gespeichert, nicht veröffentlicht:** Version 512. Sie löst nur Paket-Verknüpfungen, die Modelle sind gleich.
+- **Roblox-Seite:** Bilder und Texte sind eingetragen. Den hochgeladenen Trailer prüft Roblox noch, [Beleg](../evidence/F13.md#hochgeladen).
+- **Zugang:** privat seit dem 23.12.2026. Wer beitreten kann, ist unterschiedlich vermerkt: [AGENTS.md](../../AGENTS.md) und [F10](../plan/F10-veroeffentlichung.md) nennen eingeladene Vorabtester, der frühere Status nur Jonas und Mitwirkende. Weitere Freigaben bestimmt Jonas.
+- **Server:** höchstens 6 Spieler, ein siebter wird mit Hinweis getrennt.
+- **Spielstände:** Tester speichern im Bereich `Friends1`, Studio in `Studio`.
+- **Geräte:** Handy und Tablet sind eingeschaltet, aber auf keinem echten Gerät getestet.
+- **Git:** Gearbeitet wird auf `dev`. `main` hat den Stand vom 23.12.2026, neuer Merge nur auf Auftrag von Jonas.
 
-**[R0-02](../evidence/R002.md) spielbar** (Version 225). Fünf Handstationen vom Holz bis zum verpackten Hocker und eine neue Oberfläche mit eigenen Icons. Ganze Kette, Tutorial, Überspringen und Firmenwahl (T05) mit einem Client bestanden, 24 echte Spielstände laden. Offen: gefahrene Runde, zwei Clients, Geräusche der neuen Stationen.
+Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Testfälle T01 bis T12 in der [Abnahmematrix](../qa/ABNAHME.md).
 
-**[R0-03](../evidence/R003.md) spielbar** (Version 233). Stuhllinie mit fünf Stationen, zehn Mitarbeiter, zweites Regal, Pickup und Van. T06 mit einem Client bestanden, alte Spielstände laden.
+## Offen
 
-**[RB-01](../evidence/RB01.md) spielbar** (Version 236). Neustart nach vollem Ausbau, 2.500 $ und zwei verkauften Möbeln, 10 Edelsteine und vier dauerhafte Vorteile. T07 mit einem Client bestanden.
+**Vor einer Freigabe für alle**
 
-**[R1-01](../evidence/R101.md) spielbar** (Version 245). Automatische Tischlinie, Paletten, kleiner Lkw, Hochband und Büro I. T08 mit einem Client bestanden, 33 gespeicherte Profile laden.
+- Spieltest auf einem echten Server mit Version 511. Belegt ist dort bisher nur der Testkauf von Jonas.
+- Echtes Handy: Bildrate, Ladezeit, Bedienung und Musik. Offen bei OP-01, QA-01, OPT-01, X-08, F1, F1-Quad, F2, F3, F6, F7, F8, F11, F12, F13, F14 und F15, dazu in den Belegen von R0-01 bis R5-01, RB-01, SYS-01, X-01 und X-06.
+- Drei bis sechs Spieler gleichzeitig. Version 511 lief noch mit keinem zweiten Spieler im Test.
+- Ein ganzer Lauf ohne Testgeld, [QA-01](../evidence/QA01.md).
+- Echte Neulinge: Verständlichkeit und Zeit bis zum ersten Verkauf ([X-05](../evidence/X05.md), [F1](../evidence/F1.md), [F3](../evidence/F3.md)).
+- Weitere Punkte und Entscheidungen von Jonas: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
 
-**[R2-01](../evidence/R201.md) spielbar** (Version 253). Zweite Halle, Schranklinie, Versorger mit Hubwagen, Stapler, großer Lkw und Büro II. T09 mit einem Client bestanden.
+**Aus einzelnen Paketen**
 
-**[R3-01](../evidence/R301.md) spielbar** (Version 262). Dritte Halle, Sofa- und Vitrinenlinie, Palettierer mit Mischpalette, Zentrallager, zwei Docks und zweiter Stapler. T10 mit einem Client bestanden, 38 gespeicherte Profile laden.
+- WM-02: T02 bleibt offen bis zur Prüfung der Zufahrten im Vollausbau. [F8](../evidence/F8.md) hat die Zufahrten aller sechs Höfe voll ausgebaut gefahren, T02 ist danach nicht neu abgenommen.
+- R0-01: Blick eines zweiten Spielers auf das Sägen.
+- R0-02: gefahrene Runde und zwei Clients. Die fehlenden Geräusche kamen mit [QA-01](../evidence/QA01.md#geräusche), sind dort aber nicht angehört.
+- OP-01: Mehrspieler und beladene Fahrten mit den neuen Modellen.
+- X-03: Test mit echten Freunden.
+- X-04: Zahlen aus der Roblox-Auswertung ansehen.
+- X-08: Test mit zwei Clients für diesen Stand. Spätere Zwei-Spieler-Tests stehen in [F1](../evidence/F1.md), [F6](../evidence/F6.md) und [F8](../evidence/F8.md).
+- F4: offene Funde an der Karte, teils in [F6](../evidence/F6.md) erledigt.
+- F12 und F13: Musik nach Gehör beurteilen.
+- F15: alle Lkw-Fahrten wiederholen, übrige Shop-Produkte einzeln kaufen.
+- Häuser und Händler: Punkte in der [Übergabe](UEBERGABE.md#offen-an-den-häusern).
 
-**[R4-01](../evidence/R401.md) spielbar** (Version 273). Vierte Halle, Betten- und Kommodenlinie, Möbelmarkt mit Kunden und Personal, Bestellplatz, Baumarktlieferung und eigener Einkaufsfahrer. T11 mit einem Client bestanden.
+Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
 
-**[R5-01](../evidence/R501.md) spielbar** (Version 281). Automatische Nachbestellung, Höchststufe, Luxusmöbel, Villa, Denkmal, Ranglisten, Tages- und Wochenziele. T12 mit einem Client bestanden.
+## Pakete
 
-**[QA-01](../evidence/QA01.md) und [OPT-01](../evidence/OPT01.md) teilweise geprüft** (Version 286). Zwei volle Fabriken laufen gleichzeitig, Schatten im Inneren sind aus, alle Stationen und Fahrzeuge haben Töne. Offen: echtes Handy, sechs Spieler, ganzer Lauf ohne Testgeld.
+„Version“ ist die Place-Version aus dem Beleg. „Ein Client“ heißt: nur mit einem Spieler geprüft.
 
-**[X-01](../evidence/X01.md) spielbar** (Version 290). Seltene Meisterstücke mit höherem Preis und Sammelseite, erste Ergänzung nach dem Vollausbau.
+### Grundlage und Durchläufe
 
-**[X-02](../evidence/X02.md) spielbar** (Version 293). Tages- und Wochenziele schon ab Stufe 1.
+| Paket | Inhalt | Version | Stand |
+|---|---|---|---|
+| AS-08 | Stil: [Galerie](../../assets/art-study/08-review/Vergleich.html), [Maßblatt](../design/ART.md) | – | bestätigt am 17.12.2026 |
+| [IN-01](../evidence/IN01.md) | Referenzpaket in Studio | 160 | abgenommen |
+| [WM-01](../evidence/WM01.md) | Karte in Blender, sechs Grundstücke | – | abgenommen |
+| [WM-02B](../evidence/WM02B.md) | 21 Baukäufe | – | eingebaut |
+| [WM-02C bis F](../evidence/WM02C-F.md) | Baumarkt, Tor, Ladebildschirm, Geometrieprüfung | – | eingebaut |
+| [WM-02G](../evidence/WM02G.md) | Hofrechte und Navigation | 187 | mit zwei Clients geprüft |
+| [WM-02H](../evidence/WM02H.md) | Quadfahrten und Einparken | 190 | beladene Rückfahrten aller sechs Höfe bestanden |
+| [OP-01](../evidence/OP01.md) | Neue Modelle, Karte, Natur, Bewegung | 208 | eingebaut |
+| [SYS-01](../evidence/SYS01.md) | Speichern, Sprachwahl, Lagerregal | 209 | T03 mit einem Client bestanden, 22 echte Altprofile laden. Regal mit zwei Clients später in [QA-01](../evidence/QA01.md#weitere-prüfungen) bestanden |
+| [R0-01](../evidence/R001.md) | Erste Runde, Preisinfo | 215, 218 | T04 auf Hof West bestanden, ein Client |
+| [R0-02](../evidence/R002.md) | Fünf Handstationen, Tutorial, Firmenwahl | 225 | spielbar, T05 bestanden, ein Client |
+| [R0-03](../evidence/R003.md) | Stuhllinie, zehn Mitarbeiter, Pickup, Van | 233 | spielbar, T06 bestanden, ein Client |
+| [RB-01](../evidence/RB01.md) | Neustart, Edelsteine, vier Vorteile | 236 | spielbar, T07 bestanden, ein Client |
+| [R1-01](../evidence/R101.md) | Automatische Tischlinie, Paletten, kleiner Lkw, Büro I | 245 | spielbar, T08 bestanden, ein Client |
+| [R2-01](../evidence/R201.md) | Halle 2, Schränke, Stapler, großer Lkw, Büro II | 253 | spielbar, T09 bestanden, ein Client |
+| [R3-01](../evidence/R301.md) | Halle 3, Sofa, Vitrine, Zentrallager, Docks | 262 | spielbar, T10 bestanden, ein Client |
+| [R4-01](../evidence/R401.md) | Halle 4, Betten, Kommoden, Möbelmarkt, Lieferung | 273 | spielbar, T11 bestanden, ein Client |
+| [R5-01](../evidence/R501.md) | Nachbestellung, Luxusmöbel, Villa, Ranglisten, Ziele | 281 | spielbar, T12 bestanden, ein Client |
+| [QA-01](../evidence/QA01.md), [OPT-01](../evidence/OPT01.md) | Prüfung und Optimierung | 286 | teilweise geprüft, zwei volle Fabriken laufen gleichzeitig |
 
-**[X-03](../evidence/X03.md) eingebaut** (Version 295). Freunde auf dem Server erhöhen den Verkaufspreis. Offen: Test mit echten Freunden.
+### Ergänzungen
 
-**[X-04](../evidence/X04.md) eingebaut** (Version 300). Roblox-Auswertung der ersten neun Schritte. Zahlen erst nach einer Veröffentlichung.
+| Paket | Inhalt | Version | Stand |
+|---|---|---|---|
+| [X-01](../evidence/X01.md) | Meisterstücke mit Sammelseite | 290 | spielbar |
+| [X-02](../evidence/X02.md) | Tages- und Wochenziele ab Stufe 1 | 293 | spielbar |
+| [X-03](../evidence/X03.md) | Verkaufsbonus für Freunde | 295 | eingebaut |
+| [X-04](../evidence/X04.md) | Auswertung der ersten neun Schritte | 300 | eingebaut |
+| [X-05](../evidence/X05.md) | Startpaket, erster Verkauf nach etwa 55 bis 86 Sekunden | 305 | eingebaut |
+| [X-06](../evidence/X06.md) | Mitfahren | 309 | Fahrt zu zweit mit allen fünf Fahrzeugen bestanden |
+| [Speicherfehler](../evidence/QA01.md#ältere-spielstände) | Alte Stände flogen nach 30 Sekunden Stillstand raus | 323 | behoben |
+| [X-07](../evidence/X07.md) | 5 % Bonus für vorsichtiges Liefern | 326 | 60 Testfahrten ohne Fehlalarm |
+| [X-08](../evidence/X08.md) | Bodenknöpfe, Pfeile im Tutorial | 339 | eingebaut |
 
-**[X-05](../evidence/X05.md) eingebaut** (Version 305). Startpaket mit Holz, erster Verkauf nach etwa 55 bis 86 Sekunden ohne Umwege. Offen: Zeit mit echten Neulingen.
+### Nach dem Spieltest
 
-**[X-06](../evidence/X06.md) eingebaut** (Version 309). Mitfahrersitz in allen Fahrzeugen. Fahrt zu zweit mit allen fünf bestanden.
+Alle Pakete dieser Tabelle sind privat veröffentlicht.
 
-**[X-07](../evidence/X07.md) eingebaut** (Version 326). 5 % Bonus für Lieferungen ohne harten Aufprall. Kein Fehlalarm auf 60 Testfahrten mit allen fünf Fahrzeugen, auch nicht wenn das Gerät kurz hängt.
+| Paket | Inhalt | Version | Veröffentlicht mit |
+|---|---|---|---|
+| [F1](../evidence/F1.md) | Fahrgefühl, Großstadt, Geschichte, Ida. Tutorial und Zwei-Spieler-Test bestanden | 366 | 366 |
+| [F1-Quad](../evidence/F1-Quad.md) | Quad springt nicht mehr | nicht vermerkt | nicht vermerkt |
+| [F2](../evidence/F2.md) | Raue Böden | 379 | 379 |
+| [F3](../evidence/F3.md) | Große Aufgabenkarte im Tutorial | 386 | 386 |
+| [F4](../evidence/F4.md) | Kartenprüfung mit 20 Agenten | 389 | 389 |
+| [F6](../evidence/F6.md) | Ganzes Spiel geprüft, 20 Wegweiser. Test mit zwei Spielern bestanden | 400 | 487 |
+| [F7](../evidence/F7.md) | Sechs neue Fahrzeuge, Kaufansicht, Lenkung, Sprache nach Region | 416 | 487 |
+| [F8](../evidence/F8.md) | Neuer Hof mit Straßen, alle Hauptwege gefahren | 454 | 487 |
+| [F9](../evidence/F9.md) | Robux-Shop, Schritt 1. Sichtbar ab F15 | 464 | 487 |
+| [F11](../evidence/F11.md) | Ladebildschirm wartet auf alle Dateien | 464 | 487 |
+| [F12](../evidence/F12.md), [F13](../evidence/F13.md) | Neue Oberfläche, Musik, Dev-Panel, Trailer | 479 | 487 |
+| [F14](../evidence/F14.md) | Jeder 20. Karton ein Meisterstück, Häuser repariert | 491 | 491 |
+| [F15](../evidence/F15.md) | Shop an, Maschinen arbeiten sichtbar, vier Regale je Halle. Testkauf von Jonas hat geklappt | 511 | 511 |
 
-**[Quad springt nicht mehr](../evidence/F1-Quad.md)**: privat veröffentlicht.
+## Früher
 
-**[F15](../evidence/F15.md) eingebaut** (Version 511, privat veröffentlicht). Robux-Shop an, Maschinen arbeiten sichtbar, Stapler fährt Bögen, vier Regale je Halle, Prozent statt Kaufanweisung, Schalter für Musik und Pfeile. Testkauf von Jonas hat geklappt. Offen: echtes Handy.
-
-**[F14](../evidence/F14.md) eingebaut** (Version 491, privat veröffentlicht). Jeder 20. Karton ist ein Meisterstück, ohne Zufall. Balkone, Terrassentüren, Gauben und Händlerfenster repariert. Offen: echtes Handy.
-
-**[F9](../evidence/F9.md) Schritt 1 eingebaut** (Version 464, privat veröffentlicht mit 487). Robux-Shop mit doppeltem Verkauf, Großauftrag und Geldpaketen. Die Produkte sind seit dem 27.12.2026 angelegt, sichtbar ab F15.
-
-**[F11](../evidence/F11.md) eingebaut** (Version 464, privat veröffentlicht mit 487). Der Ladebildschirm wartet auf alle Modelle, Bilder und Töne. Offen: echtes Handy.
-
-**[F12](../evidence/F12.md) und [F13](../evidence/F13.md) eingebaut** (Version 479, privat veröffentlicht mit 487). Neue Oberfläche, Ladebildschirm mit Spielbildern, Musik, Dev-Panel für den Besitzer am PC und ein Trailer. Offen: echtes Handy, Musik nach Gehör.
-
-**[F8](../evidence/F8.md) eingebaut** (Version 454, privat veröffentlicht mit 487). Neuer Hof als Firmengelände mit Straßen, auf allen sechs Plätzen. Alle Hauptwege mit allen Fahrzeugen gefahren. Offen: echtes Handy.
-
-**[F7](../evidence/F7.md) eingebaut** (Version 416, privat veröffentlicht mit 487). Sechs neue Fahrzeuge, neue Kaufansicht im Baumarkt, ruhige Lenkung, Sprache aus der Region. Offen: echtes Handy.
-
-**[F6](../evidence/F6.md) eingebaut** (Version 400, privat veröffentlicht mit 487). Ganzes Spiel geprüft und Fehler behoben: Speichern, Fahrzeuge, Geld, Linien, Aufgaben, Oberfläche. Dazu 20 Wegweiser. Test mit zwei Spielern bestanden. Offen: mehr als zwei Spieler, echtes Handy.
-
-**[F4](../evidence/F4.md) eingebaut** (Version 389, privat veröffentlicht). 20 Agenten haben die Karte geprüft. Behoben: Loch im Boden am Südrand, unsichtbare Wand, durchsichtige Ladenwände und mehr. Offene Funde im Beleg.
-
-**[F3](../evidence/F3.md) eingebaut** (Version 386, privat veröffentlicht). Große Aufgabenkarte im Tutorial: was, wo und warum, bleibt bis der Schritt fertig ist. Offen: echte Neulinge, echtes Handy.
-
-**[F2](../evidence/F2.md) eingebaut** (Version 379, privat veröffentlicht). Straßen, Höfe, Hallenböden, Erde und Wiesen haben raue Materialien, die Farben sind geblieben. Offen: echtes Handy.
-
-**[F1](../evidence/F1.md) eingebaut** (Version 366, privat veröffentlicht). Funde aus dem Spieltest: Fahrgefühl, neue Karte mit Großstadt, Geschichte mit Kamerafahrt, die Figur Ida als Tutorial, schnellerer Anfang. Ganzes Tutorial und Zwei-Spieler-Test bestanden. Offen: echtes Handy, Test mit echten Neulingen.
-
-**[X-08](../evidence/X08.md) eingebaut** (Version 339). Bodenknöpfe kaufen beim Draufstehen, das Tutorial führt mit Pfeilen am Boden und über dem Ziel. Offen: Test mit zwei Clients und echtes Handy.
-
-**Speicherfehler behoben** (Version 323). Ältere Spielstände flogen nach 30 Sekunden Stillstand raus. [Nachweis](../evidence/QA01.md#ältere-spielstände)
-
-- [OP-01](../evidence/OP01.md): neue Modelle, Karte, Natur und Bewegung im privaten Place, Version 208. Offen sind Handy, Mehrspieler und beladene Fahrten.
-- [WM-01 abgenommen](../evidence/WM01.md) in Blender 5.1.1. Sechs ausbaufähige Grundstücke, 94 Nachbargebäude und 68 Hochhäuser. Zwölf GLBs rückimportiert. Kein Studio-Import.
-- [IN-01 abgenommen](../evidence/IN01.md) im privaten Place 79033653140107, Version 160. R15-Griff, Regal, Quad, Maß, Kollision, Kamera und Geräteprofil geprüft. Kein Publish.
-- AS-08 am 17.12.2026 bestätigt. [Galerie](../../assets/art-study/08-review/Vergleich.html) · [Maßblatt](../design/ART.md).
-
-Alle Arbeitsstände sind seit 23.12.2026 über `dev` in `main` zusammengeführt. Arbeitsstand im Worktree `ma04-hall/hattis-projekte/moebelfabrik-tycoon` auf `codex/ma04-hall`. Lokale Vorarbeiten erhalten. [Früherer Status](STATUS-2026-12-16.md) und [alter Plan](../../PLAN-PROTOTYP.md) bleiben als Belege erhalten. Frühere Aufgaben laufen nicht automatisch weiter.
+[Status bis 16.12.2026](../archive/history/STATUS-2026-12-16.md) und [Prototypplan](../archive/history/PLAN-PROTOTYP.md) bleiben als Belege im [Archiv](../archive/README.md). Ihre offenen Aufgaben laufen nicht automatisch weiter.

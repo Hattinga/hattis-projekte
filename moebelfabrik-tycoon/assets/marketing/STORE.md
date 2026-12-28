@@ -1,6 +1,6 @@
 # Name und Beschreibung für Roblox
 
-Am 27.12.2026 bei Roblox eingetragen. Änderungen hier und im Creator Dashboard machen. Höchstens 50 Zeichen für den Namen, 1.000 für die Beschreibung. Der Name bleibt in allen Sprachen „Furniture Factory Tycoon“. Der Robux-Shop steht nicht darin, weil es ihn noch nicht gibt.
+Am 27.12.2026 bei Roblox eingetragen. Änderungen hier und im Creator Dashboard machen. Höchstens 50 Zeichen für den Namen, 1.000 für die Beschreibung. Der Name bleibt in allen Sprachen „Furniture Factory Tycoon“. Der Robux-Shop steht nicht darin, er kam erst mit [F15](../../docs/evidence/F15.md) dazu.
 
 ## English
 

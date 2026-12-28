@@ -10,7 +10,7 @@
 # user 10001; a bind-mounted downloads folder must be writable for it
 # (sudo chown 10001:10001 downloads).
 # Release images (ghcr.io/hattinga/omnidl) use the "prebuilt" stage with the
-# programs built by .github/workflows/release.yml.
+# programs built by .github/workflows/omnidl-release.yml.
 
 ARG DEBIAN=bookworm
 

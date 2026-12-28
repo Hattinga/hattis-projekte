@@ -1,5 +1,7 @@
 # Sattelzug: `tractor.glb` (Semi) und `trailer.glb` (Trailer)
 
+> **Stand 28.12.2026:** Im Spiel seit [F7](../../../../docs/evidence/F7.md), dort angesehen. Auf einem echten Handy nicht geprüft.
+
 `bash run.sh build.py`, `verify.py`, `render.py <closed bend load open player side rear front cab coupling icon>`. Maße (Länge, Breite, Radstand, Kupplung, Achsen) stehen oben in `build.py`. Danach immer `verify.py` laufen lassen; unter etwa 2,3 m Breite passen zwei Figuren nicht mehr nebeneinander.
 
 | | Meshes | Dreiecke | Breite × Länge × Höhe in m |

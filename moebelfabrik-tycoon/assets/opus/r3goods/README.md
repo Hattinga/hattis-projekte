@@ -1,5 +1,7 @@
 # OP_Goods6: Sofa und Vitrine
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R3-01](../../../docs/evidence/R301.md) (Version 262). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh goods_build.py`, `verify.py`, `icons.py`, `render.py <waren rueck flach nah palette hand>`. GLB: `~/RobloxUploads/OP_Goods6.glb`. Icons (256 px, transparent) in `icons/`, dazu `MixedPallet`.
 
 | Gruppe | Meshes | Dreiecke | Breite × Tiefe × Höhe in m |

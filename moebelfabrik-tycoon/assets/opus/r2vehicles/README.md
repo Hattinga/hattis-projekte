@@ -1,5 +1,7 @@
 # OP_TruckBig, OP_Lift und OP_Goods5
 
+> **Stand 28.12.2026:** Großer Lkw und Stapler sind abgelöst, seit [F7](../../../docs/evidence/F7.md) gelten [Sattelzug](../v2-vehicles/semi/README.md) und [neuer Stapler](../v2-vehicles/lift/README.md). Die Schrankware (`OP_Goods5`) kam mit [R2-01](../../../docs/evidence/R201.md) ins Spiel.
+
 `bash run.sh truckbig_build.py`, `lift_build.py`, `goods_build.py`, `verify.py`, `icons.py`, `render.py <front seite heck kabine stapler gabel laden waren>`. GLB: `~/RobloxUploads/OP_TruckBig.glb`, `OP_Lift.glb`, `OP_Goods5.glb`. Icons in `icons/`.
 
 | | Meshes | Dreiecke | Breite × Länge/Tiefe × Höhe in m |

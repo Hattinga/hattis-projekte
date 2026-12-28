@@ -1,5 +1,7 @@
 # HQ-Assets · Serie 1 Produktionslinie
 
+> **Stand 28.12.2026:** Teil des Prototyps bis 16.12.2026. Die Stationen und Waren im heutigen Spiel kommen aus [opus](../opus/README.md). Der Import ist seit 26.11.2026 erledigt, der Einbau seit MA-04, siehe unten. Der Generator in `workshop/ma04` lädt noch die Holztextur von hier.
+
 20.11.2026, Opus 5.5 im Lead-Auftrag von Jonas („high quality assets vorbereiten, Meilensteine vorerst ignorieren“). Blender-Quelle, Exporte und Ansichten liegen vor. Studio-Import, Spielkamera-Abnahme und Gerätemessung stehen noch aus. Es gibt keine Art-Freigabe nach P03-07.
 
 ![Linie mit Waren](renders/line-overview-b.png)

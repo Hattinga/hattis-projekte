@@ -1,5 +1,7 @@
 # OP_Goods7: Bett und Kommode
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R4-01](../../../docs/evidence/R401.md) (Version 273). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh goods_build.py`, `verify.py`, `icons.py`, `render.py <waren rueck flach nah palette hand>` (höchstens zwei Ansichten je Lauf). GLB: `~/RobloxUploads/OP_Goods7.glb`. Icons (256 px, transparent) in `icons/`, dazu `MixedPallet`.
 
 | Gruppe | Meshes | Dreiecke | Breite × Tiefe × Höhe in m |

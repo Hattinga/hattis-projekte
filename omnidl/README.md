@@ -247,7 +247,7 @@ Pushes auf `build/**`-Zweige und ein manueller Start des Release-Workflows bauen
 Dateien, ohne etwas zu veröffentlichen. Lokal unter Windows baut
 `powershell -File packaging/release.ps1` exe, MSI und Zip nach `dist/` (braucht WiX 5:
 `dotnet tool install --global wix --version 5.0.2`). `python packaging/make_icons.py`
-erzeugt die Symbole neu.
+erzeugt die Symbole neu (braucht Pillow).
 
 ## Lizenz
 

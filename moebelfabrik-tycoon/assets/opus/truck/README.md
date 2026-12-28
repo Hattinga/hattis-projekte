@@ -1,5 +1,7 @@
 # OP_Truck und OP_Goods4
 
+> **Stand 28.12.2026:** Der Lkw ist abgelöst, seit [F7](../../../docs/evidence/F7.md) gilt die [zweite Fassung](../v2-vehicles/truck/README.md). Die Tischware kam mit [R1-01](../../../docs/evidence/R101.md) ins Spiel.
+
 `bash run.sh truck_build.py`, `goods_build.py`, `verify.py`, `icons.py`, `render.py <leer beladen hinten pritsche kabine waren>`. GLB: `~/RobloxUploads/OP_Truck.glb`, `OP_Goods4.glb`. Icons in `icons/`.
 
 | | Meshes | Dreiecke | Länge/Breite × Breite/Tiefe × Höhe in m |

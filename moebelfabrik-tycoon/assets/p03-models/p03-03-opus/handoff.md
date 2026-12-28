@@ -1,5 +1,7 @@
 # P03-03 · Gebaeudeecke01, Außenprobe Wand/Fenster/Dach v0.2
 
+> **Stand 28.12.2026:** Technisches Muster aus dem Prototyp. Die Dateien liegen heute in diesem Ordner, nicht mehr unter `.local`. Beleg: [P03-03](../../../docs/evidence/P03-03.md).
+
 17. November 2026 · Claude Opus 5.5 · **Lokales technisches Blender-Muster, keine Art-Freigabe, kein Roblox-Import. P03-03 ist nicht abgeschlossen.**
 Ausschnitt einer Gebäudebucht nach Referenzblatt `assets/p03-reference/reference.md` (G1–G12, GJ1–GJ7). Es handelt sich weder um die Starthalle noch um eine Tor- oder Layoutentscheidung.
 

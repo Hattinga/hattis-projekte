@@ -1,5 +1,7 @@
 # OP-01 line-c: Stuhl als zweites Produkt
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R0-03](../../../docs/evidence/R003.md) (Version 233). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert, importiert zurück und prüft (`check.json`). `bash run.sh view.py -- <Ansicht>` rendert, `bash run.sh icons/render.py` rendert die Icons. Helfer aus `../stations/lib.py` (unverändert). GLB: `~/RobloxUploads/OP_Goods3.glb`, Rahmen `local`.
 
 | Ware | Meshes | Dreiecke | Breite × Tiefe × Höhe in m |
@@ -20,4 +22,4 @@ Einbau
 - `clear` in den Stationsmanifesten nennt 0,44 und 0,50 m Höhe. Der Stuhl ist höher und passt trotzdem.
 - Höher darf der Stuhl nicht werden: Am Packplatz hängt die Folie bei 1,545 m, der Karton endet bei 1,536 m.
 
-Offen: Wirkung in Studio. Icons liegen einzeln in `icons/`, noch nicht im Atlas `OP_Icons`.
+Offen: Wirkung in Studio. Icons liegen einzeln in `icons/` und im Bogen [OP_IconsC.png](../icons/OP_IconsC.png).

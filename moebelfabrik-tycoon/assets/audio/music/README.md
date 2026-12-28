@@ -1,5 +1,7 @@
 # Musik
 
+> **Stand 28.12.2026:** Musik für Laden, Laufen und Fahren ist im Spiel, der Wechsel ist in Studio geprüft, siehe [F13](../../../docs/evidence/F13.md). `trailer.ogg` läuft im Trailer.
+
 Eigene Kompositionen für „Furniture Factory Tycoon“. Keine Loops oder Ausschnitte fremder Songs, kein Gesang.
 
 | Datei | Titel | Einsatz | Länge | Tempo | Tonart | Lautheit | True Peak |

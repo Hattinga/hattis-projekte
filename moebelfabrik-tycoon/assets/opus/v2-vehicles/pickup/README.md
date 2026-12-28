@@ -1,4 +1,7 @@
 # Pickup, zweite Fassung (Offroad-Truck nach Vorlage, ohne Schrift und Logos)
+
+> **Stand 28.12.2026:** Im Spiel seit [F7](../../../../docs/evidence/F7.md), dort angesehen. Auf einem echten Handy nicht geprüft.
+
 22 Meshes, 16144 Dreiecke.
 Länge 5,70, Breite mit Spiegeln 2,34, Höhe 2,22 m. Rad 0,50 × 0,36, Radstand 3,60, Spur 1,93, Bodenfreiheit 0,38 m.
 

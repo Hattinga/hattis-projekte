@@ -1,5 +1,7 @@
 # F1 fixes · B1 bis B5
 
+> **Stand 28.12.2026:** Eingebaut mit [F1](../../../docs/evidence/F1.md) (Version 366). Nicht noch einmal einbauen: `F1_FixesDealer.glb` hat die alten Händlerfenster und würde [F14](../../../docs/evidence/F14.md) rückgängig machen, siehe [Übergabe](../../../docs/workflow/UEBERGABE.md).
+
 `build.py` bearbeitet Kopien der ausgelieferten Meshes, die alten Generatoren bleiben unverändert. Danach `check.py -- <Ordner>` und `view.py -- <Ansicht> before|after`. Beide Skripte brauchen denselben Ordner für `orig.json`. Wer einen alten Generator neu laufen lässt, muss `build.py` danach wiederholen.
 
 | Punkt | Änderung |

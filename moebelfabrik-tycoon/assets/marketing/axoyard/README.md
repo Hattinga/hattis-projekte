@@ -1,5 +1,7 @@
 # Axoyard Studios
 
+> **Stand 28.12.2026:** Die Übertragung des Spiels ruht. Das Spiel bleibt beim Nutzerkonto, weiter nur auf Auftrag von Jonas, siehe [Übergabe](../../../docs/workflow/UEBERGABE.md).
+
 Roblox-Gruppe für alle Spiele von Jonas. Angelegt am 27.12.2026: [Gruppe 290017909](https://www.roblox.com/communities/290017909/Axoyard-Studios). In der Gruppensuche gab es an dem Tag keinen Treffer. Markenrechte sind nicht geprüft.
 
 | Datei | Wofür |

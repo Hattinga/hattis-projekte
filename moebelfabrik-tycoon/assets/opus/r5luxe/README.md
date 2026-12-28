@@ -1,5 +1,7 @@
 # OP_Luxe8: Luxusmöbel, Luxuskartons, Veredelungsaufsatz, Schild
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R5-01](../../../docs/evidence/R501.md) (Version 281). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh build.py`, `verify.py <ware|einbau>`, `icons.py`, `render.py <moebel abstand nah kartons modul spieler schild>` (höchstens zwei Ansichten je Lauf). GLB: `~/RobloxUploads/OP_Luxe8.glb`. Icons (256 px, transparent) in `icons/`.
 
 | Möbel | Meshes / Dreiecke | Karton, Aufsatz | Meshes / Dreiecke |

@@ -1,5 +1,8 @@
 # OP_Street · Straßenausstattung
-Gebaut mit `extract.py` (einmalig, liest Werkstueck.blend) und `build.py`. Prüfung `verify.py`, Bilder `views.py` und `sheet.py`. `work/` enthält Zwischenstände.
+
+> **Stand 28.12.2026:** Eingebaut, Beleg [OP-01](../../../docs/evidence/OP01.md) (Version 208). Danach geändert durch [f1-fixes](../f1-fixes/README.md) und [f5-signs](../f5-signs/README.md). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
+Gebaut mit `extract.py` (einmalig, liest Werkstueck.blend) und `build.py`. Prüfung `verify.py`, Bilder `views.py` und `sheet.py`. In `work/` sind `ground.npz` und `placed.json` Eingaben für die Skripte, `placed.json` auch für `f1-fixes` und `f5-signs`. Bilder dort sind Zwischenstände und nicht im Repo.
 
 | | Bestand | neu |
 |---|---|---|

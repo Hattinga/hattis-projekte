@@ -6,7 +6,7 @@ Stand 17.12.2026. Grundlage ist Jonas’ Planungsgespräch nach dem Test von Wes
 |---|---|---|
 | D01 | Gültig | [Blender zuerst](../plan/AS-blender.md). Erst die gemeinsame Gestaltung anhand von Modellen festlegen. West02 ist eine Referenz. Die aktuelle Terrain-Karte wird vollständig ersetzt. |
 | D02 | Gültig | [Start](CORE.md) ersetzt Fundamentpflicht, früheres Startgeld und späteren Quadkauf aus [West02](../evidence/MA04T.md). Die erste Fahrt muss sofort möglich sein. |
-| D03 | Gültig | [Feste Produktlinien](FERTIGUNG.md) ersetzen den freien Rezeptwechsel des [Prototyps](CORE-PROTOTYP.md). Der Spieler investiert bewusst in das Sortiment. |
+| D03 | Gültig | [Feste Produktlinien](FERTIGUNG.md) ersetzen den freien Rezeptwechsel des [Prototyps](../archive/history/CORE-PROTOTYP.md). Der Spieler investiert bewusst in das Sortiment. |
 | D04 | Gültig | [Handel](HANDEL.md) erlaubt jeden Verarbeitungsstand beim Händler. Der eigene Markt verkauft nur fertige Möbel. So finanziert Zwischenverkauf den Aufbau. |
 | D05 | Gültig | [Interner Transport](HANDEL.md) zwischen Lagern bleibt Personalaufgabe. Das separate automatische Transportsystem entfällt. Maschinenbänder und das Sammelband bleiben. |
 | D06 | Gültig | [Rebirths](FORTSCHRITT.md) erweitern den kaufbaren Umfang. Firmenbesitz und permanente Vorteile getrennt speichern. |

@@ -22,7 +22,9 @@ Vergleich mit OBS. Null Latenz gibt es nicht: Die Karte puffert, USB
 
 ## Benutzen
 
-1. Zip entpacken, `FrameRush.exe` doppelklicken. Eine Installation ist nicht
+1. `FrameRush-1.1.0-windows-x64.zip` aus dem
+   [Release 1.1.0](https://github.com/Hattinga/hattis-projekte/releases/tag/framerush-v1.1.0)
+   laden und entpacken, `FrameRush.exe` doppelklicken. Eine Installation ist nicht
    nötig. Wer FrameRush über die Windows-Suche und eine Desktop-Verknüpfung
    starten will, führt im entpackten Ordner aus:
    ```
@@ -275,6 +277,8 @@ gemessen).
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Aufbau, Threads,
   Latest-Frame-Mailbox, Present-Pfad, Media Foundation, Ton, Wiederverbinden
+- [docs/VIDEO_EFFECTS.md](docs/VIDEO_EFFECTS.md): Zwischenbilder, Motion und
+  NVIDIA FRUC
 - [docs/hardware-probe-2026-11-24.md](docs/hardware-probe-2026-11-24.md):
   Karte, Formate, Messläufe, Kaspersky
 - [CLAUDE.md](CLAUDE.md): Projektziele, Regeln und Meilensteine

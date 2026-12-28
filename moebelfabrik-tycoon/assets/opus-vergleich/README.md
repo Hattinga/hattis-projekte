@@ -1,6 +1,8 @@
 # Modellvergleich Astra und Opus 5.6
 
-22.12.2026. Werkbank mit Ausgabetisch, Industriesäge und Quad, gleiche Motive wie in der [Blender-Studie](../art-study/). Beide Fassungen in derselben Szene mit gleicher Kamera, gleichem Licht und gleichen Rendereinstellungen.
+> **Stand 28.12.2026:** Nur ein Vergleich, nicht im Spiel. `kit.py` wird von mehreren Paketen in [opus](../opus/README.md) geladen und muss bleiben.
+
+22.12.2026. Werkbank mit Ausgabetisch, Industriesäge und Quad, gleiche Motive wie in der [Blender-Studie](../art-study/README.md). Beide Fassungen in derselben Szene mit gleicher Kamera, gleichem Licht und gleichen Rendereinstellungen.
 
 [Werkbank](Vergleich-Bench.jpg) · [Industriesäge](Vergleich-Saw.jpg) · [Quad](Vergleich-Quad.jpg)
 

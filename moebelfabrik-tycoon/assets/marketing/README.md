@@ -1,6 +1,27 @@
-# Icon und Thumbnail
+# Werbung und Bilder für Roblox
 
-Name und Beschreibung in sieben Sprachen: [STORE.md](STORE.md)
+| Was | Wo |
+|---|---|
+| Name und Beschreibung in sieben Sprachen | [STORE.md](STORE.md) |
+| Shop-Produkte: Icons und Texte in sechs Sprachen. `render.sh` macht die Icons aus `icons.html` | [TEXTE.md](produkte/TEXTE.md) |
+| Trailer: Szenen, Aufnahme, Schnitt | [DREHBUCH.md](trailer/DREHBUCH.md) |
+| TikToks | [README](tiktok/README.md) |
+| Roblox-Gruppe Axoyard Studios | [README](axoyard/README.md) |
+| Ladebildschirm: vier Bilder aus dem Spiel ([Hof](laden/hof.jpg), [Fuhrpark](laden/fuhrpark.jpg), [Linie](laden/linie.jpg), [Markt](laden/markt.jpg)). Die Bildnummern stehen in `wm02-loading.client.luau` | [F12](../../docs/evidence/F12.md) |
+
+## Fünf Thumbnails
+
+| Nr. | Bild | Skript |
+|---|---|---|
+| 1 | [Quad](entwurf-1-quad.png) | `scene_quad.py` |
+| 2 | [Hof](entwurf-2-hof.png) | `scene_yard.py` |
+| 3 | [Lkw](entwurf-3-lkw.png) | `scene_truck.py` |
+| 4 | [Fließband](entwurf-4-fliessband.png) | `scene_line.py` |
+| 5 | [Markt](entwurf-5-markt.png) | `scene_store.py` |
+
+Fünf Thumbnails sind seit dem 27.12.2026 bei Roblox eingetragen, siehe [F13](../../docs/evidence/F13.md). Ob es genau diese Dateien sind, ist nicht geprüft. Der Aufruf steht oben in jedem Skript. `hero.py` lädt die Figur, `grip.py` legt ihr Ware in die Hände.
+
+## Icon und erstes Thumbnail
 
 [icon-512.png](icon-512.png) · [thumbnail-1920x1080.png](thumbnail-1920x1080.png)
 

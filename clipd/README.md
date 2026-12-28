@@ -10,10 +10,12 @@ NVENC oder AMF. Welche Karte es wird, findet clipd beim Start selbst heraus.
 
 ## Installieren
 
-Unter [Releases](https://github.com/Hattinga/hattis-projekte/releases) liegt bei
-den Einträgen `clipd-v…` ein `clipd-…-setup.exe`. Der Installer braucht keine
-Administratorrechte und legt clipd samt `clipd.exe` fürs Terminal ins
-Benutzerprofil. ffmpeg lädt clipd beim ersten Start selbst (rund 90 MB).
+Ein fertiges Release gibt es noch nicht, bis dahin hilft nur [selbst bauen](#bauen).
+Das erste erscheint unter
+[Releases](https://github.com/Hattinga/hattis-projekte/releases) als `clipd-v…`
+mit einem `clipd-…-setup.exe`. Der Installer braucht keine Administratorrechte und
+legt clipd samt `clipd.exe` fürs Terminal ins Benutzerprofil. ffmpeg lädt clipd
+beim ersten Start selbst (rund 90 MB).
 
 ## Wie es funktioniert
 
@@ -105,7 +107,8 @@ Einstellungen, mit denen die Aufnahme gestartet wurde.
 ## Einstellungen
 
 `config.toml` liegt neben der `clipd.exe` (oder unter `CLIPD_HOME`), die Clips
-standardmäßig in `clips/`.
+standardmäßig in `clips/`, nach einer Installation in `Videos\clipd`.
+Selbst gebaut (`target/debug` oder `target/release`) liegt beides im Projektordner `clipd/`.
 
 | Wert | Voreinstellung | Bedeutung |
 |---|---|---|
@@ -119,6 +122,7 @@ standardmäßig in `clips/`.
 | `codec` | `h264` | `h264` oder `hevc`; nur H.264 spielt das Fenster selbst ab |
 | `quality` | `22` | 0 (riesig) bis 51 (schlecht); bei AMD ein fester QP |
 | `preset` | `p5` | `p1` (schnell) bis `p7` (beste Qualität); AMD kennt nur drei Stufen: p1–p2, p3–p5, p6–p7 |
+| `draw_mouse` | `false` | nimmt den Mauszeiger mit auf |
 | `audio` | `true` | nimmt mit auf, was die Boxen spielen |
 | `audio_kbit` | `160` | AAC-Bitrate des Tons |
 | `audio_device` | leer | Teil des Gerätenamens; leer heißt Standardgerät |
@@ -134,7 +138,7 @@ standardmäßig in `clips/`.
 | `game_folders` | `true` | ein Ordner pro Spiel |
 | `save_sound` | `true` | kurzer Ton, wenn ein Clip gespeichert ist |
 | `overlay` | `true` | kurzer Hinweis oben rechts, der in keinem Clip auftaucht |
-| `out_dir` | leer | leer heißt `clips/` |
+| `out_dir` | leer | leer heißt `clips/`, installiert `Videos\clipd` |
 
 Der Puffer kostet Arbeitsspeicher: 1080p60 mit `quality = 22` sind je nach Bild und
 Format rund 200 bis 400 KB pro Sekunde, also 12 bis 25 MB für die
@@ -205,8 +209,8 @@ die Tonaufnahme gerade klemmt.
 ## Bauen
 
 ```
-cargo build --release
-cargo test
+cargo build --release --workspace   # clipd.exe und clipd-app.exe
+cargo test --workspace
 ```
 
 Den Installer baut `cargo tauri build --config tauri.release.conf.json` in
@@ -215,6 +219,11 @@ aus einem Tag `clipd-vX.Y.Z`: Version in `Cargo.toml`, `app/Cargo.toml` und
 `app/tauri.conf.json` erhöhen, einen Abschnitt in `CHANGELOG.md` schreiben (ein
 Test prüft beides), Tag pushen.
 
-`ffmpeg.exe` und `ffprobe.exe` gehören nach `bin/` neben die `clipd.exe` (oder
-in den PATH). Der Build muss `ddagrab` und NVENC oder AMF samt `vpp_amf`
-können — die üblichen Windows-Builds von gyan.dev und BtbN können das.
+Fehlt ffmpeg, lädt clipd es nach `bin/`. Wer einen eigenen Build nutzen will, legt
+`ffmpeg.exe` und `ffprobe.exe` dorthin oder in den PATH. Der Build muss
+`ddagrab` und NVENC oder AMF samt `vpp_amf` können — die üblichen Windows-Builds
+von gyan.dev und BtbN können das.
+
+## Lizenz
+
+[MIT](../LICENSE)

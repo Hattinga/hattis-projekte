@@ -1,14 +1,20 @@
 # Lokale Werkzeuge, Testausgaben und Sicherungskopien
 /.local/
 /tmp/
+/.cache/
 /.env
 /.env.local
 /docs/evidence/local/
 *.blend1
 *.blend2
 *.rbxl.lock
+# Lokale Kopie des Place
+/Tycoon.rbxl
 __pycache__/
 
 # MA-02b: temporary inputs of assets/streets/tools/export_network.luau
 /assets/streets/tools/Plan.luau
 /assets/streets/tools/segments.luau
+
+# Zwischenbilder der Straßen-Skripte
+/assets/opus/street/work/*.png

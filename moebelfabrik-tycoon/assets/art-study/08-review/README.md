@@ -1,5 +1,7 @@
 # AS-08 · Stilprüfung für Werkstück
 
+> **Stand 28.12.2026:** Von Jonas am 17.12.2026 freigegeben, siehe [ART](../../../docs/design/ART.md).
+
 [Galerie öffnen](Vergleich.html) · [Blender](Review.blend) · [GLB](Review.glb) · [Messwerte](Review.json) · [Material- und Geometrieprüfung](audit.json)
 
 | Start | Handbetrieb | Industrie |

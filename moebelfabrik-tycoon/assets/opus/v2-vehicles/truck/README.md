@@ -1,5 +1,7 @@
 # Truck, zweite Fassung: Haubenlaster mit Pritsche
 
+> **Stand 28.12.2026:** Im Spiel seit [F7](../../../../docs/evidence/F7.md), dort angesehen. Auf einem echten Handy nicht geprüft.
+
 `bash run.sh build.py`, `verify.py`, `render.py <vorn hinten seite spieler beladen vergleich heck icon>`.
 
 27 Meshes, 15.040 Dreiecke (alt 22 / 10.812). 7,48 m lang, Pritsche 2,30 m und mit Spiegeln 2,59 m breit, 2,89 m hoch. Reifenradius 0,48 m, Achsen y = -2,30 / 2,30 / 3,35, halbe Spur 0,88 m. `width` ist die vordere Reifenbreite, hinten gilt `dual`.

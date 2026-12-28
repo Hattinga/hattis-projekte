@@ -1,5 +1,7 @@
 # Architektur · MA-03
 
+> **Stand 28.12.2026:** Teil des Prototyps. Ein Upload ist nicht belegt, im [MA-Beleg](../../docs/evidence/MA.md) steht er unter MA-03 als blockiert. Die Häuser im heutigen Spiel kommen aus [opus/houses](../opus/houses/README.md).
+
 9.12.2026, Opus 5.5. Auftrag aus dem MA-Plan: Ein Baukasten aus Fenstern, Türen, Ladenfronten, Toren, Dachkanten, Kaminen und Sockeln ersetzt die Teile-Details der Häuser und senkt die Teilezahl. An Sockeln, die über dem Gelände stehen, kommen Treppen dazu. Die Assets stammen aus Blender und erfüllen die Sauberkeitsregeln des MA-Plans.
 
 ![Marktstraße](renders/marktstrasse.png)

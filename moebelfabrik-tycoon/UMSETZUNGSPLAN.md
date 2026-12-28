@@ -17,7 +17,7 @@
 | WM-02F | Blender und QA | [Geometrieprüfung](assets/wm02/audit/) | Sichtbare Überschneidungen prüfen und betroffene Modelle ersetzen |
 | WM-02G | Studio und QA | [Mehrspieler und Wegführung](docs/evidence/WM02G.md) | Zwei Clients, Hofrechte, Buchtwechsel, Fahrtrichtung und Restweg |
 | WM-02H | Studio und QA | [Quad und Einparken](docs/evidence/WM02H.md) | Fahrzeitvergleich je Hof, Kurvenstabilität, Bremshinweis und belegte Buchten |
-| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand, Paketübergaben und Regalfach geprüft](docs/evidence/SYS01.md), Regal mit zwei Clients und reale Altprofilkopien offen |
+| SYS-01 | Gameplay | [Datenmodell](docs/technical/ZIEL.md), Besitz, Speicherstände und Sprachschlüssel | T01, T03 und Tests mit alten Profilkopien bestanden. [Sprachwahl, Speicherstand, Paketübergaben und Regalfach geprüft](docs/evidence/SYS01.md), Regal mit zwei Clients später in [QA-01](docs/evidence/QA01.md#weitere-prüfungen) bestanden, 22 echte Altprofile laden |
 | R0-01 | Gameplay | Einkauf, Transport, animierter Zuschnitt, Zwischenverkauf | Eine vollständige erste Runde ohne Hilfsbefehle, T04 |
 | R0-02 | Gameplay | Fünf Stationen, Baufortschritt, Tutorial, Firmenidentität | Vom Erstbeitritt bis zum verkauften Hocker einschließlich Überspringen, T05 |
 | R0-03 | Gameplay | Zweite Linie, Stuhl, Mitarbeiter, sichtbare Regale, Pickup und Van | T06, Lagerbestand nach Wiedereinstieg unverändert |
@@ -42,14 +42,14 @@
 | [F6](docs/evidence/F6.md) | Alle | Prüfung des ganzen Spiels, Wegweiser, Pfeile und Gehwege | Tests mit einem Spieler bestanden, mehrere Spieler und echtes Handy offen |
 | [F7](docs/evidence/F7.md) | Alle | Neue Fahrzeuge, Baumarkt, Lenkung, Sprache | Im Spiel geprüft, echtes Handy offen |
 | [F8](docs/evidence/F8.md) | Karte und Code | [Neuer Hof](docs/plan/F8-hof.md) als Firmengelände mit Straßen | Alle Hauptwege gefahren, echtes Handy offen |
-| [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produktliste](docs/plan/F9-produkte.md) wartet auf das Ja von Jonas |
+| [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produkte](docs/plan/F9-produkte.md) angelegt und seit [F15](docs/evidence/F15.md) sichtbar |
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
 | [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
-| [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [Beleg](docs/evidence/F13.md). Hochladen nur auf Auftrag |
+| [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [hochgeladen](docs/evidence/F13.md#hochgeladen). Prüfung des Trailers durch Roblox offen |
 | [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Start erst nach dem fertigen Spiel. Ein neues Spiel startet nur mit dem Workflow |
 
 ## So wird eine Phase ausführbar
 
 Vor jeder späteren Phase zerlegt der Lead den Eintrag bei Bedarf in getrennte Modell-, Integrations-, Code- und Prüfaufträge mit eigenen IDs, konkreten Pfaden und Abhängigkeiten. Fehlende Serienmodelle nach dem freigegebenen Baukasten vor der jeweiligen Integration erstellen. Jede Spielphase liefert lokalisierte Texte, Speicherverhalten und Fehlerfälle mit. Die [Testmatrix](docs/qa/ABNAHME.md) beschreibt erwartete Ergebnisse. Eine Veröffentlichung braucht einen eigenen Auftrag.
 
-[Prototypplan bis 16.12.](PLAN-PROTOTYP.md) für frühere IDs, Tests und wiederverwendbare Technik. Offene Altaufgaben bei Bedarf neu zuordnen.
+[Prototypplan bis 16.12.](docs/archive/history/PLAN-PROTOTYP.md) für frühere IDs, Tests und wiederverwendbare Technik. Offene Altaufgaben bei Bedarf neu zuordnen.

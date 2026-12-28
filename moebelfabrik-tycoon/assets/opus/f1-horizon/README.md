@@ -1,5 +1,7 @@
 # F1 · Horizont (D1, D2)
 
+> **Stand 28.12.2026:** Eingebaut mit [F1](../../../docs/evidence/F1.md) (Version 366), auf einem echten Handy nicht geprüft. Wiesen und Hügel haben seit [f7-ground](../f7-ground/README.md) neue Meshes.
+
 Weiche Hügel und Wälder statt der steilen Kegel, im Norden die Großstadt mit drei gesperrten Straßen. `F1_HorizonNear.glb` und `F1_HorizonFar.glb` in `~/RobloxUploads`, Weltmeter wie WM-01.
 
 | | entfällt | neu |
