@@ -31,6 +31,17 @@ Join the group to hear about updates first.
 Willkommen bei Axoyard Studios! Wir bauen Tycoons zum Selbermachen: Lkw fahren, Maschinen bedienen, eigene Firma aufbauen.
 ```
 
+## TikTok
+
+Geplant am 28.12.2026, Konto noch nicht angelegt. Unter beiden Benutzernamen war an dem Tag kein Konto zu sehen.
+
+- **Benutzername:** `axoyardstudios`, sonst `axoyard`
+- **Name:** Axoyard Studios
+- **Bild:** [logo-1024.png](logo-1024.png)
+- **Bio:** Hands-on Roblox tycoons 🪚🚛 Furniture Factory Tycoon coming soon
+
+Videos und Texte: [TikToks](../tiktok/README.md).
+
 ## Gruppe anlegen
 
 Erledigt am 27.12.2026, 100 Robux. So ging es:
