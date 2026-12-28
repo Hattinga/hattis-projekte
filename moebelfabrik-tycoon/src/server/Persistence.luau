@@ -11,7 +11,7 @@ export type Backend = {
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string, status: string, confirmed: Sessions.Record?, unknown: boolean, inFlight: boolean}
 export type Controller = {
-	read load: (sessionId: any, ttlSeconds: any, initialize: any?) -> Result,
+	read load: (sessionId: any, ttlSeconds: any, initialize: any?, own: {[string]: boolean}?) -> Result,
 	read save: (candidate: any, ttlSeconds: any) -> Result,
 	read release: () -> Result,
 	read reconcile: () -> Result,
@@ -159,13 +159,13 @@ function Persistence.new(ownerUserId: any, backend: any, clock: any?): Controlle
 	-- This call performs exactly one backend update. Roblox may repeat the callback; each
 	-- invocation uses fresh UTC and the same expected revision/token/detached data candidate.
 	local function atomic(kind: string, expectedRevision: number, token: string,
-		ttlSeconds: number?, candidate: Profiles.Envelope?): Result
+		ttlSeconds: number?, candidate: Profiles.Envelope?, own: {[string]: boolean}?): Result
 		local proposal: Sessions.Record?=nil
 		local lastDecision: Sessions.Result?=nil
 		local updateOk,returned=pcall(updateProfile,key,function(current: any): any
 			local decision: Sessions.Result
 			if kind=="Acquire" then
-				decision=Sessions.acquire(current,ownerUserId,expectedRevision,token,now(),ttlSeconds,candidate)
+				decision=Sessions.acquire(current,ownerUserId,expectedRevision,token,now(),ttlSeconds,candidate,own)
 			elseif kind=="Write" then
 				decision=Sessions.write(current,ownerUserId,expectedRevision,token,now(),ttlSeconds,candidate)
 			else
@@ -195,7 +195,7 @@ function Persistence.new(ownerUserId: any, backend: any, clock: any?): Controlle
 	end
 
 	local controller: Controller={
-		load=function(token: any, ttlSeconds: any, initialize: any?): Result
+		load=function(token: any, ttlSeconds: any, initialize: any?, own: {[string]: boolean}?): Result
 			if busy then return reply("BUSY",false,nil) end
 			if status=="Unknown" then return reply("WRITE_UNKNOWN",false,nil) end
 			if status=="Confirmed" then return reply("ALREADY_LOADED",false,nil) end
@@ -218,7 +218,7 @@ function Persistence.new(ownerUserId: any, backend: any, clock: any?): Controlle
 				expectedRevision=saved.revision
 			end
 			-- A concurrent create/update after the read wins at this CAS. No fallback/retry.
-			return atomic("Acquire",expectedRevision,token,ttlSeconds,seed)
+			return atomic("Acquire",expectedRevision,token,ttlSeconds,seed,own)
 		end,
 		save=function(candidate: any, ttlSeconds: any): Result
 			if busy then return reply("BUSY",false,nil) end

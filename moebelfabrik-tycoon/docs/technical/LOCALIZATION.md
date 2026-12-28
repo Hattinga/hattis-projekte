@@ -1,5 +1,7 @@
 # Sprache und Beschriftungen
 
+**Stand 28.12.2026:** Das Spiel hat heute sieben Sprachen, alle Texte stehen in [wm02-text.luau](../../tools/studio/wm02-text.luau). Der Rest dieser Seite beschreibt den Prototyp.
+
 Nutzerentscheidung vom 16. November 2026: **Englisch und Deutsch**. Englisch ist Quell-/Fallbacksprache; die Zielanzeige folgt der Spielersprache. Übersetzbare Wörter werden von Meshes und Texturen getrennt, Formen und Pfeile bleiben sprachneutral. [Art-Vertrag](../design/ART.md#sprache-und-beschriftung).
 
 ## P03-05-Umsetzung

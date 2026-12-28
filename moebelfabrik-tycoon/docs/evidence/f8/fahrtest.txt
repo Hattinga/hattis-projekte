@@ -1,0 +1,228 @@
+Fahrtest Hof F8, echte Physik in Studio, 26.12.2026. Erster Lauf (alte Wege fuer 14, 18, 27, 36, 37, 56-63, 72-79):
+== 14-14
+true
+FERTIG: Fahrten 14 bis 14, offen 0, nicht bestanden 1, 14 s
+14 Lkw: Tor nach Wenden, zurueck zum Tor | NEIN | NICHT da (haengt fest bei 27/-36) Ziel 21.53 m 101 Grad | 13.5 s | rueckwaerts 2 (Plan 0) | Beruehrung Lieferwagen an Hull7 bei 25/-36 | Luft 0.00 m (Lieferwagen, Wagen bei 25/-36) | aufrecht 1.00 | Spur 1.37 m | max 14 Studs/s
+== 1-14
+true
+FERTIG: Fahrten 1 bis 14, offen 0, nicht bestanden 0, 48 s
+1 Quad: Tor nach Stellplatz | OK | angekommen Ziel 0.14 m 16 Grad | 20.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.26 m (Gebaeude-Halle1, Wagen bei -19/-12) | aufrecht 1.00 | Spur 0.22 m | max 24 Studs/s
+2 Quad: Stellplatz nach Tor | OK | angekommen Ziel 0.11 m 15 Grad | 21.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.61 m (Gebaeude-Halle1, Wagen bei -19/-12) | aufrecht 1.00 | Spur 0.17 m | max 19 Studs/s
+3 Quad: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.16 m 18 Grad | 8.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.96 m (Torpfeiler1, Wagen bei 22/-52) | aufrecht 1.00 | Spur 0.26 m | max 10 Studs/s
+4 Pickup: Tor nach Stellplatz | OK | angekommen Ziel 0.08 m 6 Grad | 13.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.15 m (Platz-Van, Wagen bei -28/-39) | aufrecht 1.00 | Spur 0.09 m | max 28 Studs/s
+5 Pickup: Stellplatz nach Tor | OK | angekommen Ziel 0.08 m 3 Grad | 18.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.12 m (Gebaeude-Lager, Wagen bei 7/-26) | aufrecht 1.00 | Spur 0.14 m | max 26 Studs/s
+6 Pickup: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.08 m 9 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.11 m (Torpfeiler1, Wagen bei 21/-50) | aufrecht 1.00 | Spur 0.17 m | max 20 Studs/s
+7 Van: Tor nach Stellplatz | OK | angekommen Ziel 0.10 m 5 Grad | 13.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.23 m (Platz-Pickup, Wagen bei -24/-38) | aufrecht 1.00 | Spur 0.12 m | max 23 Studs/s
+8 Van: Stellplatz nach Tor | OK | angekommen Ziel 0.09 m 6 Grad | 16.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.17 m (Gebaeude-Lager, Wagen bei 7/-26) | aufrecht 1.00 | Spur 0.07 m | max 28 Studs/s
+9 Van: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.10 m 5 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.04 m (Schranke, Wagen bei 20/-50) | aufrecht 1.00 | Spur 0.21 m | max 20 Studs/s
+10 Van: Tor nach Paletten Halle 1 | OK | angekommen Ziel 0.09 m 2 Grad | 15.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.39 m (Ware3, Wagen bei -2/9) | aufrecht 1.00 | Spur 0.11 m | max 25 Studs/s
+11 Van: Paletten nach Tor | OK | angekommen Ziel 0.10 m 6 Grad | 25.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.66 m (Ware3, Wagen bei -1/11) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+12 Lkw: Tor nach Stellplatz | OK | angekommen Ziel 0.08 m 1 Grad | 15.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.69 m (Auto4, Wagen bei 5/-46) | aufrecht 1.00 | Spur 0.10 m | max 20 Studs/s
+13 Lkw: Stellplatz nach Tor | OK | angekommen Ziel 0.07 m 1 Grad | 19.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Gebaeude-Lager, Wagen bei 7/-26) | aufrecht 1.00 | Spur 0.10 m | max 24 Studs/s
+14 Lkw: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.07 m 7 Grad | 16.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.00 m (Lieferwagen, Wagen bei 25/-36) | aufrecht 1.00 | Spur 1.47 m | max 17 Studs/s
+== 15-29
+true
+FERTIG: Fahrten 15 bis 29, offen 0, nicht bestanden 0, 66 s
+15 Lkw: Tor nach Paletten Halle 1 | OK | angekommen Ziel 0.07 m 0 Grad | 16.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.30 m (Ware3, Wagen bei -1/9) | aufrecht 1.00 | Spur 0.08 m | max 25 Studs/s
+16 Lkw: Paletten nach Tor | OK | angekommen Ziel 0.09 m 1 Grad | 28.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.46 m (Ware3, Wagen bei -1/13) | aufrecht 1.00 | Spur 0.09 m | max 28 Studs/s
+17 Sattelzug: Tor nach Stellplatz | OK | angekommen Auflieger 0.70 m 5 Grad vom Platz | 18.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.17 m (Hecke2, Wagen bei 46/34) | aufrecht 1.00 | Spur 0.15 m | max 28 Studs/s
+18 Sattelzug: Stellplatz nach Tor | OK | angekommen Ziel 0.07 m 2 Grad | 40.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.37 m (Hecke2, Wagen bei 46/35) | aufrecht 1.00 | Spur 0.17 m | max 28 Studs/s
+19 Sattelzug: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.06 m 7 Grad | 15.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.23 m (Torpfeiler1, Wagen bei 24/-54) | aufrecht 1.00 | Spur 0.14 m | max 15 Studs/s
+20 Sattelzug: Tor nach Dock 1 | OK | angekommen Auflieger 0.58 m 11 Grad vom Platz | 9.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 2.62 m (Poller-Lager4, Wagen bei 23/-33) | aufrecht 1.00 | Spur 0.13 m | max 18 Studs/s
+21 Sattelzug: Tor nach Dock 1, Nachbar belegt | OK | angekommen Auflieger 0.66 m 13 Grad vom Platz | 11.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.22 m (Lieferwagen, Wagen bei 23/-35) | aufrecht 1.00 | Spur 0.16 m | max 15 Studs/s
+22 Sattelzug: Tor nach Dock 2 | OK | angekommen Auflieger 0.58 m 12 Grad vom Platz | 9.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 2.68 m (Torpfeiler2, Wagen bei 24/-54) | aufrecht 1.00 | Spur 0.13 m | max 20 Studs/s
+23 Sattelzug: Tor nach Dock 2, Nachbar belegt | OK | angekommen Auflieger 0.81 m 10 Grad vom Platz | 12.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Torpfeiler2, Wagen bei 32/-48) | aufrecht 1.00 | Spur 0.13 m | max 16 Studs/s
+24 Sattelzug: Dock 1 nach Tor, Dock 2 belegt | OK | angekommen Ziel 0.11 m 5 Grad | 11.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.26 m (Torpfeiler2, Wagen bei 24/-54) | aufrecht 1.00 | Spur 0.12 m | max 15 Studs/s
+25 Sattelzug: Dock 2 nach Tor, Dock 1 belegt | OK | angekommen Ziel 0.04 m 5 Grad | 12.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Torpfeiler2, Wagen bei 23/-58) | aufrecht 1.00 | Spur 0.11 m | max 16 Studs/s
+26 Sattelzug: Tor nach Dock 2 (Blick West), Dock 1 belegt | OK | angekommen Auflieger 0.62 m 10 Grad vom Platz | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Torpfeiler2, Wagen bei 32/-48) | aufrecht 1.00 | Spur 0.18 m | max 15 Studs/s
+27 Sattelzug: Dock 2 (Blick West) nach Tor, Dock 1 belegt | OK | angekommen Ziel 0.06 m 1 Grad | 9.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.20 m (Lieferwagen, Wagen bei 25/-35) | aufrecht 1.00 | Spur 0.17 m | max 16 Studs/s
+28 Abhol-Lkw: Tor nach Platz | OK | angekommen Ziel 0.06 m 2 Grad | 34.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.68 m (Hecke2, Wagen bei 46/-26) | aufrecht 1.00 | Spur 0.07 m | max 28 Studs/s
+29 Abhol-Lkw: Platz nach Tor | OK | angekommen Ziel 0.08 m 3 Grad | 23.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.28 m (Hecke2, Wagen bei 46/-25) | aufrecht 1.00 | Spur 0.11 m | max 26 Studs/s
+== 30-34
+true
+FERTIG: Fahrten 30 bis 34, offen 0, nicht bestanden 0, 94 s
+30 Quad: Ring rechts herum | OK | angekommen Ziel 0.10 m 8 Grad | 92.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Gebaeude-Lager, Wagen bei 39/-28) | aufrecht 1.00 | Spur 0.23 m | max 28 Studs/s
+31 Quad: Ring links herum | OK | angekommen Ziel 0.12 m 10 Grad | 86.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.24 m (Platz-Pickup, Wagen bei -31/-39) | aufrecht 1.00 | Spur 0.23 m | max 28 Studs/s
+32 Pickup: Ring rechts herum | OK | angekommen Ziel 0.09 m 1 Grad | 64.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.03 m (Ware30, Wagen bei 42/14) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+33 Pickup: Ring links herum | OK | angekommen Ziel 0.08 m 5 Grad | 64.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.10 m (Platz-TruckBig, Wagen bei 43/40) | aufrecht 1.00 | Spur 0.15 m | max 28 Studs/s
+34 Van: Ring rechts herum | OK | angekommen Ziel 0.10 m 1 Grad | 66.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.10 m (Pfoertner, Wagen bei 11/-49) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+== 35-39
+true
+FERTIG: Fahrten 35 bis 39, offen 0, nicht bestanden 0, 80 s
+35 Van: Ring links herum | OK | angekommen Ziel 0.10 m 1 Grad | 66.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.08 m (Platz-TruckBig, Wagen bei 43/40) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+36 Lkw: Ring rechts herum | OK | angekommen Ziel 0.08 m 0 Grad | 73.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.11 m (Stapler, Wagen bei 43/39) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+37 Lkw: Ring links herum | OK | angekommen Ziel 0.06 m 4 Grad | 71.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.45 m (Platz-TruckBig, Wagen bei 43/40) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+38 Sattelzug: Ring rechts herum | OK | angekommen Ziel 0.06 m 1 Grad | 77.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.96 m (Stapler, Wagen bei 42/32) | aufrecht 1.00 | Spur 0.16 m | max 28 Studs/s
+39 Sattelzug: Ring links herum | OK | angekommen Ziel 0.10 m 1 Grad | 78.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.91 m (Gebaeude-Halle3, Wagen bei -35/53) | aufrecht 1.00 | Spur 0.15 m | max 28 Studs/s
+== 40-71
+true
+FERTIG: Fahrten 40 bis 71, offen 0, nicht bestanden 0, 93 s
+40 Gasse Halle 1/3 Lkw nach O von N nach N | OK | angekommen Ziel 0.08 m 1 Grad | 12.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.55 m (Gebaeude-Halle2, Wagen bei 1/33) | aufrecht 1.00 | Spur 0.06 m | max 28 Studs/s
+41 Gasse Halle 1/3 Lkw nach O von N nach S | OK | angekommen Ziel 0.07 m 1 Grad | 14.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.51 m (Ware4, Wagen bei -0/14) | aufrecht 1.00 | Spur 0.10 m | max 19 Studs/s
+42 Gasse Halle 1/3 Lkw nach O von S nach N | OK | angekommen Ziel 0.08 m 1 Grad | 13.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.53 m (Gebaeude-Halle2, Wagen bei 0/30) | aufrecht 1.00 | Spur 0.11 m | max 24 Studs/s
+43 Gasse Halle 1/3 Lkw nach O von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 13.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.33 m (Ware4, Wagen bei -1/15) | aufrecht 1.00 | Spur 0.06 m | max 26 Studs/s
+44 Gasse Halle 1/3 Lkw nach W von N nach N | OK | angekommen Ziel 0.08 m 0 Grad | 12.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Hecke1, Wagen bei -45/30) | aufrecht 1.00 | Spur 0.05 m | max 27 Studs/s
+45 Gasse Halle 1/3 Lkw nach W von N nach S | OK | angekommen Ziel 0.08 m 0 Grad | 13.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.06 m (Hecke1, Wagen bei -45/11) | aufrecht 1.00 | Spur 0.06 m | max 24 Studs/s
+46 Gasse Halle 1/3 Lkw nach W von S nach N | OK | angekommen Ziel 0.09 m 1 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.01 m (Hecke1, Wagen bei -45/34) | aufrecht 1.00 | Spur 0.06 m | max 25 Studs/s
+47 Gasse Halle 1/3 Lkw nach W von S nach S | OK | angekommen Ziel 0.06 m 2 Grad | 13.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.99 m (Hecke1, Wagen bei -45/8) | aufrecht 1.00 | Spur 0.06 m | max 22 Studs/s
+48 Gasse Halle 1/3 Sattelzug nach O von N nach N | OK | angekommen Ziel 0.05 m 0 Grad | 15.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.05 m (Gebaeude-Halle3, Wagen bei -36/22) | aufrecht 1.00 | Spur 0.15 m | max 26 Studs/s
+49 Gasse Halle 1/3 Sattelzug nach O von N nach S | OK | angekommen Ziel 0.07 m 0 Grad | 16.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.91 m (Gebaeude-Halle3, Wagen bei -37/21) | aufrecht 1.00 | Spur 0.13 m | max 21 Studs/s
+50 Gasse Halle 1/3 Sattelzug nach O von S nach N | OK | angekommen Ziel 0.05 m 1 Grad | 15.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.99 m (Gebaeude-Halle1, Wagen bei -37/22) | aufrecht 1.00 | Spur 0.15 m | max 22 Studs/s
+51 Gasse Halle 1/3 Sattelzug nach O von S nach S | OK | angekommen Ziel 0.06 m 1 Grad | 17.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.85 m (Gebaeude-Halle1, Wagen bei -35/21) | aufrecht 1.00 | Spur 0.12 m | max 19 Studs/s
+52 Gasse Halle 1/3 Sattelzug nach W von N nach N | OK | angekommen Ziel 0.08 m 5 Grad | 14.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.17 m (Gebaeude-Halle3, Wagen bei -45/32) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+53 Gasse Halle 1/3 Sattelzug nach W von N nach S | OK | angekommen Ziel 0.08 m 5 Grad | 15.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.99 m (Gebaeude-Halle1, Wagen bei -45/11) | aufrecht 1.00 | Spur 0.17 m | max 23 Studs/s
+54 Gasse Halle 1/3 Sattelzug nach W von S nach N | OK | angekommen Ziel 0.08 m 7 Grad | 15.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.94 m (Ware4, Wagen bei -6/22) | aufrecht 1.00 | Spur 0.09 m | max 27 Studs/s
+55 Gasse Halle 1/3 Sattelzug nach W von S nach S | OK | angekommen Ziel 0.10 m 7 Grad | 15.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.78 m (Ware4, Wagen bei -8/21) | aufrecht 1.00 | Spur 0.13 m | max 23 Studs/s
+56 Gasse Halle 4/2 Lkw nach O von N nach N | OK | angekommen Ziel 0.08 m 1 Grad | 13.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.70 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.09 m | max 28 Studs/s
+57 Gasse Halle 4/2 Lkw nach O von N nach S | OK | angekommen Ziel 0.09 m 0 Grad | 13.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.22 m (Ware30, Wagen bei 42/16) | aufrecht 1.00 | Spur 0.09 m | max 23 Studs/s
+58 Gasse Halle 4/2 Lkw nach O von S nach N | OK | angekommen Ziel 0.08 m 0 Grad | 14.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.82 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.09 m | max 22 Studs/s
+59 Gasse Halle 4/2 Lkw nach O von S nach S | OK | angekommen Ziel 0.09 m 0 Grad | 14.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.98 m (Gebaeude-Halle4, Wagen bei 4/20) | aufrecht 1.00 | Spur 0.08 m | max 24 Studs/s
+60 Gasse Halle 4/2 Lkw nach W von N nach N | OK | angekommen Ziel 0.08 m 2 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.83 m (Ware22, Wagen bei -0/30) | aufrecht 1.00 | Spur 0.07 m | max 28 Studs/s
+61 Gasse Halle 4/2 Lkw nach W von N nach S | OK | angekommen Ziel 0.07 m 2 Grad | 14.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.98 m (Ware3, Wagen bei -0/12) | aufrecht 1.00 | Spur 0.13 m | max 23 Studs/s
+62 Gasse Halle 4/2 Lkw nach W von S nach N | OK | angekommen Ziel 0.09 m 2 Grad | 13.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.88 m (Ware22, Wagen bei -0/30) | aufrecht 1.00 | Spur 0.09 m | max 21 Studs/s
+63 Gasse Halle 4/2 Lkw nach W von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 15.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.02 m (Ware3, Wagen bei -1/12) | aufrecht 1.00 | Spur 0.13 m | max 18 Studs/s
+64 Gasse Halle 4/2 Sattelzug nach O von N nach N | OK | angekommen Ziel 0.11 m 8 Grad | 15.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.97 m (Gebaeude-Halle2, Wagen bei 6/21) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+65 Gasse Halle 4/2 Sattelzug nach O von N nach S | OK | angekommen Ziel 0.08 m 5 Grad | 15.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.96 m (Gebaeude-Halle2, Wagen bei 6/21) | aufrecht 1.00 | Spur 0.14 m | max 23 Studs/s
+66 Gasse Halle 4/2 Sattelzug nach O von S nach N | OK | angekommen Ziel 0.10 m 8 Grad | 15.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.15 m (Gebaeude-Halle4, Wagen bei 7/23) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+67 Gasse Halle 4/2 Sattelzug nach O von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 15.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.70 m (Ware30, Wagen bei 44/12) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+68 Gasse Halle 4/2 Sattelzug nach W von N nach N | OK | angekommen Ziel 0.08 m 2 Grad | 16.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.80 m (Gebaeude-Halle2, Wagen bei -0/33) | aufrecht 1.00 | Spur 0.14 m | max 20 Studs/s
+69 Gasse Halle 4/2 Sattelzug nach W von N nach S | OK | angekommen Ziel 0.07 m 2 Grad | 16.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.05 m (Stapler, Wagen bei 42/33) | aufrecht 1.00 | Spur 0.10 m | max 22 Studs/s
+70 Gasse Halle 4/2 Sattelzug nach W von S nach N | OK | angekommen Ziel 0.05 m 0 Grad | 15.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.92 m (Gebaeude-Halle2, Wagen bei -0/33) | aufrecht 1.00 | Spur 0.15 m | max 24 Studs/s
+71 Gasse Halle 4/2 Sattelzug nach W von S nach S | OK | angekommen Ziel 0.06 m 1 Grad | 16.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.79 m (Gebaeude-Halle4, Wagen bei -1/12) | aufrecht 1.00 | Spur 0.17 m | max 23 Studs/s
+== 72-103
+true
+FERTIG: Fahrten 72 bis 103, offen 0, nicht bestanden 0, 92 s
+72 Gasse Lager/Halle 4 Lkw nach O von N nach N | OK | angekommen Ziel 0.10 m 2 Grad | 12.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.40 m (Gebaeude-Halle4, Wagen bei 3/-6) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+73 Gasse Lager/Halle 4 Lkw nach O von N nach S | OK | angekommen Ziel 0.07 m 1 Grad | 13.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.47 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.13 m | max 24 Studs/s
+74 Gasse Lager/Halle 4 Lkw nach O von S nach N | OK | angekommen Ziel 0.10 m 1 Grad | 12.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.29 m (Poller-Lager1, Wagen bei 11/-10) | aufrecht 1.00 | Spur 0.08 m | max 21 Studs/s
+75 Gasse Lager/Halle 4 Lkw nach O von S nach S | OK | angekommen Ziel 0.09 m 1 Grad | 11.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.73 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.07 m | max 24 Studs/s
+76 Gasse Lager/Halle 4 Lkw nach W von N nach N | OK | angekommen Ziel 0.07 m 1 Grad | 13.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Gebaeude-Halle4, Wagen bei 1/-3) | aufrecht 1.00 | Spur 0.09 m | max 25 Studs/s
+77 Gasse Lager/Halle 4 Lkw nach W von N nach S | OK | angekommen Ziel 0.08 m 1 Grad | 12.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.22 m (Poller-Lager1, Wagen bei 8/-12) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+78 Gasse Lager/Halle 4 Lkw nach W von S nach N | OK | angekommen Ziel 0.08 m 1 Grad | 14.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.58 m (Gebaeude-Halle4, Wagen bei 0/-3) | aufrecht 1.00 | Spur 0.07 m | max 22 Studs/s
+79 Gasse Lager/Halle 4 Lkw nach W von S nach S | OK | angekommen Ziel 0.07 m 1 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.96 m (Gebaeude-Lager, Wagen bei 36/-11) | aufrecht 1.00 | Spur 0.11 m | max 22 Studs/s
+80 Gasse Lager/Halle 4 Sattelzug nach O von N nach N | OK | angekommen Ziel 0.08 m 5 Grad | 15.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.88 m (Gebaeude-Halle4, Wagen bei 6/-10) | aufrecht 1.00 | Spur 0.12 m | max 21 Studs/s
+81 Gasse Lager/Halle 4 Sattelzug nach O von N nach S | OK | angekommen Ziel 0.06 m 4 Grad | 15.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.81 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.08 m | max 24 Studs/s
+82 Gasse Lager/Halle 4 Sattelzug nach O von S nach N | OK | angekommen Ziel 0.09 m 7 Grad | 14.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.19 m (Poller-Lager1, Wagen bei 16/-8) | aufrecht 1.00 | Spur 0.15 m | max 28 Studs/s
+83 Gasse Lager/Halle 4 Sattelzug nach O von S nach S | OK | angekommen Ziel 0.06 m 4 Grad | 13.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.54 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.10 m | max 27 Studs/s
+84 Gasse Lager/Halle 4 Sattelzug nach W von N nach N | OK | angekommen Ziel 0.07 m 1 Grad | 15.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.74 m (Gebaeude-Halle4, Wagen bei -0/2) | aufrecht 1.00 | Spur 0.12 m | max 26 Studs/s
+85 Gasse Lager/Halle 4 Sattelzug nach W von N nach S | OK | angekommen Ziel 0.10 m 4 Grad | 14.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.99 m (Poller-Lager1, Wagen bei 5/-15) | aufrecht 1.00 | Spur 0.16 m | max 23 Studs/s
+86 Gasse Lager/Halle 4 Sattelzug nach W von S nach N | OK | angekommen Ziel 0.05 m 1 Grad | 15.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.95 m (Gebaeude-Lager, Wagen bei 33/-8) | aufrecht 1.00 | Spur 0.13 m | max 22 Studs/s
+87 Gasse Lager/Halle 4 Sattelzug nach W von S nach S | OK | angekommen Ziel 0.08 m 7 Grad | 14.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.87 m (Gebaeude-Lager, Wagen bei 33/-8) | aufrecht 1.00 | Spur 0.14 m | max 26 Studs/s
+88 Gasse vor Halle 1 Lkw nach O von N nach N | OK | angekommen Ziel 0.07 m 5 Grad | 13.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Gebaeude-Halle4, Wagen bei 1/-6) | aufrecht 1.00 | Spur 0.06 m | max 27 Studs/s
+89 Gasse vor Halle 1 Lkw nach O von N nach S | OK | angekommen Ziel 0.08 m 4 Grad | 15.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.28 m (Gebaeude-Lager, Wagen bei 7/-25) | aufrecht 1.00 | Spur 0.07 m | max 21 Studs/s
+90 Gasse vor Halle 1 Lkw nach O von S nach N | OK | angekommen Ziel 0.07 m 2 Grad | 13.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.32 m (Gebaeude-Halle4, Wagen bei 1/-6) | aufrecht 1.00 | Spur 0.12 m | max 24 Studs/s
+91 Gasse vor Halle 1 Lkw nach O von S nach S | OK | angekommen Ziel 0.07 m 3 Grad | 13.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.44 m (Gebaeude-Lager, Wagen bei 7/-25) | aufrecht 1.00 | Spur 0.06 m | max 28 Studs/s
+92 Gasse vor Halle 1 Lkw nach W von N nach N | OK | angekommen Ziel 0.07 m 2 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.04 m (Hecke1, Wagen bei -45/-6) | aufrecht 1.00 | Spur 0.06 m | max 28 Studs/s
+93 Gasse vor Halle 1 Lkw nach W von N nach S | OK | angekommen Ziel 0.08 m 2 Grad | 12.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.06 m (Hecke1, Wagen bei -45/-32) | aufrecht 1.00 | Spur 0.10 m | max 26 Studs/s
+94 Gasse vor Halle 1 Lkw nach W von S nach N | OK | angekommen Ziel 0.07 m 2 Grad | 14.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.93 m (Hecke1, Wagen bei -45/-6) | aufrecht 1.00 | Spur 0.05 m | max 24 Studs/s
+95 Gasse vor Halle 1 Lkw nach W von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 13.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.94 m (Hecke1, Wagen bei -45/-32) | aufrecht 1.00 | Spur 0.06 m | max 28 Studs/s
+96 Gasse vor Halle 1 Sattelzug nach O von N nach N | OK | angekommen Ziel 0.12 m 7 Grad | 13.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.21 m (Gebaeude-Halle1, Wagen bei -36/-17) | aufrecht 1.00 | Spur 0.16 m | max 28 Studs/s
+97 Gasse vor Halle 1 Sattelzug nach O von N nach S | OK | angekommen Ziel 0.05 m 1 Grad | 17.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.93 m (Gebaeude-Halle1, Wagen bei -37/-18) | aufrecht 1.00 | Spur 0.11 m | max 22 Studs/s
+98 Gasse vor Halle 1 Sattelzug nach O von S nach N | OK | angekommen Ziel 0.09 m 8 Grad | 14.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.63 m (Platz-Quad, Wagen bei -23/-16) | aufrecht 1.00 | Spur 0.12 m | max 26 Studs/s
+99 Gasse vor Halle 1 Sattelzug nach O von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 17.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.05 m (Gebaeude-Moebelmarkt, Wagen bei 8/-28) | aufrecht 1.00 | Spur 0.12 m | max 25 Studs/s
+100 Gasse vor Halle 1 Sattelzug nach W von N nach N | OK | angekommen Ziel 0.11 m 7 Grad | 13.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.27 m (Hecke1, Wagen bei -45/-9) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+101 Gasse vor Halle 1 Sattelzug nach W von N nach S | OK | angekommen Ziel 0.09 m 7 Grad | 15.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.18 m (Hecke1, Wagen bei -45/-29) | aufrecht 1.00 | Spur 0.12 m | max 26 Studs/s
+102 Gasse vor Halle 1 Sattelzug nach W von S nach N | OK | angekommen Ziel 0.07 m 1 Grad | 15.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.00 m (Gebaeude-Moebelmarkt, Wagen bei 1/-17) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+103 Gasse vor Halle 1 Sattelzug nach W von S nach S | OK | angekommen Ziel 0.10 m 8 Grad | 18.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.78 m (Gebaeude-Moebelmarkt, Wagen bei -1/-18) | aufrecht 1.00 | Spur 0.16 m | max 20 Studs/s
+== 104-151
+true
+FERTIG: Fahrten 104 bis 151, offen 0, nicht bestanden 0, 112 s
+104 Gasse Halle 1/3 Quad nach O von N nach S | OK | angekommen Ziel 0.10 m 8 Grad | 14.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Ware4, Wagen bei -3/16) | aufrecht 1.00 | Spur 0.24 m | max 25 Studs/s
+105 Gasse Halle 1/3 Quad nach O von S nach N | OK | angekommen Ziel 0.10 m 8 Grad | 16.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.18 m (Gebaeude-Halle1, Wagen bei -40/17) | aufrecht 1.00 | Spur 0.15 m | max 26 Studs/s
+106 Gasse Halle 1/3 Quad nach W von N nach S | OK | angekommen Ziel 0.12 m 2 Grad | 14.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.32 m (Gebaeude-Halle1, Wagen bei -40/17) | aufrecht 1.00 | Spur 0.16 m | max 25 Studs/s
+107 Gasse Halle 1/3 Quad nach W von S nach N | OK | angekommen Ziel 0.10 m 11 Grad | 14.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.09 m (Ware4, Wagen bei -3/17) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+108 Gasse Halle 1/3 Pickup nach O von N nach S | OK | angekommen Ziel 0.09 m 0 Grad | 12.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.16 m (Ware4, Wagen bei -1/15) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+109 Gasse Halle 1/3 Pickup nach O von S nach N | OK | angekommen Ziel 0.09 m 1 Grad | 11.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.52 m (Gebaeude-Halle2, Wagen bei 1/33) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+110 Gasse Halle 1/3 Pickup nach W von N nach S | OK | angekommen Ziel 0.09 m 1 Grad | 11.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.15 m (Hecke1, Wagen bei -45/9) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+111 Gasse Halle 1/3 Pickup nach W von S nach N | OK | angekommen Ziel 0.08 m 1 Grad | 11.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.22 m (Hecke1, Wagen bei -45/33) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+112 Gasse Halle 1/3 Van nach O von N nach S | OK | angekommen Ziel 0.10 m 5 Grad | 12.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.54 m (Gebaeude-Halle1, Wagen bei -32/18) | aufrecht 1.00 | Spur 0.13 m | max 26 Studs/s
+113 Gasse Halle 1/3 Van nach O von S nach N | OK | angekommen Ziel 0.10 m 4 Grad | 11.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.63 m (Gebaeude-Halle2, Wagen bei 1/32) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+114 Gasse Halle 1/3 Van nach W von N nach S | OK | angekommen Ziel 0.09 m 5 Grad | 11.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.12 m (Gebaeude-Halle1, Wagen bei -42/16) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+115 Gasse Halle 1/3 Van nach W von S nach N | OK | angekommen Ziel 0.09 m 3 Grad | 11.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.06 m (Hecke1, Wagen bei -45/33) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+116 Gasse Halle 4/2 Quad nach O von N nach S | OK | angekommen Ziel 0.12 m 3 Grad | 15.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.21 m (Gebaeude-Halle2, Wagen bei 3/26) | aufrecht 1.00 | Spur 0.13 m | max 20 Studs/s
+117 Gasse Halle 4/2 Quad nach O von S nach N | OK | angekommen Ziel 0.09 m 4 Grad | 14.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.20 m (Gebaeude-Halle4, Wagen bei 3/19) | aufrecht 1.00 | Spur 0.13 m | max 28 Studs/s
+118 Gasse Halle 4/2 Quad nach W von N nach S | OK | angekommen Ziel 0.11 m 1 Grad | 15.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.22 m (Gebaeude-Halle4, Wagen bei 3/19) | aufrecht 1.00 | Spur 0.13 m | max 22 Studs/s
+119 Gasse Halle 4/2 Quad nach W von S nach N | OK | angekommen Ziel 0.15 m 3 Grad | 14.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.35 m (Ware30, Wagen bei 41/18) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+120 Gasse Halle 4/2 Pickup nach O von N nach S | OK | angekommen Ziel 0.10 m 2 Grad | 11.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.36 m (Ware30, Wagen bei 42/16) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+121 Gasse Halle 4/2 Pickup nach O von S nach N | OK | angekommen Ziel 0.08 m 2 Grad | 12.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.96 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+122 Gasse Halle 4/2 Pickup nach W von N nach S | OK | angekommen Ziel 0.08 m 0 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.10 m (Gebaeude-Halle4, Wagen bei 1/17) | aufrecht 1.00 | Spur 0.14 m | max 25 Studs/s
+123 Gasse Halle 4/2 Pickup nach W von S nach N | OK | angekommen Ziel 0.09 m 0 Grad | 11.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.10 m (Gebaeude-Halle2, Wagen bei 1/28) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+124 Gasse Halle 4/2 Van nach O von N nach S | OK | angekommen Ziel 0.12 m 0 Grad | 12.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.66 m (Gebaeude-Halle4, Wagen bei 21/20) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+125 Gasse Halle 4/2 Van nach O von S nach N | OK | angekommen Ziel 0.09 m 0 Grad | 12.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.00 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.13 m | max 27 Studs/s
+126 Gasse Halle 4/2 Van nach W von N nach S | OK | angekommen Ziel 0.10 m 1 Grad | 12.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.40 m (Gebaeude-Halle4, Wagen bei 1/17) | aufrecht 1.00 | Spur 0.12 m | max 27 Studs/s
+127 Gasse Halle 4/2 Van nach W von S nach N | OK | angekommen Ziel 0.11 m 2 Grad | 11.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.24 m (Ware22, Wagen bei -0/30) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+128 Gasse Lager/Halle 4 Quad nach O von N nach S | OK | angekommen Ziel 0.13 m 2 Grad | 14.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.16 m (Gebaeude-Halle4, Wagen bei 3/-4) | aufrecht 1.00 | Spur 0.13 m | max 28 Studs/s
+129 Gasse Lager/Halle 4 Quad nach O von S nach N | OK | angekommen Ziel 0.10 m 4 Grad | 13.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.45 m (Poller-Lager1, Wagen bei 10/-11) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+130 Gasse Lager/Halle 4 Quad nach W von N nach S | OK | angekommen Ziel 0.10 m 2 Grad | 15.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.08 m (Poller-Lager1, Wagen bei 10/-12) | aufrecht 1.00 | Spur 0.13 m | max 20 Studs/s
+131 Gasse Lager/Halle 4 Quad nach W von S nach N | OK | angekommen Ziel 0.11 m 0 Grad | 14.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.38 m (Gebaeude-Lager, Wagen bei 39/-13) | aufrecht 1.00 | Spur 0.13 m | max 28 Studs/s
+132 Gasse Lager/Halle 4 Pickup nach O von N nach S | OK | angekommen Ziel 0.09 m 1 Grad | 11.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.82 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+133 Gasse Lager/Halle 4 Pickup nach O von S nach N | OK | angekommen Ziel 0.10 m 1 Grad | 10.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.60 m (Poller-Lager1, Wagen bei 11/-10) | aufrecht 1.00 | Spur 0.09 m | max 28 Studs/s
+134 Gasse Lager/Halle 4 Pickup nach W von N nach S | OK | angekommen Ziel 0.08 m 6 Grad | 11.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.61 m (Ware35, Wagen bei 42/-1) | aufrecht 1.00 | Spur 0.12 m | max 25 Studs/s
+135 Gasse Lager/Halle 4 Pickup nach W von S nach N | OK | angekommen Ziel 0.09 m 0 Grad | 11.8 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.63 m (Gebaeude-Halle4, Wagen bei 1/-3) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+136 Gasse Lager/Halle 4 Van nach O von N nach S | OK | angekommen Ziel 0.11 m 3 Grad | 11.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.76 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+137 Gasse Lager/Halle 4 Van nach O von S nach N | OK | angekommen Ziel 0.10 m 1 Grad | 10.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.54 m (Poller-Lager1, Wagen bei 11/-10) | aufrecht 1.00 | Spur 0.10 m | max 26 Studs/s
+138 Gasse Lager/Halle 4 Van nach W von N nach S | OK | angekommen Ziel 0.10 m 3 Grad | 11.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.23 m (Poller-Lager2, Wagen bei 20/-11) | aufrecht 1.00 | Spur 0.12 m | max 27 Studs/s
+139 Gasse Lager/Halle 4 Van nach W von S nach N | OK | angekommen Ziel 0.11 m 2 Grad | 11.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.32 m (Gebaeude-Lager, Wagen bei 38/-11) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+140 Gasse vor Halle 1 Quad nach O von N nach S | OK | angekommen Ziel 0.13 m 0 Grad | 17.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.31 m (Gebaeude-Moebelmarkt, Wagen bei 4/-23) | aufrecht 1.00 | Spur 0.12 m | max 27 Studs/s
+141 Gasse vor Halle 1 Quad nach O von S nach N | OK | angekommen Ziel 0.09 m 11 Grad | 15.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 2.19 m (Poller1, Wagen bei -16/-15) | aufrecht 1.00 | Spur 0.13 m | max 23 Studs/s
+142 Gasse vor Halle 1 Quad nach W von N nach S | OK | angekommen Ziel 0.11 m 11 Grad | 16.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 2.13 m (Gebaeude-Moebelmarkt, Wagen bei -16/-22) | aufrecht 1.00 | Spur 0.20 m | max 23 Studs/s
+143 Gasse vor Halle 1 Quad nach W von S nach N | OK | angekommen Ziel 0.10 m 10 Grad | 16.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.03 m (Gebaeude-Moebelmarkt, Wagen bei 3/-22) | aufrecht 1.00 | Spur 0.08 m | max 27 Studs/s
+144 Gasse vor Halle 1 Pickup nach O von N nach S | OK | angekommen Ziel 0.09 m 5 Grad | 14.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.15 m (Gebaeude-Moebelmarkt, Wagen bei 5/-23) | aufrecht 1.00 | Spur 0.09 m | max 24 Studs/s
+145 Gasse vor Halle 1 Pickup nach O von S nach N | OK | angekommen Ziel 0.09 m 3 Grad | 11.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.41 m (Gebaeude-Halle4, Wagen bei 1/-6) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+146 Gasse vor Halle 1 Pickup nach W von N nach S | OK | angekommen Ziel 0.09 m 5 Grad | 12.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.35 m (Hecke1, Wagen bei -45/-31) | aufrecht 1.00 | Spur 0.14 m | max 28 Studs/s
+147 Gasse vor Halle 1 Pickup nach W von S nach N | OK | angekommen Ziel 0.09 m 2 Grad | 12.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.02 m (Hecke1, Wagen bei -45/-6) | aufrecht 1.00 | Spur 0.07 m | max 28 Studs/s
+148 Gasse vor Halle 1 Van nach O von N nach S | OK | angekommen Ziel 0.12 m 4 Grad | 13.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.17 m (Gebaeude-Moebelmarkt, Wagen bei 5/-23) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+149 Gasse vor Halle 1 Van nach O von S nach N | OK | angekommen Ziel 0.10 m 6 Grad | 11.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.51 m (Gebaeude-Halle4, Wagen bei 2/-7) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+150 Gasse vor Halle 1 Van nach W von N nach S | OK | angekommen Ziel 0.12 m 1 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.42 m (Gebaeude-Moebelmarkt, Wagen bei -12/-21) | aufrecht 1.00 | Spur 0.11 m | max 22 Studs/s
+151 Gasse vor Halle 1 Van nach W von S nach N | OK | angekommen Ziel 0.10 m 5 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Hecke1, Wagen bei -45/-9) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+
+Zweiter Lauf mit neu gerechneten Wegen:
+8 Ergebnisse entfernt
+== 14-14
+true
+FERTIG: Fahrten 14 bis 14, offen 0, nicht bestanden 0, 31 s
+14 Lkw: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.08 m 0 Grad | 30.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.55 m (Pfoertner, Wagen bei 21/-50) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+== 14-14
+true
+FERTIG: Fahrten 14 bis 14, offen 0, nicht bestanden 0, 31 s
+14 Lkw: Tor nach Wenden, zurueck zum Tor | OK | angekommen Ziel 0.08 m 0 Grad | 30.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.55 m (Pfoertner, Wagen bei 21/-50) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+== 17-18
+true
+FERTIG: Fahrten 17 bis 18, offen 0, nicht bestanden 0, 38 s
+17 Sattelzug: Tor nach Stellplatz | OK | angekommen Auflieger 0.70 m 5 Grad vom Platz | 19.0 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.17 m (Hecke2, Wagen bei 46/34) | aufrecht 1.00 | Spur 0.15 m | max 28 Studs/s
+18 Sattelzug: Stellplatz nach Tor | OK | angekommen Ziel 0.09 m 0 Grad | 37.5 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.37 m (Hecke2, Wagen bei 46/35) | aufrecht 1.00 | Spur 0.12 m | max 27 Studs/s
+== 27-27
+true
+FERTIG: Fahrten 27 bis 27, offen 0, nicht bestanden 0, 11 s
+27 Sattelzug: Dock 2 (Blick West) nach Tor, Dock 1 belegt | OK | angekommen Ziel 0.06 m 1 Grad | 10.4 s | rueckwaerts 1 (Plan 1) | Beruehrung keine | Luft 1.83 m (Lieferwagen, Wagen bei 26/-36) | aufrecht 1.00 | Spur 0.11 m | max 20 Studs/s
+== 29-29
+true
+FERTIG: Fahrten 29 bis 29, offen 0, nicht bestanden 0, 24 s
+29 Abhol-Lkw: Platz nach Tor | OK | angekommen Ziel 0.07 m 3 Grad | 23.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.28 m (Hecke2, Wagen bei 46/-25) | aufrecht 1.00 | Spur 0.10 m | max 26 Studs/s
+== 36-37
+true
+FERTIG: Fahrten 36 bis 37, offen 0, nicht bestanden 0, 75 s
+36 Lkw: Ring rechts herum | OK | angekommen Ziel 0.08 m 3 Grad | 74.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.84 m (Stapler, Wagen bei 42/32) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+37 Lkw: Ring links herum | OK | angekommen Ziel 0.07 m 2 Grad | 70.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.98 m (Platz-TruckBig, Wagen bei 43/41) | aufrecht 1.00 | Spur 0.10 m | max 28 Studs/s
+== 56-63
+true
+FERTIG: Fahrten 56 bis 63, offen 0, nicht bestanden 0, 15 s
+56 Gasse Halle 4/2 Lkw nach O von N nach N | OK | angekommen Ziel 0.08 m 1 Grad | 13.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.78 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.09 m | max 24 Studs/s
+57 Gasse Halle 4/2 Lkw nach O von N nach S | OK | angekommen Ziel 0.09 m 1 Grad | 13.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.31 m (Ware30, Wagen bei 42/16) | aufrecht 1.00 | Spur 0.07 m | max 23 Studs/s
+58 Gasse Halle 4/2 Lkw nach O von S nach N | OK | angekommen Ziel 0.06 m 1 Grad | 13.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.83 m (Platz-TruckBig, Wagen bei 42/30) | aufrecht 1.00 | Spur 0.12 m | max 28 Studs/s
+59 Gasse Halle 4/2 Lkw nach O von S nach S | OK | angekommen Ziel 0.09 m 1 Grad | 13.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.14 m (Gebaeude-Halle4, Wagen bei 4/20) | aufrecht 1.00 | Spur 0.08 m | max 28 Studs/s
+60 Gasse Halle 4/2 Lkw nach W von N nach N | OK | angekommen Ziel 0.07 m 2 Grad | 12.4 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.90 m (Ware22, Wagen bei -0/30) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+61 Gasse Halle 4/2 Lkw nach W von N nach S | OK | angekommen Ziel 0.08 m 0 Grad | 14.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.05 m (Ware3, Wagen bei -0/11) | aufrecht 1.00 | Spur 0.10 m | max 21 Studs/s
+62 Gasse Halle 4/2 Lkw nach W von S nach N | OK | angekommen Ziel 0.08 m 2 Grad | 13.1 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.05 m (Gebaeude-Halle2, Wagen bei 1/29) | aufrecht 1.00 | Spur 0.06 m | max 24 Studs/s
+63 Gasse Halle 4/2 Lkw nach W von S nach S | OK | angekommen Ziel 0.07 m 2 Grad | 13.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.00 m (Ware3, Wagen bei -1/11) | aufrecht 1.00 | Spur 0.11 m | max 28 Studs/s
+== 72-79
+true
+FERTIG: Fahrten 72 bis 79, offen 0, nicht bestanden 0, 15 s
+72 Gasse Lager/Halle 4 Lkw nach O von N nach N | OK | angekommen Ziel 0.09 m 0 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.46 m (Gebaeude-Halle4, Wagen bei 3/-6) | aufrecht 1.00 | Spur 0.09 m | max 28 Studs/s
+73 Gasse Lager/Halle 4 Lkw nach O von N nach S | OK | angekommen Ziel 0.09 m 1 Grad | 12.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.72 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.07 m | max 24 Studs/s
+74 Gasse Lager/Halle 4 Lkw nach O von S nach N | OK | angekommen Ziel 0.08 m 1 Grad | 11.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.26 m (Poller-Lager1, Wagen bei 11/-10) | aufrecht 1.00 | Spur 0.09 m | max 24 Studs/s
+75 Gasse Lager/Halle 4 Lkw nach O von S nach S | OK | angekommen Ziel 0.08 m 0 Grad | 12.2 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 0.63 m (Platz-Abhol, Wagen bei 43/-20) | aufrecht 1.00 | Spur 0.07 m | max 22 Studs/s
+76 Gasse Lager/Halle 4 Lkw nach W von N nach N | OK | angekommen Ziel 0.08 m 1 Grad | 13.9 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.52 m (Ware35, Wagen bei 42/-2) | aufrecht 1.00 | Spur 0.08 m | max 22 Studs/s
+77 Gasse Lager/Halle 4 Lkw nach W von N nach S | OK | angekommen Ziel 0.09 m 4 Grad | 12.6 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.43 m (Poller-Lager2, Wagen bei 21/-11) | aufrecht 1.00 | Spur 0.11 m | max 22 Studs/s
+78 Gasse Lager/Halle 4 Lkw nach W von S nach N | OK | angekommen Ziel 0.07 m 2 Grad | 12.7 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.01 m (Gebaeude-Halle4, Wagen bei 1/-3) | aufrecht 1.00 | Spur 0.10 m | max 23 Studs/s
+79 Gasse Lager/Halle 4 Lkw nach W von S nach S | OK | angekommen Ziel 0.09 m 1 Grad | 12.3 s | rueckwaerts 0 (Plan 0) | Beruehrung keine | Luft 1.07 m (Poller-Lager1, Wagen bei 8/-13) | aufrecht 1.00 | Spur 0.12 m | max 22 Studs/s

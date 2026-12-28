@@ -244,3 +244,7 @@ Die Tests decken Scheduler, git-Workspace, Markdown und Config ab, und in `test/
 | `src/state.ts` | Lauf-Zustand für `runs` und `--resume` |
 | `src/pipeline/` | `optimize.ts`, `plan.ts`, `code.ts`, `schedule.ts`, `memory.ts`, `run.ts` |
 | `src/ui/` | Terminal-UI (Ink): `App.tsx`, `Markdown.tsx`, `TextInput.tsx`, `parseMarkdown.ts` |
+
+## Lizenz
+
+[MIT](../LICENSE)

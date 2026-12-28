@@ -1,5 +1,7 @@
 # OP-01 Quad und Anhänger
 
+> **Stand 28.12.2026:** Abgelöst. Das Quad im Spiel ist seit F7 die [zweite Fassung](../v2-vehicles/quad/README.md). Der Anhänger `OP_Trailer` hatte im Spiel nie einen Platz, siehe [OP-01](../../../docs/evidence/OP01.md).
+
 | | Bestand | Vergleichsmodell | OP_Quad | OP_Trailer |
 |---|---:|---:|---:|---:|
 | Dreiecke | 27.720 | 37.442 | 23.934 | 6.188 |

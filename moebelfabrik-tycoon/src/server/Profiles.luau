@@ -11,7 +11,8 @@ export type Progress = {version: number, selectedRecipeId: string, selectedRecip
 	language: string?, buildStage: number?, yard: {built: {[string]: boolean}}?,
 	guide: number?, company: {first: number, second: number, color: number}?,
 	rebirth: {run: number, gems: number, perks: {[string]: number}, goals: {[string]: boolean}}?,
-	stats: {[string]: number}?, life: {[string]: number}?, targets: {[string]: number}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
+	stats: {[string]: number}?, life: {[string]: number}?, targets: {[string]: number}?,
+	shop: {receipts: {string}?, boost: number?, extra: number?}?, firstWorker: WorkerHire?, firstBelt: BeltPermit?, equipment: {[string]: Equipment.Owned}?}
 export type Envelope = {profileVersion: number, state: State.Profile, progress: Progress}
 export type Result = {ok: boolean, code: string, message: string, ready: boolean,
 	key: string?, origin: string?, data: Envelope?}
@@ -23,20 +24,22 @@ local MAX_INTEGER = 9007199254740991
 local ENVELOPE_FIELDS = {profileVersion=true, state=true, progress=true}
 local PROGRESS_FIELDS = {version=true, selectedRecipeId=true, selectedRecipeVersion=true, firstWorker=true, firstBelt=true,
 	equipment=true, language=true, buildStage=true, yard=true, guide=true, company=true, rebirth=true, stats=true,
-	life=true, targets=true}
+	life=true, targets=true, shop=true, off=true}
 local WORKER_HIRE_FIELDS = {revision=true, price=true, assigned=true, route=true}
 local BELT_PERMIT_FIELDS = {revision=true, price=true, sourceId=true, targetId=true, stopped=true}
 local EQUIPMENT_FIELDS = {revision=true, price=true}
 local YARD_FIELDS = {built=true}
+local OFF_FIELDS = {music=true, arrows=true}
 local COMPANY_FIELDS = {first=true, second=true, color=true}
 local STATS_FIELDS = {income=true, spent=true, sold=true, Stool=true, StoolSold=true, Chair=true, ChairSold=true,
 	Table=true, TableSold=true, Closet=true, ClosetSold=true, Sofa=true, SofaSold=true, Vitrine=true, VitrineSold=true,
 	Bed=true, BedSold=true, Dresser=true, DresserSold=true,
 	Market=true, MarketSold=true}
--- Master<kind> counts the sold masterpieces per kind of furniture.
-local LIFE_FIELDS = {sold=true, produced=true, revenue=true, MasterStool=true, MasterChair=true, MasterTable=true,
+-- Master<kind> counts the sold masterpieces per kind of furniture, packed all cartons. Every twentieth is a masterpiece.
+local LIFE_FIELDS = {sold=true, produced=true, packed=true, revenue=true, MasterStool=true, MasterChair=true, MasterTable=true,
 	MasterCloset=true, MasterSofa=true, MasterVitrine=true, MasterBed=true, MasterDresser=true}
 local TARGET_FIELDS = {d=true, d1=true, d2=true, d3=true, dDone=true, w=true, w1=true, w2=true, w3=true, wDone=true}
+local SHOP_FIELDS = {receipts=true, boost=true, extra=true}
 local REBIRTH_FIELDS = {run=true, gems=true, perks=true, goals=true}
 local MESSAGES: {[string]: string} = {
 	LOADED="Gespeichertes Profil geladen; wirtschaftliche Freigabe steht noch aus.",
@@ -92,6 +95,11 @@ local function validate(data: any, ownerUserId: number): string?
 	if progress.language~=nil and not table.find({"en","de","es","fr","pt","it","pl"}, progress.language) then
 		return "INVALID_PROGRESS"
 	end
+	-- F15: what the player has switched off. Absent while everything is on.
+	if progress.off~=nil then
+		if not record(progress.off, OFF_FIELDS) then return "INVALID_PROGRESS" end
+		for _, value in progress.off do if value~=true then return "INVALID_PROGRESS" end end
+	end
 	-- R0-02: absent on older saves. 1 to 5 is the tutorial sale that comes next, 6 finished, 0 skipped.
 	local guide=progress.guide
 	if guide~=nil and guide~=0 and (not positiveInteger(guide) or guide>6) then return "INVALID_PROGRESS" end
@@ -130,6 +138,21 @@ local function validate(data: any, ownerUserId: number): string?
 	end
 	local targets=progress.targets
 	if targets~=nil and (not targets.d or not targets.w or (targets.dDone or 0)>7 or (targets.wDone or 0)>7) then return "INVALID_PROGRESS" end
+	-- F9: absent until the first purchase with Robux. The numbers of the last purchases, seconds of a big order, bought dollars of the run.
+	local shop=progress.shop
+	if shop~=nil then
+		if not record(shop, SHOP_FIELDS) or (shop.receipts~=nil and not plain(shop.receipts)) then return "INVALID_PROGRESS" end
+		for _, key in {"boost", "extra"} do
+			if shop[key]~=nil and not positiveInteger(shop[key]) then return "INVALID_PROGRESS" end
+		end
+		local receipts=shop.receipts or {}
+		local count=0
+		for index, receipt in receipts do
+			count+=1
+			if not positiveInteger(index) or index>100 or type(receipt)~="string" or #receipt==0 or #receipt>64 then return "INVALID_PROGRESS" end
+		end
+		if count~=#receipts then return "INVALID_PROGRESS" end
+	end
 	local yard=progress.yard
 	if yard~=nil then
 		if not record(yard, YARD_FIELDS) or not plain(yard.built) then return "INVALID_PROGRESS" end

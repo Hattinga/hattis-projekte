@@ -3,6 +3,7 @@
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
 local Crew=require(script.Parent.Crew)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local Icons=require(game.ReplicatedFirst.WMIcons)
 local players=game:GetService("Players")
 local templates=game.ServerStorage.WM02Templates
@@ -12,8 +13,11 @@ local MOST,EVERY=6,12           -- customers at once, seconds between two
 local SPEED,FLOOR=3.2,.04
 local LOOK,SERVE,PATIENCE=2.5,2.5,60
 local WEST,EAST=math.pi/2,-math.pi/2
-local arrive={{20.35,-45.3},{20.35,-42.95},{-6.6,-42.95},{-6.6,-34.6}}
-local leave={{-5.4,-34.6},{-5.4,-42.48},{20.95,-42.48},{20.95,-45.6}}
+-- The ways of the customers count in the first plan of the yard and move with the market.
+local BY=Yard.shift.Market
+-- They come from their cars in front of the market.
+local arrive={{-7.2,-44.6},{-6.6,-42.6},{-6.6,-34.6}}
+local leave={{-5.4,-34.6},{-5.4,-42.6},{-4.8,-44.6}}
 -- Sample i: rows of two, the second one is reached over the middle aisle.
 local rows={-34.2,-32.25,-29.35,-27.4}
 local function show(i)
@@ -47,15 +51,15 @@ task.spawn(function()
  end
 end)
 local function pose(s,g)
- g.root.CFrame=s.plot:GetPivot()*CFrame.new(g.x/.28,FLOOR/.28+g.rise,-g.y/.28)*CFrame.Angles(0,g.turn or 0,0)
+ g.root.CFrame=s.plot:GetPivot()*CFrame.new((g.x+BY[1])/.28,FLOOR/.28+g.rise,-(g.y+BY[2])/.28)*CFrame.Angles(0,g.turn or 0,0)
 end
 local function go(s,g,points,turn,now)
- local text,length={("%.2f,%.2f"):format(g.x,g.y)},0
+ local text,length={("%.2f,%.2f"):format(g.x+BY[1],g.y+BY[2])},0
  local x,y=g.x,g.y
  for _,p in points do
   length+=math.sqrt((p[1]-x)^2+(p[2]-y)^2)
   x,y=p[1],p[2]
-  table.insert(text,("%.2f,%.2f"):format(x,y))
+  table.insert(text,("%.2f,%.2f"):format(x+BY[1],y+BY[2]))
  end
  g.x,g.y,g.turn=x,y,turn
  g.arrive=now+length/SPEED
@@ -99,6 +103,7 @@ local function spawnGuest(s,now)
 end
 local function away(s,g,points,now)
  g.state="out" g.slot=nil
+ g.model:SetAttribute("Leaving",true)
  go(s,g,join(points,leave),nil,now)
 end
 local function queue(s,g,counter,points,now)
@@ -132,9 +137,9 @@ local function guests(s,now)
   if g.state=="in" then
    if now<g.wait then continue end
    local kind=M.shows[g.show]
-   local what,stage=M.marketDecide(d,g.show,random:NextInteger(0,99))
+   local what,stage,price=M.marketDecide(d,g.show,random:NextInteger(0,99))
    if what=="Buy" then
-    g.stage=stage
+    g.stage=stage g.price=price
     think(g,kind.."Carton",true) if kind=="Stool" then think(g,"Carton",true) end
     queue(s,g,"KTill",fromShow(g.show,-33.8),now)
    else
@@ -158,7 +163,7 @@ local function guests(s,now)
    end
    if n>1 then continue end
    if not g.called then
-    think(g) M.marketCall(d,counter,g.stage)
+    think(g) M.marketCall(d,counter,g.stage,g.price)
     g.called=true g.serve=now+SERVE g.patience=now+PATIENCE changed=true
     continue
    end
@@ -168,7 +173,8 @@ local function guests(s,now)
     if staff and now>=g.serve then
      local ok,_,paid=M.act(d,s.owner,if counter=="KTill" then "MarketPay" else "MarketHand",now)
      changed=ok or changed
-     if ok and paid then s.till=paid end
+     -- The game script announces a masterpiece of the cashier.
+     if ok and paid and d.found then s.masterPaid=paid d.found=nil end
     end
     if d.waiting[counter] then
      if now<g.patience then continue end
@@ -197,7 +203,7 @@ local function guests(s,now)
 end
 
 -- Trucks. Rows of time, x, y and heading, the heading always belongs to the cab.
-local PARK={44,-25.5,0} -- between the storage and the flower beds
+local PARK={46.4,-26,0} -- between the storage and the flower beds
 local function line(list,x,y,a) table.insert(list,{x,y,a}) end
 -- Quarter turn from the last point to x, y. first says whether the truck leaves along x or along y.
 local function bend(list,x,y,a)
@@ -211,8 +217,10 @@ local function bend(list,x,y,a)
  end
 end
 -- From the end of the driveway to dock 1. The driveway is straight on all six yards.
+-- START is where the trucks of all yards come into sight, in front of the shortest driveway.
+local START=-62
 local function toDock()
- local list={{24,-72,0}}
+ local list={{24,START,0}}
  line(list,24,-40.7,0) bend(list,17.5,-34.2,WEST)
  return list
 end
@@ -223,23 +231,23 @@ local function backOut()
 end
 local function toRoad()
  local list=backOut()
- line(list,24,-72,0)
+ line(list,24,START,0)
  return list
 end
 local function toPark()
  local list=backOut()
- line(list,24,-43,0) bend(list,29,-38,EAST) line(list,38,-38,EAST) bend(list,44,-32,0) line(list,PARK[1],PARK[2],0)
+ line(list,24,-43,0) bend(list,29,-38,EAST) line(list,40.4,-38,EAST) bend(list,46.4,-32,0) line(list,PARK[1],PARK[2],0)
  return list
 end
 local function fromPark()
  local list={PARK}
- line(list,44,-32,0) bend(list,38,-38,EAST) line(list,29,-38,EAST) bend(list,24,-43,0) line(list,24,-72,0)
+ line(list,46.4,-32,0) bend(list,40.4,-38,EAST) line(list,29,-38,EAST) bend(list,24,-43,0) line(list,24,START,0)
  return list
 end
 local names={Deliver="SupplyDeliver",Fetch="SupplyFetch"}
 local function at(s,c,p) return s.plot:GetPivot()*CFrame.new(p[1]/.28,c.rise,-p[2]/.28)*CFrame.Angles(0,p[3],0) end
 local function truck(s,way,brand)
- local rig=templates.RigTruckBig:Clone()
+ local rig=templates.RigSupply:Clone()
  rig.Name=names[way]
  local chassis=rig.Chassis
  local seat=chassis.CFrame:ToObjectSpace(rig.Seat.CFrame)
@@ -259,7 +267,7 @@ local function truck(s,way,brand)
  chassis.Transparency=1 chassis.Anchored=true chassis.CanCollide=true chassis.CanTouch=false
  rig.PrimaryPart=chassis
  rig.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
- local c={model=rig,root=chassis,rise=.25+(rig:GetAttribute("Height") or 2.5)}
+ local c={model=rig,root=chassis,rise=V.ASPHALT/.28+(rig:GetAttribute("Height") or 2.5)}
  rig:SetAttribute("Rise",c.rise)
  s.trucks[way]=c
  brand(s,rig)
@@ -274,10 +282,13 @@ local function truck(s,way,brand)
  end)
  return c
 end
--- Height of the road below both axles, in metres above the yard.
+-- Height of the road below both axles, in metres above the yard. Only the ground counts, a truck would hit itself at the start.
+local ground=RaycastParams.new()
+ground.FilterType=Enum.RaycastFilterType.Include
+ground.FilterDescendantsInstances={workspace.WerkstueckWM02.WMGround}
 local function level(s,x,y,last)
- local r=workspace:Raycast(s.plot:GetPivot()*Vector3.new(x/.28,20,-y/.28),Vector3.new(0,-60,0))
- return if r and r.Instance.Name=="Surface" then s.plot:GetPivot():PointToObjectSpace(r.Position).Y*.28 else last
+ local r=workspace:Raycast(s.plot:GetPivot()*Vector3.new(x/.28,20,-y/.28),Vector3.new(0,-60,0),ground)
+ return if r then s.plot:GetPivot():PointToObjectSpace(r.Position).Y*.28 else last
 end
 local AXLE=3
 local function drive(s,c,corners,seconds)
@@ -291,12 +302,22 @@ local function drive(s,c,corners,seconds)
  -- Slow start, slow end, same speed along the way.
  local length,sum=0,{0}
  for i=2,#list do length+=math.sqrt((list[i][1]-list[i-1][1])^2+(list[i][2]-list[i-1][2])^2) sum[i]=length end
+ -- It rests for a moment where it changes between forwards and backwards.
+ local legs,from={},1
+ local function way(i) local a,b=list[i],list[i+1] return -(b[1]-a[1])*math.sin(a[3])+(b[2]-a[2])*math.cos(a[3]) end
+ for i=2,#list-1 do
+  if way(i-1)*way(i)<-.01 then table.insert(legs,{from,i}) from=i end
+ end
+ table.insert(legs,{from,#list})
  local text={}
  local front,back=0,0
+ local leg=1
  for i,p in list do
-  local u=sum[i]/length
+  while i>legs[leg][2] do leg+=1 end
+  local first,last=sum[legs[leg][1]],sum[legs[leg][2]]
+  local u=(sum[i]-first)/math.max(last-first,.01)
   local t=if u<.5 then math.sqrt(u/2) else 1-math.sqrt((1-u)/2)
-  t=(t+u)*.5
+  t=((t+u)*.5*(last-first)+first)/length
   local dx,dy=-math.sin(p[3])*AXLE,math.cos(p[3])*AXLE
   front=level(s,p[1]+dx,p[2]+dy,front) back=level(s,p[1]-dx,p[2]-dy,back)
   table.insert(text,("%.2f,%.3f,%.3f,%.4f,%.3f,%.4f"):format(t*seconds,p[1],p[2],p[3],(front+back)*.5,math.atan((front-back)/AXLE*.5)))

@@ -1,5 +1,7 @@
 # OP-01 line-b: Lackierplatz, Packplatz, Waren 2
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R0-02](../../../docs/evidence/R002.md) (Version 225). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert, importiert zurück und prüft. `bash run.sh view.py -- <Ansicht>` rendert. Helfer kommen aus `../stations/lib.py` (unverändert). GLBs in `~/RobloxUploads/`.
 
 | Asset | Meshes | Dreiecke | Rahmen |

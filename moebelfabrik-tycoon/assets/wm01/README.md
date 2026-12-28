@@ -1,5 +1,7 @@
 # WM-01 · Stadtrand
 
+> **Stand 28.12.2026:** Grundlage der heutigen Karte, eingebaut mit [WM-02](../../docs/evidence/WM02.md). Häuser, Läden, Natur, Laternen und Höfe sind inzwischen durch Pakete aus [opus](../opus/README.md) ersetzt. `network.json` und `Werkstueck.blend` sind Eingaben für viele Skripte dort. Die Befehle unten gelten für Blender 5.1, mit 5.2 nicht geprüft.
+
 [Blender-Szene](Werkstueck.blend) · [Karte](views/Valley.png) · [Gesamtplan](views/Plan.png) · [Skyline](views/Skyline.png) · [Prüfung](../../docs/evidence/WM01.md)
 
 Blender 5.1.1, metrisch, +Z oben und +Y nach Norden. Weltursprung (0, 0, 0) im Ortskern. Alle GLBs verwenden dieselbe Welttransformation. Die vier Umgebungspakete WM01_NE, NW, SE und SW enthalten Gelände, Straßen, Hofbeläge und Nachbarschaft. WM01_West, Heide, Hang, Au, Muehle, Sued, Market und Dealer ergänzen die Gebäude samt Einrichtung. In Studio keine automatische Zentrierung pro Datei übernehmen. Die Objektgrenzen im [Manifest](manifest.json) sind in Blender-Weltmetern angegeben. Maßstab 0,28 m je Stud. Erst beim Import die Achsenumrechnung und gemeinsame Lage kontrollieren.

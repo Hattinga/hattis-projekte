@@ -1,5 +1,7 @@
 # R4-01 hall4: Halle 4 mit Bett- und Kommodenlinie
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R4-01](../../../docs/evidence/R401.md) (Version 273). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und importiert zurück. `bash pruefen.sh` startet drei Prüfungen gleichzeitig und schreibt `check.json`. `run.sh view.py -- <Ansicht>` und `run.sh icons.py` rendern. GLB: `~/RobloxUploads/OP_Hall4.glb`, Rahmen `plot`. Maße nach `docs/design/R401.md`.
 
 - 14 Meshes, 4.274 Dreiecke: `H4Front` 2.432, `H4Right` 1.842. Code und Hilfen kommen aus `../hall3` und `../hall2`.

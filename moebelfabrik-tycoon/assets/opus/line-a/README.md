@@ -1,5 +1,7 @@
 # OP-01 line-a: Schleifplatz und Montageplatz
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R0-02](../../../docs/evidence/R002.md) (Version 225). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und prüft alles, `bash run.sh view.py -- <Ansicht>` rendert. Quellen: `op_sand.py`, `op_asm.py`, gemeinsame Teile `common.py` (nutzt `../stations/lib.py` unverändert). GLBs in `~/RobloxUploads/`, Rahmen `plot`.
 
 | Asset | Meshes | Dreiecke | Station (x, y) |

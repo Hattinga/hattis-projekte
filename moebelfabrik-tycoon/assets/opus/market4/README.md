@@ -1,5 +1,7 @@
 # R4-01 market4: Möbelmarkt und Bestellterminal
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R4-01](../../../docs/evidence/R401.md) (Version 273). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und importiert zurück. `bash pruefen.sh` prüft (zwei Prozesse) und schreibt `check.json`. `run.sh view.py -- <Ansicht>` und `run.sh icons.py -- <Name>` rendern. GLB: `~/RobloxUploads/OP_Market4.glb`, Rahmen `plot`. Quellen: `market.py` (Gebäude, Weg), `shop.py` (Einrichtung, Wegpunkte).
 
 - 106 Meshes, 11.645 Dreiecke. `KWalls` und `KRoof` 3.618, je Podest 216, `KOrder` 312. 32 Kollisionsquader.

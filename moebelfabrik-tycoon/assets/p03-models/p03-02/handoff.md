@@ -1,5 +1,7 @@
 # P03-02 · Hocker und Säge, technisches Modellmuster v0.1
 
+> **Stand 28.12.2026:** Technisches Muster aus dem Prototyp. Importiert wurde die Kopie [p03-05-import](../p03-05-import/handoff.md).
+
 16. November 2026. **Lokaler Codex-Prototyp zur technischen und gestalterischen Prüfung.** Keine finale Art-Freigabe, kein Roblox-Import und kein Abschluss von P03-02/P03-05. Fable bleibt für die wichtigen endgültigen Assets gemäß `docs/design/ART.md` bevorzugt.
 
 [Gesamtansicht](renders/overview-final.png) · [Hockerverbindung](renders/stool-joint.png) · [Neun Teile im Träger](renders/kit-three-quarter.png) · [Säge vorn](renders/saw-front.png) · [Seite](renders/saw-side.png) · [Oben](renders/saw-top.png) · [Sägeblatt unter dem Tisch, Gehäuse ausgeblendet](renders/saw-blade-cutaway.png)
@@ -32,7 +34,7 @@ Die Säge führt Ware von **−X nach +X**. In der gezeigten Kameraansicht steht
 
 ## Materialien und Export
 
-Materialslots: `WoodRaw`, `WoodFinish`, `MachineSteel`, `BrushedSteel`, `MutedGreen`, `SafetyOrange`, `Black`, `Label`, `Red` und `Carrier` mit Projektpräfix `P03_` und möglichen Blender-Versuchssuffixen. Rohholz und Finish verwenden getrennte echte PNG-Texturen statt Blender-exklusiver prozeduraler Holzshader. Holz-UVs teilen einen festen physischen Maßstab. Die PNGs liegen unter [textures](textures); sie sind im Blend gepackt und in den Holz-FBX eingebettet. Farb-/Metall-/Rauheitszuordnung nach Roblox separat prüfen; FBX ist keine Materialfreigabe.
+Materialslots: `WoodRaw`, `WoodFinish`, `MachineSteel`, `BrushedSteel`, `MutedGreen`, `SafetyOrange`, `Black`, `Label`, `Red` und `Carrier` mit Projektpräfix `P03_` und möglichen Blender-Versuchssuffixen. Rohholz und Finish verwenden getrennte echte PNG-Texturen statt Blender-exklusiver prozeduraler Holzshader. Holz-UVs teilen einen festen physischen Maßstab. Die PNGs liegen unter `textures`; sie sind im Blend gepackt und in den Holz-FBX eingebettet. Farb-/Metall-/Rauheitszuordnung nach Roblox separat prüfen; FBX ist keine Materialfreigabe.
 
 Unsichtbare Boolean-Schneidkörper sind mit `helper=true` markiert und nicht exportiert. Boden, Kamera, Licht und die anderen Modellgruppen gehören nicht zum jeweiligen Einzel-FBX. Der Kontrollkörper ist ein eigener Export und in der neutralen Präsentation ausgeblendet. Die Texturkopien und eventuell vom FBX-Reimport erzeugten `.fbm`-Ordner unter `exports` dürfen neben den FBX verbleiben.
 

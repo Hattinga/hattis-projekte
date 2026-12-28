@@ -1,5 +1,7 @@
 # AS-01 · Werkstück im Vergleich
 
+> **Stand 28.12.2026:** Jonas hat B gewählt, siehe [AS-Plan](../../../docs/plan/AS-blender.md).
+
 17.12.2026 · Blender 5.1.1 · Lokale Stilprobe. A steht in der linken Spalte, B in der rechten.
 
 | A · Holz und Petrol | B · Stahl und Blau |

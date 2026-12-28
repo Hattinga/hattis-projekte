@@ -1,5 +1,7 @@
 # R2-01 hall2: zweite Halle, Regale, Hubwagen, Büro II
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R2-01](../../../docs/evidence/R201.md) (Version 253). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und importiert zurück. `run.sh check.py` prüft, `run.sh view.py -- <Ansicht>` (`einzeln` = jede Hallengruppe für sich) und `run.sh icons.py -- <Name>` rendern. GLB: `~/RobloxUploads/OP_Hall2.glb`. Maße nach `docs/design/R201.md`. Neu, ersetzt nichts.
 
 - Zahlen: `manifest.json` (77 Meshes, rund 19.000 Dreiecke, Halle unter 12.000). Prüfungen: `check.json`.

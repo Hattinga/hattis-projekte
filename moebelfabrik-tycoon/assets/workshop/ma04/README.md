@@ -1,6 +1,6 @@
 # MA-04 · Tischlerei West 01
 
-Historische erste Fassung. Der spielbare Ausbau verwendet [West02](west02/README.md).
+Historische erste Fassung. Der spielbare Ausbau verwendet [West02](west02/README.md). Der Befehl unten gilt für Blender 5.1, mit 5.2 nicht geprüft.
 
 15.12.2026 · Blender 5.1.1 · Roblox-Modell `136471114971487` im privaten Test-Place. Die frühere Vergleichswerkstatt im Elternordner bleibt separat.
 

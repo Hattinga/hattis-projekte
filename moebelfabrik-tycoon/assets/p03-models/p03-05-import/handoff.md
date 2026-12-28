@@ -1,5 +1,7 @@
 # P03-05 · Importvorbereitung v0.1
 
+> **Stand 28.12.2026:** Importiert und am 19.11.2026 abgenommen, siehe [P03-05](../../../docs/evidence/P03-05.md). Nicht im heutigen Spiel.
+
 16.11.2026. Technische Importkopie; keine Roblox-Aufrufe, Uploads oder Artfreigabe.
 Originalpaket `assets/p03-models/p03-02/` und ursprüngliche Live-Szene unverändert.
 Lokales Backup: `before-p03-05.blend` (nicht in die Modellübergabe übernehmen).

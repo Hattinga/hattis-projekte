@@ -1,6 +1,6 @@
 # Stand und nächste Schritte (clipd)
 
-Stand 2026-09-29, Branch `feat/clipd`.
+Arbeitsnotizen, Stand 2026-10-09. Der Code liegt inzwischen auf `main` und `dev`. Benutzung: [README](README.md).
 
 ## Code-Review 2026-09-29
 13 Befunde, 12 behoben (Commits 865dd6c, df9fe97): Kopieren in die Zwischenablage
@@ -24,7 +24,7 @@ halb entpacktes ffmpeg; COM5–9/LPT4–9, `;` in Discord-Dateinamen, Webhook-Ho
 - Bild-Ton-Synchronität: passt (zuhause geprüft).
 - NVIDIA im Spielfenster-Modus: dürfte gehen (FiveM-Test lief mit NVENC).
 - Tray-Menü: noch nicht getestet. Rettung beim Spiel-Beenden: unklar.
-- **Hotkey geht auf dem Heim-PC nicht** — laut Nutzer generell bei selbst
+- **Hotkey geht auf dem Heim-PC nicht** — generell bei selbst
   geschriebenen Programmen, nicht nur clipd. Zuhause prüfen:
   1. Startet clipd ohne Fehler? Ein belegter Hotkey bricht mit „lässt sich nicht
      belegen“ ab (NVIDIA-Overlay, SteelSeries GG, Discord, AMD halten oft Strg+Alt+…).
@@ -96,6 +96,6 @@ halb entpacktes ffmpeg; COM5–9/LPT4–9, `;` in Discord-Dateinamen, Webhook-Ho
     der Überwachung (ohne Ton-Test nicht prüfbar bzw. vernachlässigbar).
 
 ## Regeln
-- Nutzer ist oft in der Schule: keine Töne, keine Lautstärkeänderung, keine
+- Tests laufen leise: keine Töne, keine Lautstärkeänderung, keine
   Vollbild-Testfenster (`save_sound = false`, `overlay = false` in Test-config.toml).
 - Linux: bewusst nicht machen (Nutzerwunsch).

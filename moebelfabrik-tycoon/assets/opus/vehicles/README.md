@@ -1,5 +1,7 @@
 # OP_Pickup und OP_Van
 
+> **Stand 28.12.2026:** Abgelöst. Pickup und Van waren ab [R0-03](../../../docs/evidence/R003.md) im Spiel, seit [F7](../../../docs/evidence/F7.md) gelten die zweiten Fassungen von [Pickup](../v2-vehicles/pickup/README.md) und [Van](../v2-vehicles/van/README.md).
+
 | | Pickup | Van | Quad |
 |---|---:|---:|---:|
 | Dreiecke | 8.518 | 8.996 | 23.934 |

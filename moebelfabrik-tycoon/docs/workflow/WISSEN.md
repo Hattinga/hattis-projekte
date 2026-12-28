@@ -13,7 +13,7 @@
 ## Vor und nach einem Arbeitsschritt
 
 1. `git rev-parse --show-toplevel`, `git branch --show-current`, `git rev-parse --short HEAD` und `git status --short` prüfen. Den Projektunterordner und unversionierte Änderungen einbeziehen.
-2. Status → verlinkter Planabschnitt → Rollenkarte → relevante Fachregel. Die alten Phasen 00–05 und der [Prototypplan](../../PLAN-PROTOTYP.md) dürfen frühere Entscheidungen erklären. Sie setzen keine neue Aufgabe in Gang.
+2. Status → verlinkter Planabschnitt → Rollenkarte → relevante Fachregel. Die alten Phasen 00–05 und der [Prototypplan](../archive/history/PLAN-PROTOTYP.md) dürfen frühere Entscheidungen erklären. Sie setzen keine neue Aufgabe in Gang.
 3. Vor dem Schreiben Auftrag, erlaubte Pfade, erwartetes Ergebnis und Gegenprobe benennen. Bei Konflikten zwischen Ist und Soll beides datiert festhalten. Beispiel D02 erklärt, warum ein erfolgreicher Test der Fundamentpflicht keinen Beleg für den neuen Start liefert.
 4. Eine Festlegung nur an ihrer fachlichen Quelle ändern. Verweise, betroffene Testfälle und mögliche Altanweisungen im selben Schritt kontrollieren. Bei einer offenen Annahme mit weitreichenden Folgen erst den Entscheidungspunkt klären. Unabhängige Arbeiten dürfen weiterlaufen.
 5. Nachweise ablegen, Links und `git diff --check` prüfen. Nur bestätigte Aufgaben abhaken. Status auf genau einen nächsten Schritt setzen. Die ausführliche Historie bleibt im Beleg.

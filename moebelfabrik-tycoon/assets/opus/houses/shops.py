@@ -133,7 +133,7 @@ def garage(k,v,r):
     canopy(k,3.1,f,2.75,1.7,A,1,'Slate');k.box('Stone',3.1,f-.5,0,1.8,1,.27,'bn')
     # roof sign on posts
     for q in(-1,1):k.box('Slate',-2.7+q*.7,f-.02,h-.2,.12,.12,1.2)
-    sign(k,-2.7,f-.12,h+1.05,wrench,'White','Slate',A,r=1.1)
+    sign(k,-2.7,f-.12,h+1.35,wrench,'White','Slate',A,r=1.1)
     # yard
     for x,y,n in((-9.2,-2,3),(-9.2,-3,2)):
         for i in range(n):k.cyl('Slate',x,y,.08+.25*i,.45,.22,7,cap='t')

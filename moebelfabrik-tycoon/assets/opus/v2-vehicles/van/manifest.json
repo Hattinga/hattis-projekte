@@ -1,0 +1,956 @@
+{
+ "asset": "Van",
+ "sha256": "325406adc6b67d43b8831447ad61615bde14c45095aa5258de3cf794c99d1b88",
+ "frame": "local",
+ "triangles": 10934,
+ "forward": [
+  0,
+  -1,
+  0
+ ],
+ "bounds": {
+  "min": [
+   -1.095,
+   -2.688,
+   0.0
+  ],
+  "max": [
+   1.095,
+   3.11,
+   2.7
+  ],
+  "size": [
+   2.19,
+   5.798,
+   2.7
+  ]
+ },
+ "objects": {
+  "VanBar_1D2126": {
+   "center": [
+    0.34,
+    -1.075,
+    1.335
+   ],
+   "size": [
+    0.362,
+    0.22226,
+    0.29462
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 244
+  },
+  "VanDoorL_1D2126": {
+   "center": [
+    0.41025,
+    3.07425,
+    1.5225
+   ],
+   "size": [
+    0.8199,
+    0.0375,
+    1.831
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 170
+  },
+  "VanDoorL_3855FA": {
+   "center": [
+    0.406,
+    3.046,
+    1.5225
+   ],
+   "size": [
+    0.804,
+    0.052,
+    1.835
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  },
+  "VanDoorL_F8FAFC": {
+   "center": [
+    0.4,
+    3.016,
+    1.6225
+   ],
+   "size": [
+    0.74,
+    0.012,
+    1.555
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 18
+  },
+  "VanDoorR_1D2126": {
+   "center": [
+    -0.41025,
+    3.06525,
+    1.5225
+   ],
+   "size": [
+    0.8199,
+    0.0195,
+    1.831
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 126
+  },
+  "VanDoorR_3855FA": {
+   "center": [
+    -0.406,
+    3.046,
+    1.5225
+   ],
+   "size": [
+    0.804,
+    0.052,
+    1.835
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 88
+  },
+  "VanDoorR_B1BFC5": {
+   "center": [
+    -0.41,
+    3.078,
+    1.14
+   ],
+   "size": [
+    0.42,
+    0.014,
+    0.11
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 12
+  },
+  "VanDoorR_F8FAFC": {
+   "center": [
+    -0.4,
+    3.016,
+    1.6225
+   ],
+   "size": [
+    0.74,
+    0.012,
+    1.555
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 18
+  },
+  "VanLBack_22252A": {
+   "center": [
+    0.812,
+    1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.72,
+    0.72
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 316
+  },
+  "VanLBack_B1BFC5": {
+   "center": [
+    0.812,
+    1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.4544,
+    0.4544
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 252
+  },
+  "VanLFront_22252A": {
+   "center": [
+    0.812,
+    -1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.72,
+    0.72
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 316
+  },
+  "VanLFront_B1BFC5": {
+   "center": [
+    0.812,
+    -1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.4544,
+    0.4544
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 252
+  },
+  "VanRBack_22252A": {
+   "center": [
+    -0.812,
+    1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.72,
+    0.72
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 316
+  },
+  "VanRBack_B1BFC5": {
+   "center": [
+    -0.812,
+    1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.4544,
+    0.4544
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 252
+  },
+  "VanRFront_22252A": {
+   "center": [
+    -0.812,
+    -1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.72,
+    0.72
+   ],
+   "color": [
+    34,
+    37,
+    42
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 316
+  },
+  "VanRFront_B1BFC5": {
+   "center": [
+    -0.812,
+    -1.75,
+    0.36
+   ],
+   "size": [
+    0.235,
+    0.4544,
+    0.4544
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 252
+  },
+  "Van_1D2126": {
+   "center": [
+    0.0,
+    0.21645,
+    1.385
+   ],
+   "size": [
+    2.19,
+    5.7871,
+    2.17
+   ],
+   "color": [
+    29,
+    33,
+    38
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3624
+  },
+  "Van_343A41": {
+   "center": [
+    -0.005,
+    0.19769,
+    1.106
+   ],
+   "size": [
+    1.21,
+    5.76962,
+    1.418
+   ],
+   "color": [
+    52,
+    58,
+    65
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 404
+  },
+  "Van_3855FA": {
+   "center": [
+    -0.00051,
+    0.241,
+    1.55
+   ],
+   "size": [
+    1.93891,
+    5.686,
+    2.3
+   ],
+   "color": [
+    56,
+    85,
+    250
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 3056
+  },
+  "Van_83B4CB": {
+   "center": [
+    0.0,
+    -0.98247,
+    1.83451
+   ],
+   "size": [
+    1.87167,
+    1.34294,
+    0.95703
+   ],
+   "color": [
+    131,
+    180,
+    203
+   ],
+   "transparency": 0.75,
+   "material": "Glass",
+   "triangles": 108
+  },
+  "Van_B1BFC5": {
+   "center": [
+    0.0,
+    0.152,
+    1.195
+   ],
+   "size": [
+    2.165,
+    5.68,
+    1.25
+   ],
+   "color": [
+    177,
+    191,
+    197
+   ],
+   "transparency": 0,
+   "material": "Metal",
+   "triangles": 108
+  },
+  "Van_CDB78E": {
+   "center": [
+    0.0,
+    1.5575,
+    0.81
+   ],
+   "size": [
+    1.76,
+    2.815,
+    0.0
+   ],
+   "color": [
+    205,
+    183,
+    142
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 10
+  },
+  "Van_F4F8FF": {
+   "center": [
+    0.0,
+    0.26328,
+    1.67
+   ],
+   "size": [
+    1.804,
+    5.63343,
+    1.676
+   ],
+   "color": [
+    244,
+    248,
+    255
+   ],
+   "transparency": 0,
+   "material": "Neon",
+   "triangles": 208
+  },
+  "Van_F8FAFC": {
+   "center": [
+    0.0,
+    1.532,
+    1.6075
+   ],
+   "size": [
+    1.854,
+    2.834,
+    2.095
+   ],
+   "color": [
+    248,
+    250,
+    252
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 160
+  },
+  "Van_FCB739": {
+   "center": [
+    0.0,
+    0.34833,
+    1.041
+   ],
+   "size": [
+    1.804,
+    5.46335,
+    0.418
+   ],
+   "color": [
+    252,
+    183,
+    57
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 120
+  },
+  "Van_FF3738": {
+   "center": [
+    0.0,
+    3.0695,
+    1.90625
+   ],
+   "size": [
+    1.804,
+    0.021,
+    1.2525
+   ],
+   "color": [
+    255,
+    55,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 100
+  }
+ },
+ "radius": 0.36,
+ "width": 0.235,
+ "track": 0.812,
+ "axle": 1.75,
+ "axles": [
+  -1.75,
+  1.75
+ ],
+ "wheels": {
+  "VanLFront": {
+   "center": [
+    0.812,
+    -1.75,
+    0.36
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.36,
+   "width": 0.235
+  },
+  "VanRFront": {
+   "center": [
+    -0.812,
+    -1.75,
+    0.36
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.36,
+   "width": 0.235
+  },
+  "VanLBack": {
+   "center": [
+    0.812,
+    1.75,
+    0.36
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.36,
+   "width": 0.235
+  },
+  "VanRBack": {
+   "center": [
+    -0.812,
+    1.75,
+    0.36
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.36,
+   "width": 0.235
+  }
+ },
+ "recolor": [
+  "Van_3855FA",
+  "VanDoorL_3855FA",
+  "VanDoorR_3855FA"
+ ],
+ "seat": {
+  "point": [
+   0.34,
+   -0.58,
+   0.98
+  ],
+  "forward": [
+   0,
+   -1,
+   0
+  ],
+  "note": "Fahrer, Oberkante Sitz unter der H\u00fcfte"
+ },
+ "mate": {
+  "point": [
+   -0.36,
+   -0.33,
+   0.98
+  ],
+  "forward": [
+   0,
+   -1,
+   0
+  ],
+  "note": "Beifahrer"
+ },
+ "steering": {
+  "pivot": [
+   0.34,
+   -1.075,
+   1.335
+  ],
+  "axis": [
+   0.0,
+   0.81388,
+   0.58104
+  ],
+  "radius": 0.165,
+  "range": [
+   -110,
+   110
+  ],
+  "note": "Achse zeigt zum Fahrer"
+ },
+ "door": [
+  1.55,
+  -0.62,
+  0
+ ],
+ "rear": [
+  0,
+  3.75,
+  0
+ ],
+ "doors": {
+  "L": {
+   "parts": [
+    "VanDoorL_3855FA",
+    "VanDoorL_F8FAFC",
+    "VanDoorL_1D2126"
+   ],
+   "hinge": {
+    "point": [
+     0.815,
+     3.069,
+     1.5225
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "closed": 0,
+   "open": -110,
+   "note": "Grad um +Z in Blender-Achsen, rechte Hand"
+  },
+  "R": {
+   "parts": [
+    "VanDoorR_3855FA",
+    "VanDoorR_F8FAFC",
+    "VanDoorR_1D2126",
+    "VanDoorR_B1BFC5"
+   ],
+   "hinge": {
+    "point": [
+     -0.815,
+     3.069,
+     1.5225
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "closed": 0,
+   "open": 110,
+   "note": "Grad um +Z in Blender-Achsen, rechte Hand"
+  }
+ },
+ "cargo": {
+  "min": [
+   -0.79,
+   0.15,
+   0.81
+  ],
+  "max": [
+   0.79,
+   2.99,
+   2.42
+  ]
+ },
+ "slots": [
+  {
+   "point": [
+    -0.44,
+    1.43,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    -0.44,
+    1.865,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.0,
+    1.43,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.0,
+    1.865,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.44,
+    1.43,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.44,
+    1.865,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    -0.44,
+    2.3,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    -0.44,
+    2.735,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.0,
+    2.3,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.0,
+    2.735,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.44,
+    2.3,
+    0.812
+   ],
+   "yaw": 90
+  },
+  {
+   "point": [
+    0.44,
+    2.735,
+    0.812
+   ],
+   "yaw": 90
+  }
+ ],
+ "pairs": [
+  {
+   "point": [
+    -0.44,
+    1.6475,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": [
+    0.0,
+    1.6475,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "point": [
+    0.44,
+    1.6475,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    5,
+    6
+   ]
+  },
+  {
+   "point": [
+    -0.44,
+    2.5175,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    7,
+    8
+   ]
+  },
+  {
+   "point": [
+    0.0,
+    2.5175,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    9,
+    10
+   ]
+  },
+  {
+   "point": [
+    0.44,
+    2.5175,
+    0.812
+   ],
+   "yaw": 90,
+   "slots": [
+    11,
+    12
+   ]
+  }
+ ],
+ "hulls": [
+  [
+   0.0,
+   0.23,
+   0.545,
+   1.32,
+   5.7,
+   0.53
+  ],
+  [
+   0.0,
+   -1.96,
+   1.1,
+   1.8,
+   1.28,
+   0.6
+  ],
+  [
+   0.0,
+   -0.585,
+   1.56,
+   1.9,
+   1.47,
+   2.12
+  ],
+  [
+   0.905,
+   1.6,
+   1.66,
+   0.09,
+   2.9,
+   1.72
+  ],
+  [
+   -0.905,
+   1.6,
+   1.66,
+   0.09,
+   2.9,
+   1.72
+  ],
+  [
+   0.0,
+   1.6,
+   2.6,
+   1.9,
+   2.9,
+   0.16
+  ]
+ ]
+}

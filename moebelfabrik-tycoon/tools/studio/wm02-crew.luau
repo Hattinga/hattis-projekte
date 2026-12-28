@@ -3,6 +3,7 @@
 local players=game:GetService("Players")
 local M=require(script.Parent.Economy)
 local V=require(script.Parent.Quad)
+local Yard=require(game.ReplicatedFirst.WMYard)
 local templates=game.ServerStorage.WM02Templates
 local C={}
 local SPEED=3.4 -- metres per second
@@ -23,7 +24,7 @@ local function target(id,spot)
  if id=="Porter" then
   local station=M.stationOf(spot)
   if station then return {x=V.auto[station][1],y=28.4} end
-  return {x=7.6,y=if (tonumber(spot:match("^HallShelf(%d+)_")) or 1)>8 then 25.9 else 24.1,shelf=true}
+  return {x=7.6,y=24.1+V.shelfUnit("HallShelf",((tonumber(spot:match("^HallShelf(%d+)_")) or 1)-1)//8+1),shelf=true}
  end
  -- Staff of the furniture market: two behind their counters, one between storage and shelf.
  if M.staff[id] then
@@ -32,19 +33,21 @@ local function target(id,spot)
   n=tonumber(n)-1
   if place=="KShelf" then return {x=-11.26+n%8*.98,y=-25.78} end
   local at=V.stacks.Store.at[n//12+1]
-  return {x=at[1],y=if at[2]>-20 then -16.5 else -24.5,store=true}
+  return {x=at[1],y=if at[2]>-20 then -16.5 else -24.5,store=true,back=at[2]<=-20}
  end
  local by=away[id]
  if by then
   local station=M.stationOf(spot)
   if station then
    local at=V.auto[station]
-   return {x=at[1],y=(if at[2]-by[2]>26 then 28.4 else 19.75)+by[2]}
+   -- In front of the first line the jack stays along the lane, across it would reach into the wall.
+  if at[2]-by[2]>26 then return {x=at[1],y=28.4+by[2]} end
+  return {x=at[1],y=21.6+by[2],along=true}
   end
-  return {x=7.6+V.halls+by[1],y=(if (tonumber(spot:match("^HallShelf%u(%d+)_")) or 1)>8 then 25.9 else 24.1)+by[2],shelf=true}
+  return {x=7.6+V.halls+by[1],y=24.1+V.shelfUnit("HallShelf",((tonumber(spot:match("^HallShelf%u(%d+)_")) or 1)-1)//8+1)+by[2],shelf=true}
  end
  local n=tonumber(spot:match("^Shelf(%d+)_"))
- if n then return {x=-37.3,y=if n>8 then .3 else -1.5,shelf=true} end
+ if n then return {x=-37.3,y=-1.5+V.shelfUnit("Shelf",(n-1)//8+1)+(if M.chairs and table.find(M.chairs,id) then .45 else -.25),shelf=true} end
  local own=V.line[id]
  if spot==M.stations[id].work then return {x=own.stand[1],y=own.stand[2]} end
  local from=if spot==M.stations[id].out then own else V.line[previous[id]]
@@ -73,7 +76,7 @@ local function route(id,a,b)
   if a.x==b.x and (a.shelf and b.shelf) then return {a,b} end
   -- One lane in front of each line, joined by the aisle beside the shelf.
   local side=by[1]-35.6
-  local function lane(p) return if p.shelf then nil else (if p.y-by[2]>26 then 28.1 else 20.6)+by[2] end
+  local function lane(p) return if p.shelf then nil else (if p.y-by[2]>26 then 28.1 else 21.6)+by[2] end
   local la,lb=lane(a),lane(b)
   if la and la==lb then return {a,{x=a.x,y=la},{x=b.x,y=la},b} end
   local points={a}
@@ -83,7 +86,7 @@ local function route(id,a,b)
   return points
  end
  local row=V.line[id].y
- local lane,side=row-1.6,if row<0 then -37.7 else -37.2
+ local lane,side=row-1.6,if row<0 then -37.45 else -37.2
  if a.shelf and b.shelf then return {a,b} end
  if a.shelf then return {a,{x=side,y=a.y},{x=side,y=lane},{x=b.x,y=lane},b} end
  if b.shelf then return {a,{x=a.x,y=lane},{x=side,y=lane},{x=side,y=b.y},b} end
@@ -91,13 +94,20 @@ local function route(id,a,b)
  return {a,{x=a.x,y=lane},{x=b.x,y=lane},b}
 end
 local function pose(s,c,at)
- c.root.CFrame=s.plot:GetPivot()*CFrame.new(at.x/.28,FLOOR/.28+c.rise,-at.y/.28)*CFrame.Angles(0,if at.shelf then math.pi/2 else 0,0)
+ if not at.along or not c.look then c.look=if at.shelf then math.pi/2 elseif at.back then math.pi else 0 end
+ c.root.CFrame=s.plot:GetPivot()*(Yard.frame(at.x,at.y,FLOOR)+Vector3.yAxis*c.rise)*CFrame.Angles(0,c.look,0)
 end
 -- A friend's avatar for each station, otherwise a neutral figure in company blue.
 local function friends(p)
  if p.UserId<=0 then return {} end
- local ok,page=pcall(function() return players:GetFriendsAsync(p.UserId):GetCurrentPage() end)
- return if ok then page else {}
+ -- Roblox sometimes refuses the list for a moment (too many requests). The figures load in the background anyway.
+ for _,pause in {3,8,20,0} do
+  local ok,page=pcall(function() return players:GetFriendsAsync(p.UserId):GetCurrentPage() end)
+  if ok then return page end
+  if pause==0 or not p.Parent then break end
+  task.wait(pause)
+ end
+ return {}
 end
 local function neutral()
  local d=Instance.new("HumanoidDescription")
@@ -154,6 +164,7 @@ local function jack(s,c)
   k.ChainRoot=arm k.EndEffector=hand k.Target=goal k.SmoothTime=0
   k.Parent=hum
  end
+ if s.brand then s.brand(group) end
  group.Parent=c.model
 end
 -- Shared with the forklift driver.
@@ -239,9 +250,20 @@ local function go(s,c,plan,now)
  if same(to,c.at) then c.arrive=now return end
  local points=route(c.id,c.at,to)
  local text,length={},0
+ local lastX,lastY
  for i,p in points do
-  table.insert(text,("%.2f,%.2f"):format(p.x,p.y))
-  if i>1 then length+=math.sqrt((p.x-points[i-1].x)^2+(p.y-points[i-1].y)^2) end
+  local x,y=Yard.at(p.x,p.y)
+  table.insert(text,("%.2f,%.2f"):format(x,y))
+  if i>1 then
+   local dx,dy=x-lastX,y-lastY
+   length+=math.sqrt(dx^2+dy^2)
+   -- A jack goes backwards instead of turning round on the spot (walk in op01-motion does the same).
+   if math.abs(dx)+math.abs(dy)>.01 then
+    local look=math.atan2(-dx,dy)
+    c.look=if M.porters[c.id] and math.cos(look-(c.look or 0))<-.5 then look+math.pi else look
+   end
+  end
+  lastX,lastY=x,y
  end
  c.at=to
  local speed=c.speed or SPEED

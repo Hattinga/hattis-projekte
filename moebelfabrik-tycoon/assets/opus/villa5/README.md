@@ -1,5 +1,7 @@
 # R5-01 villa5: Villa, Denkmal und Rangtafel
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R5-01](../../../docs/evidence/R501.md) (Version 281). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und importiert zurück. `bash pruefen.sh` prüft (zwei Prozesse) und schreibt `check.json`. `run.sh view.py -- <Ansicht>` und `run.sh icons.py -- <Name>` rendern. GLB: `~/RobloxUploads/OP_Villa5.glb`, Rahmen `local`. Quellen: `villa.py` (VBase, VHouse), `extras.py` (übrige Gruppen, Anker).
 
 - 83 Meshes, 13.945 Dreiecke, 28 Farben, 88 Kollisionsquader. Budget 14.000 ist fast ausgeschöpft.

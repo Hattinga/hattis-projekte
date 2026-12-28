@@ -1,5 +1,7 @@
 # Straßenraum · MA-02b
 
+> **Stand 28.12.2026:** Teil des Prototyps. Die heutige Karte mit ihren Straßen kommt aus [WM-01](../wm01/README.md).
+
 9.12.2026, Opus 5.5. Auftrag von Jonas: Die Kreuzungen und Straßen sehen schlecht aus und Gras ragt durch den Boden. Die Lösung soll aus Blender kommen, nicht aus Roblox-Teilen. Die sichtbaren Straßen sind deshalb Blender-Meshes. Roblox-Teile dienen nur noch als unsichtbare Kollision. Der Upload dieser Meshes ist freigegeben.
 
 ![Übersicht](renders/overview.png)

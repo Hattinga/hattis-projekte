@@ -1,5 +1,7 @@
 # Werkstatt West · zweite Fassung
 
+> **Stand 28.12.2026:** Letzte Halle des Prototyps, siehe [MA-04T](../../../../docs/evidence/MA04T.md). WM-02 schaltet dieses Spiel ab, die heutige Halle kommt aus [opus/plot](../../../opus/plot/README.md). Die Befehle unten gelten für Blender 5.1, mit 5.2 nicht geprüft.
+
 [Roblox-Ansicht vom Hof](renders/West02Main.jpg) · [Produktionslinie im Playtest](renders/West02Top.jpg) · [Blender-Vorschau](renders/Morgenrot.png)
 
 Die zweite Fassung ersetzt West01 als Startwerkstatt. Die zwei versetzten Dachflächen, die hohen Fenster und das Sonnenschild bilden den Endausbau. Der Spieler beginnt mit einem leeren Hof.

@@ -1,0 +1,2554 @@
+{
+ "files": {
+  "F10_Town.glb": "19cdd96606a38a609edcb8134fde59d11fecbe8e4be8f9b6814d3812e7f22d03",
+  "F10_Dealer.glb": "da63237bb51fa57dd7e6195cce4d38e0ff518430b4bdaf04156f405617d4c385"
+ },
+ "objects": {
+  "HousesE_05_03_2F827B": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_2F827B",
+   "file": "F10_Town.glb",
+   "position": [
+    4831.269,
+    -0.753,
+    158.928
+   ],
+   "size": [
+    256.7059,
+    16.9252,
+    319.7465
+   ],
+   "oldPosition": [
+    4831.269,
+    -0.753,
+    158.928
+   ],
+   "oldSize": [
+    256.7059,
+    16.9252,
+    319.7465
+   ],
+   "center": [
+    64.75524,
+    -44.49994,
+    -0.21087
+   ],
+   "sizeMetres": [
+    71.87765,
+    89.52903,
+    4.73906
+   ],
+   "triangles": 44,
+   "trianglesOld": 44,
+   "facesOut": 1,
+   "facesIn": 1
+  },
+  "HousesE_05_03_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4859.916,
+    9.379,
+    229.873
+   ],
+   "size": [
+    400.4843,
+    39.7216,
+    425.7116
+   ],
+   "oldPosition": [
+    4859.916,
+    9.379,
+    229.873
+   ],
+   "oldSize": [
+    400.4843,
+    39.7216,
+    425.7116
+   ],
+   "center": [
+    72.77653,
+    -64.36435,
+    2.62615
+   ],
+   "sizeMetres": [
+    112.1356,
+    119.19923,
+    11.12205
+   ],
+   "triangles": 306,
+   "trianglesOld": 306,
+   "facesOut": 6,
+   "facesIn": 6
+  },
+  "HousesE_05_03_77493A": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_77493A",
+   "file": "F10_Town.glb",
+   "position": [
+    4927.828,
+    9.828,
+    200.03
+   ],
+   "size": [
+    285.0895,
+    40.7626,
+    421.641
+   ],
+   "oldPosition": [
+    4927.828,
+    9.828,
+    200.03
+   ],
+   "oldSize": [
+    285.0895,
+    40.7626,
+    421.641
+   ],
+   "center": [
+    91.79189,
+    -56.0085,
+    2.75189
+   ],
+   "sizeMetres": [
+    79.82505,
+    118.05949,
+    11.41354
+   ],
+   "triangles": 544,
+   "trianglesOld": 544,
+   "facesOut": 34,
+   "facesIn": 34
+  },
+  "HousesE_05_03_A9C3A2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_A9C3A2",
+   "file": "F10_Town.glb",
+   "position": [
+    5038.202,
+    16.478,
+    35.884
+   ],
+   "size": [
+    44.9945,
+    34.2857,
+    31.0565
+   ],
+   "oldPosition": [
+    5038.202,
+    16.478,
+    35.884
+   ],
+   "oldSize": [
+    44.9945,
+    34.2857,
+    31.0565
+   ],
+   "center": [
+    122.69668,
+    -10.04753,
+    4.61384
+   ],
+   "sizeMetres": [
+    12.59846,
+    8.69583,
+    9.6
+   ],
+   "triangles": 206,
+   "trianglesOld": 206,
+   "facesOut": 16,
+   "facesIn": 16
+  },
+  "HousesE_05_03_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    4872.133,
+    5.929,
+    225.036
+   ],
+   "size": [
+    396.2829,
+    35.0357,
+    443.4986
+   ],
+   "oldPosition": [
+    4872.133,
+    5.929,
+    225.036
+   ],
+   "oldSize": [
+    396.2829,
+    35.0357,
+    443.4986
+   ],
+   "center": [
+    76.19718,
+    -63.01011,
+    1.66012
+   ],
+   "sizeMetres": [
+    110.95922,
+    124.1796,
+    9.81
+   ],
+   "triangles": 1321,
+   "trianglesOld": 1321,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesE_05_03_F0B23F": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_F0B23F",
+   "file": "F10_Town.glb",
+   "position": [
+    4874.217,
+    -0.545,
+    202.761
+   ],
+   "size": [
+    390.6305,
+    16.9026,
+    426.2144
+   ],
+   "oldPosition": [
+    4874.217,
+    -0.545,
+    202.761
+   ],
+   "oldSize": [
+    390.6305,
+    16.9026,
+    426.2144
+   ],
+   "center": [
+    76.78084,
+    -56.77295,
+    -0.15252
+   ],
+   "sizeMetres": [
+    109.37655,
+    119.34005,
+    4.73272
+   ],
+   "triangles": 260,
+   "trianglesOld": 260,
+   "facesOut": 3,
+   "facesIn": 3
+  },
+  "HousesE_05_03_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_03_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4858.378,
+    11.516,
+    224.29
+   ],
+   "size": [
+    408.8283,
+    45.7811,
+    450.5485
+   ],
+   "oldPosition": [
+    4858.378,
+    11.516,
+    224.29
+   ],
+   "oldSize": [
+    408.8283,
+    45.7811,
+    450.5485
+   ],
+   "center": [
+    72.34588,
+    -62.80134,
+    3.22448
+   ],
+   "sizeMetres": [
+    114.47193,
+    126.15358,
+    12.81872
+   ],
+   "triangles": 2343,
+   "trianglesOld": 2343,
+   "facesOut": 37,
+   "facesIn": 37
+  },
+  "HousesE_05_04_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_04_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4814.078,
+    21.887,
+    -228.079
+   ],
+   "size": [
+    366.4351,
+    36.932,
+    387.3708
+   ],
+   "oldPosition": [
+    4814.078,
+    21.887,
+    -228.079
+   ],
+   "oldSize": [
+    366.4351,
+    36.932,
+    387.3708
+   ],
+   "center": [
+    59.94193,
+    63.86202,
+    6.12834
+   ],
+   "sizeMetres": [
+    102.60182,
+    108.46383,
+    10.34097
+   ],
+   "triangles": 312,
+   "trianglesOld": 312,
+   "facesOut": 3,
+   "facesIn": 3
+  },
+  "HousesE_05_04_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_04_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    4817.624,
+    22.457,
+    -221.543
+   ],
+   "size": [
+    384.9245,
+    41.8582,
+    384.3152
+   ],
+   "oldPosition": [
+    4817.624,
+    22.457,
+    -221.543
+   ],
+   "oldSize": [
+    384.9245,
+    41.8582,
+    384.3152
+   ],
+   "center": [
+    60.93476,
+    62.03191,
+    6.28801
+   ],
+   "sizeMetres": [
+    107.77886,
+    107.60824,
+    11.72031
+   ],
+   "triangles": 1351,
+   "trianglesOld": 1351,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesE_05_04_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_04_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4814.027,
+    22.761,
+    -226.245
+   ],
+   "size": [
+    374.1674,
+    42.8225,
+    400.4893
+   ],
+   "oldPosition": [
+    4814.027,
+    22.761,
+    -226.245
+   ],
+   "oldSize": [
+    374.1674,
+    42.8225,
+    400.4893
+   ],
+   "center": [
+    59.9276,
+    63.34858,
+    6.37301
+   ],
+   "sizeMetres": [
+    104.76688,
+    112.137,
+    11.99031
+   ],
+   "triangles": 2445,
+   "trianglesOld": 2445,
+   "facesOut": 30,
+   "facesIn": 30
+  },
+  "HousesE_05_05_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_05_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4811.965,
+    31.692,
+    -652.519
+   ],
+   "size": [
+    223.921,
+    30.5382,
+    256.8502
+   ],
+   "oldPosition": [
+    4811.965,
+    31.692,
+    -652.519
+   ],
+   "oldSize": [
+    223.921,
+    30.5382,
+    256.8502
+   ],
+   "center": [
+    59.35017,
+    182.70537,
+    8.87375
+   ],
+   "sizeMetres": [
+    62.69788,
+    71.91806,
+    8.55068
+   ],
+   "triangles": 174,
+   "trianglesOld": 174,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesE_05_05_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_05_05_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4810.599,
+    34.192,
+    -645.736
+   ],
+   "size": [
+    234.0745,
+    35.8953,
+    276.8364
+   ],
+   "oldPosition": [
+    4810.599,
+    34.192,
+    -645.736
+   ],
+   "oldSize": [
+    234.0745,
+    35.8953,
+    276.8364
+   ],
+   "center": [
+    58.96776,
+    180.80615,
+    9.57375
+   ],
+   "sizeMetres": [
+    65.54087,
+    77.51419,
+    10.05068
+   ],
+   "triangles": 1366,
+   "trianglesOld": 1366,
+   "facesOut": 40,
+   "facesIn": 40
+  },
+  "HousesE_06_03_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_03_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    5206.224,
+    11.893,
+    124.482
+   ],
+   "size": [
+    301.812,
+    32.8449,
+    215.1264
+   ],
+   "oldPosition": [
+    5206.084,
+    11.893,
+    124.482
+   ],
+   "oldSize": [
+    302.0935,
+    32.8449,
+    215.1264
+   ],
+   "center": [
+    169.7428,
+    -34.85489,
+    3.33017
+   ],
+   "sizeMetres": [
+    84.50735,
+    60.2354,
+    9.19657
+   ],
+   "triangles": 86,
+   "trianglesOld": 86,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesE_06_03_DDA486": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_03_DDA486",
+   "file": "F10_Town.glb",
+   "position": [
+    5185.963,
+    10.292,
+    124.996
+   ],
+   "size": [
+    264.1658,
+    32.1429,
+    219.9143
+   ],
+   "oldPosition": [
+    5185.963,
+    10.292,
+    124.996
+   ],
+   "oldSize": [
+    264.1658,
+    32.1429,
+    219.9143
+   ],
+   "center": [
+    164.06974,
+    -34.99885,
+    2.88189
+   ],
+   "sizeMetres": [
+    73.96642,
+    61.576,
+    9.0
+   ],
+   "triangles": 172,
+   "trianglesOld": 170,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_06_03_EED9AE": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_03_EED9AE",
+   "file": "F10_Town.glb",
+   "position": [
+    5076.742,
+    10.292,
+    192.58
+   ],
+   "size": [
+    36.3379,
+    32.1429,
+    32.0021
+   ],
+   "oldPosition": [
+    5076.742,
+    10.292,
+    192.58
+   ],
+   "oldSize": [
+    36.3379,
+    32.1429,
+    32.0021
+   ],
+   "center": [
+    133.48764,
+    -53.92252,
+    2.88189
+   ],
+   "sizeMetres": [
+    10.17462,
+    8.96059,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_06_03_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_03_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    5206.283,
+    13.572,
+    122.545
+   ],
+   "size": [
+    309.8151,
+    36.5592,
+    229.2482
+   ],
+   "oldPosition": [
+    5206.283,
+    13.572,
+    122.545
+   ],
+   "oldSize": [
+    309.8151,
+    36.5592,
+    229.2482
+   ],
+   "center": [
+    169.75914,
+    -34.31266,
+    3.80017
+   ],
+   "sizeMetres": [
+    86.74823,
+    64.18949,
+    10.23657
+   ],
+   "triangles": 692,
+   "trianglesOld": 692,
+   "facesOut": 8,
+   "facesIn": 8
+  },
+  "HousesE_06_04_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_04_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    5287.658,
+    21.76,
+    -113.035
+   ],
+   "size": [
+    467.9607,
+    40.2175,
+    250.849
+   ],
+   "oldPosition": [
+    5287.658,
+    21.76,
+    -112.66
+   ],
+   "oldSize": [
+    467.9607,
+    40.2175,
+    251.5986
+   ],
+   "center": [
+    192.54416,
+    31.6498,
+    6.09282
+   ],
+   "sizeMetres": [
+    131.02898,
+    70.23771,
+    11.2609
+   ],
+   "triangles": 186,
+   "trianglesOld": 186,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesE_06_04_DDA486": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_04_DDA486",
+   "file": "F10_Town.glb",
+   "position": [
+    5310.878,
+    24.224,
+    -70.319
+   ],
+   "size": [
+    324.6597,
+    47.6461,
+    146.7227
+   ],
+   "oldPosition": [
+    5310.878,
+    24.224,
+    -70.319
+   ],
+   "oldSize": [
+    324.6597,
+    47.6461,
+    146.7227
+   ],
+   "center": [
+    199.04588,
+    19.68932,
+    6.78282
+   ],
+   "sizeMetres": [
+    90.90472,
+    41.08236,
+    13.3409
+   ],
+   "triangles": 360,
+   "trianglesOld": 358,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_06_04_EBC981": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_04_EBC981",
+   "file": "F10_Town.glb",
+   "position": [
+    5430.171,
+    16.473,
+    -4.927
+   ],
+   "size": [
+    38.6855,
+    32.1429,
+    40.9257
+   ],
+   "oldPosition": [
+    5430.171,
+    16.473,
+    -4.927
+   ],
+   "oldSize": [
+    38.6855,
+    32.1429,
+    40.9257
+   ],
+   "center": [
+    232.44801,
+    1.37967,
+    4.61237
+   ],
+   "sizeMetres": [
+    10.83194,
+    11.45919,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_06_04_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_06_04_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    5288.034,
+    25.153,
+    -112.848
+   ],
+   "size": [
+    474.625,
+    47.3603,
+    262.4167
+   ],
+   "oldPosition": [
+    5288.034,
+    25.153,
+    -112.848
+   ],
+   "oldSize": [
+    474.625,
+    47.3603,
+    262.4167
+   ],
+   "center": [
+    192.64943,
+    31.59744,
+    7.04282
+   ],
+   "sizeMetres": [
+    132.89499,
+    73.47667,
+    13.2609
+   ],
+   "triangles": 1084,
+   "trianglesOld": 1084,
+   "facesOut": 8,
+   "facesIn": 8
+  },
+  "HousesE_07_02_77493A": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_02_77493A",
+   "file": "F10_Town.glb",
+   "position": [
+    5626.612,
+    0.453,
+    605.231
+   ],
+   "size": [
+    241.7243,
+    35.1786,
+    57.3147
+   ],
+   "oldPosition": [
+    5626.612,
+    0.453,
+    605.465
+   ],
+   "oldSize": [
+    241.7243,
+    35.1786,
+    57.7832
+   ],
+   "center": [
+    287.45123,
+    -169.46474,
+    0.12696
+   ],
+   "sizeMetres": [
+    67.68282,
+    16.04811,
+    9.85
+   ],
+   "triangles": 514,
+   "trianglesOld": 514,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesE_07_03_2F827B": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_2F827B",
+   "file": "F10_Town.glb",
+   "position": [
+    5658.727,
+    -3.64,
+    222.618
+   ],
+   "size": [
+    156.9946,
+    13.4765,
+    358.8407
+   ],
+   "oldPosition": [
+    5658.727,
+    -3.64,
+    220.006
+   ],
+   "oldSize": [
+    156.9946,
+    13.4765,
+    353.6164
+   ],
+   "center": [
+    296.44357,
+    -62.333,
+    -1.01918
+   ],
+   "sizeMetres": [
+    43.9585,
+    100.47538,
+    3.77343
+   ],
+   "triangles": 28,
+   "trianglesOld": 28,
+   "facesOut": 1,
+   "facesIn": 1
+  },
+  "HousesE_07_03_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    5663.856,
+    8.396,
+    226.851
+   ],
+   "size": [
+    272.5797,
+    35.9765,
+    374.7296
+   ],
+   "oldPosition": [
+    5663.856,
+    8.396,
+    227.246
+   ],
+   "oldSize": [
+    272.5797,
+    35.9765,
+    375.52
+   ],
+   "center": [
+    297.87964,
+    -63.51817,
+    2.35082
+   ],
+   "sizeMetres": [
+    76.32233,
+    104.92429,
+    10.07343
+   ],
+   "triangles": 152,
+   "trianglesOld": 152,
+   "facesOut": 9,
+   "facesIn": 9
+  },
+  "HousesE_07_03_77493A": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_77493A",
+   "file": "F10_Town.glb",
+   "position": [
+    5619.196,
+    15.563,
+    104.455
+   ],
+   "size": [
+    184.7183,
+    36.143,
+    131.5918
+   ],
+   "oldPosition": [
+    5619.196,
+    15.563,
+    104.455
+   ],
+   "oldSize": [
+    184.7183,
+    36.143,
+    131.5918
+   ],
+   "center": [
+    285.37479,
+    -29.24748,
+    4.35751
+   ],
+   "sizeMetres": [
+    51.72113,
+    36.8457,
+    10.12004
+   ],
+   "triangles": 488,
+   "trianglesOld": 488,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesE_07_03_A9C3A2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_A9C3A2",
+   "file": "F10_Town.glb",
+   "position": [
+    5732.95,
+    5.229,
+    396.928
+   ],
+   "size": [
+    39.1305,
+    32.1429,
+    41.1603
+   ],
+   "oldPosition": [
+    5732.95,
+    5.229,
+    396.928
+   ],
+   "oldSize": [
+    39.1305,
+    32.1429,
+    41.1603
+   ],
+   "center": [
+    317.22595,
+    -111.13988,
+    1.4641
+   ],
+   "sizeMetres": [
+    10.95654,
+    11.52487,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_07_03_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    5659.332,
+    1.706,
+    235.297
+   ],
+   "size": [
+    281.8717,
+    24.7405,
+    364.5356
+   ],
+   "oldPosition": [
+    5659.332,
+    1.706,
+    235.297
+   ],
+   "oldSize": [
+    281.8717,
+    24.7405,
+    364.5356
+   ],
+   "center": [
+    296.61301,
+    -65.88325,
+    0.47777
+   ],
+   "sizeMetres": [
+    78.92407,
+    102.06996,
+    6.92734
+   ],
+   "triangles": 729,
+   "trianglesOld": 729,
+   "facesOut": 34,
+   "facesIn": 34
+  },
+  "HousesE_07_03_EBC981": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_EBC981",
+   "file": "F10_Town.glb",
+   "position": [
+    5709.627,
+    5.229,
+    383.755
+   ],
+   "size": [
+    39.1305,
+    32.1429,
+    41.1603
+   ],
+   "oldPosition": [
+    5709.627,
+    5.229,
+    383.755
+   ],
+   "oldSize": [
+    39.1305,
+    32.1429,
+    41.1603
+   ],
+   "center": [
+    310.69565,
+    -107.45138,
+    1.4641
+   ],
+   "sizeMetres": [
+    10.95654,
+    11.52487,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesE_07_03_F0B23F": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_F0B23F",
+   "file": "F10_Town.glb",
+   "position": [
+    5666.22,
+    -0.719,
+    226.604
+   ],
+   "size": [
+    200.9491,
+    14.7765,
+    351.0397
+   ],
+   "oldPosition": [
+    5666.22,
+    -0.719,
+    223.409
+   ],
+   "oldSize": [
+    200.9491,
+    14.7765,
+    344.6493
+   ],
+   "center": [
+    298.54163,
+    -63.4492,
+    -0.20118
+   ],
+   "sizeMetres": [
+    56.26575,
+    98.29112,
+    4.13743
+   ],
+   "triangles": 156,
+   "trianglesOld": 156,
+   "facesOut": 3,
+   "facesIn": 3
+  },
+  "HousesE_07_03_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_03_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    5665.733,
+    11.967,
+    228.239
+   ],
+   "size": [
+    283.6894,
+    44.9051,
+    384.221
+   ],
+   "oldPosition": [
+    5665.733,
+    11.967,
+    228.239
+   ],
+   "oldSize": [
+    283.6894,
+    44.9051,
+    384.221
+   ],
+   "center": [
+    298.40521,
+    -63.90695,
+    3.35082
+   ],
+   "sizeMetres": [
+    79.43304,
+    107.58188,
+    12.57343
+   ],
+   "triangles": 954,
+   "trianglesOld": 954,
+   "facesOut": 51,
+   "facesIn": 51
+  },
+  "HousesE_07_04_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_04_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    5707.661,
+    20.287,
+    -162.123
+   ],
+   "size": [
+    396.5734,
+    33.7893,
+    282.4327
+   ],
+   "oldPosition": [
+    5707.661,
+    20.287,
+    -162.123
+   ],
+   "oldSize": [
+    396.5734,
+    33.7893,
+    282.4327
+   ],
+   "center": [
+    310.1452,
+    45.39433,
+    5.68029
+   ],
+   "sizeMetres": [
+    111.04054,
+    79.08114,
+    9.46101
+   ],
+   "triangles": 172,
+   "trianglesOld": 172,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesE_07_04_A9C3A2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_04_A9C3A2",
+   "file": "F10_Town.glb",
+   "position": [
+    5735.273,
+    23.663,
+    -244.479
+   ],
+   "size": [
+    334.8803,
+    34.2857,
+    41.4908
+   ],
+   "oldPosition": [
+    5735.273,
+    23.663,
+    -244.479
+   ],
+   "oldSize": [
+    334.8803,
+    34.2857,
+    41.4908
+   ],
+   "center": [
+    317.87656,
+    68.45401,
+    6.62555
+   ],
+   "sizeMetres": [
+    93.76648,
+    11.61742,
+    9.6
+   ],
+   "triangles": 250,
+   "trianglesOld": 250,
+   "facesOut": 16,
+   "facesIn": 16
+  },
+  "HousesE_07_04_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesE_07_04_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    5707.956,
+    21.834,
+    -160.98
+   ],
+   "size": [
+    407.5429,
+    41.0274,
+    290.1871
+   ],
+   "oldPosition": [
+    5707.956,
+    21.834,
+    -160.98
+   ],
+   "oldSize": [
+    407.5429,
+    41.0274,
+    290.1871
+   ],
+   "center": [
+    310.22778,
+    45.07452,
+    6.11362
+   ],
+   "sizeMetres": [
+    114.112,
+    81.25238,
+    11.48768
+   ],
+   "triangles": 1510,
+   "trianglesOld": 1510,
+   "facesOut": 24,
+   "facesIn": 24
+  },
+  "HousesW_03_02_3B6EA2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_3B6EA2",
+   "file": "F10_Town.glb",
+   "position": [
+    3933.835,
+    -5.076,
+    509.407
+   ],
+   "size": [
+    356.8624,
+    19.7332,
+    103.9008
+   ],
+   "oldPosition": [
+    3936.728,
+    -5.076,
+    508.864
+   ],
+   "oldSize": [
+    351.0755,
+    19.7332,
+    102.8143
+   ],
+   "center": [
+    -186.52631,
+    -142.63394,
+    -1.42121
+   ],
+   "sizeMetres": [
+    99.92148,
+    29.09222,
+    5.5253
+   ],
+   "triangles": 108,
+   "trianglesOld": 108,
+   "facesOut": 2,
+   "facesIn": 2
+  },
+  "HousesW_03_02_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    3947.253,
+    0.716,
+    560.516
+   ],
+   "size": [
+    388.2913,
+    37.2143,
+    259.6965
+   ],
+   "oldPosition": [
+    3947.253,
+    0.716,
+    560.516
+   ],
+   "oldSize": [
+    388.2913,
+    37.2143,
+    259.6965
+   ],
+   "center": [
+    -182.76923,
+    -156.94455,
+    0.20062
+   ],
+   "sizeMetres": [
+    108.72156,
+    72.71503,
+    10.42
+   ],
+   "triangles": 168,
+   "trianglesOld": 168,
+   "facesOut": 6,
+   "facesIn": 6
+  },
+  "HousesW_03_02_77493A": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_77493A",
+   "file": "F10_Town.glb",
+   "position": [
+    3936.501,
+    1.054,
+    556.806
+   ],
+   "size": [
+    366.2735,
+    38.0328,
+    261.473
+   ],
+   "oldPosition": [
+    3936.501,
+    1.054,
+    556.806
+   ],
+   "oldSize": [
+    366.2735,
+    38.0328,
+    261.473
+   ],
+   "center": [
+    -185.77979,
+    -155.90572,
+    0.29521
+   ],
+   "sizeMetres": [
+    102.55658,
+    73.21243,
+    10.64919
+   ],
+   "triangles": 284,
+   "trianglesOld": 284,
+   "facesOut": 68,
+   "facesIn": 68
+  },
+  "HousesW_03_02_A9C3A2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_A9C3A2",
+   "file": "F10_Town.glb",
+   "position": [
+    3955.171,
+    2.118,
+    510.354
+   ],
+   "size": [
+    381.0904,
+    34.3345,
+    112.6683
+   ],
+   "oldPosition": [
+    3955.171,
+    2.118,
+    510.354
+   ],
+   "oldSize": [
+    381.0904,
+    34.3345,
+    112.6683
+   ],
+   "center": [
+    -180.55215,
+    -142.89925,
+    0.59297
+   ],
+   "sizeMetres": [
+    106.70532,
+    31.54712,
+    9.61367
+   ],
+   "triangles": 326,
+   "trianglesOld": 324,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesW_03_02_EBC981": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_EBC981",
+   "file": "F10_Town.glb",
+   "position": [
+    3790.738,
+    3.214,
+    445.348
+   ],
+   "size": [
+    38.0759,
+    32.1429,
+    34.3238
+   ],
+   "oldPosition": [
+    3790.738,
+    3.214,
+    445.348
+   ],
+   "oldSize": [
+    38.0759,
+    32.1429,
+    34.3238
+   ],
+   "center": [
+    -226.59338,
+    -124.69732,
+    0.89981
+   ],
+   "sizeMetres": [
+    10.66125,
+    9.61067,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesW_03_02_F0B23F": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_F0B23F",
+   "file": "F10_Town.glb",
+   "position": [
+    3937.226,
+    -11.41,
+    569.635
+   ],
+   "size": [
+    363.9852,
+    12.4614,
+    235.3028
+   ],
+   "oldPosition": [
+    3940.494,
+    -11.41,
+    569.635
+   ],
+   "oldSize": [
+    357.4478,
+    12.4614,
+    235.3028
+   ],
+   "center": [
+    -185.57683,
+    -159.49767,
+    -3.19479
+   ],
+   "sizeMetres": [
+    101.91586,
+    65.88479,
+    3.48919
+   ],
+   "triangles": 150,
+   "trianglesOld": 150,
+   "facesOut": 6,
+   "facesIn": 6
+  },
+  "HousesW_03_02_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_02_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    3949.694,
+    3.574,
+    560.522
+   ],
+   "size": [
+    397.7935,
+    45.4286,
+    269.4244
+   ],
+   "oldPosition": [
+    3949.694,
+    3.574,
+    560.522
+   ],
+   "oldSize": [
+    397.7935,
+    45.4286,
+    269.4244
+   ],
+   "center": [
+    -182.0857,
+    -156.94614,
+    1.00062
+   ],
+   "sizeMetres": [
+    111.38218,
+    75.43884,
+    12.72
+   ],
+   "triangles": 1110,
+   "trianglesOld": 1110,
+   "facesOut": 14,
+   "facesIn": 14
+  },
+  "HousesW_03_03_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_03_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    3895.916,
+    9.232,
+    225.014
+   ],
+   "size": [
+    453.8494,
+    40.6216,
+    483.1144
+   ],
+   "oldPosition": [
+    3895.916,
+    9.232,
+    225.014
+   ],
+   "oldSize": [
+    453.8494,
+    40.6216,
+    483.1144
+   ],
+   "center": [
+    -197.14365,
+    -63.00403,
+    2.58485
+   ],
+   "sizeMetres": [
+    127.07782,
+    135.27202,
+    11.37405
+   ],
+   "triangles": 294,
+   "trianglesOld": 294,
+   "facesOut": 5,
+   "facesIn": 5
+  },
+  "HousesW_03_03_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_03_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    3911.704,
+    9.354,
+    244.593
+   ],
+   "size": [
+    424.4255,
+    40.5085,
+    436.8245
+   ],
+   "oldPosition": [
+    3911.704,
+    9.354,
+    244.593
+   ],
+   "oldSize": [
+    424.4255,
+    40.5085,
+    436.8245
+   ],
+   "center": [
+    -192.72298,
+    -68.48599,
+    2.61902
+   ],
+   "sizeMetres": [
+    118.83914,
+    122.31086,
+    11.34239
+   ],
+   "triangles": 1200,
+   "trianglesOld": 1200,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesW_03_03_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_03_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    3898.444,
+    11.726,
+    226.291
+   ],
+   "size": [
+    469.3357,
+    45.9669,
+    495.1097
+   ],
+   "oldPosition": [
+    3898.444,
+    11.726,
+    226.291
+   ],
+   "oldSize": [
+    469.3357,
+    45.9669,
+    495.1097
+   ],
+   "center": [
+    -196.43555,
+    -63.36156,
+    3.28318
+   ],
+   "sizeMetres": [
+    131.414,
+    138.63073,
+    12.87072
+   ],
+   "triangles": 2233,
+   "trianglesOld": 2233,
+   "facesOut": 50,
+   "facesIn": 50
+  },
+  "HousesW_03_04_3B6EA2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_04_3B6EA2",
+   "file": "F10_Town.glb",
+   "position": [
+    3808.352,
+    10.527,
+    -200.418
+   ],
+   "size": [
+    234.8732,
+    10.4467,
+    75.7297
+   ],
+   "oldPosition": [
+    3808.352,
+    10.527,
+    -197.994
+   ],
+   "oldSize": [
+    234.8732,
+    10.4467,
+    70.8808
+   ],
+   "center": [
+    -221.66135,
+    56.11714,
+    2.94765
+   ],
+   "sizeMetres": [
+    65.7645,
+    21.20433,
+    2.92508
+   ],
+   "triangles": 48,
+   "trianglesOld": 48,
+   "facesOut": 1,
+   "facesIn": 1
+  },
+  "HousesW_03_04_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_04_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    3819.841,
+    16.509,
+    -208.152
+   ],
+   "size": [
+    253.1241,
+    20.9824,
+    112.1292
+   ],
+   "oldPosition": [
+    3819.841,
+    16.509,
+    -208.152
+   ],
+   "oldSize": [
+    253.1241,
+    20.9824,
+    112.1292
+   ],
+   "center": [
+    -218.44443,
+    58.28261,
+    4.62265
+   ],
+   "sizeMetres": [
+    70.87476,
+    31.39617,
+    5.87508
+   ],
+   "triangles": 126,
+   "trianglesOld": 126,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesW_03_04_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_04_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    3817.505,
+    16.92,
+    -212.267
+   ],
+   "size": [
+    226.682,
+    23.9467,
+    123.3191
+   ],
+   "oldPosition": [
+    3817.505,
+    16.92,
+    -212.267
+   ],
+   "oldSize": [
+    226.682,
+    23.9467,
+    123.3191
+   ],
+   "center": [
+    -219.09865,
+    59.43469,
+    4.73765
+   ],
+   "sizeMetres": [
+    63.47095,
+    34.52935,
+    6.70508
+   ],
+   "triangles": 501,
+   "trianglesOld": 501,
+   "facesOut": 34,
+   "facesIn": 34
+  },
+  "HousesW_03_04_F0B23F": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_04_F0B23F",
+   "file": "F10_Town.glb",
+   "position": [
+    3825.328,
+    10.717,
+    -197.202
+   ],
+   "size": [
+    234.4103,
+    7.425,
+    79.9794
+   ],
+   "oldPosition": [
+    3825.328,
+    10.717,
+    -195.244
+   ],
+   "oldSize": [
+    234.4103,
+    7.425,
+    76.0643
+   ],
+   "center": [
+    -216.90808,
+    55.21655,
+    3.00069
+   ],
+   "sizeMetres": [
+    65.63489,
+    22.39422,
+    2.079
+   ],
+   "triangles": 116,
+   "trianglesOld": 116,
+   "facesOut": 3,
+   "facesIn": 3
+  },
+  "HousesW_03_04_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_03_04_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    3820.048,
+    18.768,
+    -194.582
+   ],
+   "size": [
+    258.0595,
+    27.1429,
+    140.8858
+   ],
+   "oldPosition": [
+    3820.048,
+    18.768,
+    -194.582
+   ],
+   "oldSize": [
+    258.0595,
+    27.1429,
+    140.8858
+   ],
+   "center": [
+    -218.38664,
+    54.4831,
+    5.25511
+   ],
+   "sizeMetres": [
+    72.25665,
+    39.44804,
+    7.6
+   ],
+   "triangles": 751,
+   "trianglesOld": 751,
+   "facesOut": 33,
+   "facesIn": 33
+  },
+  "HousesW_04_03_3B6EA2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_3B6EA2",
+   "file": "F10_Town.glb",
+   "position": [
+    4358.945,
+    -1.901,
+    275.336
+   ],
+   "size": [
+    492.6338,
+    14.6162,
+    321.7266
+   ],
+   "oldPosition": [
+    4358.945,
+    -1.901,
+    275.336
+   ],
+   "oldSize": [
+    492.6338,
+    14.6162,
+    321.7266
+   ],
+   "center": [
+    -67.49553,
+    -77.09416,
+    -0.53236
+   ],
+   "sizeMetres": [
+    137.93746,
+    90.08344,
+    4.09254
+   ],
+   "triangles": 80,
+   "trianglesOld": 80,
+   "facesOut": 1,
+   "facesIn": 1
+  },
+  "HousesW_04_03_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4370.741,
+    9.909,
+    273.216
+   ],
+   "size": [
+    484.11,
+    41.5152,
+    352.7459
+   ],
+   "oldPosition": [
+    4370.741,
+    9.909,
+    273.216
+   ],
+   "oldSize": [
+    484.11,
+    41.5152,
+    352.7459
+   ],
+   "center": [
+    -64.19245,
+    -76.5006,
+    2.77458
+   ],
+   "sizeMetres": [
+    135.5508,
+    98.76885,
+    11.62425
+   ],
+   "triangles": 354,
+   "trianglesOld": 354,
+   "facesOut": 5,
+   "facesIn": 5
+  },
+  "HousesW_04_03_77493A": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_77493A",
+   "file": "F10_Town.glb",
+   "position": [
+    4321.395,
+    10.188,
+    277.925
+   ],
+   "size": [
+    387.7732,
+    38.6519,
+    323.698
+   ],
+   "oldPosition": [
+    4321.395,
+    10.188,
+    277.925
+   ],
+   "oldSize": [
+    387.7732,
+    38.6519,
+    323.698
+   ],
+   "center": [
+    -78.00936,
+    -77.81914,
+    2.85264
+   ],
+   "sizeMetres": [
+    108.5765,
+    90.63544,
+    10.82254
+   ],
+   "triangles": 695,
+   "trianglesOld": 695,
+   "facesOut": 34,
+   "facesIn": 34
+  },
+  "HousesW_04_03_A9C3A2": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_A9C3A2",
+   "file": "F10_Town.glb",
+   "position": [
+    4318.74,
+    9.284,
+    239.539
+   ],
+   "size": [
+    376.636,
+    37.2014,
+    241.5057
+   ],
+   "oldPosition": [
+    4318.74,
+    9.284,
+    239.539
+   ],
+   "oldSize": [
+    376.636,
+    37.2014,
+    241.5057
+   ],
+   "center": [
+    -78.75285,
+    -67.07104,
+    2.59957
+   ],
+   "sizeMetres": [
+    105.45807,
+    67.6216,
+    10.4164
+   ],
+   "triangles": 542,
+   "trianglesOld": 540,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesW_04_03_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    4359.809,
+    6.419,
+    289.353
+   ],
+   "size": [
+    469.7329,
+    33.3214,
+    324.7514
+   ],
+   "oldPosition": [
+    4359.417,
+    6.419,
+    289.353
+   ],
+   "oldSize": [
+    470.5164,
+    33.3214,
+    324.7514
+   ],
+   "center": [
+    -67.25356,
+    -81.01885,
+    1.79746
+   ],
+   "sizeMetres": [
+    131.52522,
+    90.9304,
+    9.33
+   ],
+   "triangles": 1197,
+   "trianglesOld": 1197,
+   "facesOut": 103,
+   "facesIn": 103
+  },
+  "HousesW_04_03_DDA486": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_DDA486",
+   "file": "F10_Town.glb",
+   "position": [
+    4212.933,
+    11.813,
+    153.828
+   ],
+   "size": [
+    30.8248,
+    32.1429,
+    35.4214
+   ],
+   "oldPosition": [
+    4212.933,
+    11.813,
+    153.828
+   ],
+   "oldSize": [
+    30.8248,
+    32.1429,
+    35.4214
+   ],
+   "center": [
+    -108.37875,
+    -43.07173,
+    3.30777
+   ],
+   "sizeMetres": [
+    8.63095,
+    9.91799,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesW_04_03_F0B23F": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_F0B23F",
+   "file": "F10_Town.glb",
+   "position": [
+    4367.213,
+    -1.336,
+    263.992
+   ],
+   "size": [
+    475.6725,
+    13.1971,
+    336.0242
+   ],
+   "oldPosition": [
+    4367.213,
+    -1.336,
+    263.992
+   ],
+   "oldSize": [
+    475.6725,
+    13.1971,
+    336.0242
+   ],
+   "center": [
+    -65.18029,
+    -73.91769,
+    -0.37395
+   ],
+   "sizeMetres": [
+    133.18831,
+    94.08678,
+    3.69518
+   ],
+   "triangles": 268,
+   "trianglesOld": 268,
+   "facesOut": 3,
+   "facesIn": 3
+  },
+  "HousesW_04_03_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_03_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4360.503,
+    12.856,
+    283.289
+   ],
+   "size": [
+    510.2976,
+    49.5509,
+    360.5525
+   ],
+   "oldPosition": [
+    4360.503,
+    12.856,
+    283.289
+   ],
+   "oldSize": [
+    510.2976,
+    49.5509,
+    360.5525
+   ],
+   "center": [
+    -67.05918,
+    -79.32088,
+    3.59958
+   ],
+   "sizeMetres": [
+    142.88332,
+    100.95471,
+    13.87425
+   ],
+   "triangles": 2384,
+   "trianglesOld": 2384,
+   "facesOut": 11,
+   "facesIn": 11
+  },
+  "HousesW_04_04_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_04_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4366.559,
+    24.945,
+    -211.93
+   ],
+   "size": [
+    449.5579,
+    45.4345,
+    456.5769
+   ],
+   "oldPosition": [
+    4366.559,
+    24.945,
+    -211.93
+   ],
+   "oldSize": [
+    449.5579,
+    45.4345,
+    456.5769
+   ],
+   "center": [
+    -65.36354,
+    59.34044,
+    6.98472
+   ],
+   "sizeMetres": [
+    125.87622,
+    127.84153,
+    12.72167
+   ],
+   "triangles": 568,
+   "trianglesOld": 568,
+   "facesOut": 7,
+   "facesIn": 7
+  },
+  "HousesW_04_04_A3C2D3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_04_A3C2D3",
+   "file": "F10_Town.glb",
+   "position": [
+    4363.909,
+    18.958,
+    -159.798
+   ],
+   "size": [
+    452.6475,
+    37.349,
+    311.9282
+   ],
+   "oldPosition": [
+    4363.909,
+    18.958,
+    -159.798
+   ],
+   "oldSize": [
+    452.6475,
+    37.349,
+    311.9282
+   ],
+   "center": [
+    -66.10542,
+    44.74349,
+    5.3083
+   ],
+   "sizeMetres": [
+    126.74131,
+    87.33989,
+    10.45773
+   ],
+   "triangles": 614,
+   "trianglesOld": 614,
+   "facesOut": 16,
+   "facesIn": 16
+  },
+  "HousesW_04_04_C08B55": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_04_C08B55",
+   "file": "F10_Town.glb",
+   "position": [
+    4375.96,
+    21.108,
+    -222.56
+   ],
+   "size": [
+    476.7494,
+    41.545,
+    485.8447
+   ],
+   "oldPosition": [
+    4375.96,
+    21.108,
+    -222.56
+   ],
+   "oldSize": [
+    476.7494,
+    41.545,
+    485.8447
+   ],
+   "center": [
+    -62.73117,
+    62.31689,
+    5.91018
+   ],
+   "sizeMetres": [
+    133.48984,
+    136.03651,
+    11.6326
+   ],
+   "triangles": 1762,
+   "trianglesOld": 1762,
+   "facesOut": 100,
+   "facesIn": 100
+  },
+  "HousesW_04_04_DDA486": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_04_DDA486",
+   "file": "F10_Town.glb",
+   "position": [
+    4418.403,
+    28.481,
+    -213.956
+   ],
+   "size": [
+    349.1303,
+    50.7202,
+    454.6165
+   ],
+   "oldPosition": [
+    4418.403,
+    28.481,
+    -213.956
+   ],
+   "oldSize": [
+    349.1303,
+    50.7202,
+    454.6165
+   ],
+   "center": [
+    -50.84721,
+    59.90758,
+    7.97472
+   ],
+   "sizeMetres": [
+    97.75647,
+    127.29262,
+    14.20167
+   ],
+   "triangles": 515,
+   "trianglesOld": 515,
+   "facesOut": 24,
+   "facesIn": 24
+  },
+  "HousesW_04_04_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_04_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4364.713,
+    27.392,
+    -217.678
+   ],
+   "size": [
+    461.8194,
+    54.4702,
+    482.3494
+   ],
+   "oldPosition": [
+    4364.713,
+    27.392,
+    -217.678
+   ],
+   "oldSize": [
+    461.8194,
+    54.4702,
+    482.3494
+   ],
+   "center": [
+    -65.88027,
+    60.94975,
+    7.66972
+   ],
+   "sizeMetres": [
+    129.30943,
+    135.05784,
+    15.25167
+   ],
+   "triangles": 4674,
+   "trianglesOld": 4674,
+   "facesOut": 30,
+   "facesIn": 30
+  },
+  "HousesW_04_05_5F9DB8": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_05_5F9DB8",
+   "file": "F10_Town.glb",
+   "position": [
+    4251.506,
+    27.314,
+    -458.549
+   ],
+   "size": [
+    51.2911,
+    26.5119,
+    54.1612
+   ],
+   "oldPosition": [
+    4251.033,
+    27.582,
+    -459.161
+   ],
+   "oldSize": [
+    52.2372,
+    27.0476,
+    55.3844
+   ],
+   "center": [
+    -97.57827,
+    128.39381,
+    7.64784
+   ],
+   "sizeMetres": [
+    14.36152,
+    15.16513,
+    7.42333
+   ],
+   "triangles": 44,
+   "trianglesOld": 44,
+   "facesOut": 4,
+   "facesIn": 4
+  },
+  "HousesW_04_05_DDA486": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_05_DDA486",
+   "file": "F10_Town.glb",
+   "position": [
+    4258.654,
+    28.879,
+    -470.349
+   ],
+   "size": [
+    41.7513,
+    32.1429,
+    40.574
+   ],
+   "oldPosition": [
+    4258.654,
+    28.879,
+    -470.349
+   ],
+   "oldSize": [
+    41.7513,
+    32.1429,
+    40.574
+   ],
+   "center": [
+    -95.5769,
+    131.6976,
+    8.08617
+   ],
+   "sizeMetres": [
+    11.69035,
+    11.36072,
+    9.0
+   ],
+   "triangles": 152,
+   "trianglesOld": 150,
+   "facesOut": 26,
+   "facesIn": 28
+  },
+  "HousesW_04_05_F7F1E3": {
+   "path": "Workspace.WerkstueckWM02.OPTown.HousesW_04_05_F7F1E3",
+   "file": "F10_Town.glb",
+   "position": [
+    4250.77,
+    29.861,
+    -459.522
+   ],
+   "size": [
+    63.2848,
+    34.1071,
+    67.8369
+   ],
+   "oldPosition": [
+    4250.77,
+    29.861,
+    -459.522
+   ],
+   "oldSize": [
+    63.2848,
+    34.1071,
+    67.8369
+   ],
+   "center": [
+    -97.7843,
+    128.6661,
+    8.36117
+   ],
+   "sizeMetres": [
+    17.71974,
+    18.99433,
+    9.55
+   ],
+   "triangles": 370,
+   "trianglesOld": 368,
+   "facesOut": 34,
+   "facesIn": 36
+  },
+  "DealerGlass_9CC4D0": {
+   "path": "Workspace.WerkstueckWM02.Dealer.DealerGlass_9CC4D0",
+   "file": "F10_Dealer.glb",
+   "position": [
+    5610.67,
+    31.404,
+    -574.947
+   ],
+   "size": [
+    102.8036,
+    30.1786,
+    168.4643
+   ],
+   "oldPosition": [
+    5610.67,
+    31.404,
+    -574.947
+   ],
+   "oldSize": [
+    102.8036,
+    30.1786,
+    168.4643
+   ],
+   "center": [
+    -25.0125,
+    4.985,
+    4.425
+   ],
+   "sizeMetres": [
+    28.785,
+    47.17,
+    8.45
+   ],
+   "triangles": 132,
+   "trianglesOld": 132,
+   "facesOut": 18,
+   "facesIn": 18
+  },
+  "DealerHouse_374853": {
+   "path": "Workspace.WerkstueckWM02.Dealer.DealerHouse_374853",
+   "file": "F10_Dealer.glb",
+   "position": [
+    5690.571,
+    38.011,
+    -627.5
+   ],
+   "size": [
+    264.5714,
+    44.8214,
+    140.7143
+   ],
+   "oldPosition": [
+    5690.571,
+    38.011,
+    -627.5
+   ],
+   "oldSize": [
+    264.5714,
+    44.8214,
+    140.7143
+   ],
+   "center": [
+    -2.64,
+    19.7,
+    6.275
+   ],
+   "sizeMetres": [
+    74.08,
+    39.4,
+    12.55
+   ],
+   "triangles": 2136,
+   "trianglesOld": 2136,
+   "facesOut": 90,
+   "facesIn": 90
+  },
+  "DealerHouse_C6CDC9": {
+   "path": "Workspace.WerkstueckWM02.Dealer.DealerHouse_C6CDC9",
+   "file": "F10_Dealer.glb",
+   "position": [
+    5690.179,
+    36.314,
+    -634.054
+   ],
+   "size": [
+    263.0,
+    41.4286,
+    125.25
+   ],
+   "oldPosition": [
+    5690.179,
+    36.314,
+    -634.054
+   ],
+   "oldSize": [
+    263.0,
+    41.4286,
+    125.25
+   ],
+   "center": [
+    -2.75,
+    21.535,
+    5.8
+   ],
+   "sizeMetres": [
+    73.64,
+    35.07,
+    11.6
+   ],
+   "triangles": 794,
+   "trianglesOld": 794,
+   "facesOut": 81,
+   "facesIn": 81
+  },
+  "DealerHouse_D3D8D3": {
+   "path": "Workspace.WerkstueckWM02.Dealer.DealerHouse_D3D8D3",
+   "file": "F10_Dealer.glb",
+   "position": [
+    5690.179,
+    37.064,
+    -634.098
+   ],
+   "size": [
+    263.0,
+    37.7857,
+    125.1607
+   ],
+   "oldPosition": [
+    5690.179,
+    37.064,
+    -634.098
+   ],
+   "oldSize": [
+    263.0,
+    37.7857,
+    125.1607
+   ],
+   "center": [
+    -2.75,
+    21.5475,
+    6.01
+   ],
+   "sizeMetres": [
+    73.64,
+    35.045,
+    10.58
+   ],
+   "triangles": 710,
+   "trianglesOld": 710,
+   "facesOut": 41,
+   "facesIn": 41
+  }
+ }
+}

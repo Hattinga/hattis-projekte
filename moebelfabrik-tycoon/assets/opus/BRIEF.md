@@ -1,6 +1,8 @@
 # OP-01 · Gemeinsamer Auftrag für die Asset-Überarbeitung
 
-Projektwurzel `P` = `C:/Users/hatti/.codex/worktrees/ma04-hall/hattis-projekte/moebelfabrik-tycoon`. Roblox-Tycoon, sonniger Stadtrand im Low-Poly-Stil: klare Formen, kräftige einfarbige Flächen, kleine Fasen, keine Fototexturen. Ziel ist sichtbar bessere Qualität als der Bestand, aus normaler Spielkamera (Augenhöhe bis 15 m).
+> **Stand 28.12.2026:** Alle Pakete aus diesem Auftrag sind gebaut, [Übersicht](README.md). Die Regeln zu Koordinaten, Namen und Lieferung gelten weiter. Neuere Pakete (F7, F8) laufen mit Blender 5.2, dafür den Pfad unten anpassen.
+
+Projektwurzel `P` = der Ordner `moebelfabrik-tycoon` in der Repo-Wurzel. Roblox-Tycoon, sonniger Stadtrand im Low-Poly-Stil: klare Formen, kräftige einfarbige Flächen, kleine Fasen, keine Fototexturen. Ziel ist sichtbar bessere Qualität als der Bestand, aus normaler Spielkamera (Augenhöhe bis 15 m).
 
 ## Regeln
 

@@ -1,5 +1,7 @@
 # OP_Plot · Hof und Halle
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [OP-01](../../../docs/evidence/OP01.md) (Version 208). Hof, Linien, Zaun, Pfosten und Pflanzen kommen seit F8 aus [f8-yard](../f8-yard/README.md). Halle, Einrichtung und Bodenknopf stammen weiter von hier. „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 - `OP_Plot.glb`: 79 Meshes, 31.557 Dreiecke. 21 Baugruppen, `Slat_*` (Torlamelle), `Button_*` (Bodenknopf), `Interior_*` (Einrichtung). Fertiger Hof im Spiel (acht Lamellen, ohne Knopf): 80 Meshes, 31.169 Dreiecke.
 - `OP_PlotBase.glb`: 19 Meshes, 5.944 Dreiecke. `Ground_*`, `Grass_*`, `Survey_*`, `Site_*`.
 - Bauen und prüfen: `build.py` (führt `base.py` aus, Hilfen in `lib.py`), `check.py`, Bilder mit `Plot.blend` und `render.py`. Kollision und Knopfpunkte kommen aus `wm02-game.server.luau`.

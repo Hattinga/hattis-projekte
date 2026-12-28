@@ -106,6 +106,8 @@ def dress(k,s,v,r,shop,n0=0):
             x=r.uniform(-10.2+W/2,10.2-W/2);y=r.uniform(-9.2+D_/2,9.3-D_/2) if fn in(flowers,tree) else r.uniform(-4+D_/2,9.3-D_/2)
             R=(x-W/2-.15,x+W/2+.15,y-D_/2-.15,y+D_/2+.15)
             if all(R[1]<=o[0] or R[0]>=o[1] or R[3]<=o[2] or R[2]>=o[3] for o in occ):
+                # A shed close behind the house opens towards the garden.
+                if fn is shed and 0<y-.95-s['back']<1.2:yaw=180
                 with k.at(x,y,0,yaw):fn(k,v,r)
                 occ.append(R);placed+=1
                 if fn is shed:s['boxes'].append((x,y,0,2.3,1.9,2.4))

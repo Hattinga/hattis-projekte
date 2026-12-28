@@ -1,0 +1,165 @@
+{
+ "ok": true,
+ "checks": {
+  "names and hash": {
+   "ok": true,
+   "info": "87"
+  },
+  "sizes": {
+   "ok": true,
+   "info": ""
+  },
+  "props": {
+   "ok": true,
+   "info": "26"
+  },
+  "car": {
+   "ok": true,
+   "info": "(310, 3)"
+  },
+  "surface of the plan": {
+   "ok": true,
+   "info": "108 of 60000 points differ (arcs are drawn with straight pieces)"
+  },
+  "one surface everywhere": {
+   "ok": true,
+   "info": "0"
+  },
+  "ground closed": {
+   "ok": true,
+   "info": "(14, [])"
+  },
+  "ground edge used once": {
+   "ok": true,
+   "info": "0"
+  },
+  "flat faces look up": {
+   "ok": true,
+   "info": "[]"
+  },
+  "no back sides in view": {
+   "ok": true,
+   "info": "(48200, 'rays', 0, [])"
+  },
+  "no double faces (6 mm)": {
+   "ok": true,
+   "info": ""
+  },
+  "marks do not cross": {
+   "ok": true,
+   "info": "[]"
+  },
+  "away from the ground of the game": {
+   "ok": true,
+   "info": "[]"
+  },
+  "nothing in the road (below 4.5 m)": {
+   "ok": true,
+   "info": "(0, [])"
+  },
+  "no collision in the road": {
+   "ok": true,
+   "info": "[]"
+  },
+  "collisions": {
+   "ok": true,
+   "info": "117"
+  },
+  "buttons free": {
+   "ok": true,
+   "info": "[]"
+  },
+  "button of each building site free": {
+   "ok": true,
+   "info": "[]"
+  },
+  "sign of the company free": {
+   "ok": true,
+   "info": ""
+  },
+  "way of the customers free": {
+   "ok": true,
+   "info": "[]"
+  },
+  "gate 8 m clear": {
+   "ok": true,
+   "info": "[]"
+  },
+  "Site_H2 inside its place": {
+   "ok": true,
+   "info": ""
+  },
+  "Site_H3 inside its place": {
+   "ok": true,
+   "info": ""
+  },
+  "Site_H4 inside its place": {
+   "ok": true,
+   "info": ""
+  },
+  "Site_Z inside its place": {
+   "ok": true,
+   "info": ""
+  },
+  "Site_K inside its place": {
+   "ok": true,
+   "info": ""
+  },
+  "props clear of the real market": {
+   "ok": true,
+   "info": "[]"
+  },
+  "no yellow at the docks": {
+   "ok": true,
+   "info": ""
+  },
+  "marks as in the plan": {
+   "ok": true,
+   "info": "[]"
+  },
+  "drives there": {
+   "ok": true,
+   "info": ""
+  },
+  "drives names, hash, sizes": {
+   "ok": true,
+   "info": "6"
+  },
+  "made for this ground": {
+   "ok": true,
+   "info": ""
+  },
+  "drive marks West": {
+   "ok": true,
+   "info": "(38, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "drive marks Heide": {
+   "ok": true,
+   "info": "(30, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "drive marks Hang": {
+   "ok": true,
+   "info": "(32, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "drive marks Au": {
+   "ok": true,
+   "info": "(32, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "drive marks Muehle": {
+   "ok": true,
+   "info": "(36, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "drive marks Sued": {
+   "ok": true,
+   "info": "(14, 'height mm', np.float32(12.0), np.float32(12.0), 'not on asphalt', 0)"
+  },
+  "budget meshes": {
+   "ok": true,
+   "info": "(48, 'with one drive, today', 26, 'more', 22)"
+  },
+  "budget triangles": {
+   "ok": true,
+   "info": "(16456, 'today', 10278, 'more', 6178)"
+  }
+ }
+}

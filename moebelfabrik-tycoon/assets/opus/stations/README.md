@@ -1,5 +1,7 @@
 # OP-01 stations: Werkbank, Waren, Industriesäge
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [OP-01](../../../docs/evidence/OP01.md) (Version 208). Werkbank und Waren sind im Spiel, die Industriesäge (`OP_Saw`) hat dort keinen Platz. „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut und prüft alles (`build.py`), `bash run.sh view.py -- <Ansicht>` rendert. Quellen: `op_bench.py`, `op_goods.py`, `op_saw.py`, Helfer `lib.py`. GLBs in `~/RobloxUploads/`.
 
 | Asset | Meshes | Dreiecke | vorher | Rahmen |

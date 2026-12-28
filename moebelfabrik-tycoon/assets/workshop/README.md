@@ -1,5 +1,7 @@
 # Werkstatt – gewaehltes Fable-Modell
 
+> **Stand 28.12.2026:** Vergleichsstück aus dem Prototyp, kein Gebäude im heutigen Spiel. Die Fassungen danach liegen in [ma04](ma04/README.md), die heutige Halle in [opus/plot](../opus/plot/README.md).
+
 Fable 5.2, Runde 2. Jonas waehlte am 11. November 2026 Modell A. Originalquelle und Erzeugungsskript liegen in `source/`, die Exporte in `export/`. Originaldateien sind unveraendert und mit dem Vergleichsordner per SHA-256 abgeglichen.
 
 - `source/workshop.blend` ist die fuehrende Modellquelle. Kein Live-Blender-Zugriff fuer die Importvorbereitung.

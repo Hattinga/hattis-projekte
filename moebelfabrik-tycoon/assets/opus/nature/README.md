@@ -1,5 +1,7 @@
 # OP-01 · Natur
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [OP-01](../../../docs/evidence/OP01.md) (Version 208). Rund um die Höfe hat [f8-ground](../f8-ground/README.md) Pflanzen versetzt. „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 Ersetzt alle `Flora_*` und `Understory_*` aus WM-01. Vier GLBs in `~/RobloxUploads`: `OP_NatureNW`, `NE`, `SW`, `SE`, alle in Weltmetern.
 
 | | alt | neu |

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><script src=../../../docs/plan/ui/icons.js></script><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=block">
+<style>body{margin:0;width:512px;height:512px;overflow:hidden;position:relative;font:900 120px Montserrat;color:#fff}.bg{position:absolute;inset:0}.i{position:absolute}b{position:absolute;-webkit-text-stroke:20px #1c1230;paint-order:stroke fill;letter-spacing:-4px}</style><body><script>
+const I=(n,s,x,y,r=0)=>{const c=C[n],k=s/c[3];return `<span class=i style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);background:url(../../opus/icons/OP_Icons${c[0]}.png) -${c[1]*k}px -${c[2]*k}px/${1024*k}px"></span>`}
+const bg=(a,b)=>`<div class=bg style="background:radial-gradient(circle at 50% 42%,${a},${b} 75%)"></div>`
+const T={double:bg('#5be39a','#0c6b41')+I('Coin',210,92,86,-10)+I('Coin',210,206,130,8)+'<b style="left:158px;top:300px">×2</b>',
+order:bg('#ffb35c','#c14a08')+I('Carton',170,82,210)+I('Carton',170,262,210)+I('Carton',170,172,92)+'<b style="left:104px;top:330px;font-size:84px">15 MIN</b>',
+small:bg('#8fc4ff','#1c4fb8')+I('Coin',250,131,131),
+medium:bg('#c79bff','#5a1fb8')+I('Coin',190,161,78)+I('Coin',190,82,214,-8)+I('Coin',190,240,214,8),
+large:bg('#ffe37a','#d9660a')+I('Coin',150,181,62)+I('Coin',150,106,164,-6)+I('Coin',150,256,164,6)+I('Coin',150,58,274,-8)+I('Coin',150,181,284)+I('Coin',150,304,274,8)}
+document.body.innerHTML=T[location.hash.slice(1)]</script>

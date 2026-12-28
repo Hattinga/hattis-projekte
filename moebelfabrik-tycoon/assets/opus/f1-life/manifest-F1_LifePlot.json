@@ -1,0 +1,639 @@
+{
+ "asset": "F1_LifePlot",
+ "sha256": "cee8402c0c668a381cecb62c77e45854087f5323528dcc761121c90b3a33f60a",
+ "frame": "plot",
+ "objects": {
+  "LifeGround_8BAC56": {
+   "center": [
+    0.0,
+    0.0,
+    0.01
+   ],
+   "size": [
+    99.8,
+    89.8,
+    0.0
+   ],
+   "color": [
+    139,
+    172,
+    86
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192
+  },
+  "LifeGround_AD9A79": {
+   "center": [
+    4.44753,
+    -1.49032,
+    0.01
+   ],
+   "size": [
+    76.38716,
+    67.65005,
+    0.0
+   ],
+   "color": [
+    173,
+    154,
+    121
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 125
+  },
+  "LifeGround_BBA887": {
+   "center": [
+    -0.15674,
+    -0.128,
+    0.01
+   ],
+   "size": [
+    93.71232,
+    84.59424,
+    0.0
+   ],
+   "color": [
+    187,
+    168,
+    135
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 468
+  },
+  "LifeGround_C8BA9A": {
+   "center": [
+    -0.87062,
+    2.34245,
+    0.01
+   ],
+   "size": [
+    79.45876,
+    60.6849,
+    0.0
+   ],
+   "color": [
+    200,
+    186,
+    154
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 117
+  },
+  "LifeSite_202D38": {
+   "center": [
+    3.93892,
+    9.4,
+    1.215
+   ],
+   "size": [
+    77.03784,
+    48.36,
+    2.43
+   ],
+   "color": [
+    32,
+    45,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 314
+  },
+  "LifeSite_374853": {
+   "center": [
+    -0.79371,
+    -5.16467,
+    1.47175
+   ],
+   "size": [
+    87.51257,
+    72.87065,
+    2.97649
+   ],
+   "color": [
+    55,
+    72,
+    83
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 256
+  },
+  "LifeSite_3B6EA2": {
+   "center": [
+    -12.97168,
+    -3.1951,
+    1.31
+   ],
+   "size": [
+    62.99664,
+    67.64981,
+    2.38
+   ],
+   "color": [
+    59,
+    110,
+    162
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 62
+  },
+  "LifeSite_5FA9C0": {
+   "center": [
+    -0.30665,
+    -21.66884,
+    1.85
+   ],
+   "size": [
+    83.47672,
+    29.60231,
+    1.1
+   ],
+   "color": [
+    95,
+    169,
+    192
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 36
+  },
+  "LifeSite_91A1A7": {
+   "center": [
+    -0.93303,
+    -3.60849,
+    1.49494
+   ],
+   "size": [
+    86.63394,
+    65.58302,
+    2.98987
+   ],
+   "color": [
+    145,
+    161,
+    167
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 104
+  },
+  "LifeSite_9A6238": {
+   "center": [
+    0.36139,
+    0.04428,
+    1.29156
+   ],
+   "size": [
+    88.16278,
+    65.78856,
+    2.61688
+   ],
+   "color": [
+    154,
+    98,
+    56
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 391
+  },
+  "LifeSite_B9B4A6": {
+   "center": [
+    -28.65916,
+    32.81049,
+    0.61
+   ],
+   "size": [
+    9.71748,
+    5.09075,
+    1.22
+   ],
+   "color": [
+    185,
+    180,
+    166
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 123
+  },
+  "LifeSite_C08A52": {
+   "center": [
+    20.64646,
+    20.91597,
+    0.6425
+   ],
+   "size": [
+    19.93214,
+    23.94402,
+    1.205
+   ],
+   "color": [
+    192,
+    138,
+    82
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 164
+  },
+  "LifeSite_D4552F": {
+   "center": [
+    -1.765,
+    -0.6,
+    1.12
+   ],
+   "size": [
+    84.57,
+    81.69,
+    2.16
+   ],
+   "color": [
+    212,
+    85,
+    47
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 333
+  },
+  "LifeSite_DDAA68": {
+   "center": [
+    -1.65,
+    6.0,
+    0.6225
+   ],
+   "size": [
+    79.17,
+    68.47,
+    1.245
+   ],
+   "color": [
+    221,
+    170,
+    104
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 192
+  },
+  "LifeSite_E6E2D6": {
+   "center": [
+    -1.925,
+    -3.97351,
+    1.49
+   ],
+   "size": [
+    85.05,
+    74.90298,
+    2.76
+   ],
+   "color": [
+    230,
+    226,
+    214
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 292
+  },
+  "LifeSite_F2B22E": {
+   "center": [
+    -0.47193,
+    1.78261,
+    1.74207
+   ],
+   "size": [
+    86.21614,
+    58.56522,
+    2.28884
+   ],
+   "color": [
+    242,
+    178,
+    46
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 182
+  },
+  "LifeTrack_A58E6B": {
+   "center": [
+    5.80761,
+    -19.48672,
+    0.016
+   ],
+   "size": [
+    36.63419,
+    14.57451,
+    0.0
+   ],
+   "color": [
+    165,
+    142,
+    107
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 184
+  },
+  "LifeTrack_BBA887": {
+   "center": [
+    5.80757,
+    -19.48689,
+    0.016
+   ],
+   "size": [
+    36.64188,
+    14.5767,
+    0.0
+   ],
+   "color": [
+    187,
+    168,
+    135
+   ],
+   "transparency": 0,
+   "material": "SmoothPlastic",
+   "triangles": 368
+  }
+ },
+ "collision": [
+  {
+   "name": "SiteTrailer",
+   "center": [
+    -43.25,
+    -34.0,
+    1.475
+   ],
+   "size": [
+    6.0,
+    2.4,
+    2.95
+   ],
+   "yaw": 90.0
+  },
+  {
+   "name": "Toilet",
+   "center": [
+    -43.5,
+    -29.6,
+    1.15
+   ],
+   "size": [
+    1.2,
+    1.2,
+    2.3
+   ],
+   "yaw": 90.0
+  },
+  {
+   "name": "SiteSign",
+   "center": [
+    -43.6,
+    -26.1,
+    1.3
+   ],
+   "size": [
+    2.9,
+    0.2,
+    2.6
+   ],
+   "yaw": 90.0
+  },
+  {
+   "name": "Digger",
+   "center": [
+    41.1658,
+    -7.106,
+    1.25
+   ],
+   "size": [
+    1.9,
+    2.4,
+    2.5
+   ],
+   "yaw": 20.0
+  },
+  {
+   "name": "DiggerArm",
+   "center": [
+    42.2344,
+    -9.1647,
+    1.5
+   ],
+   "size": [
+    0.7,
+    2.0,
+    1.6
+   ],
+   "yaw": 20.0
+  },
+  {
+   "name": "Heap",
+   "center": [
+    42.6,
+    -12.2,
+    0.3565
+   ],
+   "size": [
+    2.7,
+    2.7,
+    0.713
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "Timber",
+   "center": [
+    28.2,
+    31.6,
+    0.64
+   ],
+   "size": [
+    4.6,
+    1.7,
+    1.28
+   ],
+   "yaw": 12.0
+  },
+  {
+   "name": "Timber",
+   "center": [
+    27.4,
+    28.4,
+    0.35
+   ],
+   "size": [
+    3.6,
+    1.3,
+    0.7
+   ],
+   "yaw": 12.0
+  },
+  {
+   "name": "Load",
+   "center": [
+    21.6,
+    32.0,
+    0.403
+   ],
+   "size": [
+    1.2,
+    0.8,
+    0.806
+   ],
+   "yaw": 8.0
+  },
+  {
+   "name": "Load",
+   "center": [
+    22.9,
+    30.2,
+    0.358
+   ],
+   "size": [
+    1.2,
+    0.8,
+    0.716
+   ],
+   "yaw": 20.0
+  },
+  {
+   "name": "Mixer",
+   "center": [
+    17.4,
+    30.6,
+    0.75
+   ],
+   "size": [
+    1.2,
+    1.1,
+    1.5
+   ],
+   "yaw": -30.0
+  },
+  {
+   "name": "PlanTable",
+   "center": [
+    13.0,
+    7.0,
+    0.5
+   ],
+   "size": [
+    2.1,
+    1.0,
+    1.0
+   ],
+   "yaw": 25.0
+  },
+  {
+   "name": "Covered",
+   "center": [
+    17.2,
+    9.6,
+    0.525
+   ],
+   "size": [
+    2.5,
+    1.05,
+    1.05
+   ],
+   "yaw": -12.0
+  },
+  {
+   "name": "Panels",
+   "center": [
+    11.8,
+    11.4,
+    0.25
+   ],
+   "size": [
+    2.5,
+    1.2,
+    0.5
+   ],
+   "yaw": 60.0
+  },
+  {
+   "name": "Pipes",
+   "center": [
+    -31.5,
+    31.5,
+    0.6
+   ],
+   "size": [
+    3.8,
+    2.1,
+    1.2
+   ],
+   "yaw": 8.0
+  },
+  {
+   "name": "Heap",
+   "center": [
+    -25.6,
+    33.4,
+    0.279
+   ],
+   "size": [
+    2.565,
+    2.565,
+    0.558
+   ],
+   "yaw": 0.0
+  },
+  {
+   "name": "Barrier",
+   "center": [
+    39.6,
+    -41.4,
+    0.5
+   ],
+   "size": [
+    2.0,
+    0.4,
+    1.0
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "replaces": [
+  "Ground_BBA887",
+  "Ground_CDBF9F",
+  "Ground_A58E6B",
+  "Grass_8BAC56"
+ ],
+ "remove": [
+  "Workspace.WerkstueckWM02.West.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.West.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.West.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.West.OPBase.Grass_8BAC56",
+  "Workspace.WerkstueckWM02.Heide.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.Heide.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.Heide.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.Heide.OPBase.Grass_8BAC56",
+  "Workspace.WerkstueckWM02.Hang.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.Hang.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.Hang.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.Hang.OPBase.Grass_8BAC56",
+  "Workspace.WerkstueckWM02.Au.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.Au.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.Au.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.Au.OPBase.Grass_8BAC56",
+  "Workspace.WerkstueckWM02.Muehle.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.Muehle.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.Muehle.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.Muehle.OPBase.Grass_8BAC56",
+  "Workspace.WerkstueckWM02.Sued.OPBase.Ground_BBA887",
+  "Workspace.WerkstueckWM02.Sued.OPBase.Ground_CDBF9F",
+  "Workspace.WerkstueckWM02.Sued.OPBase.Ground_A58E6B",
+  "Workspace.WerkstueckWM02.Sued.OPBase.Grass_8BAC56"
+ ]
+}

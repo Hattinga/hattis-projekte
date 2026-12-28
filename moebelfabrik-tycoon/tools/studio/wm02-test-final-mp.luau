@@ -45,27 +45,29 @@ local function main()
  local a,q=all[1],all[2]
  local folder=world[a:GetAttribute("WMPlot")].Business
  local function count2(p) local r={} for k,v in p:GetAttributes() do if k:find("^WM") then r[k]=v end end return r end
- local function goods(p) return p:GetAttribute("WMHand"),p:GetAttribute("WMRack"),p:GetAttribute("WMGems") end
+ -- The own running factory may sell a first masterpiece meanwhile, that gem does not count.
+ local function goods(p) local kinds=0 for n in (p:GetAttribute("WMMasters") or ""):gmatch(":(%d+)") do if tonumber(n)>0 then kinds+=1 end end return p:GetAttribute("WMHand"),p:GetAttribute("WMRack"),(p:GetAttribute("WMGems") or 0)-kinds end
  local built=#folder:GetChildren()
  local tried,moved=0,0
  local before={goods(q)} local paid=q:GetAttribute("WMMoney")
  local owned=a:GetAttribute("WMBuilt")
- local hits={}
+ local hits,own={},{}
  for _,pr in folder:GetDescendants() do
   if pr:IsA("ProximityPrompt") and pr.Parent:IsA("BasePart") and q.Character and q.Character.PrimaryPart then
-   local m0,g0=a:GetAttribute("WMMoney"),{goods(a)}
+   local m0,g0,q0=a:GetAttribute("WMMoney"),{goods(a)},{goods(q)}
    q.Character:PivotTo(pr.Parent.CFrame.Rotation+pr.Parent.Position+Vector3.new(0,2,0)) task.wait(.1)
    cmd:FireClient(q,"press",pr) tried+=1 task.wait(.15)
    local g1={goods(a)} for i=1,3 do if g0[i]~=g1[i] then table.insert(hits,pr:GetFullName():sub(-40)) end end
+   local q1={goods(q)} for i,name in {"hand","rack","gems"} do if q0[i]~=q1[i] then table.insert(own,("%s %s>%s at %s"):format(name,tostring(q0[i]),tostring(q1[i]),pr:GetFullName():sub(-40))) end end
    if a:GetAttribute("WMMoney")<m0 then table.insert(hits,"money "..pr:GetFullName():sub(-40)) end
   end
  end
  local after={goods(q)}
- table.insert(log,"foreign prompts "..tried..", changed "..#hits.." "..table.concat(hits," / "))
+ table.insert(log,"foreign prompts "..tried..", changed "..#hits.." "..table.concat(hits," / ").." stranger: "..table.concat(own," / "))
  assert(#hits==0 and before[1]==after[1] and before[2]==after[2] and before[3]==after[3],"stranger got something")
  assert(q:GetAttribute("WMMoney")>=paid,"stranger paid")
  -- Remotes that need the own office, sent from the foreign one.
- local auto=q:GetAttribute("WMAuto") q.Character:PivotTo(folder:FindFirstChild("AutoOrder",true) and folder.AutoOrder:GetPivot() or q.Character:GetPivot()) task.wait(.3)
+ local auto=q:GetAttribute("WMAuto") q.Character:PivotTo(folder:FindFirstChild("Orders",true):GetPivot()) task.wait(.3)
  send(q,"trade","AutoWood3") send(q,"trade","OrderDeliverWood3") task.wait(.5)
  assert(q:GetAttribute("WMAuto")==auto,"remote office")
  -- The second player rides along in every vehicle of the first one: straight on, then a curve.
@@ -84,9 +86,9 @@ local function main()
   local from,low,far=car.Chassis.Position,1,0
   local look=car.Chassis.CFrame.LookVector
   cmd:FireClient(a,"gas",car.Seat)
-  local t0=os.clock() while os.clock()-t0<5 do low=math.min(low,car.Chassis.CFrame.UpVector.Y) far=math.max(far,(q.Character.PrimaryPart.Position-car.Mate.Position).Magnitude) task.wait() end
+  local t0,gas,sim=os.clock(),0,time() while os.clock()-t0<5 do gas=math.max(gas,car.Seat.ThrottleFloat) low=math.min(low,car.Chassis.CFrame.UpVector.Y) far=math.max(far,(q.Character.PrimaryPart.Position-car.Mate.Position).Magnitude) task.wait() end
   local turn=math.deg(math.acos(math.clamp(look:Dot(car.Chassis.CFrame.LookVector),-1,1)))
-  table.insert(log,("%s ride %.0f studs, turned %.0f, upright %.2f, friend %.1f"):format(kind,(car.Chassis.Position-from).Magnitude,turn,low,far))
+  table.insert(log,("%s ride %.0f studs, turned %.0f, upright %.2f, friend %.1f, gas %.1f, time %.1f"):format(kind,(car.Chassis.Position-from).Magnitude,turn,low,far,gas,time()-sim)..(" at %.1f %.1f, hits "):format((car.Chassis.Position.X-4600)*.28,-car.Chassis.Position.Z*.28)..(function() local l={} for _,o in workspace:GetPartBoundsInBox(car.Chassis.CFrame,car.Chassis.Size+Vector3.new(4,3,4)) do if o.CanCollide and o.Name~="Surface" and not o:IsDescendantOf(car) and not o:FindFirstAncestorWhichIsA("Accessory") and not (o.Parent and o.Parent:FindFirstChildOfClass("Humanoid")) then table.insert(l,o:GetFullName():sub(-45)) end end return table.concat(l,",") end)())
   assert((car.Chassis.Position-from).Magnitude>20 and low>.9 and far<5,kind.." ride")
   send(q,"stand") send(a,"stand") task.wait(.5)
   assert(not car.Mate.Occupant and not car.Seat.Occupant,kind.." empty")
@@ -121,7 +123,8 @@ cmd.OnClientEvent:Connect(function(id,x)
  if id=="sit" then
   local pr=x:FindFirstChildOfClass("ProximityPrompt") pr:InputHoldBegin() task.wait(.2) pr:InputHoldEnd() task.wait(1.2) cmd:FireServer("ok") return
  elseif id=="gas" then
-  local t=os.clock() while os.clock()-t<4.5 do x.ThrottleFloat=1 x.SteerFloat=if os.clock()-t>2 then .5 else 0 game:GetService("RunService").Heartbeat:Wait() end
+  -- Brakes after the curve: at full speed the quad hits the tree at -162/18 beside the road and tips.
+  local t=os.clock() while os.clock()-t<3.5 do x.ThrottleFloat=if os.clock()-t<2.8 then 1 else -1 x.SteerFloat=if os.clock()-t>2 then .5 else 0 game:GetService("RunService").Heartbeat:Wait() end
   x.ThrottleFloat=0 x.SteerFloat=0 return
  elseif id=="stand" then p.Character.Humanoid.Sit=false task.wait(1.2) cmd:FireServer("ok") return end
  if id=="press" then if x then game.ReplicatedStorage.WMAction:FireServer(x) end return end

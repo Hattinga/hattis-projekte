@@ -1,5 +1,7 @@
 # R3-01 hall3: Halle 3, Palettierer, Zentrallager, Docks
 
+> **Stand 28.12.2026:** Eingebaut, Beleg [R3-01](../../../docs/evidence/R301.md) (Version 262). „Offen“ unten ist der Stand vor dem Einbau und danach nicht einzeln nachgeprüft.
+
 `bash run.sh` baut, exportiert und importiert zurück. `bash pruefen.sh` startet alle fünf Prüfungen gleichzeitig und schreibt `check.json`. `run.sh view.py -- <Ansicht>` (`einzeln` = jede Gruppe für sich) und `run.sh icons.py -- <Name>` rendern. GLB: `~/RobloxUploads/OP_Hall3.glb`, Rahmen `plot`. Maße nach `docs/design/R301.md`.
 
 - Zahlen: `manifest.json` (88 Meshes, 16.396 Dreiecke, größte Gruppe `H3Front` 2.458, `ZWalls` und `ZRoof` zusammen 3.294).

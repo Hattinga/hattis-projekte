@@ -24,7 +24,9 @@ end
 local function at(lane,s)
  local f=(s/lane.step)%lane.count
  local i=math.floor(f)
- return lane[i+1]:Lerp(lane[(i+1)%lane.count+1],f-i)
+ -- A curve through the points, so nothing turns with a jerk at them.
+ local a,b,c,d,t=lane[(i-1)%lane.count+1],lane[i+1],lane[(i+1)%lane.count+1],lane[(i+2)%lane.count+1],f-i
+ return b+(c-a)*(.5*t)+(a*2-b*5+c*4-d)*(.5*t*t)+(b*3-a-c*3+d)*(.5*t*t*t)
 end
 
 local cars={}
@@ -49,13 +51,16 @@ local function build(lane,index,offset)
  hull.CanTouch=false hull.CanQuery=false hull.CanCollide=true
  hull.Size=Vector3.new(size.X*.86,size.Y*.8,size.Z)
  hull.Parent=model
+ car.hull=hull
  table.insert(car.parts,hull)
  table.insert(car.rests,{cf=CFrame.new(0,size.Y*.55,0)})
  table.insert(cars,car)
 end
 for n,lane in lanes do for i=1,PER_LANE do build(lane,i,n-1) end end
 
--- Everything a car has to stop for: people and quads, parked or driven.
+-- Half the length in metres without the ends. Long vehicles are a row of points.
+local long={Quad=0,Pickup=1.5,Van=1.7,Truck=2.8,TruckBig=1.8}
+-- Everything a car has to stop for: people and vehicles, parked or driven.
 local function obstacles()
  local list={}
  for _,p in players:GetPlayers() do
@@ -65,9 +70,17 @@ local function obstacles()
  for _,name in {"West","Heide","Hang","Au","Muehle","Sued"} do
   local plot=world:FindFirstChild(name)
   local yard=plot and plot:FindFirstChild("Business")
-  local quad=yard and yard:FindFirstChild("Quad")
-  local chassis=quad and quad:FindFirstChild("Chassis")
-  if chassis then table.insert(list,{chassis.Position,2.3/M}) end
+  for name,half in long do
+   local rig=yard and yard:FindFirstChild(name)
+   local chassis=rig and rig:FindFirstChild("Chassis")
+   if not chassis then continue end
+   if half==0 then table.insert(list,{chassis.Position,2.3/M}) continue end
+   -- The points of a trailer follow its own direction.
+   local trailer=rig:FindFirstChild("Trailer")
+   local bed=trailer and trailer:FindFirstChild("Bed")
+   if bed then for i=-1,1 do table.insert(list,{(bed.CFrame*CFrame.new(0,0,i*3/M)).Position,1.6/M}) end half=1.8 end
+   for i=-1,1 do table.insert(list,{(chassis.CFrame*CFrame.new(0,0,i*half/M)).Position,1.6/M}) end
+  end
  end
  return list
 end
@@ -98,11 +111,27 @@ local function think()
  end
 end
 
+-- The hulls exist only on this device. A car waits for the vehicle in front of it, so one that touches it would hold it
+-- for good. It gives way as soon as the driver pushes for a moment and is solid again when the vehicle is away.
+local PUSH,NEAR=1.5,12/M
+local pushed=0
+local function giveWay()
+ local hum=players.LocalPlayer.Character and players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+ local seat=hum and hum.SeatPart
+ local chassis=seat and seat:IsA("VehicleSeat") and seat.Parent:FindFirstChild("Chassis")
+ local gas=chassis and (seat.Parent:GetAttribute("TestThrottle") or seat.ThrottleFloat) or 0
+ pushed=if math.abs(gas)>.3 and chassis.AssemblyLinearVelocity.Magnitude<2 then pushed+.1 else 0
+ for _,c in cars do
+  local near=chassis and (c.hull.Position-chassis.Position).Magnitude<NEAR+c.half
+  if near and pushed>PUSH then c.hull.CanCollide=false elseif not near then c.hull.CanCollide=true end
+ end
+end
+
 local clock=0
 run.RenderStepped:Connect(function(dt)
  dt=math.min(dt,.1)
  clock-=dt
- if clock<=0 then clock=.1 think() end
+ if clock<=0 then clock=.1 think() giveWay() end
  local eye=workspace.CurrentCamera.CFrame.Position
  local parts,frames={},{}
  for _,c in cars do
