@@ -10,10 +10,10 @@ Roblox-Gruppe für alle Spiele von Jonas. Angelegt am 27.12.2026: [Gruppe 290017
 | [logo-1024.png](logo-1024.png) | Symbol in groß, für Discord oder YouTube |
 | [zeichen-1220.png](zeichen-1220.png) | nur das AX in Weiß, ohne Hintergrund |
 | [mascot-1024.png](mascot-1024.png) | altes Maskottchen, seit dem 29.12.2026 nicht mehr im Logo |
-| [cover-1440x456.png](cover-1440x456.png) | Titelbild der Gruppe. Roblox nimmt nur 720x228 oder 1440x456 |
+| [cover-1440x456.png](cover-1440x456.png) | Titelbild der Gruppe, ohne Schrift, weil Roblox Symbol und Namen darüberlegt. Roblox nimmt nur 720x228 oder 1440x456 |
 | [banner-1920x1080.png](banner-1920x1080.png) | großes Bild für YouTube und Discord |
 
-Neues Logo seit dem 29.12.2026, ausgewählt von Jonas: A und X teilen sich einen Strich, weiß auf `#0b0b0c`. `node logo.mjs` zeichnet alles neu, auch die PNG-Dateien. Den Schriftzug zeichnet das Skript selbst, eine Schriftart ist nicht nötig. In der Roblox-Gruppe sind Symbol und Titelbild noch nicht ausgetauscht.
+Neues Logo seit dem 29.12.2026, ausgewählt von Jonas: A und X teilen sich einen Strich, weiß auf `#0b0b0c`. `node logo.mjs` zeichnet alles neu, auch die PNG-Dateien. Den Schriftzug zeichnet das Skript selbst, eine Schriftart ist nicht nötig. Seit dem 29.12.2026 auch in der Roblox-Gruppe und auf TikTok.
 
 ## Text der Gruppe
 

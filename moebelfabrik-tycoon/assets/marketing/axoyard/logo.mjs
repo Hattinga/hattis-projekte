@@ -26,7 +26,9 @@ function quer(w,h,hoehe){ // Zeichen links, Schriftzug rechts, beides gleich hoc
  const kh=hoehe*.24,eng=wort('STUDIOS',0,0,kh,0).w,luft=(lang-eng)/6/(kh/100);
  return weg(pfad(AX,w*.80-h*1.0,-h*.35,h*1.7/100),SCHATTEN)+weg(pfad(AX,x,y,hoehe/100)+wort('AXOYARD',tx,y,hoehe*.60,13).d+wort('STUDIOS',tx,y+hoehe-kh,kh,luft).d,HELL);
 }
-const aus={logo:svg(1024,1024,weg(mitte(1024,1024,480),HELL)),cover:svg(1440,456,quer(1440,456,190)),banner:svg(1920,1080,quer(1920,1080,200))};
+// Titelbild ohne Schrift: Roblox legt Symbol und Gruppennamen darueber.
+const muster=(w,h)=>[[-.10,'#141416'],[.30,'#1b1b1f'],[.70,'#26262b']].map(([x,c])=>weg(pfad(AX,w*x,-h*.15,h*1.3/100),c)).join('');
+const aus={logo:svg(1024,1024,weg(mitte(1024,1024,480),HELL)),cover:svg(1440,456,muster(1440,456)),banner:svg(1920,1080,quer(1920,1080,200))};
 for(const [n,s] of Object.entries(aus))fs.writeFileSync(path.join(K,n+'.svg'),s);
 fs.writeFileSync(path.join(K,'zeichen.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 100"><path fill="${HELL}" d="${pfad(AX,0,0,1)}"/></svg>\n`);
 const edge=['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(x=>fs.existsSync(x)),T=fs.mkdtempSync(path.join(os.tmpdir(),'axo-'));
