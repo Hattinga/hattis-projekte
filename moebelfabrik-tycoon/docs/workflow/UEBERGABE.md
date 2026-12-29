@@ -1,5 +1,7 @@
 # Übergabe · Stand 27.12.2026 abends
 
+> Seit dem 29.12.2026 ist das Spiel öffentlich ab 16 und abgeschlossen. Der aktuelle Stand steht im [Status](STATUS.md), diese Seite bleibt für die Handgriffe.
+
 **Sauber:** Version 511 mit [F15](../evidence/F15.md) ist privat veröffentlicht, die alten Server sind beendet. Version 512 ist gespeichert und löst nur die Paket-Verknüpfungen. Testattribute entfernt, 91 Skripte im Place und im Repo gleich. Bilder, Texte und Trailer sind bei Roblox, [Beleg](../evidence/F13.md#hochgeladen).
 
 ## Release auf Roblox

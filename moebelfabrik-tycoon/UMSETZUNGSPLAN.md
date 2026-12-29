@@ -43,10 +43,10 @@
 | [F7](docs/evidence/F7.md) | Alle | Neue Fahrzeuge, Baumarkt, Lenkung, Sprache | Im Spiel geprüft, echtes Handy offen |
 | [F8](docs/evidence/F8.md) | Karte und Code | [Neuer Hof](docs/plan/F8-hof.md) als Firmengelände mit Straßen | Alle Hauptwege gefahren, echtes Handy offen |
 | [F9](docs/plan/F9-robux-shop.md) | Alle | Robux-Shop | Schritt 1 [eingebaut](docs/evidence/F9.md), [Produkte](docs/plan/F9-produkte.md) angelegt und seit [F15](docs/evidence/F15.md) sichtbar |
-| [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Liste steht, Jonas entscheidet |
+| [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Ab 16 öffentlich seit 29.12.2026. Für alle fehlen noch 100 sehr aktive Spieler |
 | [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
 | [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [hochgeladen](docs/evidence/F13.md#hochgeladen). Prüfung des Trailers durch Roblox offen |
-| [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Start erst nach dem fertigen Spiel. Ein neues Spiel startet nur mit dem Workflow |
+| [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Gebaut und geprüft in [roblox-start](../roblox-start/README.md), [Beleg](docs/evidence/F14-workflow.md). Offen, bis Jonas ihn für ein neues Spiel benutzt hat |
 
 ## So wird eine Phase ausführbar
 

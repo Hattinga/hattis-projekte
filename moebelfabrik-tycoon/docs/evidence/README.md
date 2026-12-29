@@ -23,7 +23,7 @@ Die Ziffern im Dateinamen folgen der Aufgaben-ID, zum Beispiel `R001.md` für R0
 | F | Funde und Aufträge seit dem Spieltest am 23.12.2026 | `docs/plan/F*` |
 | T | Testfälle T01 bis T12. Die Bilder `T05-*.jpg` gehören zu [R002](R002.md) | [Abnahmematrix](../qa/ABNAHME.md) |
 
-- **F14 ist doppelt vergeben:** Der [Beleg F14](F14.md) behandelt Meisterstücke und Häuser. Der [Plan F14](../plan/F14-spiele-workflow.md) behandelt einen Workflow für neue Spiele.
+- **F14 ist doppelt vergeben:** Der [Beleg F14](F14.md) behandelt Meisterstücke und Häuser. Der [Plan F14](../plan/F14-spiele-workflow.md) behandelt einen Workflow für neue Spiele, sein Beleg ist [F14-workflow](F14-workflow.md).
 - Für F5 und F10 gibt es hier keinen Beleg. F10 ist die [Liste zur Veröffentlichung](../plan/F10-veroeffentlichung.md).
 
 ## Dateien

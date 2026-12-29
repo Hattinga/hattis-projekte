@@ -58,7 +58,8 @@ Im Dashboard nachgesehen am 28.12.2026. An dem Tag wurde nichts umgestellt. Am 2
 - [x] Handy und Tablet in den Spieleinstellungen eingeschaltet (27.12.)
 - [ ] Eine Runde auf einem echten Handy spielen, am besten einem schwachen Android
 - [x] Gebühr für die Freigabe an alle entfällt, weil Roblox Plus aktiv ist. Laut Dashboard fehlen dafür noch 100 sehr aktive Spieler
-- [ ] Auftrag zum Veröffentlichen geben
+- [x] Ab 16 veröffentlicht am 29.12.2026
+- [ ] Für alle öffnen, sobald die Bedingungen erfüllt sind
 
 ## Das mache ich
 

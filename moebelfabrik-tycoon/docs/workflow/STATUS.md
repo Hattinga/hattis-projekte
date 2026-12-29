@@ -1,6 +1,6 @@
-# Projektstatus · 28.12.2026
+# Projektstatus · 29.12.2026
 
-**Nächster Schritt:** Version 511 auf einem echten Handy spielen, dann ab 16 öffnen. [Ablauf](../plan/F10-veroeffentlichung.md#ab-16-öffnen-stand-und-ablauf). Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
+**Abgeschlossen am 29.12.2026 auf Auftrag von Jonas** („so schluss mit dem game“). Das Spiel ist öffentlich ab 16, neue Pakete sind nicht geplant. Was nie geprüft wurde, steht unten unter „Offen“. Zuerst sinnvoll wären eine Runde auf einem echten Handy und ein Blick auf die Fehler im Dashboard. Neue Spiele beginnen mit [roblox-start](../../../roblox-start/README.md). Handgriffe und Werkzeuge stehen in der [Übergabe](UEBERGABE.md).
 
 ## Aktueller Stand
 
@@ -87,7 +87,7 @@ Kleinere Punkte stehen im Abschnitt „Offen“ des jeweiligen Belegs.
 
 ### Nach dem Spieltest
 
-Alle Pakete dieser Tabelle sind privat veröffentlicht.
+Alle Pakete dieser Tabelle sind veröffentlicht, zuerst privat, seit dem 29.12.2026 öffentlich ab 16.
 
 | Paket | Inhalt | Version | Veröffentlicht mit |
 |---|---|---|---|
