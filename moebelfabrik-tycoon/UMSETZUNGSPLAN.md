@@ -46,7 +46,7 @@
 | [F10](docs/plan/F10-veroeffentlichung.md) | Alle | Veröffentlichung für alle | Ab 16 öffentlich seit 29.12.2026. Für alle fehlen noch 100 sehr aktive Spieler |
 | [F12](docs/plan/F12-ui-konzepte.md) | Alle | Neue Oberfläche | Möbelkatalog und Kino gebaut, [Beleg](docs/evidence/F12.md) |
 | [F13](docs/plan/F13-thumbnails-video.md) | Alle | Fünf Thumbnails und Video | Entwürfe und Trailer fertig, Musik und Dev-Panel eingebaut, [hochgeladen](docs/evidence/F13.md#hochgeladen). Prüfung des Trailers durch Roblox offen |
-| [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Gebaut und geprüft in [roblox-start](../roblox-start/README.md), [Beleg](docs/evidence/F14-workflow.md). Offen, bis Jonas ihn für ein neues Spiel benutzt hat |
+| [F14](docs/plan/F14-spiele-workflow.md) | Alle | Workflow für neue Spiele aus allem Gelernten | Gebaut und geprüft in [roblox-start](../roblox-start/README.md), [Beleg](docs/evidence/F14-workflow.md). Offen: echtes Speichern bei Roblox und die erste Nutzung durch Jonas |
 
 ## So wird eine Phase ausführbar
 

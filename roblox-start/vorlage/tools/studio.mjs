@@ -37,10 +37,10 @@ async function studio(){let list=[];for(let i=0;i<8;i++){list=JSON.parse((await 
  if(!list.length)stop('Studio ist nicht offen.');
  const seen=[],hits=[];for(const s of list){const id=s.id??s.studio_id;let m;try{m=(await call('execute_luau',{studio_id:id,datamodel_type:'Edit',code:'local s=game:GetService("ServerScriptService") return "P"..string.format("%.0f",game.PlaceId).."|"..#s:GetDescendants().."|"..tostring(s:GetAttribute("Spiel") or "").."|"'})).text.match(/P(\d+)\|(\d+)\|(.*?)\|/)}catch{}
   if(!m){seen.push('nicht lesbar');continue}
-  seen.push(m[1]+(m[3]?" ("+m[3]+")":""));if(Number(m[1])===game.placeId&&(m[3]?m[3]===game.name:game.placeId!==0||m[2]==='0')){hits.push(id);title=s.name}}
+  seen.push(m[1]+(m[3]?" ("+m[3]+")":""));if(Number(m[1])===game.placeId&&(game.placeId!==0||(m[3]?m[3]===game.name:m[2]==='0'))){hits.push(id);title=s.name}}
  if(hits.length===1)return hits[0];
  if(hits.length)stop(`${hits.length} offene Places passen zu diesem Spiel. Die übrigen Fenster schließen. Nichts geändert.`)
- stop(`Der offene Place ist ${seen.join(', ')}, in spiel.json steht ${game.placeId} (${game.name}). Nichts geändert.`)}
+ stop(`Der offene Place ist ${seen.join(', ')}, in spiel.json steht ${game.placeId} (${game.name}). Nichts geändert.${game.placeId?'':' Solange placeId 0 ist, muss auch "name" in spiel.json zum Namen in der Klammer passen.'}`)}
 const luau=(id,mode,code)=>call('execute_luau',{studio_id:id,datamodel_type:mode,code}).then(r=>r.text);
 const quote=s=>{let e='==';while(s.includes(']'+e+']')||s.endsWith(']'+e))e+='=';return `[${e}[\n${s}]${e}]`};
 
@@ -72,8 +72,8 @@ async function idle(id){const m=(await call('get_studio_state',{studio_id:id})).
 async function clean(id){return luau(id,'Edit',`pcall(function() game:GetService("StudioDeviceSimulatorService"):StopSimulationAsync() end)
 pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Automatic end)
 for name in workspace:GetAttributes() do if string.sub(name,1,4)=="Test" then workspace:SetAttribute(name,nil) end end
-for _,o in game:GetDescendants() do if string.sub(o.Name,1,4)=="TEMP" then o:Destroy() end end
-return "clean"`)}
+local gone={} for _,o in game:GetDescendants() do if string.sub(o.Name,1,5)=="TEMP_" then table.insert(gone,o:GetFullName()) o:Destroy() end end
+return "clean, removed: "..(if #gone>0 then table.concat(gone,", ") else "nothing")`)}
 
 const [,,cmd,a,b]=process.argv;
 if(!cmd||!HELP.includes('\n  '+cmd)){console.log(HELP);process.exit(cmd?1:0)}
@@ -89,6 +89,8 @@ if(cmd==='status'){console.log(`${game.name}, Place ${game.placeId}`);console.lo
 else if(cmd==='check')process.exitCode=report(compare(local(),await remote(id)))?0:1;
 else if(cmd==='push'){await idle(id);const files=local(),r=compare(files,await remote(id));
  if(r.edited.length&&a!=='--force')stop('In Studio geändert: '+r.edited.join(', ')+'. Erst "pull", oder "push --force", wenn die Änderung weg darf.');
+ // First the name, so a push that breaks off can be repeated.
+ await luau(id,'Edit',`game:GetService("ServerScriptService"):SetAttribute("Spiel",${JSON.stringify(game.name)}) return "ok"`);
  for(const n of [...r.missing,...r.different,...r.edited]){const f=files[n],parts=n.split('.');
   await luau(id,'Edit',`local parts=${'{'+parts.map(p=>JSON.stringify(p)).join(',')+'}'}
 local o=game:GetService(parts[1])
@@ -100,7 +102,6 @@ s.Source=${quote(f.src.replace(/^\ufeff/,'').replace(/\r/g,''))}
 s:SetAttribute("RepoHash","${f.hash}")
 s.Parent=o
 return "ok"`);console.log('  push '+n)}
- await luau(id,'Edit',`game:GetService("ServerScriptService"):SetAttribute("Spiel",${JSON.stringify(game.name)}) return "ok"`);
  const after=compare(files,await remote(id));process.exitCode=report(after)?0:1;
  if(after.extra.length)console.log('Nur im Place: von Hand prüfen und löschen, das Werkzeug löscht nichts.')}
 else if(cmd==='pull'){const files=local(),r=compare(files,await remote(id));
@@ -157,5 +158,5 @@ else if(cmd==='shot'){const state=(await call('get_studio_state',{studio_id:id})
  if(!r.images.length)stop('kein Bild. Ist das Studio-Fenster minimiert? '+r.text);const f=path.resolve(a||'shot.png');fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,Buffer.from(r.images[0].data,'base64'));console.log(f)}
 else if(cmd==='log')console.log((await call('get_console_output',{studio_id:id})).text);
 else if(cmd==='clean'){await idle(id);console.log(await clean(id))}
-else if(cmd==='save'){await idle(id);await clean(id);if(!report(compare(local(),await remote(id))))stop('Nicht gespeichert, Repo und Place sind verschieden.');console.log((await call('save_place',{studio_id:id})).text)}
+else if(cmd==='save'){await idle(id);console.log(await clean(id));if(!report(compare(local(),await remote(id))))stop('Nicht gespeichert, Repo und Place sind verschieden.');console.log((await call('save_place',{studio_id:id})).text)}
 else if(cmd==='tool')console.log((await call(a,{studio_id:id,...JSON.parse(b||'{}')})).text);

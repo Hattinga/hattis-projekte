@@ -1,6 +1,6 @@
 # roblox-start
 
-Ablauf, Startvorlage und Werkzeuge für neue Roblox-Spiele. Ein neues Spiel beginnt damit nicht bei null: Speichern, sieben Sprachen, Ladebildschirm, Handy-HUD, Musik und Robux-Käufe sind schon da und geprüft.
+Ablauf, Startvorlage und Werkzeuge für neue Roblox-Spiele. Ein neues Spiel beginnt damit nicht bei null: Speichern, sieben Sprachen, Ladebildschirm, Handy-HUD, Musik und Robux-Käufe sind schon da. Geprüft sind sie in Studio mit nachgebautem Speicher, noch nicht mit echtem Speichern bei Roblox und echtem Kauf.
 
 ```bash
 node neu.mjs ../mein-spiel "Mein Spiel"

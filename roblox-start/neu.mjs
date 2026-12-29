@@ -8,7 +8,7 @@ if(/["\\\n]/.test(name)){console.error('Der Name darf keine Anführungszeichen o
 const kurz=name.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'')||'Spiel';
 fs.cpSync(V,Z,{recursive:true});
 const alle=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?alle(path.join(d,e.name)):[path.join(d,e.name)]);
-for(const f of alle(Z)){const s=fs.readFileSync(f,'utf8'),n=s.replaceAll('__NAME__',name).replaceAll('__SPEICHER__',kurz+'_v1').replaceAll('__DATUM__',new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}));if(n!==s)fs.writeFileSync(f,n)}
+for(const f of alle(Z)){const s=fs.readFileSync(f,'utf8'),n=s.replaceAll('__NAME__',name).replaceAll('__START__',path.dirname(V).replaceAll('\\','/')).replaceAll('__SPEICHER__',kurz+'_v1').replaceAll('__DATUM__',new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}));if(n!==s)fs.writeFileSync(f,n)}
 // Own file name, so two new games are never mixed up in Studio.
 fs.renameSync(path.join(Z,'leer.rbxlx'),path.join(Z,kurz+'.rbxlx'));
 console.log(`Angelegt: ${Z}\nWeiter: KONZEPT.md ausfüllen, dann "node tools/test.mjs".`);

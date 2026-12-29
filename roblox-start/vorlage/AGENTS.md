@@ -6,7 +6,7 @@ Roblox-Spiel, angelegt am __DATUM__ aus der Vorlage `roblox-start`. Zuerst [STAT
 |---|---|
 | Idee und Umfang | [KONZEPT.md](KONZEPT.md) |
 | Stand, offene Punkte, Entscheidungen | [STATUS.md](STATUS.md) |
-| Ablauf in Phasen, Fallenliste | `WORKFLOW.md` und `FALLEN.md` in `roblox-start` |
+| Ablauf in Phasen, Fallenliste | `WORKFLOW.md` und `FALLEN.md` in `__START__` |
 | Server | `src/server`: `Main` Einstieg, `Save` Speichern, `Profile` Form des Spielstands, `Receipts` Robux-Käufe |
 | Gemeinsam | `src/shared`: `Config` feste Werte, `Text` alle Texte, `Products` Robux-Produkte |
 | Beim Spieler | `src/first` Ladebildschirm, `src/client` HUD und Musik |
@@ -32,6 +32,6 @@ Dateinamen entscheiden, was in Studio entsteht: `X.server.luau` wird ein Script,
 - **Texte** nur in `Text.luau`, immer in allen sieben Sprachen.
 - **Handy zuerst:** Galaxy A06, Knöpfe mindestens 44 Pixel hoch. Neue Oberflächen dort als Bild ansehen.
 - **Fertig heißt geprüft,** im Normalfall und in den Fehlerfällen. Offenes steht in `STATUS.md`.
-- **Testhilfen:** Attribute an `workspace` beginnen mit `Test` (`TestMoney`, `TestScope`, `TestSave` für einen alten Spielstand), Testobjekte mit `TEMP`. `save` entfernt beide.
+- **Testhilfen:** Attribute an `workspace` beginnen mit `Test` (`TestMoney`, `TestScope`, `TestSave` für einen alten Spielstand), Testobjekte mit `TEMP_`. `save` entfernt beide.
 - **Ein Schreiber** pro Datei und für Studio.
 - **Git:** nur, wenn Jonas es für dieses Spiel will. Keine Zugangsdaten und keine fremden Marken.

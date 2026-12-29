@@ -8,7 +8,7 @@
 | Speichern mit nachgebautem Speicher | 24 Prüfungen bestanden: zweiter Server, Absturz, Ausfall, verspätetes Schreiben, alte, neuere und kaputte Stände |
 | Alter Stand im laufenden Spiel | lädt mit Geld, Sprache und Musik, nach 58 Sekunden noch da |
 | Kauf-Belege | doppelter Beleg zahlt einmal, bei Speicherausfall keine Bestätigung. Mit nachgebautem Speicher, ohne echten Kauf |
-| Schutz im Studio-Werkzeug | falscher Place, anderes Spiel, in Studio geänderte Skripte und Speichern im Spieltest werden abgelehnt |
+| Schutz im Studio-Werkzeug | falscher Place, anderes Spiel, in Studio geänderte Skripte und Speichern im Spieltest werden abgelehnt. Ein abgebrochener `push` lässt sich wiederholen |
 | Klick- und Textprüfung | finden absichtlich eingebaute Fehler |
 | Modellprüfung | findet leere Datei, Löcher, gleiche Radmitte und Flackern in Testdateien, ein echtes Quad besteht |
 | Verständlich ohne Vorwissen | Ein frischer Agent baute nur mit der Anleitung ein kleines Karottenspiel: erster Verkauf nach 9 Sekunden. Von seinen Funden sind die meisten behoben |
@@ -17,5 +17,6 @@
 
 - Jonas benutzt den Workflow für eine echte Spielidee.
 - Speichern bei Roblox und Neustart: braucht einen eigenen Place mit eingeschalteten API-Diensten.
+- Studio-Werkzeug mit einem Place, der bei Roblox liegt (`placeId` nicht 0).
 - Zweiter Spieler, echtes Handy und echter Robux-Kauf mit der Vorlage.
 - Bewusst nicht enthalten: Grundstück je Spieler, Dev-Panel und Trailer-Werkzeug.
