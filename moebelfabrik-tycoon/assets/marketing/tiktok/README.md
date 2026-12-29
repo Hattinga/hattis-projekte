@@ -1,20 +1,22 @@
 # TikToks
 
-Drei Hochkant-Videos, 1080 × 1920, 60 Bilder/s, Englisch. Die fertigen Dateien liegen nur lokal in `ausgabe/`. Noch nirgends hochgeladen.
+Vier Hochkant-Videos, 1080 × 1920, 60 Bilder/s, Englisch. Die fertigen Dateien liegen nur lokal in `ausgabe/`. `one-saw` und `out-now` sind auf TikTok, die anderen beiden warten auf neue Stimmen (siehe Lizenz).
 
 | Datei | Länge | Idee |
 |---|---|---|
 | `in-this-town.mp4` | 22 s | Trend „In this town“: In dieser Stadt besitzt niemand einen Stuhl. Mit Sprecher, „Huss“ und Musik |
 | `in-this-town-ohne-musik.mp4` | 22 s | Dasselbe ohne Musik, um in TikTok einen Sound darunterzulegen |
 | `one-saw.mp4` | 16 s | Von einer Säge zu vier Hallen, geschnitten auf die Trailer-Musik |
+| `out-now.mp4` | 16 s | Start-Video: Das Spiel ist da, von der ersten Säge bis zu Omas Stuhl. Ohne Stimmen |
 | `one-stool.mp4` | 14 s | Ein Kunde bestellt einen Hocker, geliefert wird mit dem Lkw |
 
 ## Posting-Texte
 
-Das Spiel ist noch privat, darum „coming soon“ und kein Link.
+Das Spiel ist seit dem 29.12.2026 öffentlich, ab 16 Jahren. In den Texten ohne Beitrag „coming soon“ vor dem Posten durch „out now“ ersetzen, auch im Video selbst.
 
 - **in-this-town:** in this town nobody owns a chair 🪑 so i started a furniture factory. coming soon on Roblox #inthistown #husshusshuss #roblox #robloxtycoon #tycoon
 - **one-saw:** started with 1 saw. it got out of hand 🪚🏭 Furniture Factory Tycoon, coming soon on Roblox #roblox #robloxtycoongame #tycoons #robloxdev ([gepostet am 28.12.2026](https://www.tiktok.com/@axoyardstudios/video/7724382291148967190), als eigene Werbung gekennzeichnet)
+- **out-now:** my roblox game is finally out 🪑🚛 search Furniture Factory Tycoon on Roblox (16+ for now) #roblox #robloxtycoongame #tycoons #robloxdev ([gepostet am 29.12.2026](https://www.tiktok.com/@axoyardstudios/video/7724770538748464406), als eigene Werbung gekennzeichnet)
 - **one-stool:** customer ordered 1 stool. we take delivery seriously 🚛🪑 coming soon on Roblox #roblox #robloxtycoon #tycoon #robloxdev
 
 ## Gut zu wissen

@@ -10,7 +10,7 @@ Ein Roblox-Tycoon, Arbeitstitel „Werkstück“. Du startest mit einer Säge au
 - Vier Hallen, eigener Möbelmarkt, Neustart für Edelsteine und dauerhafte Vorteile
 - Bis zu sechs Spieler, sieben Sprachen, der Fortschritt wird gespeichert
 
-**Stand:** privat veröffentlicht, nur für eingeladene Tester. Version und offene Punkte stehen im [Status](docs/workflow/STATUS.md).
+**Stand:** öffentlich auf Roblox, ab 16 Jahren. Version und offene Punkte stehen im [Status](docs/workflow/STATUS.md).
 
 ## Wo was liegt
 

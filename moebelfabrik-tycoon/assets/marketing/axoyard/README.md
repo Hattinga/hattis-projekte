@@ -33,12 +33,12 @@ Willkommen bei Axoyard Studios! Wir bauen Tycoons zum Selbermachen: Lkw fahren, 
 
 ## TikTok
 
-[@axoyardstudios](https://www.tiktok.com/@axoyardstudios), eingerichtet am 28.12.2026. Das Konto ist seit dem 28.12.2026 öffentlich, erstes Video ist `one-saw`. Name, Bild und Bio stehen drin.
+[@axoyardstudios](https://www.tiktok.com/@axoyardstudios), eingerichtet am 28.12.2026. Das Konto ist seit dem 28.12.2026 öffentlich, erstes Video ist `one-saw`, am 29.12.2026 kam `out-now` zum Start dazu. Name, Bild und Bio stehen drin.
 
 - **Benutzername:** `axoyardstudios`, wieder änderbar ab 27.01.2027
 - **Name:** Axoyard Studios
 - **Bild:** [logo-1024.png](logo-1024.png)
-- **Bio:** Hands-on Roblox tycoons 🪚🚛 Furniture Factory Tycoon coming soon
+- **Bio:** Hands-on Roblox tycoons 🪚🚛 Furniture Factory Tycoon out now
 
 Videos und Texte: [TikToks](../tiktok/README.md).
 

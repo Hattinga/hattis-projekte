@@ -19,7 +19,7 @@ Die 1.000 Robux kommen zurück, wenn das Spiel 60 Tage lang 25 sehr aktive Spiel
 
 ## Ab 16 öffnen: Stand und Ablauf
 
-Im Dashboard nachgesehen am 28.12.2026. Es wurde nichts umgestellt, das Spiel ist weiter privat.
+Im Dashboard nachgesehen am 28.12.2026. An dem Tag wurde nichts umgestellt. Am 29.12.2026 hat Jonas das Spiel ab 16 geöffnet.
 
 | | Stand |
 |---|---|

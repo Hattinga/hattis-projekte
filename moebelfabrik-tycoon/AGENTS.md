@@ -1,6 +1,6 @@
 # Möbelfabrik Tycoon
 
-Roblox-Tycoon „Furniture Factory Tycoon“. Place 79033653140107, Universe 10776116608. Privat veröffentlicht, Vorabtester eingeladen. Gilt für diesen Ordner und alles darunter.
+Roblox-Tycoon „Furniture Factory Tycoon“. Place 79033653140107, Universe 10776116608. Seit dem 29.12.2026 öffentlich, ab 16 Jahren. Gilt für diesen Ordner und alles darunter.
 
 ## Wo was liegt
 

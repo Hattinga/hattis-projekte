@@ -4,10 +4,10 @@
 
 ## Aktueller Stand
 
-- **Veröffentlicht:** Version 511 ([F15](../evidence/F15.md)), privat, seit 27.12.2026 um 16:09. Die alten Server sind beendet.
+- **Veröffentlicht:** Version 511 ([F15](../evidence/F15.md)), seit 27.12.2026 um 16:09. Die alten Server sind beendet.
 - **Gespeichert, nicht veröffentlicht:** Version 524. Gegenüber 511 sind nur Paket-Verknüpfungen gelöst, die Modelle sind gleich.
 - **Roblox-Seite:** Bilder und Texte sind eingetragen. Den hochgeladenen Trailer prüft Roblox noch, [Beleg](../evidence/F13.md#hochgeladen).
-- **Zugang:** privat seit dem 23.12.2026. Wer beitreten kann, ist unterschiedlich vermerkt: [AGENTS.md](../../AGENTS.md) und [F10](../plan/F10-veroeffentlichung.md) nennen eingeladene Vorabtester, der frühere Status nur Jonas und Mitwirkende. Weitere Freigaben bestimmt Jonas.
+- **Zugang:** öffentlich ab 16 Jahren seit dem 29.12.2026, im Dashboard nachgesehen. Davor privat seit dem 23.12.2026. Wer beitreten kann, ist unterschiedlich vermerkt: [AGENTS.md](../../AGENTS.md) und [F10](../plan/F10-veroeffentlichung.md) nennen eingeladene Vorabtester, der frühere Status nur Jonas und Mitwirkende. Weitere Freigaben bestimmt Jonas.
 - **Server:** höchstens 6 Spieler, ein siebter wird mit Hinweis getrennt.
 - **Spielstände:** Tester speichern im Bereich `Friends1`, Studio in `Studio`. Die Tester behalten ihren Stand, das öffentliche Spiel nutzt denselben Bereich.
 - **Geräte:** Handy und Tablet sind eingeschaltet, aber auf keinem echten Gerät getestet.
@@ -24,7 +24,7 @@ Aufgaben und Reihenfolge stehen im [Masterplan](../../UMSETZUNGSPLAN.md), die Te
 - Fünf und sechs Spieler gleichzeitig. Zwei und vier bestanden am 28.12.2026 in Studio, [QA-02](../evidence/QA02.md). Mehr schafft der PC nicht, das braucht echte Geräte.
 - Ein ganzer Lauf ohne Testgeld bis zum Neustart. 64 Minuten und 41 von 44 Käufen gespielt, Rest geschätzt, [QA-03](../evidence/QA03.md).
 - Echte Neulinge: Verständlichkeit und Zeit bis zum ersten Verkauf ([X-05](../evidence/X05.md), [F1](../evidence/F1.md), [F3](../evidence/F3.md)).
-- Reihenfolge steht fest: zuerst ab 16, dann für alle, sobald die Bedingungen erfüllt sind. Auftrag zum Öffnen fehlt noch. Weitere Punkte: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
+- Reihenfolge steht fest: zuerst ab 16, dann für alle, sobald die Bedingungen erfüllt sind. Ab 16 ist seit dem 29.12.2026 offen. Weitere Punkte: [Veröffentlichung](../plan/F10-veroeffentlichung.md).
 
 **Aus einzelnen Paketen**
 
